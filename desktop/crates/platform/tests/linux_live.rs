@@ -75,7 +75,17 @@ fn sampler_reads_this_machine() {
     assert!(snap.cpu.load.is_some(), "Linux has real load averages");
     assert!(snap.memory.total > 0 && snap.memory.available <= snap.memory.total);
     assert!(snap.memory.cached > 0, "page cache from /proc/meminfo");
-    assert!(snap.disk.volumes.iter().any(|v| v.is_system), "root volume");
+    // Docker's `/` is an overlay, which Blip hides like any image layer. Everywhere else
+    // (including image-based desktops, whose `/` can be an overlay too) a root volume must show.
+    let docker_overlay_root = std::path::Path::new("/.dockerenv").exists()
+        && std::fs::read_to_string("/proc/mounts")
+            .unwrap_or_default()
+            .lines()
+            .any(|l| l.split_whitespace().skip(1).take(2).eq(["/", "overlay"]));
+    assert!(
+        docker_overlay_root || snap.disk.volumes.iter().any(|v| v.is_system),
+        "root volume"
+    );
     assert!(
         snap.disk.total_read > 0,
         "since-boot disk totals from /proc/diskstats"
