@@ -102,3 +102,13 @@ tray icon, no admin/root anywhere.
 - Bench has no Neural leg (no OS-shipped model); the GPU leg is D3D11 compute. Its scores are close
   to the Mac's, but they come from different libraries.
 - SSID needs Windows location access on 24H2+; without it the Wi-Fi name stays hidden.
+
+## QA with Soren
+
+The `desktop-*` suites in `soren.config.mjs` run clippy, the workspace tests, a release build and
+`Scripts/desktop-smoke.mjs`. `.github/workflows/desktop-qa.yml` runs them on Windows (x64, ARM64),
+Ubuntu (x64, ARM64) and inside Debian, Fedora, Rocky 8, Arch and openSUSE containers (plus Debian
+ARM64, standing in for Raspberry Pi OS). It is manual: `gh workflow run desktop-qa.yml --ref main`.
+It needs the `ARK_DEPLOY_KEY` secret, a read-only deploy key for the repo that holds Soren.
+Containers and hosted runners do not prove behavior on a real desktop session or real hardware.
+

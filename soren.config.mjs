@@ -203,6 +203,41 @@ export default {
       description: 'Site dictionaries, keys, links and screenshot manifest consistent',
       tags: ['regression'],
     },
+
+    // ── Blip for Windows and Linux (desktop/, Rust). These run on whatever machine Soren is on;
+    //    .github/workflows/desktop-qa.yml runs them on Windows x64/ARM64, Ubuntu x64/ARM64 and
+    //    in distro containers. On Linux, wrap the run in `dbus-run-session` (and `xvfb-run -a`
+    //    where there is no desktop). They are not part of the Apple release gate below.
+    'desktop-lint': {
+      type: 'cmd',
+      cmd: 'cargo',
+      args: ['clippy', '--locked', '--workspace', '--all-targets', '--', '-D', 'warnings'],
+      cwd: 'desktop',
+      description: 'Windows/Linux code passes clippy for this platform',
+      tags: ['desktop'],
+    },
+    'desktop-test': {
+      type: 'cargo',
+      cwd: 'desktop',
+      args: ['--locked', '--workspace', '--', '--nocapture', '--test-threads', '1'],
+      description: 'Rust workspace tests, including this platform\'s live metric sources',
+      tags: ['desktop'],
+    },
+    'desktop-build': {
+      type: 'cmd',
+      cmd: 'cargo',
+      args: ['build', '--release', '--locked', '-p', 'blip-desktop'],
+      cwd: 'desktop',
+      description: 'Release build of the tray app and blip-cli',
+      tags: ['desktop'],
+    },
+    'desktop-smoke': {
+      type: 'cmd',
+      cmd: 'node',
+      args: ['Scripts/desktop-smoke.mjs'],
+      description: 'Release CLI answers and the app starts without crashing (needs desktop-build)',
+      tags: ['desktop'],
+    },
   },
 
   // Nothing here is a data-migration harness; `soren migrate Blip` falls back to

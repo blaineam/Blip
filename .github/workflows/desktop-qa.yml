@@ -1,0 +1,120 @@
+# Soren QA for Blip for Windows and Linux: the `desktop-*` suites in soren.config.mjs on Windows
+# (x64, ARM64), Ubuntu (x64, ARM64) and, built natively inside each, other distros' containers.
+# Run by hand:  gh workflow run desktop-qa.yml --ref main
+# windows.yml and linux.yml still own formatting, portable builds, install round trips and releases.
+#
+# Soren lives in the private blaineam/ark repo. ARK_DEPLOY_KEY is a read-only deploy key for it.
+# This workflow is manual only, so pull requests never run it, and the key is not left on disk
+# (persist-credentials: false), where the tests and crate build scripts could read it.
+name: Desktop QA
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+env:
+  RUSTFLAGS: -D warnings
+  SUITES: desktop-lint desktop-test desktop-build desktop-smoke
+
+jobs:
+  runners:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, windows-11-arm, ubuntu-24.04, ubuntu-24.04-arm]
+    name: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: Blip, persist-credentials: false }
+      - uses: actions/checkout@v5
+        with:
+          repository: blaineam/ark
+          ssh-key: ${{ secrets.ARK_DEPLOY_KEY }}
+          persist-credentials: false
+          sparse-checkout: soren
+          path: _shared
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Rust toolchain
+        shell: bash
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup component add clippy
+      - name: System packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb dbus-x11 mesa-vulkan-drivers libgl1-mesa-dri libegl1 libxkbcommon-x11-0 fonts-dejavu-core >/dev/null
+      - name: Soren (Windows)
+        if: runner.os == 'Windows'
+        working-directory: Blip
+        run: node ../_shared/soren/soren.mjs ci Blip ${{ env.SUITES }} --junit soren.xml
+      - name: Soren (Linux)
+        if: runner.os == 'Linux'
+        working-directory: Blip
+        env:
+          BLIP_SMOKE_GUI: '1'
+        run: xvfb-run -a dbus-run-session -- node ../_shared/soren/soren.mjs ci Blip $SUITES --junit soren.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'soren-${{ matrix.runner }}', path: Blip/soren.xml, if-no-files-found: warn, retention-days: 7 }
+
+  distros:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: debian-12, image: 'debian:12', runner: ubuntu-24.04, family: apt }
+          - { name: fedora, image: 'fedora:latest', runner: ubuntu-24.04, family: dnf }
+          - { name: rocky-8, image: 'rockylinux:8', runner: ubuntu-24.04, family: dnf }
+          - { name: arch, image: 'archlinux:latest', runner: ubuntu-24.04, family: pacman }
+          - { name: opensuse-tumbleweed, image: 'opensuse/tumbleweed', runner: ubuntu-24.04, family: zypper }
+          # Stands in for 64-bit Raspberry Pi OS, which is built on Debian arm64.
+          - { name: debian-12-arm64, image: 'debian:12', runner: ubuntu-24.04-arm, family: apt }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    container: ${{ matrix.image }}
+    steps:
+      # Before checkout: the private repo is fetched with git over SSH.
+      - name: System packages
+        run: |
+          case "${{ matrix.family }}" in
+            apt)
+              apt-get update -qq
+              apt-get install -y -qq git openssh-client curl ca-certificates gcc libc6-dev xvfb xauth dbus dbus-x11 libgl1-mesa-dri libegl1 libgl1 mesa-vulkan-drivers libxkbcommon-x11-0 libx11-xcb1 libxcursor1 libxrandr2 libxi6 fonts-dejavu-core >/dev/null ;;
+            dnf)
+              dnf install -y -q git openssh-clients curl ca-certificates gcc tar gzip findutils which xorg-x11-server-Xvfb xorg-x11-xauth dbus-daemon mesa-dri-drivers mesa-libEGL mesa-libGL libxkbcommon-x11 libX11-xcb libXcursor libXrandr libXi dejavu-sans-fonts ;;
+            pacman)
+              pacman -Syu --noconfirm --needed git openssh curl ca-certificates gcc xorg-server-xvfb xorg-xauth dbus mesa libxkbcommon-x11 libxcursor libxrandr libxi ttf-dejavu which ;;
+            zypper)
+              zypper --non-interactive install git openssh-clients curl ca-certificates gcc tar gzip which xvfb-run xorg-x11-server-Xvfb xauth dbus-1-daemon Mesa-dri Mesa-libEGL1 Mesa-libGL1 libxkbcommon-x11-0 libX11-xcb1 libXcursor1 libXrandr2 libXi6 dejavu-fonts ;;
+          esac
+      - uses: actions/checkout@v5
+        with: { path: Blip, persist-credentials: false }
+      - uses: actions/checkout@v5
+        with:
+          repository: blaineam/ark
+          ssh-key: ${{ secrets.ARK_DEPLOY_KEY }}
+          persist-credentials: false
+          sparse-checkout: soren
+          path: _shared
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Rust toolchain
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --component clippy
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - name: Soren
+        working-directory: Blip
+        env:
+          BLIP_SMOKE_GUI: '1'
+        run: |
+          cat /etc/os-release
+          xvfb-run -a dbus-run-session -- node ../_shared/soren/soren.mjs ci Blip $SUITES --junit soren.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'soren-${{ matrix.name }}', path: Blip/soren.xml, if-no-files-found: warn, retention-days: 7 }
