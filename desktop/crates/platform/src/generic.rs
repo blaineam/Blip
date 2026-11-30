@@ -59,7 +59,14 @@ impl Sampler {
             model: sysinfo::Product::name().unwrap_or_default(),
             manufacturer: sysinfo::Product::vendor_name().unwrap_or_default(),
             os_name: System::name().unwrap_or_default(),
-            os_version: System::long_os_version().unwrap_or_default(),
+            // On Linux the long form repeats the name ("Linux (Debian GNU/Linux 13)"), and every
+            // caller shows name then version.
+            os_version: if cfg!(target_os = "linux") {
+                System::os_version()
+            } else {
+                System::long_os_version()
+            }
+            .unwrap_or_default(),
             host_name: System::host_name().unwrap_or_default(),
             ..Default::default()
         };

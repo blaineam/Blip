@@ -55,7 +55,8 @@ case ":$PATH:" in
     *":$bin:"*) ;;
     *) echo "Note: $bin isn't on your PATH yet; the app menu entry works regardless." ;;
 esac
-if [ "${XDG_CURRENT_DESKTOP:-}" != "${XDG_CURRENT_DESKTOP#*GNOME}" ] &&
+case ${XDG_CURRENT_DESKTOP:-} in *GNOME*) gnome=1 ;; *) gnome= ;; esac
+if [ -n "$gnome" ] &&
     ! gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
         --method org.freedesktop.DBus.NameHasOwner org.kde.StatusNotifierWatcher 2>/dev/null | grep -q true; then
     echo "GNOME has no tray icons without the AppIndicator extension (Ubuntu ships it on)."

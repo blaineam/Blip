@@ -2,6 +2,8 @@
 
 ## Unreleased — Blip for Windows and Linux
 
+- **Fixed:** the Linux installer ended with "XDG_CURRENT_DESKTOP: parameter not set" and a failing exit code when run over SSH or from a text console. (Blip was installed by then.)
+- **Fixed:** the Linux system line repeated itself ("Debian GNU/Linux Linux (Debian GNU/Linux 13)").
 - **Fixed:** on Linux desktops whose fonts have no `▶` character (such as Fedora's default font), the Run Benchmark and Run Test buttons showed an empty box. The triangle is now drawn by Blip.
 
 ## Unreleased — Blip for Android
