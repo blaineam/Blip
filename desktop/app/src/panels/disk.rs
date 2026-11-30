@@ -231,12 +231,7 @@ pub fn show(ui: &mut egui::Ui, c: &mut Ctx) {
             });
         });
         widgets::progress(ui, c.width, dstate.progress, color);
-    } else if ui
-        .add(
-            egui::Button::new(RichText::new(format!("▶  {}", t("Run Test"))).color(theme::BLUE)).frame(false),
-        )
-        .clicked()
-    {
+    } else if widgets::play_button(ui, &t("Run Test"), theme::BLUE, true).clicked() {
         c.app
             .disk
             .start(c.settings.disk_speed_size, target_dir, target_label);

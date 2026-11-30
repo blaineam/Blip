@@ -289,14 +289,7 @@ fn speed_test(ui: &mut egui::Ui, c: &mut Ctx) {
         );
     } else {
         let can_run = kind == SpeedServerKind::Public || self_hosted_base.is_some();
-        if ui
-            .add_enabled(
-                can_run,
-                egui::Button::new(RichText::new(format!("▶  {}", t("Run Test"))).color(theme::BLUE))
-                    .frame(false),
-            )
-            .clicked()
-        {
+        if widgets::play_button(ui, &t("Run Test"), theme::BLUE, can_run).clicked() {
             if kind == SpeedServerKind::Public && !cfg!(windows) {
                 blip_platform::open("https://openspeedtest.com/?run");
             } else {

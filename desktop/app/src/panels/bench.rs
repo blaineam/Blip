@@ -83,13 +83,7 @@ pub fn show(ui: &mut egui::Ui, c: &mut Ctx) {
                 .color(secondary(ui)),
         );
         ui.horizontal(|ui| {
-            if ui
-                .add(
-                    egui::Button::new(RichText::new(format!("▶  {}", t("Run Benchmark"))).color(theme::BLUE))
-                        .frame(false),
-                )
-                .clicked()
-            {
+            if widgets::play_button(ui, &t("Run Benchmark"), theme::BLUE, true).clicked() {
                 c.app.bench.start(Profile::Full, c.app.repaint_fn());
             }
             if ui

@@ -379,6 +379,26 @@ pub fn process_row(
     action
 }
 
+/// A frameless "▶ label" button for starting a run. The triangle is painted: U+25B6 is missing
+/// from some desktops' fonts (Fedora's default among them), where it drew as an empty box.
+pub fn play_button(ui: &mut egui::Ui, label: &str, color: Color32, enabled: bool) -> egui::Response {
+    let icon = egui::IdSalt::new("play");
+    ui.add_enabled_ui(enabled, |ui| {
+        let text = RichText::new(label).color(color);
+        let button = egui::Button::new((egui::Atom::custom(icon, Vec2::new(8.0, 10.0)), text)).frame(false);
+        let shown = button.atom_ui(ui);
+        if let Some(r) = shown.rect(icon) {
+            ui.painter().add(PathShape::convex_polygon(
+                vec![r.left_top(), r.right_center(), r.left_bottom()],
+                color,
+                Stroke::NONE,
+            ));
+        }
+        shown.response
+    })
+    .inner
+}
+
 /// A tinted capsule of one line of text. It's a single widget of known size, so in a wrapped row
 /// a badge that doesn't fit moves to the next line whole. (A `Frame` around a label can't: the
 /// row hands it the leftover width and the text wraps inside, one letter per line.)

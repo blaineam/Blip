@@ -83,7 +83,11 @@ jobs:
           - { name: debian-12-arm64, image: 'debian:12', runner: ubuntu-24.04-arm, family: apt }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
-    container: ${{ matrix.image }}
+    container:
+      image: ${{ matrix.image }}
+      # openSUSE's image declares no PATH; once setup-node adds to it, `sh` is no longer found.
+      env:
+        PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
     steps:
       # Before checkout: the private repo is fetched with git over SSH.
       - name: System packages
@@ -99,9 +103,7 @@ jobs:
             pacman)
               pacman -Syu --noconfirm --needed git openssh curl ca-certificates gcc xorg-server-xvfb xorg-xauth dbus mesa libxkbcommon-x11 libxcursor libxrandr libxi ttf-dejavu which ;;
             zypper)
-              # BusyBox as a dependency provider leaves the container without a usable `sh`.
-              zypper --non-interactive addlock 'busybox*'
-              zypper --non-interactive install --no-recommends bash git openssh-clients curl ca-certificates gcc glibc-devel tar gzip which fontconfig xvfb-run xorg-x11-server-Xvfb xauth dbus-1-daemon Mesa-dri Mesa-libEGL1 Mesa-libGL1 libxkbcommon-x11-0 libX11-xcb1 libXcursor1 libXrandr2 libXi6 dejavu-fonts ;;
+              zypper --non-interactive install bash git openssh-clients curl ca-certificates gcc glibc-devel tar gzip which fontconfig xvfb-run xorg-x11-server-Xvfb xauth dbus-1-daemon Mesa-dri Mesa-libEGL1 Mesa-libGL1 libxkbcommon-x11-0 libX11-xcb1 libXcursor1 libXrandr2 libXi6 dejavu-fonts ;;
           esac
       - uses: actions/checkout@v5
         with: { path: Blip, persist-credentials: false }
@@ -124,7 +126,8 @@ jobs:
           BLIP_SMOKE_GUI: '1'
         run: |
           cat /etc/os-release
-          xvfb-run -a dbus-run-session -- node ../_shared/soren/soren.mjs ci Blip $SUITES --junit soren.xml
+          # 24-bit colour spelled out: not every distro's xvfb-run defaults to it, and OpenGL needs it.
+          xvfb-run -a -s '-screen 0 1280x1024x24' dbus-run-session -- node ../_shared/soren/soren.mjs ci Blip $SUITES --junit soren.xml
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'soren-${{ matrix.name }}', path: Blip/soren.xml, if-no-files-found: warn, retention-days: 7 }

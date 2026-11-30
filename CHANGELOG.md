@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Blip for Windows and Linux
+
+- **Fixed:** on Linux desktops whose fonts have no `▶` character (such as Fedora's default font), the Run Benchmark and Run Test buttons showed an empty box. The triangle is now drawn by Blip.
+
 ## Unreleased — Blip for Android
 
 ### Added — Android
