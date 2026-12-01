@@ -84,6 +84,9 @@ android {
         // Google Play doesn't allow asking for money outside its billing: `-PblipStore=play`
         // (the store bundle) leaves the donation links out.
         buildConfigField("boolean", "SUPPORT_LINKS", (providers.gradleProperty("blipStore").orNull != "play").toString())
+        // OpenSpeedTest's public page carries ads and Google's tags. The Play build never loads it
+        // out of sight inside the app: it opens in the user's browser instead.
+        buildConfigField("boolean", "PUBLIC_SPEED_IN_APP", (providers.gradleProperty("blipStore").orNull != "play").toString())
     }
 
     // Release signing comes from the environment (CI secrets) — never from the repository. Without

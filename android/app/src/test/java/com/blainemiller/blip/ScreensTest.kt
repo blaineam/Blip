@@ -1,5 +1,6 @@
 package com.blainemiller.blip
 
+import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -43,6 +44,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.util.Locale
@@ -209,10 +211,31 @@ class ScreensTest {
     @Test
     fun speedNeedsAServerAddressWhenSelfHosted() {
         var settings = false
-        show { SpeedScreen(SpeedState(), false, "", { null }, {}) { settings = true } }
+        show { SpeedScreen(SpeedState(), false, "", { null }, {}, { settings = true }) }
         compose.onNodeWithText("Run Test").assertIsNotEnabled()
         press("Server")
         assertEquals(true, settings)
+    }
+
+    @Test
+    fun storeBuildSendsThePublicTestToTheBrowser() {
+        var startedInApp = false
+        show { SpeedScreen(SpeedState(), true, "", { startedInApp = true; null }, {}, {}, publicInApp = false) }
+        see("in your browser")
+        press("Open in browser")
+        compose.waitForIdle()
+        val opened = shadowOf(ApplicationProvider.getApplicationContext<android.app.Application>()).nextStartedActivity
+        assertEquals(Intent.ACTION_VIEW, opened.action)
+        assertEquals("openspeedtest.com", opened.data!!.host)
+        assertEquals(false, startedInApp)
+    }
+
+    @Test
+    fun storeBuildStillRunsASelfHostedTestInTheApp() {
+        var started = false
+        show { SpeedScreen(SpeedState(), false, "http://nas:3000", { started = true; null }, {}, {}, publicInApp = false) }
+        press("Run Test")
+        assertEquals(true, started)
     }
 
     @Test

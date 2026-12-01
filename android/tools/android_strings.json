@@ -948,5 +948,35 @@
     "ko": "최고 %@",
     "pt-BR": "melhor %@",
     "zh-Hans": "最佳 %@"
+  },
+  "Opens OpenSpeedTest's public test in your browser. Its results aren't saved in Blip.": {
+    "de": "Öffnet den öffentlichen Test von OpenSpeedTest in deinem Browser. Seine Ergebnisse werden nicht in Blip gespeichert.",
+    "es": "Abre la prueba pública de OpenSpeedTest en tu navegador. Sus resultados no se guardan en Blip.",
+    "fr": "Ouvre le test public d’OpenSpeedTest dans votre navigateur. Ses résultats ne sont pas enregistrés dans Blip.",
+    "it": "Apre il test pubblico di OpenSpeedTest nel browser. I suoi risultati non vengono salvati in Blip.",
+    "ja": "OpenSpeedTest の公開テストをブラウザで開きます。結果は Blip に保存されません。",
+    "ko": "브라우저에서 OpenSpeedTest의 공개 테스트를 엽니다. 결과는 Blip에 저장되지 않습니다.",
+    "pt-BR": "No navegador, abre o teste público do OpenSpeedTest. Os resultados não são salvos no Blip.",
+    "zh-Hans": "在浏览器中打开 OpenSpeedTest 的公开测试。其结果不会保存在 Blip 中。"
+  },
+  "Open in browser": {
+    "de": "Im Browser öffnen",
+    "es": "Abrir en el navegador",
+    "fr": "Ouvrir dans le navigateur",
+    "it": "Apri nel browser",
+    "ja": "ブラウザで開く",
+    "ko": "브라우저에서 열기",
+    "pt-BR": "Abrir no navegador",
+    "zh-Hans": "在浏览器中打开"
+  },
+  "No browser is available to open the test.": {
+    "de": "Kein Browser zum Öffnen des Tests verfügbar.",
+    "es": "No hay ningún navegador para abrir la prueba.",
+    "fr": "Aucun navigateur disponible pour ouvrir le test.",
+    "it": "Nessun browser disponibile per aprire il test.",
+    "ja": "テストを開けるブラウザがありません。",
+    "ko": "테스트를 열 수 있는 브라우저가 없습니다.",
+    "pt-BR": "Nenhum navegador disponível para abrir o teste.",
+    "zh-Hans": "没有可用于打开测试的浏览器。"
   }
 }

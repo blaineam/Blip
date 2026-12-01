@@ -40,6 +40,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.blainemiller.blip.speed.PublicSpeedTestHost
+import com.blainemiller.blip.speed.openPublicSpeedTest
 import com.blainemiller.blip.stats.SnapshotExport
 import com.blainemiller.blip.ui.BatteryDetail
 import com.blainemiller.blip.ui.BenchScreen
@@ -128,7 +129,11 @@ private fun App(model: BlipModel, action: String?, consumed: () -> Unit) {
             }
             MainActivity.ACTION_SPEED -> {
                 nav.go("speed")
-                if (!model.speed.value.running) model.startSpeed()
+                if (!BuildConfig.PUBLIC_SPEED_IN_APP && model.store.speedServerPublic) {
+                    openPublicSpeedTest(context)
+                } else if (!model.speed.value.running) {
+                    model.startSpeed()
+                }
             }
             MainActivity.ACTION_SNAPSHOT -> shareSnapshot(context, model)
         }
@@ -218,7 +223,7 @@ private fun App(model: BlipModel, action: String?, consumed: () -> Unit) {
                 }
             }
             // The public speed test's page lives only while a public run is in flight.
-            if (publicRun) PublicSpeedTestHost(onFinished = model::publicRunFinished)
+            if (BuildConfig.PUBLIC_SPEED_IN_APP && publicRun) PublicSpeedTestHost(onFinished = model::publicRunFinished)
         }
     }
 }

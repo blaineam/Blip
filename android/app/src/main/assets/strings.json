@@ -4000,6 +4000,16 @@
 "Nenhuma bateria detectada",
 "未检测到电池"
 ],
+"No browser is available to open the test.": [
+"Kein Browser zum Öffnen des Tests verfügbar.",
+"No hay ningún navegador para abrir la prueba.",
+"Aucun navigateur disponible pour ouvrir le test.",
+"Nessun browser disponibile per aprire il test.",
+"テストを開けるブラウザがありません。",
+"테스트를 열 수 있는 브라우저가 없습니다.",
+"Nenhum navegador disponível para abrir o teste.",
+"没有可用于打开测试的浏览器。"
+],
 "No internet connection.": [
 "Keine Internetverbindung.",
 "No hay conexión a Internet.",
@@ -4320,6 +4330,16 @@
 "Abrir em uma janela",
 "在窗口中打开"
 ],
+"Open in browser": [
+"Im Browser öffnen",
+"Abrir en el navegador",
+"Ouvrir dans le navigateur",
+"Apri nel browser",
+"ブラウザで開く",
+"브라우저에서 열기",
+"Abrir no navegador",
+"在浏览器中打开"
+],
 "Open the Traceroute Map for ${host}": [
 "Traceroute-Karte für ${host} öffnen",
 "Abrir el mapa de traceroute de ${host}",
@@ -4369,6 +4389,16 @@
 "Blip의 경로 추적 지도 창을 엽니다. 호스트를 지정하면 추적이 자동으로 시작되어 지도가 실시간으로 열립니다.",
 "Abre a janela do Mapa de Traceroute do Blip. Quando um host é informado, o trace começa automaticamente e o mapa abre ao vivo.",
 "打开 Blip 的路由追踪地图窗口。指定主机后会自动开始追踪，地图打开即为实时状态。"
+],
+"Opens OpenSpeedTest's public test in your browser. Its results aren't saved in Blip.": [
+"Öffnet den öffentlichen Test von OpenSpeedTest in deinem Browser. Seine Ergebnisse werden nicht in Blip gespeichert.",
+"Abre la prueba pública de OpenSpeedTest en tu navegador. Sus resultados no se guardan en Blip.",
+"Ouvre le test public d’OpenSpeedTest dans votre navigateur. Ses résultats ne sont pas enregistrés dans Blip.",
+"Apre il test pubblico di OpenSpeedTest nel browser. I suoi risultati non vengono salvati in Blip.",
+"OpenSpeedTest の公開テストをブラウザで開きます。結果は Blip に保存されません。",
+"브라우저에서 OpenSpeedTest의 공개 테스트를 엽니다. 결과는 Blip에 저장되지 않습니다.",
+"No navegador, abre o teste público do OpenSpeedTest. Os resultados não são salvos no Blip.",
+"在浏览器中打开 OpenSpeedTest 的公开测试。其结果不会保存在 Blip 中。"
 ],
 "Opens OpenSpeedTest's public test in your browser. To graph results here, use a self-hosted server.": [
 "Öffnet den öffentlichen Test von OpenSpeedTest im Browser. Für Diagramme hier einen selbst gehosteten Server verwenden.",

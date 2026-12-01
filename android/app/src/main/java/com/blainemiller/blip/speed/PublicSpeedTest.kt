@@ -1,6 +1,9 @@
 package com.blainemiller.blip.speed
 
 import android.annotation.SuppressLint
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.webkit.JavascriptInterface
@@ -27,6 +30,10 @@ import org.json.JSONObject
  * Manual runs only: it's donated infrastructure.
  */
 const val PUBLIC_URL = "https://openspeedtest.com/speedtest?run"
+
+/** The public test as its own page, in whatever browser the user has. False if there is none. */
+fun openPublicSpeedTest(context: Context): Boolean =
+    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PUBLIC_URL))) }.isSuccess
 
 /** Same page script as the Windows and Mac runners. */
 private const val SCRIPT = """

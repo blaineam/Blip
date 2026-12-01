@@ -16,8 +16,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.blainemiller.blip.BuildConfig
+import com.blainemiller.blip.L
 import com.blainemiller.blip.core.SpeedState
+import com.blainemiller.blip.speed.openPublicSpeedTest
 import com.blainemiller.blip.stats.Fmt
 
 @Composable
@@ -28,10 +32,15 @@ fun SpeedScreen(
     start: () -> String?,
     cancel: () -> Unit,
     openSettings: () -> Unit,
+    publicInApp: Boolean = BuildConfig.PUBLIC_SPEED_IN_APP,
 ) = DetailColumn {
+    val context = LocalContext.current
+    val inBrowser = isPublic && !publicInApp
     var error by remember { mutableStateOf<String?>(null) }
     Text(
-        if (isPublic) {
+        if (inBrowser) {
+            t("Opens OpenSpeedTest's public test in your browser. Its results aren't saved in Blip.")
+        } else if (isPublic) {
             t("Runs OpenSpeedTest's public test in the background and graphs the result here. Public infra — manual runs only.")
         } else {
             server.ifBlank { t("Set your server's address in Settings.") }
@@ -58,9 +67,15 @@ fun SpeedScreen(
     } else {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
-                onClick = { error = start() },
+                onClick = {
+                    error = when {
+                        !inBrowser -> start()
+                        openPublicSpeedTest(context) -> null
+                        else -> L.t("No browser is available to open the test.")
+                    }
+                },
                 enabled = isPublic || server.isNotBlank(),
-            ) { Text(t("Run Test")) }
+            ) { Text(if (inBrowser) t("Open in browser") else t("Run Test")) }
             OutlinedButton(onClick = openSettings) { Text(t("Server")) }
         }
     }

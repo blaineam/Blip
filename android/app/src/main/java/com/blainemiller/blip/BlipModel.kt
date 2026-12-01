@@ -151,6 +151,8 @@ class BlipModel(app: Application) : AndroidViewModel(app) {
     /** Returns an error message for a bad self-hosted address. */
     fun startSpeed(): String? {
         if (store.speedServerPublic) {
+            // The Play build opens the public test in the browser (the screen does that).
+            if (!BuildConfig.PUBLIC_SPEED_IN_APP) return null
             viewModelScope.launch(Dispatchers.IO) {
                 // Measures latency first (blocking), then the WebView takes over.
                 if (Native.speedBeginExternal()) _publicRun.value = true
