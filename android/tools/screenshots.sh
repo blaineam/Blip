@@ -1,13 +1,28 @@
 #!/bin/bash
 # Captures Blip's store screenshots from a booted emulator running a DEBUG build made with
 # -PblipStore=play. ADB / ANDROID_SERIAL pick the adb binary and device.
-#   tools/screenshots.sh out-dir
+#   tools/screenshots.sh out-dir [language]     (a Play language such as de-DE; default en-US)
 # It cleans the status bar, sets a phone-sized display, and shows a neutral device name.
 set -euo pipefail
 out=$1
 adb=${ADB:-adb}
 pkg=com.blainemiller.blip
+language=${2:-en-US}
+root=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$out"
+
+# The on-screen text for an English key, from the catalog the app ships.
+label() {
+    python3 - "$root/app/src/main/assets/strings.json" "$language" "$1" <<'PY'
+import json, sys
+catalog, language, key = json.load(open(sys.argv[1], encoding="utf-8")), sys.argv[2], sys.argv[3]
+short = {"pt-BR": "pt-BR", "zh-CN": "zh-Hans"}.get(language, language.split("-")[0])
+row = catalog["strings"].get(key)
+column = catalog["langs"].index(short) if short in catalog["langs"] else None
+print(row[column] if row and column is not None and row[column] else key)
+PY
+}
+device_name=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1],encoding="utf-8"))[sys.argv[2]])' "$root/play/shots/device-names.json" "$language")
 
 dump() {
     "$adb" shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
@@ -65,44 +80,42 @@ back() { "$adb" shell input keyevent KEYCODE_BACK; sleep 2; }
 "$adb" shell wm size 1440x3120
 "$adb" shell wm density 560
 "$adb" shell cmd uimode night yes >/dev/null
-"$adb" shell setprop debug.blip.device_name "'Android phone'"
+"$adb" shell setprop debug.blip.device_name "'$device_name'"
 "$adb" emu power capacity 82 >/dev/null
 "$adb" emu power ac off >/dev/null
 "$adb" emu power status discharging >/dev/null
 # Old results would show in the history (and under the emulator's own name).
 "$adb" shell pm clear "$pkg" >/dev/null
+# The ping screen's address, saved as Settings would. Typing it fails under Japanese and Chinese
+# keyboards. Emulators drop pings to the internet; their own gateway (10.0.2.2) answers.
+printf '<map><string name="pingTarget">10.0.2.2</string></map>\n' |
+    "$adb" shell "run-as $pkg sh -c 'mkdir -p shared_prefs && cat > shared_prefs/blip.xml'"
+"$adb" shell cmd locale set-app-locales "$pkg" --locales "$language" >/dev/null
 "$adb" shell am start -W -n "$pkg/.MainActivity" >/dev/null
 sleep 20
 shot 01-overview
 
-tap "Bench"
-tap "Run Benchmark"
+tap "$(label "Bench")"
+tap "$(label "Run Benchmark")"
 sleep 20
-wait_for "Run Benchmark" 300
-wait_for "Last result" 10
+wait_for "$(label "Run Benchmark")" 300
+wait_for "$(label "Last result")" 10
 shot 02-bench
 
-tap "Overview"
-tap "Storage"
+tap "$(label "Overview")"
+tap "$(label "Storage")"
 tap "256 MB"
-tap "Run Test"
-wait_for "Random 4K read" 180
+tap "$(label "Run Test")"
+wait_for "$(label "Random 4K read")" 180
 shot 03-storage
 back
 
-tap "Network" last
-# Emulators drop pings to the internet; their own gateway (10.0.2.2) answers.
-tap "1.1.1.1"
-"$adb" shell input keyevent KEYCODE_MOVE_END
-for _ in $(seq 1 16); do "$adb" shell input keyevent KEYCODE_DEL; done
-"$adb" shell input text 10.0.2.2
-"$adb" shell input keyevent KEYCODE_ESCAPE
-sleep 2
+tap "$(label "Network")" last
 tap "Ping" last
-wait_for "Average" 40
+wait_for "$(label "Average")" 40
 sleep 14
 shot 04-ping
-tap "Overview"
-tap "Memory"
+tap "$(label "Overview")"
+tap "$(label "Memory")"
 shot 05-memory
 echo done

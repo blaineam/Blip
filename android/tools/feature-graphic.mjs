@@ -28,7 +28,7 @@ try {
 		.phone{position:absolute;right:78px;top:58px;width:268px;padding:9px;border-radius:40px;background:#0b0c0f;
 			box-shadow:0 0 0 2px #5a5e66,0 26px 60px rgba(0,0,0,.55);transform:rotate(5deg)}
 		.phone img{display:block;width:100%;border-radius:31px}
-	</style><div class="text"><img class="icon" src="${icon}"><h1>${escape(title)}</h1><p>${escape(line)}</p></div>
+	</style><div class="text"><img class="icon" src="${icon}"><h1>${escape(title)}</h1><p>${escape(line).replaceAll('\n', '<br>')}</p></div>
 	<div class="phone"><img src="${shot}"></div>`, { waitUntil: 'load' });
 	// No alpha channel: Play refuses a transparent feature graphic.
 	await page.screenshot({ path: out, omitBackground: false });

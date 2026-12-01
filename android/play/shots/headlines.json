@@ -1,0 +1,65 @@
+{
+  "en-US": {
+    "01-overview": "See what your phone is doing",
+    "02-bench": "Benchmark CPU and memory",
+    "03-storage": "Test your storage speed",
+    "04-ping": "Check your network",
+    "05-memory": "Keep an eye on memory"
+  },
+  "de-DE": {
+    "01-overview": "Was dein Handy\ngerade tut",
+    "02-bench": "CPU und RAM\nim Benchmark",
+    "03-storage": "Teste dein Speichertempo",
+    "04-ping": "Prüf dein Netzwerk",
+    "05-memory": "Arbeitsspeicher\nim Blick"
+  },
+  "es-ES": {
+    "01-overview": "Mira qué está haciendo tu móvil",
+    "02-bench": "Mide tu CPU y memoria",
+    "03-storage": "Prueba la velocidad de almacenamiento",
+    "04-ping": "Revisa tu red",
+    "05-memory": "Vigila la memoria"
+  },
+  "fr-FR": {
+    "01-overview": "Voyez ce que fait votre téléphone",
+    "02-bench": "Évaluez processeur et mémoire",
+    "03-storage": "Testez la vitesse du stockage",
+    "04-ping": "Vérifiez votre réseau",
+    "05-memory": "Gardez l’œil sur la mémoire"
+  },
+  "it-IT": {
+    "01-overview": "Scopri cosa fa il tuo telefono",
+    "02-bench": "Metti alla prova CPU e memoria",
+    "03-storage": "Testa la velocità di archiviazione",
+    "04-ping": "Controlla la tua rete",
+    "05-memory": "Tieni d’occhio la memoria"
+  },
+  "ja-JP": {
+    "01-overview": "スマホの今を\nひと目で確認",
+    "02-bench": "CPUとメモリを\nベンチマーク",
+    "03-storage": "ストレージの\n速度をテスト",
+    "04-ping": "ネットワークを\nチェック",
+    "05-memory": "メモリの状況を\n見守る"
+  },
+  "ko-KR": {
+    "01-overview": "휴대전화 상태를\n한눈에",
+    "02-bench": "CPU와 메모리\n벤치마크",
+    "03-storage": "저장 공간\n속도 테스트",
+    "04-ping": "네트워크 점검",
+    "05-memory": "메모리를 한눈에"
+  },
+  "pt-BR": {
+    "01-overview": "Veja o que seu celular está fazendo",
+    "02-bench": "Teste a CPU e a memória",
+    "03-storage": "Teste a velocidade do armazenamento",
+    "04-ping": "Confira sua rede",
+    "05-memory": "Fique de olho na memória"
+  },
+  "zh-CN": {
+    "01-overview": "看清手机\n正在做什么",
+    "02-bench": "CPU 与内存\n跑分",
+    "03-storage": "测试存储速度",
+    "04-ping": "检查你的网络",
+    "05-memory": "随时掌握内存"
+  }
+}
