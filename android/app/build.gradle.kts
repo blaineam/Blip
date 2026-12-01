@@ -40,7 +40,18 @@ val cargoHost = tasks.register<Exec>("cargoHost") {
     workingDir = desktopDir
     commandLine("cargo", "build", "--locked", "-p", "blip-android")
 }
+// Robolectric's Android runtime, fetched by Gradle (cached, retried) and handed over as a file:
+// left alone, Robolectric downloads it while the tests run, which failed on CI.
+val robolectricRuntime: Configuration by configurations.creating { isTransitive = false }
+val robolectricDir = layout.buildDirectory.dir("robolectric")
+val fetchRobolectric = tasks.register<Sync>("fetchRobolectric") {
+    from(robolectricRuntime)
+    into(robolectricDir)
+}
 tasks.withType<Test>().configureEach {
+    dependsOn(fetchRobolectric)
+    systemProperty("robolectric.offline", "true")
+    systemProperty("robolectric.dependency.dir", robolectricDir.get().asFile.absolutePath)
     if (!providers.gradleProperty("skipHostRust").isPresent) dependsOn(cargoHost)
     systemProperty("java.library.path", File(hostTarget, "debug").absolutePath)
     // Robolectric loads classes itself; without this JaCoCo records nothing it runs.
@@ -145,6 +156,9 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
     testImplementation("org.robolectric:robolectric:4.14.1")
+    // The one for the SDK in src/test/resources/robolectric.properties (34), as Robolectric
+    // 4.14.1 names it.
+    robolectricRuntime("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
     testImplementation("androidx.test:core:1.6.1")
     testImplementation(composeBom)
     testImplementation("androidx.compose.ui:ui-test-junit4")
