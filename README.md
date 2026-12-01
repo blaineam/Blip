@@ -126,9 +126,19 @@ A native Android app (Android 10 or newer; arm64, 32-bit ARM and x86_64) modelle
 
 **What Android keeps from apps:** other apps' CPU time, so Blip shows how hard the cores are clocked instead of a usage figure, and the Wi-Fi network name, which needs location access that Blip doesn't ask for.
 
-**[Download Blip for Android 2.1.0 beta](https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1)** (APK). It isn't on Google Play: open the downloaded file and allow your browser or file app to install apps when Android asks. You can check the download against `SHA256SUMS.txt`.
+**[Download Blip for Android 2.1.0 beta](https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1)** (APK). The APK doesn't come from Google Play: open the downloaded file and allow your browser or file app to install apps when Android asks. You can check the download against `SHA256SUMS.txt`.
 
 > **It's a beta, so please [open an issue](https://github.com/blaineam/blip/issues/new) for anything you run into.** It passes its tests on Android emulators but hasn't been tried on a physical device yet. Reports that it works on your phone help too.
+
+### Join the Google Play beta
+
+The Google Play beta is being set up. It's open to anyone:
+
+1. [Join the Apps By Blaine Testers group](https://groups.google.com/g/appsbyblaine-testers) with the Google Account your phone uses for Google Play.
+2. [Opt in on Google Play](https://play.google.com/apps/testing/com.blainemiller.blip) with the same account. This link starts working once Google approves the first test build, so if it says the app isn't available, try again later.
+3. Install Blip from Google Play, and please stay opted in for at least 14 days. Google requires a test group to do that before Blip can be released to everyone.
+
+On Google Play, Blip is listed as **Blip System Monitor**, and its public speed test opens in your browser.
 
 ### Signed builds (maintainer)
 

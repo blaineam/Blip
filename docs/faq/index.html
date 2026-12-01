@@ -195,7 +195,11 @@
             </details>
             <details class="bl-faq-item">
                 <summary data-i18n="is-there-an-android.2b6378">Is there an Android version?</summary>
-                <p class="bl-faq-answer" data-i18n-html="yes-as-a-beta.1fa397">Yes, as a beta. <a href="https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1">Blip for Android</a> (Android 10 or newer) is a free APK from GitHub. It isn’t on Google Play, so Android asks you to allow installs from your browser or file app. It hasn’t been tried on a physical device yet, so please <a href="https://github.com/blaineam/blip/issues/new">open an issue</a> for anything that doesn’t work.</p>
+                <p class="bl-faq-answer" data-i18n-html="yes-as-a-beta.104ff5">Yes, as a beta. <a href="https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1">Blip for Android</a> (Android 10 or newer) is a free APK from GitHub. The APK doesn’t come from Google Play, so Android asks you to allow installs from your browser or file app. It hasn’t been tried on a physical device yet, so please <a href="https://github.com/blaineam/blip/issues/new">open an issue</a> for anything that doesn’t work.</p>
+            </details>
+            <details class="bl-faq-item" id="android-beta">
+                <summary data-i18n="how-do-i-join.3a3bdc">How do I join the Android beta on Google Play?</summary>
+                <p class="bl-faq-answer" data-i18n-html="the-google-play-beta.6a16f1">The Google Play beta is being set up. <br>1. <a href="https://groups.google.com/g/appsbyblaine-testers">Join the Apps By Blaine Testers group</a> with the Google Account your phone uses for Google Play. <br>2. <a href="https://play.google.com/apps/testing/com.blainemiller.blip">Opt in on Google Play</a> with the same account. This link starts working once Google approves the first test build, so if it says the app isn’t available, try again later. <br>3. Install Blip from Google Play, and please stay opted in for at least 14 days: Google requires a test group to do that before Blip can be released to everyone. <br>Don’t want to wait? The APK from GitHub works today.</p>
             </details>
             <details class="bl-faq-item">
                 <summary data-i18n="how-does-the-hover.65453d">How does the hover detail panel work?</summary>
@@ -246,5 +250,18 @@
 <footer>
     <p data-i18n-html="built-by-blaine-miller.9d6375">Built by <a href="https://github.com/blaineam">Blaine Miller</a> &middot; <a href="https://github.com/blaineam/blip">Open Source</a> under MIT License</p>
 </footer>
+<script>
+  // A link to #android-beta opens that answer.
+  (function () {
+    function open() {
+      if (location.hash !== '#android-beta') return;
+      var item = document.getElementById('android-beta');
+      if (item) { item.open = true; item.scrollIntoView(); }
+    }
+    window.addEventListener('hashchange', open);
+    open();
+    document.querySelectorAll('a[href="#android-beta"]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(open, 0); }); });
+  })();
+</script>
 </body>
 </html>
