@@ -47,6 +47,7 @@ tray icon, no admin/root anywhere.
 `msix/AppxManifest.xml` + `msix/pack.ps1` (Windows SDK `makeappx`). `windows.yml` packs both
 architectures, registers each package and checks package detection, the `blip-cli` alias and the
 startup task, then uploads `Blip-windows-store-bundle` (`.msixbundle`, unsigned: the Store signs it).
+The Store name is **Blip System Monitor** ("Blip" is taken; Store ID 9NQL1M5QNMPD).
 The identity comes from the repository variables `BLIP_MSIX_NAME`, `BLIP_MSIX_PUBLISHER` and
 `BLIP_MSIX_PUBLISHER_DISPLAY` (Partner Center › Product identity); without them it is a
 development identity the Store would refuse. The Store needs a higher X.Y.Z for each update.
