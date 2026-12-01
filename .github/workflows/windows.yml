@@ -28,7 +28,7 @@ jobs:
       run:
         working-directory: desktop
     env:
-      BLIP_COVERAGE_FLOOR: '0'
+      BLIP_COVERAGE_FLOOR: '53'
     steps:
       - uses: actions/checkout@v5
 
