@@ -28,7 +28,7 @@ wgpu = { version = "30", default-features = false, features = ["std", "parking_l
 pollster = "0.4"
 
 [target.'cfg(windows)'.dependencies]
-windows-core = "0.62"
+windows-core = "0.100"
 
 [target.'cfg(windows)'.dependencies.windows]
 version = "0.62"
