@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -18,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.blainemiller.blip.BuildConfig
 import com.blainemiller.blip.Store
@@ -31,12 +33,20 @@ fun SettingsScreen(store: Store, geo: GeoStatus, downloadGeo: () -> Unit, remove
     var pingTarget by remember { mutableStateOf(store.pingTarget) }
 
     SectionTitle(t("Speed test server"))
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        RadioButton(selected = isPublic, onClick = { isPublic = true; store.speedServerPublic = true })
+    // The whole row picks the server, label included.
+    Row(
+        Modifier.fillMaxWidth().selectable(selected = isPublic, role = Role.RadioButton) { isPublic = true; store.speedServerPublic = true },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = isPublic, onClick = null, modifier = Modifier.padding(12.dp))
         Text(t("OpenSpeedTest (public)"))
     }
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        RadioButton(selected = !isPublic, onClick = { isPublic = false; store.speedServerPublic = false })
+    // The whole row picks the server, label included.
+    Row(
+        Modifier.fillMaxWidth().selectable(selected = !isPublic, role = Role.RadioButton) { isPublic = false; store.speedServerPublic = false },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = !isPublic, onClick = null, modifier = Modifier.padding(12.dp))
         Text(t("Self-hosted"))
     }
     if (!isPublic) {
@@ -77,10 +87,12 @@ fun SettingsScreen(store: Store, geo: GeoStatus, downloadGeo: () -> Unit, remove
 
     SectionTitle(t("About"))
     Text("Blip ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyMedium)
-    Caption(t("Blip is free and open source. If it's useful to you, you can chip in."))
-    for ((label, link) in listOf(
+    if (BuildConfig.SUPPORT_LINKS) Caption(t("Blip is free and open source. If it's useful to you, you can chip in."))
+    val support = listOf(
         "GitHub Sponsors" to "https://github.com/sponsors/blaineam",
         "Ko-fi" to "https://ko-fi.com/blaineam",
+    ).takeIf { BuildConfig.SUPPORT_LINKS }.orEmpty()
+    for ((label, link) in support + listOf(
         t("Source code") to "https://github.com/blaineam/blip",
         t("Report an issue") to "https://github.com/blaineam/blip/issues",
     )) {

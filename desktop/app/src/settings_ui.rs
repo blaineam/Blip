@@ -74,7 +74,7 @@ pub fn show(ui: &mut egui::Ui, app: &App, drafts: &mut Drafts) {
             // Running the downloaded exe: offer the per-user install (Start menu, Settings › Apps,
             // blip-cli on PATH).
             #[cfg(windows)]
-            if !crate::install::is_installed_copy() && ui.button(t("Install Blip…")).clicked() && crate::install::install_from_settings() {
+            if !blip_platform::is_packaged() && !crate::install::is_installed_copy() && ui.button(t("Install Blip…")).clicked() && crate::install::install_from_settings() {
                 crate::QUIT_REQUESTED.store(true, std::sync::atomic::Ordering::Relaxed);
             }
             ui.horizontal(|ui| {

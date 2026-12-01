@@ -107,11 +107,29 @@ pub fn ui_language() -> String {
     }
 }
 
-/// Start Blip when the user signs in (HKCU Run key on Windows, XDG autostart on Linux).
+/// Whether Blip is running from a Windows package (the Microsoft Store's MSIX). The Store then
+/// installs, updates and removes it, and launch at login is the package's startup task.
+pub fn is_packaged() -> bool {
+    #[cfg(windows)]
+    {
+        win::package::is_packaged()
+    }
+    #[cfg(not(windows))]
+    {
+        false
+    }
+}
+
+/// Start Blip when the user signs in (HKCU Run key or the package's startup task on Windows,
+/// XDG autostart on Linux).
 pub fn set_launch_at_login(enabled: bool) -> Result<(), String> {
     #[cfg(windows)]
     {
-        win::system::set_launch_at_login(enabled)
+        if win::package::is_packaged() {
+            win::package::set_launch_at_login(enabled)
+        } else {
+            win::system::set_launch_at_login(enabled)
+        }
     }
     #[cfg(target_os = "linux")]
     {
@@ -127,7 +145,11 @@ pub fn set_launch_at_login(enabled: bool) -> Result<(), String> {
 pub fn launch_at_login() -> bool {
     #[cfg(windows)]
     {
-        win::system::launch_at_login()
+        if win::package::is_packaged() {
+            win::package::launch_at_login()
+        } else {
+            win::system::launch_at_login()
+        }
     }
     #[cfg(target_os = "linux")]
     {

@@ -43,6 +43,19 @@ tray icon, no admin/root anywhere.
   Cloud builds every main push).
 - `cargo fmt --all`, `python3 tools/gen_strings.py` after adding UI strings.
 
+## Microsoft Store package
+`msix/AppxManifest.xml` + `msix/pack.ps1` (Windows SDK `makeappx`). `windows.yml` packs both
+architectures, registers each package and checks package detection, the `blip-cli` alias and the
+startup task, then uploads `Blip-windows-store-bundle` (`.msixbundle`, unsigned: the Store signs it).
+The identity comes from the repository variables `BLIP_MSIX_NAME`, `BLIP_MSIX_PUBLISHER` and
+`BLIP_MSIX_PUBLISHER_DISPLAY` (Partner Center › Product identity); without them it is a
+development identity the Store would refuse. The Store needs a higher X.Y.Z for each update.
+Packaged behaviour is `blip_platform::is_packaged()` (`crates/platform/src/win/package.rs`).
+
+## Coverage
+`sh tools/coverage.sh` (cargo-llvm-cov); the `coverage` jobs in `windows.yml` and `linux.yml`
+hold each system's floor in `BLIP_COVERAGE_FLOOR`. Android: `android/tools/coverage.py`.
+
 ## Status
 - [x] Core, platform, Windows layer, app shell, panels, Settings, CLI, CI.
 - [x] Offscreen render check of popover + all 9 panels, light and dark.

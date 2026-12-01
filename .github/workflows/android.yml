@@ -72,9 +72,20 @@ jobs:
           cargo ndk -t arm64-v8a -P 29 clippy --locked -p blip-android -- -D warnings
           cargo test --locked -p blip-android
 
-      - name: Unit tests, lint, release APK
+      # The coverage report task runs the unit tests (screens included, against the native core
+      # built for this runner).
+      - name: Unit tests, lint, release APK and store bundle
         working-directory: android
-        run: ./gradlew --no-daemon -PdebugSignedRelease :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
+        run: ./gradlew --no-daemon -PdebugSignedRelease :app:createDebugUnitTestCoverageReport :app:lintDebug :app:assembleRelease
+
+      # A second invocation: the store bundle leaves out the donation links.
+      - name: Store bundle
+        working-directory: android
+        run: ./gradlew --no-daemon -PdebugSignedRelease -PblipStore=play :app:bundleRelease
+
+      - name: Coverage floor
+        working-directory: android
+        run: python3 tools/coverage.py | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
 
       - name: Every ABI is in the APK
         working-directory: android
@@ -84,6 +95,10 @@ jobs:
             unzip -l "$apk" | grep -q "lib/$abi/libblip_android.so" || { echo "::error::no $abi library"; exit 1; }
           done
           ls -l "$apk"
+
+      - name: Store bundle loads on 16 KB pages
+        working-directory: android
+        run: tools/check-page-size.sh app/build/outputs/bundle/release/app-release.aab
 
       - uses: actions/upload-artifact@v4
         with:
@@ -195,7 +210,7 @@ jobs:
           cargo install cargo-ndk --locked
 
       # The key exists on disk only for this step and is removed however it ends.
-      - name: Build the signed APK
+      - name: Build the signed APK and store bundle
         if: steps.key.outputs.ready == 'true'
         working-directory: android
         env:
@@ -209,6 +224,7 @@ jobs:
           (umask 077; printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$BLIP_ANDROID_KEYSTORE")
           unset KEYSTORE_BASE64
           ./gradlew --no-daemon $VERSION_FLAGS :app:assembleRelease
+          ./gradlew --no-daemon $VERSION_FLAGS -PblipStore=play :app:bundleRelease
 
       - name: Check the signature and package it
         if: steps.key.outputs.ready == 'true'
@@ -226,7 +242,16 @@ jobs:
           for abi in arm64-v8a armeabi-v7a x86_64; do
             unzip -l "$apk" | grep -q "lib/$abi/libblip_android.so" || { echo "::error::no $abi library"; exit 1; }
           done
-          mkdir -p dist
+          # The bundle is what Google Play takes; it must carry the same key.
+          aab=android/app/build/outputs/bundle/release/app-release.aab
+          bundle_cert=$(keytool -printcert -jarfile "$aab" | grep -m1 'SHA256:' | awk '{print $NF}' | tr -d ':' | tr 'A-F' 'a-f')
+          if [ "$bundle_cert" != "$want" ]; then
+            echo "::error::the bundle is signed with $bundle_cert, but Blip's key is $want"
+            exit 1
+          fi
+          android/tools/check-page-size.sh "$aab"
+          mkdir -p dist play
+          cp "$aab" "play/Blip-$VERSION_NAME-android.aab"
           cp "$apk" "dist/Blip-$VERSION_NAME-android.apk"
           (cd dist && sha256sum ./*.apk | sed 's#\./##' > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
@@ -235,6 +260,14 @@ jobs:
         with:
           name: Blip-android-signed-apk
           path: dist/
+          retention-days: 30
+
+      # For Google Play only, so it stays out of the GitHub release files.
+      - uses: actions/upload-artifact@v4
+        if: steps.key.outputs.ready == 'true'
+        with:
+          name: Blip-android-play-bundle
+          path: play/
           retention-days: 30
 
       - uses: actions/upload-artifact@v4

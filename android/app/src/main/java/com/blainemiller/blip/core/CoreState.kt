@@ -2,6 +2,7 @@ package com.blainemiller.blip.core
 
 import org.json.JSONArray
 import org.json.JSONObject
+import kotlin.math.roundToInt
 
 // Typed views of the JSON the native core returns. Field names follow blip-core's serde names
 // (snake_case) for results it persists, and the bridge's camelCase for live state.
@@ -31,7 +32,7 @@ data class BenchResult(
     val throttleFactor: Double?,
     val deviceModel: String,
 ) {
-    val throttlePercentLost: Int? get() = throttleFactor?.let { ((1 - it) * 100).toInt().coerceAtLeast(0) }
+    val throttlePercentLost: Int? get() = throttleFactor?.let { ((1 - it) * 100).roundToInt().coerceAtLeast(0) }
 
     companion object {
         private fun cat(o: JSONObject?) = o?.let { Category(it.optString("name"), it.optDouble("score")) }
