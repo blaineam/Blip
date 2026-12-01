@@ -132,10 +132,10 @@ A native Android app (Android 10 or newer; arm64, 32-bit ARM and x86_64) modelle
 
 ### Join the Google Play beta
 
-The Google Play beta is being set up. It's open to anyone:
+The Google Play beta is open to anyone:
 
 1. [Join the Apps By Blaine Testers group](https://groups.google.com/g/appsbyblaine-testers) with the Google Account your phone uses for Google Play.
-2. [Opt in on Google Play](https://play.google.com/apps/testing/com.blainemiller.blip) with the same account. This link starts working once Google approves the first test build, so if it says the app isn't available, try again later.
+2. [Opt in on Google Play](https://play.google.com/apps/testing/com.blainemiller.blip) with the same account. Choose **Become a tester**. If it says the app isn't available, check that you're using the same account, or try again later.
 3. Install Blip from Google Play, and please stay opted in for at least 14 days. Google requires a test group to do that before Blip can be released to everyone.
 
 On Google Play, Blip is listed as **Blip System Monitor**, and its public speed test opens in your browser.
