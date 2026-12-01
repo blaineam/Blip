@@ -44,6 +44,11 @@ pub fn install_fonts(ctx: &egui::Context) {
             for fam in [FontFamily::Proportional, FontFamily::Monospace] {
                 fonts.families.entry(fam).or_default().push(name.clone());
             }
+            // Bold falls back too, or Japanese, Chinese and Korean headings are boxes. (With no
+            // bold face, the family is copied from Proportional below.)
+            if let Some(bold) = fonts.families.get_mut(&FontFamily::Name("bold".into())) {
+                bold.push(name);
+            }
         }
     }
     if !fonts.families.contains_key(&FontFamily::Name("bold".into())) {
@@ -533,5 +538,28 @@ pub fn icon_button(ui: &mut egui::Ui, ic: Icon, size: f32, color: Color32, tip: 
         resp
     } else {
         resp.on_hover_text(tip)
+    }
+}
+
+// Windows only: its fonts are part of the system, while a Linux runner may have no CJK font.
+#[cfg(all(test, windows))]
+mod font_tests {
+    use super::*;
+
+    /// Every text style can draw every listing language, bold included.
+    #[test]
+    fn every_style_covers_japanese_chinese_and_korean() {
+        let ctx = egui::Context::default();
+        install_fonts(&ctx);
+        let _ = ctx.run_ui(Default::default(), |_| {});
+        for id in [bold(13.0), egui::FontId::proportional(13.0), egui::FontId::monospace(13.0)] {
+            for sample in ["メモリ", "性能内存", "메모리", "Übersicht", "Réseau"] {
+                assert!(
+                    ctx.fonts_mut(|f| f.has_glyphs(&id, sample)),
+                    "{sample} has no glyph in {:?}",
+                    id.family
+                );
+            }
+        }
     }
 }
