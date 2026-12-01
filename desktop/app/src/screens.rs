@@ -19,6 +19,14 @@ fn save(h: &mut Harness, name: &str) {
     }
 }
 
+/// Pixels per point: 2 for the tests; the Store screenshots ask for more.
+fn scale() -> f32 {
+    std::env::var("BLIP_SHOTS_SCALE")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(2.0)
+}
+
 fn setup(ctx: &egui::Context, dark: bool) {
     crate::theme::install_fonts(ctx);
     crate::theme::install_styles(ctx);
@@ -48,7 +56,7 @@ fn render_popover_and_panels() {
         let a = app.clone();
         let mut h = Harness::builder()
             .with_size(egui::vec2(260.0, 460.0))
-            .with_pixels_per_point(2.0)
+            .with_pixels_per_point(scale())
             .build_ui(move |ui| {
                 setup(ui.ctx(), dark);
                 egui::Frame::new()
@@ -75,7 +83,7 @@ fn render_popover_and_panels() {
             let mut geo = GeoCache::default();
             let mut h = Harness::builder()
                 .with_size(egui::vec2(324.0, 900.0))
-                .with_pixels_per_point(2.0)
+                .with_pixels_per_point(scale())
                 .build_ui(move |ui| {
                     setup(ui.ctx(), dark);
                     let snap = a.snapshot();

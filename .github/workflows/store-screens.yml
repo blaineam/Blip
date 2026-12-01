@@ -1,0 +1,40 @@
+# The Windows app's screens in all nine languages, drawn by its own UI code on Windows (so the
+# fonts are the real ones) with the demo data of `Blip --demo`. By hand only; the Microsoft
+# Store screenshots are composed from these.
+name: Store screens
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Rust toolchain
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+
+      - name: Render
+        run: |
+          set -euo pipefail
+          for lang in en de es fr it ja ko pt-BR zh-Hans; do
+            BLIP_SHOTS_DIR="$PWD/store-screens/$lang" BLIP_SHOTS_LANG=$lang BLIP_SHOTS_SCALE=3 \
+              cargo test --locked --release -p blip-desktop --lib -- --exact screens::render_popover_and_panels --test-threads 1
+            test -n "$(ls "store-screens/$lang"/*.png)"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Blip-windows-store-screens
+          path: desktop/store-screens
+          retention-days: 14
