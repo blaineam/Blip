@@ -1,0 +1,24 @@
+{
+  "title": "Blip System Monitor",
+  "short": "A featherlight system monitor for your notification area: CPU, memory, disk, network, GPU and battery, plus a benchmark, speed tests, ping and traceroute. Free and open source.",
+  "description": "Blip shows what your PC is doing, and measures what it can do. It lives in the notification area. Click it for an at-a-glance view, and hover any row for a live detail panel.\n\nSEE YOUR PC\n• CPU: total, user and kernel time, load per core, clock speed against base speed, and the busiest apps\n• Memory: in use, available, cached, committed, page file and pool sizes, and memory pressure\n• Disk: every drive with live read and write speed, and drive health without administrator rights: model, temperature, and life remaining on NVMe drives\n• Network: live throughput, router and internet ping, Wi-Fi name and signal, VPN and metered-connection awareness\n• GPU: load for each engine and memory use, from the same counters Task Manager reads\n• Battery: charge, health, cycle count, temperature and power draw\n• Thermals: the temperatures Windows reports\n\nTEST IT\n• Blip Bench scores your CPU, memory and graphics, plus a sustained run that shows how much speed heat takes away\n• Disk speed test on any drive\n• Speed test against your own OpenSpeedTest server, graphed in the app. The public OpenSpeedTest page opens in your browser\n• Ping and traceroute, with an optional offline database that adds locations to each hop\n\nHANDY EXTRAS\n• Keep Awake: timed or until you turn it off, with an option to keep the display on\n• Pin the popover open, drag it off, or pin any panel into its own window\n• blip-cli, a command-line tool for scripts\n• Light and dark themes that follow Windows\n\nPRIVATE AND FREE\n• No account, no ads, no analytics\n• Runs as you: no administrator rights, no drivers, no background service\n• Free and open source\n• Available in nine languages\n\nWHAT WINDOWS DOESN'T ALLOW\nFan speeds and CPU die temperature need a kernel driver, which Blip doesn't install, so it shows the temperatures Windows reports instead. What other readings show depends on your PC.\n\nHop locations use DB-IP Lite data from db-ip.com.",
+  "features": [
+    "CPU, memory, disk, network, GPU, battery and thermals in the notification area",
+    "Live detail panels you can pin into their own windows",
+    "Drive health without administrator rights, including NVMe life remaining",
+    "Blip Bench: CPU, memory and graphics scores, with a sustained run",
+    "Disk speed test, speed test, ping and live traceroute",
+    "Keep Awake, and blip-cli for scripts",
+    "No account, no ads, no analytics, and no drivers",
+    "Free and open source, in nine languages"
+  ],
+  "terms": [
+    "system monitor",
+    "cpu",
+    "memory",
+    "benchmark",
+    "speed test",
+    "traceroute",
+    "task manager"
+  ]
+}

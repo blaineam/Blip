@@ -1,0 +1,24 @@
+{
+  "title": "Blip System Monitor",
+  "short": "Un monitor del sistema ligerísimo para el área de notificación: CPU, memoria, disco, red, GPU y batería, además de benchmark, tests de velocidad, ping y traceroute. Gratis y de código abierto.",
+  "description": "Blip muestra lo que está haciendo tu PC y mide lo que es capaz de hacer. Vive en el área de notificación. Haz clic para verlo todo de un vistazo y pasa el ratón por cualquier fila para abrir un panel de detalle en directo.\n\nTU PC DE UN VISTAZO\n• CPU: tiempo total, de usuario y de kernel, carga por núcleo, velocidad de reloj frente a la base y las apps más activas\n• Memoria: en uso, disponible, en caché, confirmada, archivo de paginación, tamaños de los grupos y presión de memoria\n• Disco: cada unidad con velocidad de lectura y escritura en directo, y estado de la unidad sin derechos de administrador: modelo, temperatura y vida restante en unidades NVMe\n• Red: velocidad en directo, ping al router y a internet, nombre y señal de la Wi-Fi, y detección de VPN y de conexiones de uso medido\n• GPU: carga de cada motor y uso de memoria, con los mismos contadores que lee el Administrador de tareas\n• Batería: carga, salud, ciclos, temperatura y consumo\n• Temperaturas: las que informa Windows\n\nPRUÉBALO\n• Blip Bench puntúa la CPU, la memoria y los gráficos, con una prueba sostenida que muestra cuánta velocidad quita el calor\n• Prueba de velocidad de disco en cualquier unidad\n• Prueba de velocidad con tu propio servidor OpenSpeedTest, con gráfica en la app. La página pública de OpenSpeedTest se abre en el navegador\n• Ping y traceroute, con una base de datos sin conexión opcional que añade ubicaciones a cada salto\n\nEXTRAS ÚTILES\n• Mantener activo: durante un tiempo o hasta que lo desactives, con opción de dejar la pantalla encendida\n• Fija el panel emergente, sácalo de su sitio o fija cualquier panel en su propia ventana\n• blip-cli, una herramienta de línea de comandos para scripts\n• Temas claro y oscuro que siguen a Windows\n\nPRIVADO Y GRATIS\n• Sin cuenta, sin anuncios, sin analíticas\n• Se ejecuta con tus permisos: sin derechos de administrador, sin controladores, sin servicio en segundo plano\n• Gratis y de código abierto\n• Disponible en nueve idiomas\n\nLO QUE WINDOWS NO PERMITE\nLa velocidad de los ventiladores y la temperatura del núcleo de la CPU requieren un controlador del kernel, que Blip no instala, así que muestra las temperaturas que informa Windows. Qué otras lecturas aparecen depende de tu PC.\n\nLas ubicaciones de los saltos usan datos DB-IP Lite de db-ip.com.",
+  "features": [
+    "CPU, memoria, disco, red, GPU, batería y temperaturas en el área de notificación",
+    "Paneles de detalle en directo que puedes fijar en su propia ventana",
+    "Estado de la unidad sin derechos de administrador, con la vida restante en NVMe",
+    "Blip Bench: puntuaciones de CPU, memoria y gráficos, con prueba sostenida",
+    "Prueba de disco, de velocidad, ping y traceroute en directo",
+    "Mantener activo y blip-cli para scripts",
+    "Sin cuenta, sin anuncios, sin analíticas y sin controladores",
+    "Gratis y de código abierto, en nueve idiomas"
+  ],
+  "terms": [
+    "monitor del sistema",
+    "cpu",
+    "memoria",
+    "benchmark",
+    "test de velocidad",
+    "traceroute",
+    "administrador de tareas"
+  ]
+}

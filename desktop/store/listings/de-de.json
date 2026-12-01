@@ -1,0 +1,24 @@
+{
+  "title": "Blip System Monitor",
+  "short": "Ein federleichter Systemmonitor für den Infobereich: CPU, Arbeitsspeicher, Laufwerke, Netzwerk, GPU und Akku, dazu Benchmark, Geschwindigkeitstests, Ping und Traceroute. Kostenlos und Open Source.",
+  "description": "Blip zeigt, was dein PC gerade tut, und misst, was er kann. Es sitzt im Infobereich der Taskleiste. Ein Klick zeigt alles auf einen Blick, und über jeder Zeile öffnet sich ein Detailbereich mit Live-Werten.\n\nDEIN PC IM BLICK\n• CPU: Gesamt-, Benutzer- und Kernelzeit, Last pro Kern, Taktrate im Vergleich zur Grundtaktung und die aktivsten Apps\n• Arbeitsspeicher: belegt, verfügbar, zwischengespeichert, zugesichert, Auslagerungsdatei, Pool-Größen und Speicherdruck\n• Laufwerke: jedes Laufwerk mit Lese- und Schreibgeschwindigkeit live, dazu der Laufwerkszustand ohne Administratorrechte: Modell, Temperatur und bei NVMe die verbleibende Lebensdauer\n• Netzwerk: Durchsatz live, Ping zu Router und Internet, WLAN-Name und Signalstärke, VPN- und getaktete Verbindungen werden erkannt\n• GPU: Auslastung pro Engine und Speichernutzung, aus denselben Zählern wie im Task-Manager\n• Akku: Ladestand, Zustand, Ladezyklen, Temperatur und Leistungsaufnahme\n• Temperaturen: die Werte, die Windows meldet\n\nAUSPROBIEREN\n• Blip Bench bewertet CPU, Arbeitsspeicher und Grafik, dazu ein Dauertest, der zeigt, wie viel Tempo Hitze kostet\n• Laufwerks-Geschwindigkeitstest für jedes Laufwerk\n• Geschwindigkeitstest gegen deinen eigenen OpenSpeedTest-Server, als Grafik in der App. Die öffentliche OpenSpeedTest-Seite öffnet sich im Browser\n• Ping und Traceroute, mit optionaler Offline-Datenbank, die jedem Hop einen Standort zuordnet\n\nPRAKTISCHES\n• Wachhalten: zeitlich begrenzt oder bis du es ausschaltest, wahlweise mit eingeschaltetem Bildschirm\n• Das Popover anheften, abziehen oder jedes Panel in ein eigenes Fenster pinnen\n• blip-cli, ein Kommandozeilenwerkzeug für Skripte\n• Helles und dunkles Design, passend zu Windows\n\nPRIVAT UND KOSTENLOS\n• Kein Konto, keine Werbung, keine Analyse\n• Läuft mit deinen Rechten: keine Administratorrechte, keine Treiber, kein Hintergrunddienst\n• Kostenlos und Open Source\n• In neun Sprachen verfügbar\n\nWAS WINDOWS NICHT ERLAUBT\nLüfterdrehzahlen und die Temperatur des CPU-Kerns brauchen einen Kerneltreiber, den Blip nicht installiert. Stattdessen zeigt es die Temperaturen, die Windows meldet. Welche weiteren Werte erscheinen, hängt von deinem PC ab.\n\nDie Standorte der Hops stammen aus den DB-IP-Lite-Daten von db-ip.com.",
+  "features": [
+    "CPU, Arbeitsspeicher, Laufwerke, Netzwerk, GPU, Akku und Temperaturen im Infobereich",
+    "Live-Detailbereiche, die sich in eigene Fenster pinnen lassen",
+    "Laufwerkszustand ohne Administratorrechte, bei NVMe mit verbleibender Lebensdauer",
+    "Blip Bench: Werte für CPU, Arbeitsspeicher und Grafik, mit Dauertest",
+    "Laufwerks- und Geschwindigkeitstest, Ping und Live-Traceroute",
+    "Wachhalten und blip-cli für Skripte",
+    "Kein Konto, keine Werbung, keine Analyse, keine Treiber",
+    "Kostenlos und Open Source, in neun Sprachen"
+  ],
+  "terms": [
+    "systemmonitor",
+    "cpu",
+    "arbeitsspeicher",
+    "benchmark",
+    "speedtest",
+    "traceroute",
+    "task-manager"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Blip System Monitor",
+  "short": "Un monitor di sistema leggerissimo per l’area di notifica: CPU, memoria, disco, rete, GPU e batteria, con benchmark, test di velocità, ping e traceroute. Gratuito e open source.",
+  "description": "Blip mostra cosa sta facendo il tuo PC e misura di cosa è capace. Vive nell’area di notifica. Un clic dà il quadro d’insieme e, passando sopra una riga, si apre un pannello di dettaglio in tempo reale.\n\nIL TUO PC A COLPO D’OCCHIO\n• CPU: tempo totale, utente e kernel, carico per core, frequenza rispetto a quella di base e app più attive\n• Memoria: in uso, disponibile, in cache, vincolata, file di paging, dimensioni dei pool e pressione della memoria\n• Disco: ogni unità con velocità di lettura e scrittura in tempo reale e stato dell’unità senza diritti di amministratore: modello, temperatura e vita residua delle unità NVMe\n• Rete: velocità in tempo reale, ping verso router e internet, nome e segnale del Wi-Fi, riconoscimento di VPN e connessioni a consumo\n• GPU: carico di ogni motore e uso della memoria, dagli stessi contatori letti da Gestione attività\n• Batteria: carica, salute, cicli, temperatura e potenza assorbita\n• Temperature: quelle riportate da Windows\n\nPROVALO\n• Blip Bench valuta CPU, memoria e grafica, con una prova prolungata che mostra quanta velocità toglie il calore\n• Test di velocità del disco su qualsiasi unità\n• Test di velocità con il tuo server OpenSpeedTest, con grafico nell’app. La pagina pubblica di OpenSpeedTest si apre nel browser\n• Ping e traceroute, con un database offline facoltativo che aggiunge una posizione a ogni hop\n\nCOMODITÀ\n• Tieni sveglio: per un tempo stabilito o finché non lo spegni, con l’opzione di lasciare lo schermo acceso\n• Fissa il popover, staccalo o fissa qualsiasi pannello in una finestra propria\n• blip-cli, uno strumento da riga di comando per gli script\n• Temi chiaro e scuro che seguono Windows\n\nPRIVATO E GRATUITO\n• Nessun account, nessuna pubblicità, nessuna analisi\n• Gira con i tuoi permessi: niente diritti di amministratore, niente driver, niente servizio in background\n• Gratuito e open source\n• Disponibile in nove lingue\n\nCOSA WINDOWS NON PERMETTE\nLa velocità delle ventole e la temperatura del core della CPU richiedono un driver del kernel, che Blip non installa: mostra quindi le temperature riportate da Windows. Le altre letture disponibili dipendono dal tuo PC.\n\nLe posizioni degli hop usano i dati DB-IP Lite di db-ip.com.",
+  "features": [
+    "CPU, memoria, disco, rete, GPU, batteria e temperature nell’area di notifica",
+    "Pannelli di dettaglio in tempo reale, fissabili in finestre proprie",
+    "Stato delle unità senza diritti di amministratore, con la vita residua delle NVMe",
+    "Blip Bench: punteggi di CPU, memoria e grafica, con prova prolungata",
+    "Test del disco, test di velocità, ping e traceroute in tempo reale",
+    "Tieni sveglio e blip-cli per gli script",
+    "Nessun account, pubblicità, analisi o driver",
+    "Gratuito e open source, in nove lingue"
+  ],
+  "terms": [
+    "monitor di sistema",
+    "cpu",
+    "memoria",
+    "benchmark",
+    "test di velocità",
+    "traceroute",
+    "gestione attività"
+  ]
+}
