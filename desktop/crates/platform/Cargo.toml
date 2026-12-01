@@ -64,4 +64,6 @@ features = [
     "Win32_UI_WindowsAndMessaging",
     "Win32_Graphics_Gdi",
     "Networking_Connectivity",
+    "ApplicationModel",
+    "Win32_Storage_Packaging_Appx",
 ]

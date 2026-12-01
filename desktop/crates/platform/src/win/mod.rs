@@ -7,6 +7,7 @@ pub mod dev;
 pub mod gpu;
 pub mod icmp;
 pub mod icons;
+pub mod package;
 pub mod pdh;
 pub mod power;
 pub mod process;

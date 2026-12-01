@@ -133,7 +133,7 @@ A native Android app (Android 10 or newer; arm64, 32-bit ARM and x86_64) modelle
 ### Signed builds (maintainer)
 
 1. Once, on your own Mac: `android/tools/setup-signing.sh`. It creates the release key in `~/.android-keys/blip` with a random password it never shows, stores the four `ANDROID_*` secrets on GitHub, and records the certificate's fingerprint in `android/signing-cert.sha256`. Commit that file, and back up the key folder: updates must be signed with the same key.
-2. A signed APK: `gh workflow run android.yml`, then take `Blip-android-signed-apk` from the run. It's built only after the emulator tests pass, and CI refuses an APK signed with any other key.
+2. A signed APK: `gh workflow run android.yml`, then take `Blip-android-signed-apk` from the run (the Google Play bundle is `Blip-android-play-bundle`). It's built only after the emulator tests pass, and CI refuses an APK signed with any other key.
 3. A release: push a tag such as `android-v2.1.0-beta.1` (dispatch the workflow at that tag if the commit has `[ci skip]`). CI drafts a GitHub prerelease with the APK and checksums; nothing is public until you publish the draft. `android/tools/version.sh` turns the tag into the version name and an ever-rising version code.
 
 ```bash

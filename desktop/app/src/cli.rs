@@ -21,6 +21,7 @@ USAGE
   blip-cli awake <minutes> [--display]   keep the PC awake while this runs (0 = until Ctrl+C)
   blip-cli get <key> | set <key> <value> | settings
   blip-cli open                          open the Blip popover
+  blip-cli install-info                  Store package or not, and launch at login
   blip-cli --version
 
 Everything runs as you: no administrator rights needed.";
@@ -155,7 +156,10 @@ pub fn run(args: Vec<String>) -> i32 {
                 Ok(()) => {
                     s.save();
                     if key == "launchAtLogin" {
-                        let _ = blip_platform::set_launch_at_login(s.launch_at_login);
+                        if let Err(e) = blip_platform::set_launch_at_login(s.launch_at_login) {
+                            eprintln!("{e}");
+                            return 2;
+                        }
                     }
                     println!("{key} = {}", s.get(key).unwrap_or_default());
                     println!("(A running Blip picks this up when you next open Settings or restart it.)");
@@ -166,6 +170,12 @@ pub fn run(args: Vec<String>) -> i32 {
                     2
                 }
             }
+        }
+        // How this copy was installed and what the system says about launch at login (CI, support).
+        "install-info" => {
+            println!("store package: {}", blip_platform::is_packaged());
+            println!("launches at login: {}", blip_platform::launch_at_login());
+            0
         }
         "settings" => {
             for (k, help) in Settings::CLI_KEYS {

@@ -1,5 +1,6 @@
 plugins {
     id("com.android.application")
+    jacoco
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
@@ -28,6 +29,27 @@ if (!providers.gradleProperty("skipRust").isPresent) {
     tasks.named("preBuild") { dependsOn(cargoNdk) }
 }
 
+// The unit tests run the app on the JVM (Robolectric) against the real native core, built for
+// the machine running them. `-PskipHostRust` reuses the last build.
+val desktopDir = rootProject.layout.projectDirectory.dir("../desktop").asFile
+val hostTarget = System.getenv("CARGO_TARGET_DIR")?.takeIf { it.isNotBlank() }?.let(::File)
+    ?: File(desktopDir, "target")
+val cargoHost = tasks.register<Exec>("cargoHost") {
+    group = "build"
+    description = "Builds the native core for the unit tests' JVM."
+    workingDir = desktopDir
+    commandLine("cargo", "build", "--locked", "-p", "blip-android")
+}
+tasks.withType<Test>().configureEach {
+    if (!providers.gradleProperty("skipHostRust").isPresent) dependsOn(cargoHost)
+    systemProperty("java.library.path", File(hostTarget, "debug").absolutePath)
+    // Robolectric loads classes itself; without this JaCoCo records nothing it runs.
+    configure<JacocoTaskExtension> {
+        isIncludeNoLocationClasses = true
+        excludes = listOf("jdk.internal.*")
+    }
+}
+
 android {
     namespace = "com.blainemiller.blip"
     compileSdk = 36
@@ -42,6 +64,9 @@ android {
         versionCode = providers.gradleProperty("blipVersionCode").orNull?.toInt() ?: 1
         versionName = providers.gradleProperty("blipVersionName").orNull ?: "2.1.0"
         ndk { abiFilters += abis }
+        // Google Play doesn't allow asking for money outside its billing: `-PblipStore=play`
+        // (the store bundle) leaves the donation links out.
+        buildConfigField("boolean", "SUPPORT_LINKS", (providers.gradleProperty("blipStore").orNull != "play").toString())
     }
 
     // Release signing comes from the environment (CI secrets) — never from the repository. Without
@@ -60,6 +85,11 @@ android {
     }
 
     buildTypes {
+        // JaCoCo line coverage for the JVM unit tests: :app:createDebugUnitTestCoverageReport,
+        // checked by tools/coverage.py.
+        debug {
+            enableUnitTestCoverage = true
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -83,6 +113,7 @@ android {
     }
     testOptions {
         unitTests.isReturnDefaultValues = true
+        unitTests.isIncludeAndroidResources = true
     }
     lint {
         warningsAsErrors = true
@@ -113,4 +144,9 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
+    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("androidx.test:core:1.6.1")
+    testImplementation(composeBom)
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

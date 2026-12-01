@@ -22,6 +22,34 @@ permissions:
   contents: read
 
 jobs:
+  # Line coverage of the tests on this system, with a floor that only goes up.
+  coverage:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: desktop
+    env:
+      BLIP_COVERAGE_FLOOR: '0'
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Rust toolchain and cargo-llvm-cov
+        shell: bash
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup component add llvm-tools-preview
+          cargo install cargo-llvm-cov --locked
+
+      - name: System packages (offscreen renders)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb dbus-x11 mesa-vulkan-drivers libgl1-mesa-dri libegl1 libxkbcommon-x11-0 fonts-dejavu-core >/dev/null
+
+      - name: Tests with coverage
+        shell: bash
+        run: dbus-run-session -- sh tools/coverage.sh
+
   build:
     strategy:
       fail-fast: false

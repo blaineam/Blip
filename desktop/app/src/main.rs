@@ -12,8 +12,9 @@ fn main() {
     }
 
     // Windows per-user install (see install.rs): --uninstall, --install, the offer at first run.
+    // A Store package is installed, updated and removed by Windows, so none of it applies there.
     #[cfg(windows)]
-    {
+    if !blip_platform::is_packaged() {
         use blip_app::install;
         if has("--uninstall") {
             install::uninstall(has("--quiet"));

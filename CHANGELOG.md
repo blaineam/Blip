@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — store builds for Windows and Android
+
+- **Microsoft Store package:** `windows.yml` packs an MSIX for x64 and ARM64 and bundles them. In a Store package, Blip leaves installing, updating and removing to Windows, and Launch at login uses the package's startup task. CI registers the package and checks both.
+- **Google Play bundle:** `android.yml` builds a signed app bundle (`.aab`) with Blip's release key, aligned for 16 KB memory pages. The Play build leaves out the donation links.
+- **Fixed (Android):** tapping a speed-test server's name in Settings did nothing; only the radio button worked.
+- **Fixed (Android):** the benchmark could report throttling one percent low (19% for 20%). It now rounds like the Mac and iPhone.
+- **Fixed (Windows and Linux):** `blip-cli set launchAtLogin` reports a failure instead of ignoring it, and `blip-cli install-info` shows how Blip was installed.
+- **Tests:** Android's screens and app now run on the JVM against the real native core (line coverage 15% → 82%, with an 80% floor in CI). Windows and Linux CI measure Rust line coverage.
+
 ## Unreleased — Blip for Windows and Linux
 
 - **Fixed:** the Linux installer ended with "XDG_CURRENT_DESKTOP: parameter not set" and a failing exit code when run over SSH or from a text console. (Blip was installed by then.)

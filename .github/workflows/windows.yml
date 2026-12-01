@@ -21,6 +21,29 @@ permissions:
   contents: read
 
 jobs:
+  # Line coverage of the tests on this system, with a floor that only goes up.
+  coverage:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    env:
+      BLIP_COVERAGE_FLOOR: '0'
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Rust toolchain and cargo-llvm-cov
+        shell: bash
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+          rustup component add llvm-tools-preview
+          cargo install cargo-llvm-cov --locked
+
+      - name: Tests with coverage
+        shell: bash
+        run: sh tools/coverage.sh
+
   build:
     strategy:
       fail-fast: false
@@ -127,6 +150,49 @@ jobs:
           if ((Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run').Blip) { throw "login entry left" }
           "round trip OK"
 
+      # The Microsoft Store package. The identity variables come from Partner Center; without
+      # them it is packed with a development identity.
+      - name: Pack the Store package
+        shell: pwsh
+        env:
+          BLIP_MSIX_NAME: ${{ vars.BLIP_MSIX_NAME }}
+          BLIP_MSIX_PUBLISHER: ${{ vars.BLIP_MSIX_PUBLISHER }}
+          BLIP_MSIX_PUBLISHER_DISPLAY: ${{ vars.BLIP_MSIX_PUBLISHER_DISPLAY }}
+        run: msix/pack.ps1 -Arch ${{ contains(matrix.target, 'aarch64') && 'arm64' || 'x64' }} -BinDir target/${{ matrix.target }}/release -OutDir msix-out
+
+      # Registered as Windows would install it, so the manifest, package detection, the
+      # command-line alias and the startup task are checked for real.
+      - name: Install the Store package and check packaged behaviour
+        shell: pwsh
+        env:
+          BLIP_NO_DIALOG: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock /v AllowDevelopmentWithoutDevLicense /t REG_DWORD /d 1 /f | Out-Null
+          $layout = (Resolve-Path "msix-out/layout-*").Path
+          Add-AppxPackage -Register "$layout\AppxManifest.xml"
+          $package = Get-AppxPackage | Where-Object InstallLocation -eq $layout
+          if (-not $package) { throw "the package didn't register" }
+          $cli = "$env:LOCALAPPDATA\Microsoft\WindowsApps\blip-cli.exe"
+          function Info { $out = & $cli install-info; if ($LASTEXITCODE -ne 0) { throw "blip-cli failed" }; $out | Write-Host; $out -join "`n" }
+          $before = Info
+          if ($before -notmatch 'store package: true') { throw "Blip doesn't know it is packaged" }
+          if ($before -notmatch 'launches at login: false') { throw "the startup task should start off" }
+          & $cli set launchAtLogin true
+          if ($LASTEXITCODE -ne 0) { throw "couldn't enable the startup task" }
+          if ((Info) -notmatch 'launches at login: true') { throw "the startup task didn't turn on" }
+          if ((Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue).Blip) { throw "a packaged Blip wrote a Run key" }
+          & $cli set launchAtLogin false
+          if ((Info) -notmatch 'launches at login: false') { throw "the startup task didn't turn off" }
+          Remove-AppxPackage $package.PackageFullName
+          "packaged checks OK"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Blip-msix-${{ matrix.target }}
+          path: desktop/msix-out/*.msix
+          retention-days: 30
+
       - uses: actions/upload-artifact@v4
         with:
           name: Blip-windows-${{ matrix.target }}
@@ -134,6 +200,33 @@ jobs:
             desktop/target/${{ matrix.target }}/release/Blip.exe
             desktop/target/${{ matrix.target }}/release/blip-cli.exe
           retention-days: 14
+
+  # One bundle with both architectures: the file Partner Center takes.
+  store-bundle:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Blip-msix-*
+          merge-multiple: true
+          path: packages
+
+      - name: Bundle x64 and ARM64
+        shell: pwsh
+        run: |
+          $makeappx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\makeappx.exe" | Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
+          $first = (Get-ChildItem packages\*.msix)[0].BaseName
+          $version = $first -replace '^Blip-([0-9.]+)-.*$', '$1'
+          New-Item -ItemType Directory -Force bundle | Out-Null
+          & $makeappx.FullName bundle /o /bv "$version.0" /d packages /p "bundle\Blip-$version.msixbundle"
+          if ($LASTEXITCODE -ne 0) { throw "makeappx bundle failed" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Blip-windows-store-bundle
+          path: bundle/*.msixbundle
+          retention-days: 30
 
   release:
     if: startsWith(github.ref, 'refs/tags/windows-v')
@@ -146,6 +239,7 @@ jobs:
 
       - uses: actions/download-artifact@v4
         with:
+          pattern: Blip-windows-*-pc-windows-msvc
           path: dist
 
       - name: Package

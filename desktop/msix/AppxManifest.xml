@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Microsoft Store package. pack.ps1 fills in the {…} values. The identity comes from Partner
+  Center (Product identity); the defaults only suit local and CI installs.
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 uap10 desktop rescap">
+
+  <Identity Name="{IdentityName}" Publisher="{Publisher}" Version="{Version}" ProcessorArchitecture="{Arch}" />
+
+  <Properties>
+    <DisplayName>Blip</DisplayName>
+    <PublisherDisplayName>{PublisherDisplayName}</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <!-- 2004: the first version with uap10 launch parameters. -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <!-- The Store offers listings in the languages the package declares. -->
+  <Resources>
+    <Resource Language="en-us" />
+    <Resource Language="de-de" />
+    <Resource Language="es-es" />
+    <Resource Language="fr-fr" />
+    <Resource Language="it-it" />
+    <Resource Language="ja-jp" />
+    <Resource Language="ko-kr" />
+    <Resource Language="pt-br" />
+    <Resource Language="zh-hans" />
+  </Resources>
+
+  <Applications>
+    <!-- Opened from Start, Blip shows its popover. The startup task passes no parameters, so at
+         sign-in it stays in the tray. -->
+    <Application Id="Blip" Executable="Blip.exe" EntryPoint="Windows.FullTrustApplication" uap10:Parameters="--show">
+      <uap:VisualElements
+        DisplayName="Blip"
+        Description="A featherlight system monitor in the notification area."
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <desktop:Extension Category="windows.startupTask" Executable="Blip.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="BlipStartup" Enabled="false" DisplayName="Blip" />
+        </desktop:Extension>
+        <uap3:Extension Category="windows.appExecutionAlias" Executable="blip-cli.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap3:AppExecutionAlias>
+            <desktop:ExecutionAlias Alias="blip-cli.exe" />
+          </uap3:AppExecutionAlias>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <!-- A desktop (Win32) app: reads system sensors and the process list as the signed-in user. -->
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>
