@@ -11,6 +11,7 @@ import com.blainemiller.blip.core.GeoStatus
 import com.blainemiller.blip.core.Native
 import com.blainemiller.blip.core.SpeedState
 import com.blainemiller.blip.core.TraceState
+import com.blainemiller.blip.stats.DemoName
 import com.blainemiller.blip.stats.DeviceSnapshot
 import com.blainemiller.blip.stats.DeviceStats
 import com.blainemiller.blip.widget.Widgets
@@ -203,6 +204,7 @@ class BlipModel(app: Application) : AndroidViewModel(app) {
     companion object {
         /** "Pixel 9 Pro", "Android 16" — what bench results are labelled with. */
         fun deviceLabel(): Pair<String, String> {
+            DemoName.get()?.let { return it to "Android ${Build.VERSION.RELEASE}" }
             val maker = Build.MANUFACTURER.replaceFirstChar { it.uppercase() }
             val model = if (Build.MODEL.startsWith(maker, true)) Build.MODEL else "$maker ${Build.MODEL}"
             return model to "Android ${Build.VERSION.RELEASE}"

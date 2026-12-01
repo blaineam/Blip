@@ -131,6 +131,7 @@ class DeviceStats(private val context: Context) {
     }
 
     private fun marketingName(): String {
+        DemoName.get()?.let { return it }
         // The name the user sees in Settings › About ("Pixel 9 Pro"), else the model.
         val name = runCatching { Settings.Global.getString(context.contentResolver, Settings.Global.DEVICE_NAME) }.getOrNull()
         val model = Build.MODEL

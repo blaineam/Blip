@@ -5,6 +5,7 @@
 - **Microsoft Store package:** `windows.yml` packs an MSIX for x64 and ARM64 and bundles them. In a Store package, Blip leaves installing, updating and removing to Windows, and Launch at login uses the package's startup task. CI registers the package and checks both.
 - **Public speed test (Google Play build):** it opens openspeedtest.com in your browser, because that page carries ads and Google's tags and shouldn't load out of sight inside the app. Tests against your own server still run in the app. The GitHub APK is unchanged.
 - **Google Play beta:** the site, FAQ (nine languages) and README explain how to join it.
+- **Google Play graphics:** `android/tools/screenshots.sh` captures the store screens from an emulator, `frame-screenshots.py` frames them in Monkr and `feature-graphic.mjs` draws the feature graphic. Debug builds can show a neutral device name for this; release builds can’t.
 - **Google Play uploads:** the by-hand `Play` workflow (`android/tools/play.mjs`) checks access, validates or applies the nine-language store text, and uploads a bundle to internal testing as a draft. It cannot release to production.
 - **Google Play bundle:** `android.yml` builds a signed app bundle (`.aab`) with Blip's release key, aligned for 16 KB memory pages. The Play build leaves out the donation links.
 - **Fixed (Android):** tapping a speed-test server's name in Settings did nothing; only the radio button worked.
