@@ -301,20 +301,25 @@ pub fn show(ui: &mut egui::Ui, app: &App, drafts: &mut Drafts) {
             }
         });
 
-        group(ui, &t("Support Future Development"), |ui| {
-            note(ui, &t("Blip is free and open source. If it's useful to you, you can chip in."));
-            ui.horizontal_wrapped(|ui| {
-                for (label, url) in [
-                    ("GitHub Sponsors", "https://github.com/sponsors/blaineam"),
-                    ("Ko-fi", "https://ko-fi.com/blaineam"),
-                    ("wemiller.com/support", "https://wemiller.com/support"),
-                ] {
-                    if ui.link(label).clicked() {
-                        blip_platform::open(url);
+        // The Microsoft Store build asks for no donations (as on Google Play); everything else stays.
+        let store = blip_platform::is_packaged();
+        let title = if store { t("Support & Feedback") } else { t("Support Future Development") };
+        group(ui, &title, |ui| {
+            if !store {
+                note(ui, &t("Blip is free and open source. If it's useful to you, you can chip in."));
+                ui.horizontal_wrapped(|ui| {
+                    for (label, url) in [
+                        ("GitHub Sponsors", "https://github.com/sponsors/blaineam"),
+                        ("Ko-fi", "https://ko-fi.com/blaineam"),
+                        ("wemiller.com/support", "https://wemiller.com/support"),
+                    ] {
+                        if ui.link(label).clicked() {
+                            blip_platform::open(url);
+                        }
                     }
-                }
-            });
-            ui.separator();
+                });
+                ui.separator();
+            }
             ui.horizontal_wrapped(|ui| {
                 if ui.link(t("Report an issue")).clicked() {
                     blip_platform::open(&crate::report::issue_url());
