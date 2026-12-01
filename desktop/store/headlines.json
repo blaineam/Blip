@@ -1,0 +1,11 @@
+{
+  "en-us": {"01-overview": "Your PC at a glance", "02-memory-disk": "Memory, storage and drive health", "03-network": "Live network, ping and speed tests", "04-gpu-battery": "GPU and battery in detail", "05-light": "Light or dark, like Windows"},
+  "de-de": {"01-overview": "Dein PC auf einen Blick", "02-memory-disk": "Arbeitsspeicher, Speicherplatz und Laufwerkszustand", "03-network": "Netzwerk live, mit Ping und Speedtest", "04-gpu-battery": "GPU und Akku im Detail", "05-light": "Hell oder dunkel, wie Windows"},
+  "es-es": {"01-overview": "Tu PC de un vistazo", "02-memory-disk": "Memoria, almacenamiento y estado del disco", "03-network": "Red en directo, ping y test de velocidad", "04-gpu-battery": "La GPU y la batería al detalle", "05-light": "Claro u oscuro, como Windows"},
+  "fr-fr": {"01-overview": "Votre PC en un coup d’œil", "02-memory-disk": "Mémoire, stockage et santé des disques", "03-network": "Réseau en direct, ping et tests de débit", "04-gpu-battery": "Le GPU et la batterie en détail", "05-light": "Clair ou sombre, comme Windows"},
+  "it-it": {"01-overview": "Il tuo PC a colpo d’occhio", "02-memory-disk": "Memoria, archiviazione e salute dei dischi", "03-network": "Rete in tempo reale, ping e test di velocità", "04-gpu-battery": "GPU e batteria nel dettaglio", "05-light": "Chiaro o scuro, come Windows"},
+  "ja-jp": {"01-overview": "PCの状態がひと目でわかる", "02-memory-disk": "メモリ、ストレージ、ドライブの健康状態", "03-network": "ネットワーク、Ping、速度テスト", "04-gpu-battery": "GPUとバッテリーを詳しく", "05-light": "ライトもダークもWindowsに合わせて"},
+  "ko-kr": {"01-overview": "한눈에 보는 내 PC", "02-memory-disk": "메모리, 저장 공간, 드라이브 상태", "03-network": "실시간 네트워크, 핑, 속도 테스트", "04-gpu-battery": "GPU와 배터리를 자세히", "05-light": "Windows에 맞춘 라이트·다크 모드"},
+  "pt-br": {"01-overview": "Seu PC num piscar de olhos", "02-memory-disk": "Memória, armazenamento e saúde dos discos", "03-network": "Rede ao vivo, ping e testes de velocidade", "04-gpu-battery": "GPU e bateria em detalhes", "05-light": "Claro ou escuro, como o Windows"},
+  "zh-hans": {"01-overview": "电脑状态一目了然", "02-memory-disk": "内存、存储和硬盘健康状况", "03-network": "实时网络、Ping 和网速测试", "04-gpu-battery": "GPU 与电池详情", "05-light": "浅色深色，随 Windows 而变"}
+}

@@ -235,7 +235,7 @@ fn speed_test(ui: &mut egui::Ui, c: &mut Ctx) {
     let self_hosted_base = blip_core::speedtest::normalize_base(&c.settings.speed_test_open_speed_test_url);
     match kind {
         SpeedServerKind::Public => {
-            let note = if cfg!(windows) {
+            let note = if !public_test_in_browser() {
                 t("Runs OpenSpeedTest's public test in the background and graphs the result here. Public infra — manual runs only.")
             } else {
                 t("Opens OpenSpeedTest's public test in your browser. To graph results here, use a self-hosted server.")
@@ -290,7 +290,7 @@ fn speed_test(ui: &mut egui::Ui, c: &mut Ctx) {
     } else {
         let can_run = kind == SpeedServerKind::Public || self_hosted_base.is_some();
         if widgets::play_button(ui, &t("Run Test"), theme::BLUE, can_run).clicked() {
-            if kind == SpeedServerKind::Public && !cfg!(windows) {
+            if kind == SpeedServerKind::Public && public_test_in_browser() {
                 blip_platform::open("https://openspeedtest.com/?run");
             } else {
                 c.app.start_speed_test();
@@ -508,4 +508,11 @@ fn traceroute(ui: &mut egui::Ui, c: &mut Ctx) {
             super::map::show(ui, c, &snap.hops);
         }
     }
+}
+
+/// Whether the public test opens in the browser. On Windows it normally runs in a hidden web view
+/// and is graphed here; the Microsoft Store build doesn't load another site's page (and its ads)
+/// out of sight, so it opens the page instead, as Linux and the Play build do.
+fn public_test_in_browser() -> bool {
+    !cfg!(windows) || blip_platform::is_packaged()
 }
