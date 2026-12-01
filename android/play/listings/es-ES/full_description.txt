@@ -1,0 +1,33 @@
+Blip muestra lo que está haciendo tu móvil o tableta y mide de qué es capaz.
+
+CONOCE TU DISPOSITIVO
+• CPU: la frecuencia de cada grupo de núcleos
+• Memoria, incluida zram
+• Almacenamiento usado y libre
+• Datos de red, incluida la intensidad de la señal wifi
+• Salud, temperatura y corriente de la batería, si tu dispositivo las indica
+• Estado térmico y margen, si es compatible
+
+Las sugerencias solo aparecen cuando Android avisa de algo que merece atención.
+
+PONLO A PRUEBA
+• Blip Bench: puntuaciones de CPU, memoria y gráficos, y una prueba sostenida que muestra cuánta velocidad resta el calor
+• Test de velocidad del almacenamiento
+• Test de velocidad con tu propio servidor OpenSpeedTest, con gráfica en la app. La página pública de OpenSpeedTest se abre en el navegador
+• Ping y traceroute, con una base de datos opcional sin conexión que ubica cada salto
+
+EXTRAS ÚTILES
+• Widgets con tu puntuación, el almacenamiento y el último test con tu servidor
+• Accesos directos desde el lanzador
+• Una instantánea de tu dispositivo en un solo archivo para compartir
+
+PRIVADA Y GRATUITA
+• Sin cuenta, sin anuncios, sin analíticas
+• No pide permisos en tiempo de ejecución
+• Gratuita y de código abierto
+• Disponible en nueve idiomas
+
+LO QUE ANDROID NO PERMITE
+Android no deja que las apps sepan cuánto tiempo de procesador usan las demás, así que Blip muestra frecuencias en lugar de un porcentaje de uso. Tampoco muestra el nombre de la red wifi, porque requiere acceso a la ubicación, que Blip no pide. El resto de lecturas depende de tu dispositivo.
+
+La ubicación de los saltos usa datos DB-IP Lite de db-ip.com.

@@ -1,0 +1,33 @@
+Blip zeigt, was dein Smartphone oder Tablet gerade tut, und misst, was es leisten kann.
+
+DEIN GERÄT IM BLICK
+• CPU: wie hoch jede Kerngruppe getaktet ist
+• Arbeitsspeicher einschließlich zram
+• Belegter und freier Speicherplatz
+• Netzwerkdetails einschließlich WLAN-Signalstärke
+• Akkuzustand, Temperatur und Strom, sofern dein Gerät diese Werte meldet
+• Thermischer Status und Reserve, sofern unterstützt
+
+Hinweise erscheinen nur, wenn Android etwas meldet, bei dem sich Handeln lohnt.
+
+AUF DIE PROBE STELLEN
+• Blip Bench: Punktwerte für CPU, Speicher und Grafik sowie ein Dauertest, der zeigt, wie viel Tempo die Wärme kostet
+• Test der Speichergeschwindigkeit
+• Speedtest mit deinem eigenen OpenSpeedTest-Server, mit Diagramm in der App. Die öffentliche OpenSpeedTest-Seite öffnet sich im Browser
+• Ping und Traceroute, mit optionaler Offline-Datenbank für den Standort jedes Hops
+
+PRAKTISCHE EXTRAS
+• Widgets für Benchmark-Wert, Speicher und den letzten Speedtest mit eigenem Server
+• App-Verknüpfungen im Launcher
+• Eine teilbare Momentaufnahme deines Geräts in einer Datei
+
+PRIVAT UND KOSTENLOS
+• Kein Konto, keine Werbung, keine Analyse
+• Fragt keine Laufzeitberechtigungen an
+• Kostenlos und Open Source
+• In neun Sprachen verfügbar
+
+WAS ANDROID NICHT ERLAUBT
+Android lässt Apps nicht auslesen, wie viel Prozessorzeit andere Apps nutzen. Deshalb zeigt Blip Taktfrequenzen statt einer Auslastung. Auch der WLAN-Name fehlt, weil dafür der Standortzugriff nötig wäre, den Blip nicht anfragt. Welche weiteren Werte erscheinen, hängt von deinem Gerät ab.
+
+Die Hop-Standorte stammen aus den DB-IP-Lite-Daten von db-ip.com.
