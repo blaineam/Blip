@@ -551,8 +551,13 @@ mod font_tests {
     fn every_style_covers_japanese_chinese_and_korean() {
         let ctx = egui::Context::default();
         install_fonts(&ctx);
-        let _ = ctx.run_ui(Default::default(), |_| {});
-        for id in [bold(13.0), egui::FontId::proportional(13.0), egui::FontId::monospace(13.0)] {
+        // Fonts load during a pass. Nothing is painted, so its textures are thrown away.
+        ctx.run_ui(Default::default(), |_| {}).textures_delta.clear();
+        for id in [
+            bold(13.0),
+            egui::FontId::proportional(13.0),
+            egui::FontId::monospace(13.0),
+        ] {
             for sample in ["メモリ", "性能内存", "메모리", "Übersicht", "Réseau"] {
                 assert!(
                     ctx.fonts_mut(|f| f.has_glyphs(&id, sample)),
