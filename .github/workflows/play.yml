@@ -1,0 +1,63 @@
+# Google Play, by hand only: nothing here runs on a push or a pull request, so the publishing
+# key is never available to proposed code. The service account can reach only Blip, and
+# android/tools/play.mjs cannot release to production.
+name: Play
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "check (read-only) | listings (store text) | bundle (internal testing draft)"
+        type: choice
+        options: [check, listings, bundle]
+        default: check
+      commit:
+        description: "Apply the change. Off: validate it and throw it away."
+        type: boolean
+        default: false
+      run_id:
+        description: "bundle: the Android run whose Blip-android-play-bundle to upload"
+        required: false
+
+permissions:
+  contents: read
+  actions: read # the bundle comes from another run
+
+concurrency:
+  group: play # Play allows one open edit per app
+  cancel-in-progress: false
+
+jobs:
+  play:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Tests
+        working-directory: android
+        run: node --test tools/play.test.mjs
+
+      - name: Fetch the signed bundle
+        if: inputs.action == 'bundle'
+        uses: actions/download-artifact@v4
+        with:
+          name: Blip-android-play-bundle
+          path: bundle
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Google Play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          ACTION: ${{ inputs.action }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          args=("$ACTION")
+          if [ "$ACTION" = bundle ]; then args+=("$(ls bundle/*.aab)"); fi
+          if [ "$COMMIT" = true ]; then args+=(--commit); fi
+          node android/tools/play.mjs "${args[@]}"

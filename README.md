@@ -140,6 +140,14 @@ The Google Play beta is being set up. It's open to anyone:
 
 On Google Play, Blip is listed as **Blip System Monitor**, and its public speed test opens in your browser.
 
+### Google Play uploads (maintainer)
+
+The **Play** workflow runs only when started by hand and uses the `PLAY_SERVICE_ACCOUNT_JSON` secret (a service account with access to Blip only). Without `commit`, it changes nothing.
+
+- `gh workflow run play.yml -f action=check`
+- `gh workflow run play.yml -f action=listings` (add `-f commit=true` to apply `android/play/listings/`)
+- `gh workflow run play.yml -f action=bundle -f run_id=<Android run>` (internal testing, as a draft)
+
 ### Signed builds (maintainer)
 
 1. Once, on your own Mac: `android/tools/setup-signing.sh`. It creates the release key in `~/.android-keys/blip` with a random password it never shows, stores the four `ANDROID_*` secrets on GitHub, and records the certificate's fingerprint in `android/signing-cert.sha256`. Commit that file, and back up the key folder: updates must be signed with the same key.
