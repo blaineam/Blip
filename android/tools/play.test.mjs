@@ -1,14 +1,15 @@
 // node --test tools/play.test.mjs — no network: Google is a stand-in that records requests.
 import assert from 'node:assert/strict';
-import { generateKeyPairSync } from 'node:crypto';
-import { mkdtemp, mkdir, writeFile } from 'node:fs/promises';
+import { createHash, generateKeyPairSync } from 'node:crypto';
+import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { readListings, run } from './play.mjs';
+import { imageInfo, readImages, readListings, run } from './play.mjs';
 
-const listingsDir = fileURLToPath(new URL('../play/listings', import.meta.url));
+const playDir = fileURLToPath(new URL('../play', import.meta.url));
+const listingsDir = join(playDir, 'listings');
 const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, privateKeyEncoding: { type: 'pkcs8', format: 'pem' }, publicKeyEncoding: { type: 'spki', format: 'pem' } });
 const account = { client_email: 'test@example.com', private_key: privateKey };
 
@@ -16,7 +17,7 @@ function google(failOn) {
   const calls = [];
   const request = async (url, options) => {
     const call = `${options.method} ${url.replace(/^https:\/\/[^/]+/, '')}`;
-    calls.push({ call, body: options.body });
+    calls.push({ call, body: options.body, headers: options.headers });
     if (failOn && call.includes(failOn)) return { ok: false, status: 403, json: async () => ({ error: { message: 'no' } }) };
     return { ok: true, status: 200, json: async () => ({ access_token: 't', id: 'E1', versionCode: 2010061 }) };
   };
@@ -68,6 +69,63 @@ test('a bundle goes to internal testing as a draft, never to production', async 
 test('a failed change is never committed and its edit is deleted', async () => {
   const g = google('/listings/fr-FR');
   await assert.rejects(run({ command: 'listings', listingsDir, commit: true, account, request: g.request, log: quiet }), /403 no/);
+  assert.ok(!g.names().some((c) => c.endsWith(':commit')));
+  assert.ok(g.names().at(-1).startsWith('DELETE'));
+});
+
+const languages = async () => (await readListings(listingsDir)).map((l) => l.language);
+async function copyOfPlay() {
+  const dir = await mkdtemp(join(tmpdir(), 'play-'));
+  await cp(playDir, dir, { recursive: true });
+  return dir;
+}
+
+test('every language has an icon, a feature graphic and five screenshots Play accepts', async () => {
+  const sets = await readImages(playDir, await languages());
+  assert.equal(sets.length, 9);
+  for (const { images } of sets) assert.equal(images.phoneScreenshots.length, 5);
+  assert.deepEqual(imageInfo(sets[0].images.phoneScreenshots[0].bytes), { type: 'image/jpeg', width: 1440, height: 2560, rgb: true, rgba: false });
+});
+
+test('a missing or wrong image is refused before Google is contacted', async () => {
+  const dir = await copyOfPlay();
+  await rm(join(dir, 'graphics', 'fr-FR', 'feature.png'));
+  // The icon (RGB with alpha, 512×512) is not a screenshot.
+  await cp(join(dir, 'graphics', 'icon-512.png'), join(dir, 'shots', 'de-DE', '06-icon.png'));
+  await writeFile(join(dir, 'shots', 'ja-JP', '01-overview.jpg'), 'not an image');
+  const g = google();
+  await assert.rejects(run({ command: 'images', playDir: dir, account, request: g.request, log: quiet }), (error) => {
+    for (const path of ['graphics/fr-FR/feature.png is missing', 'shots/de-DE/06-icon.png must be', 'shots/ja-JP/01-overview.jpg must be']) assert.ok(error.message.includes(path), path);
+    return true;
+  });
+  assert.deepEqual(g.calls, []);
+});
+
+test('images replace each set in file name order, and are only validated unless committing', async () => {
+  const g = google();
+  const result = await run({ command: 'images', playDir, account, request: g.request, log: quiet });
+  assert.equal(result.committed, false);
+  const german = g.calls.filter((c) => c.call.includes('/listings/de-DE/phoneScreenshots'));
+  assert.equal(german[0].call, 'DELETE /androidpublisher/v3/applications/com.blainemiller.blip/edits/E1/listings/de-DE/phoneScreenshots');
+  assert.deepEqual(german.slice(1).map((c) => c.call), Array(5).fill('POST /upload/androidpublisher/v3/applications/com.blainemiller.blip/edits/E1/listings/de-DE/phoneScreenshots?uploadType=media'));
+  const names = ['01-overview', '02-bench', '03-storage', '04-ping', '05-memory'];
+  for (const [i, name] of names.entries()) assert.ok(german[i + 1].body.equals(await readFile(join(playDir, 'shots', 'de-DE', `${name}.jpg`))), name);
+  assert.equal(german[1].headers['content-type'], 'image/jpeg');
+  // 9 languages × (icon + feature graphic + 5 screenshots)
+  assert.equal(g.names().filter((c) => c.startsWith('POST /upload')).length, 63);
+  assert.ok(g.names().some((c) => c.endsWith(':validate')));
+  assert.ok(!g.names().some((c) => c.endsWith(':commit')));
+  assert.ok(g.names().at(-1).startsWith('DELETE'));
+});
+
+test('an image Play reports differently is never committed', async () => {
+  const g = google();
+  const request = async (url, options) => {
+    const response = await g.request(url, options);
+    if (!url.includes('?uploadType=media')) return response;
+    return { ...response, json: async () => ({ image: { sha256: createHash('sha256').update('other').digest('hex') } }) };
+  };
+  await assert.rejects(run({ command: 'images', playDir, commit: true, account, request, log: quiet }), /different file/);
   assert.ok(!g.names().some((c) => c.endsWith(':commit')));
   assert.ok(g.names().at(-1).startsWith('DELETE'));
 });

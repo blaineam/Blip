@@ -146,6 +146,7 @@ The **Play** workflow runs only when started by hand and uses the `PLAY_SERVICE_
 
 - `gh workflow run play.yml -f action=check`
 - `gh workflow run play.yml -f action=listings` (add `-f commit=true` to apply `android/play/listings/`)
+- `gh workflow run play.yml -f action=images` (add `-f commit=true` to replace each language’s icon, feature graphic and phone screenshots with those in `android/play/`)
 - `gh workflow run play.yml -f action=bundle -f run_id=<Android run>` (internal testing, as a draft)
 
 ### Signed builds (maintainer)

@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "check (read-only) | listings (store text) | bundle (internal testing draft)"
+        description: "check (read-only) | listings (store text) | images (store graphics) | bundle (internal testing draft)"
         type: choice
-        options: [check, listings, bundle]
+        options: [check, listings, images, bundle]
         default: check
       commit:
         description: "Apply the change. Off: validate it and throw it away."
