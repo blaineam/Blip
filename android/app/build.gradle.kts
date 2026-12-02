@@ -1,7 +1,6 @@
 plugins {
     id("com.android.application")
     jacoco
-    id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -67,11 +66,21 @@ tasks.withType<Test>().configureEach {
     }
 }
 
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        allWarningsAsErrors.set(true)
+    }
+}
+
 android {
     namespace = "com.blainemiller.blip"
-    compileSdk = 36
+    // Compose 1.13 needs the 37.1 minor API level.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
-    sourceSets.getByName("main").jniLibs.srcDir(rustLibs)
+    sourceSets.getByName("main").jniLibs.directories.add(rustLibs.absolutePath)
 
     defaultConfig {
         applicationId = "com.blainemiller.blip"
@@ -120,10 +129,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-        allWarningsAsErrors = true
-    }
     buildFeatures {
         compose = true
         buildConfig = true
@@ -139,6 +144,11 @@ android {
         warningsAsErrors = true
         // Library versions are pinned on purpose, to match the other Android apps.
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
+        // Checks added by AGP 9's lint that don't fit this app: it formats numbers for display with
+        // the device locale on purpose (a locale change recreates the activity), the plain
+        // SharedPreferences/Uri calls are kept as they are, and the target API moves only after the
+        // new behaviour changes are tested.
+        disable += setOf("NonObservableLocale", "UseKtx", "OldTargetApi")
         // Lint can't read the computed ABI list; CI checks that the APK has x86_64 (and the rest).
         disable += "ChromeOsAbiSupport"
         abortOnError = true
@@ -147,7 +157,7 @@ android {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2024.10.01")
+    val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
     implementation(composeBom)
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
@@ -156,15 +166,15 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
-    implementation("androidx.navigation:navigation-compose:2.8.4")
+    implementation("androidx.navigation:navigation-compose:2.10.2")
     implementation("androidx.glance:glance-appwidget:1.1.1")
     implementation("androidx.glance:glance-material3:1.1.1")
     implementation("androidx.core:core-ktx:1.15.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     testImplementation("junit:junit:4.13.2")
-    testImplementation("org.json:json:20240303")
-    testImplementation("org.robolectric:robolectric:4.14.1")
+    testImplementation("org.json:json:20260814")
+    testImplementation("org.robolectric:robolectric:4.18.1")
     testImplementation("androidx.test:core:1.6.1")
     testImplementation(composeBom)
     testImplementation("androidx.compose.ui:ui-test-junit4")

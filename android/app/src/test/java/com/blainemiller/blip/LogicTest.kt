@@ -89,8 +89,8 @@ class LogicTest {
                "history":[],"best":1234.5}""",
         )
         assertEquals(1234.5, bench.last!!.composite, 0.0)
-        assertEquals(18, bench.last!!.throttlePercentLost)
-        assertNull(bench.last!!.gpu)
+        assertEquals(18, bench.last.throttlePercentLost)
+        assertNull(bench.last.gpu)
         val speed = SpeedState.parse("""{"phase":"failed","error":"nope","running":false,"liveMbps":0,"down":[1,2],"up":[],"last":null,"history":[]}""")
         assertEquals("nope", speed.error)
         assertEquals(listOf(1.0, 2.0), speed.down)
