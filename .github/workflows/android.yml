@@ -100,7 +100,7 @@ jobs:
         working-directory: android
         run: tools/check-page-size.sh app/build/outputs/bundle/release/app-release.aab
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Blip-android-test-apk
           path: android/app/build/outputs/apk/release/app-release.apk
@@ -139,7 +139,7 @@ jobs:
           ram-size: 4096M
           script: android/tools/smoke.sh apk/app-release.apk shots
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: Blip-android-smoke-api${{ matrix.api }}
@@ -255,7 +255,7 @@ jobs:
           cp "$apk" "dist/Blip-$VERSION_NAME-android.apk"
           (cd dist && sha256sum ./*.apk | sed 's#\./##' > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.key.outputs.ready == 'true'
         with:
           name: Blip-android-signed-apk
@@ -263,14 +263,14 @@ jobs:
           retention-days: 30
 
       # For Google Play only, so it stays out of the GitHub release files.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.key.outputs.ready == 'true'
         with:
           name: Blip-android-play-bundle
           path: play/
           retention-days: 30
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: startsWith(github.ref, 'refs/tags/android-v') && steps.key.outputs.ready == 'true'
         with:
           name: android-release-files

@@ -172,13 +172,13 @@ jobs:
           if [ "${{ matrix.arch }}" = x64 ]; then pack armv7-unknown-linux-gnueabihf armv7; fi
           ls -l dist
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Blip-linux-${{ matrix.arch }}
           path: desktop/dist/*.tar.gz
           retention-days: 14
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: renders-linux-${{ matrix.arch }}

@@ -187,13 +187,13 @@ jobs:
           Remove-AppxPackage $package.PackageFullName
           "packaged checks OK"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Blip-msix-${{ matrix.target }}
           path: desktop/msix-out/*.msix
           retention-days: 30
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Blip-windows-${{ matrix.target }}
           path: |
@@ -222,7 +222,7 @@ jobs:
           & $makeappx.FullName bundle /o /bv "$version.0" /d packages /p "bundle\Blip-$version.msixbundle"
           if ($LASTEXITCODE -ne 0) { throw "makeappx bundle failed" }
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Blip-windows-store-bundle
           path: bundle/*.msixbundle
