@@ -191,7 +191,9 @@ fn gpu_bench_leg_is_bounded() {
         r.as_ref().map(|r| r.value),
         start.elapsed()
     );
-    assert!(start.elapsed() < Duration::from_secs(20));
+    // Normally ~50 ms without a GPU. One CI run spent 28 s in adapter discovery (a stalled
+    // runner, nothing to do with the leg), so the bound only has to catch a real hang.
+    assert!(start.elapsed() < Duration::from_secs(90));
 }
 
 #[test]
