@@ -14,4 +14,4 @@ crate-type = ["cdylib", "rlib"]
 blip-core.workspace = true
 blip-platform.workspace = true
 serde_json.workspace = true
-jni = { version = "0.21", default-features = false }
+jni = { version = "0.22", default-features = false }

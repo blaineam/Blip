@@ -2,6 +2,7 @@
 
 ## Unreleased — store builds for Windows and Android
 
+- **Dependencies (Windows, Linux, Android):** `wry` 0.58, `tray-icon` 0.27, `x11rb` 0.14, `windows`/`windows-core` 0.101 and `jni` 0.22 (the Android bridge now uses `EnvUnowned`/`Env`). No behavior change.
 - **Microsoft Store package:** `windows.yml` packs an MSIX for x64 and ARM64 and bundles them. In a Store package, Blip leaves installing, updating and removing to Windows, and Launch at login uses the package's startup task. CI registers the package and checks both.
 - **Public speed test (Google Play build):** it opens openspeedtest.com in your browser, because that page carries ads and Google's tags and shouldn't load out of sight inside the app. Tests against your own server still run in the app. The GitHub APK is unchanged.
 - **Microsoft Store build:** the public speed test opens OpenSpeedTest’s page in your browser instead of running it out of sight in a hidden web view, as on Linux and Google Play. Self-hosted servers still graph in the app. It also leaves out the donation links, as the Play build does.

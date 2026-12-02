@@ -1,26 +1,29 @@
 //! `com.blainemiller.blip.core.Native` — one JNI export per bridge function. Strings in, strings
 //! out; structured state is JSON. Nothing here keeps JNI references past the call.
+//!
+//! jni 0.22: the JVM hands each export an `EnvUnowned`; `run` upgrades it to an `Env` inside a
+//! closure and maps any JNI error to a default value (a null string / zero) instead of unwinding
+//! across the FFI boundary.
 
+use jni::errors::LogErrorAndDefault;
 use jni::objects::{JClass, JString};
-use jni::sys::{jboolean, jdouble, jint, jstring, JNI_FALSE, JNI_TRUE};
-use jni::JNIEnv;
+use jni::sys::{jboolean, jdouble, jint, JNI_FALSE, JNI_TRUE};
+use jni::{Env, EnvUnowned};
 
 use crate::bridge;
 
-fn arg(env: &mut JNIEnv, s: &JString) -> String {
-    env.get_string(s).map(Into::into).unwrap_or_default()
+fn arg(env: &mut Env, s: &JString) -> String {
+    s.try_to_string(env).unwrap_or_default()
 }
 
-fn ret(env: &mut JNIEnv, s: String) -> jstring {
-    env.new_string(s)
-        .map(|j| j.into_raw())
-        .unwrap_or(std::ptr::null_mut())
+fn ret<'l>(env: &mut Env<'l>, s: String) -> JString<'l> {
+    env.new_string(s).unwrap_or_else(|_| JString::null())
 }
 
-fn ret_opt(env: &mut JNIEnv, s: Option<String>) -> jstring {
+fn ret_opt<'l>(env: &mut Env<'l>, s: Option<String>) -> JString<'l> {
     match s {
         Some(s) => ret(env, s),
-        None => std::ptr::null_mut(),
+        None => JString::null(),
     }
 }
 
@@ -33,27 +36,32 @@ fn flag(b: bool) -> jboolean {
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_init(
-    mut env: JNIEnv,
-    _: JClass,
-    data_dir: JString,
-    language: JString,
-    model: JString,
-    os: JString,
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_init<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+    data_dir: JString<'l>,
+    language: JString<'l>,
+    model: JString<'l>,
+    os: JString<'l>,
 ) {
-    let (d, l, m, o) = (
-        arg(&mut env, &data_dir),
-        arg(&mut env, &language),
-        arg(&mut env, &model),
-        arg(&mut env, &os),
-    );
-    bridge::init(&d, &l, &m, &o);
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let (d, l, m, o) = (
+                arg(env, &data_dir),
+                arg(env, &language),
+                arg(env, &model),
+                arg(env, &os),
+            );
+            bridge::init(&d, &l, &m, &o);
+            Ok(())
+        })
+        .resolve::<LogErrorAndDefault>();
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_setThermal(
-    _: JNIEnv,
-    _: JClass,
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_setThermal<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
     state: jint,
     temperature: jdouble,
 ) {
@@ -61,51 +69,62 @@ pub extern "system" fn Java_com_blainemiller_blip_core_Native_setThermal(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_benchStart(
-    _: JNIEnv,
-    _: JClass,
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_benchStart<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
     quick: jboolean,
 ) {
     bridge::bench_start(quick != JNI_FALSE);
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_benchCancel(_: JNIEnv, _: JClass) {
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_benchCancel<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
+) {
     bridge::bench_cancel();
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_benchState(
-    mut env: JNIEnv,
-    _: JClass,
-) -> jstring {
-    let s = bridge::bench_state();
-    ret(&mut env, s)
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_benchState<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let s = bridge::bench_state();
+            Ok(ret(env, s))
+        })
+        .resolve::<LogErrorAndDefault>()
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedStartSelfHosted(
-    mut env: JNIEnv,
-    _: JClass,
-    base: JString,
-) -> jstring {
-    let b = arg(&mut env, &base);
-    let e = bridge::speed_start_self_hosted(&b);
-    ret_opt(&mut env, e)
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedStartSelfHosted<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+    base: JString<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let b = arg(env, &base);
+            let e = bridge::speed_start_self_hosted(&b);
+            Ok(ret_opt(env, e))
+        })
+        .resolve::<LogErrorAndDefault>()
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedBeginExternal(
-    _: JNIEnv,
-    _: JClass,
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedBeginExternal<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
 ) -> jboolean {
     flag(bridge::speed_begin_external())
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedExternalProgress(
-    _: JNIEnv,
-    _: JClass,
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedExternalProgress<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
     upload: jboolean,
     mbps: jdouble,
 ) {
@@ -113,9 +132,9 @@ pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedExternalProgr
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedExternalComplete(
-    _: JNIEnv,
-    _: JClass,
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedExternalComplete<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
     down: jdouble,
     up: jdouble,
 ) {
@@ -123,138 +142,198 @@ pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedExternalCompl
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedExternalFail(
-    mut env: JNIEnv,
-    _: JClass,
-    message: JString,
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedExternalFail<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+    message: JString<'l>,
 ) {
-    let m = arg(&mut env, &message);
-    bridge::speed_external_fail(&m);
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let m = arg(env, &message);
+            bridge::speed_external_fail(&m);
+            Ok(())
+        })
+        .resolve::<LogErrorAndDefault>();
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedExternalCancelled(
-    _: JNIEnv,
-    _: JClass,
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedExternalCancelled<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
 ) -> jboolean {
     flag(bridge::speed_external_cancelled())
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedCancel(_: JNIEnv, _: JClass) {
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedCancel<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
+) {
     bridge::speed_cancel();
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedState(
-    mut env: JNIEnv,
-    _: JClass,
-) -> jstring {
-    let s = bridge::speed_state();
-    ret(&mut env, s)
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_speedState<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let s = bridge::speed_state();
+            Ok(ret(env, s))
+        })
+        .resolve::<LogErrorAndDefault>()
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_diskStart(
-    mut env: JNIEnv,
-    _: JClass,
-    dir: JString,
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_diskStart<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+    dir: JString<'l>,
     size_mb: jint,
-    label: JString,
+    label: JString<'l>,
 ) {
-    let (d, l) = (arg(&mut env, &dir), arg(&mut env, &label));
-    bridge::disk_start(&d, size_mb.max(0) as u32, &l);
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let (d, l) = (arg(env, &dir), arg(env, &label));
+            bridge::disk_start(&d, size_mb.max(0) as u32, &l);
+            Ok(())
+        })
+        .resolve::<LogErrorAndDefault>();
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_diskCancel(_: JNIEnv, _: JClass) {
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_diskCancel<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
+) {
     bridge::disk_cancel();
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_diskState(
-    mut env: JNIEnv,
-    _: JClass,
-) -> jstring {
-    let s = bridge::disk_state();
-    ret(&mut env, s)
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_diskState<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let s = bridge::disk_state();
+            Ok(ret(env, s))
+        })
+        .resolve::<LogErrorAndDefault>()
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_ping(
-    mut env: JNIEnv,
-    _: JClass,
-    host: JString,
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_ping<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+    host: JString<'l>,
 ) -> jdouble {
-    let h = arg(&mut env, &host);
-    bridge::ping(&h)
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let h = arg(env, &host);
+            Ok(bridge::ping(&h))
+        })
+        .resolve::<LogErrorAndDefault>()
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_traceStart(
-    mut env: JNIEnv,
-    _: JClass,
-    host: JString,
-) -> jstring {
-    let h = arg(&mut env, &host);
-    let e = bridge::trace_start(&h);
-    ret_opt(&mut env, e)
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_traceStart<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+    host: JString<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let h = arg(env, &host);
+            let e = bridge::trace_start(&h);
+            Ok(ret_opt(env, e))
+        })
+        .resolve::<LogErrorAndDefault>()
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_traceStop(_: JNIEnv, _: JClass) {
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_traceStop<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
+) {
     bridge::trace_stop();
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_traceState(
-    mut env: JNIEnv,
-    _: JClass,
-) -> jstring {
-    let s = bridge::trace_state();
-    ret(&mut env, s)
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_traceState<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let s = bridge::trace_state();
+            Ok(ret(env, s))
+        })
+        .resolve::<LogErrorAndDefault>()
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_icmpAvailable(
-    _: JNIEnv,
-    _: JClass,
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_icmpAvailable<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
 ) -> jboolean {
     flag(bridge::icmp_available())
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_geoStatus(
-    mut env: JNIEnv,
-    _: JClass,
-) -> jstring {
-    let s = bridge::geo_status();
-    ret(&mut env, s)
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_geoStatus<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let s = bridge::geo_status();
+            Ok(ret(env, s))
+        })
+        .resolve::<LogErrorAndDefault>()
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_geoDownload(_: JNIEnv, _: JClass) {
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_geoDownload<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
+) {
     bridge::geo_download();
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_geoRemove(_: JNIEnv, _: JClass) {
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_geoRemove<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
+) {
     bridge::geo_remove();
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_wanIp(mut env: JNIEnv, _: JClass) -> jstring {
-    let ip = bridge::wan_ip();
-    ret_opt(&mut env, ip)
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_wanIp<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let ip = bridge::wan_ip();
+            Ok(ret_opt(env, ip))
+        })
+        .resolve::<LogErrorAndDefault>()
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_blainemiller_blip_core_Native_translate(
-    mut env: JNIEnv,
-    _: JClass,
-    key: JString,
-) -> jstring {
-    let k = arg(&mut env, &key);
-    let s = bridge::translate(&k);
-    ret(&mut env, s)
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_translate<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+    key: JString<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let k = arg(env, &key);
+            let s = bridge::translate(&k);
+            Ok(ret(env, s))
+        })
+        .resolve::<LogErrorAndDefault>()
 }

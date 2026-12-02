@@ -174,7 +174,7 @@ pub fn core_topology() -> (usize, usize, usize) {
 pub fn has_lid() -> bool {
     let mut caps = SYSTEM_POWER_CAPABILITIES::default();
     // SAFETY: out-param.
-    unsafe { GetPwrCapabilities(&mut caps) && caps.LidPresent }
+    unsafe { GetPwrCapabilities(&mut caps) != 0 && caps.LidPresent != 0 }
 }
 
 pub fn uptime_secs() -> u64 {

@@ -130,7 +130,7 @@ impl BlipApp {
             }));
             // Linux: the tray host draws the right-click menu itself from these items.
             let (tx, ctx) = (menu_tx, menu_ctx);
-            tray_icon::menu::MenuEvent::set_event_handler(Some(move |e: tray_icon::menu::MenuEvent| {
+            tray_icon::menu::MenuEvent::set_event_handler(Some(std::sync::Arc::new(move |e: tray_icon::menu::MenuEvent| {
                 let ev = match e.id.0.as_str() {
                     "open" => UiEvent::Show,
                     "settings" => UiEvent::OpenSettings,
@@ -139,7 +139,7 @@ impl BlipApp {
                 };
                 let _ = tx.send(ev);
                 ctx.request_repaint();
-            }));
+            })));
         }
         let _ = tx;
         let now = Instant::now();
