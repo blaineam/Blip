@@ -65,7 +65,7 @@ jobs:
         env:
           BLIP_SMOKE_GUI: '1'
         run: xvfb-run -a dbus-run-session -- node ../_shared/soren/soren.mjs ci Blip $SUITES --junit soren.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: 'soren-${{ matrix.runner }}', path: Blip/soren.xml, if-no-files-found: warn, retention-days: 7 }
 
@@ -128,6 +128,6 @@ jobs:
           cat /etc/os-release
           # 24-bit colour spelled out: not every distro's xvfb-run defaults to it, and OpenGL needs it.
           xvfb-run -a -s '-screen 0 1280x1024x24' dbus-run-session -- node ../_shared/soren/soren.mjs ci Blip $SUITES --junit soren.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: 'soren-${{ matrix.name }}', path: Blip/soren.xml, if-no-files-found: warn, retention-days: 7 }
