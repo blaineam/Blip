@@ -43,7 +43,7 @@ jobs:
 
       - name: Fetch the signed bundle
         if: inputs.action == 'bundle'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: Blip-android-play-bundle
           path: bundle
