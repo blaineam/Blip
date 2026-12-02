@@ -40,7 +40,7 @@ jobs:
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" _site
           node .github/legacy-site.mjs _site docs https://wemiller.com/apps/blip/
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -52,4 +52,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
