@@ -1,5 +1,22 @@
 # Changelog
 
+## Blip for Windows 2.1.1 — 2026-12-02
+
+Updated libraries; no behavior change.
+
+- **Dependencies:** `wry` 0.58, `tray-icon` 0.27, and `windows`/`windows-core` 0.101.
+- **Fixed:** bold text in Japanese, Chinese and Korean had no fallback font, so those characters had nothing to draw them.
+
+## Blip for Linux 2.1.0-beta.3 — 2026-12-02
+
+Still a beta. Updated libraries; no behavior change.
+
+- **Dependencies:** `wry` 0.58, `tray-icon` 0.27 and `x11rb` 0.14.
+- **Fixed:** the installer ended with "XDG_CURRENT_DESKTOP: parameter not set" and a failing exit code when run over SSH or from a text console.
+- **Fixed:** the system line repeated itself ("Debian GNU/Linux Linux (Debian GNU/Linux 13)").
+- **Fixed:** on desktops whose fonts have no `▶` character (such as Fedora's default), the Run Benchmark and Run Test buttons showed an empty box.
+- **Fixed:** bold text in Japanese, Chinese and Korean had no fallback font.
+
 ## Unreleased — store builds for Windows and Android
 
 - **Dependencies (Windows, Linux, Android):** `wry` 0.58, `tray-icon` 0.27, `x11rb` 0.14, `windows`/`windows-core` 0.101 and `jni` 0.22 (the Android bridge now uses `EnvUnowned`/`Env`). No behavior change.
