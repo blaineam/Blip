@@ -1,0 +1,101 @@
+{
+ "targets": [
+  {
+   "app": "com.blainemiller.Blip",
+   "boot": true,
+   "appearance": "light",
+   "seed": {
+    "blip.demoSeed": true
+   },
+   "minBytes": 150000,
+   "locales": "${HANK_LOCALES}",
+   "key": "iphone-6.9",
+   "device": "${DEVICE_IPHONE_6_9}",
+   "guard": {
+    "appName": "Blip",
+    "strip": 0.03
+   }
+  },
+  {
+   "app": "com.blainemiller.Blip",
+   "boot": true,
+   "appearance": "light",
+   "seed": {
+    "blip.demoSeed": true
+   },
+   "minBytes": 150000,
+   "locales": "${HANK_LOCALES}",
+   "key": "ipad-13",
+   "device": "${DEVICE_IPAD_13}",
+   "guard": {
+    "appName": "Blip",
+    "strip": 0.03
+   },
+   "systemLanguage": true,
+   "guardLocales": false
+  }
+ ],
+ "scenes": [
+  {
+   "name": "overview",
+   "appearance": "dark",
+   "settleMs": 5100,
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Blip -blip.route overview {locale_args}"
+    }
+   ]
+  },
+  {
+   "name": "bench",
+   "appearance": "light",
+   "settleMs": 5100,
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Blip -blip.route bench {locale_args}"
+    }
+   ]
+  },
+  {
+   "name": "speed",
+   "appearance": "dark",
+   "settleMs": 5100,
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Blip -blip.route speed {locale_args}"
+    }
+   ]
+  },
+  {
+   "name": "ping",
+   "appearance": "light",
+   "settleMs": 5100,
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Blip -blip.route network {locale_args}"
+    }
+   ],
+   "seed": {
+    "blip.demoNetworkMode": "ping"
+   }
+  },
+  {
+   "name": "traceroute",
+   "appearance": "dark",
+   "settleMs": 5100,
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Blip -blip.route network {locale_args}"
+    }
+   ],
+   "seed": {
+    "blip.demoNetworkMode": "trace"
+   }
+  }
+ ]
+}

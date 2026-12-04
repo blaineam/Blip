@@ -111,7 +111,7 @@ blip_system_locale() {
     cap_clean_statusbar "$udid"
 }
 
-OUT_DIR="$PROJECT_ROOT/docs/appstore-screenshots"
+OUT_DIR="${SHOTS_OUT:-$PROJECT_ROOT/docs/appstore-screenshots}"
 
 echo "==> Generating Xcode project"
 xcodegen generate > /dev/null
