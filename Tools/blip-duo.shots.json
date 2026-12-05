@@ -1,0 +1,261 @@
+{
+ "targets": [
+  {
+   "key": "iphone-duo-cover",
+   "device": "${DEVICE_DUO_COVER}",
+   "boot": false,
+   "prepare": true,
+   "appearance": "light",
+   "baseArgs": "-AppleLanguages ({lang}) -AppleLocale {locale}",
+   "guard": {
+    "appName": "Blip",
+    "strip": 0.03
+   },
+   "content": true,
+   "app": "com.blainemiller.Blip",
+   "locales": "${HANK_LOCALES}",
+   "base": ${HANK_BASE},
+   "scenes": [
+    {
+     "name": "overview",
+     "settleMs": 3000,
+     "content": true,
+     "attempts": 3,
+     "steps": [
+      {
+       "do": "launch",
+       "app": "com.blainemiller.Blip -blip.route overview {locale_args}"
+      }
+     ],
+     "appearance": "dark"
+    },
+    {
+     "name": "bench",
+     "settleMs": 3000,
+     "content": true,
+     "attempts": 3,
+     "steps": [
+      {
+       "do": "launch",
+       "app": "com.blainemiller.Blip -blip.route bench {locale_args}"
+      }
+     ],
+     "appearance": "light"
+    },
+    {
+     "name": "speed",
+     "settleMs": 3000,
+     "content": true,
+     "attempts": 3,
+     "steps": [
+      {
+       "do": "launch",
+       "app": "com.blainemiller.Blip -blip.route speed {locale_args}"
+      }
+     ],
+     "appearance": "dark"
+    },
+    {
+     "name": "ping",
+     "settleMs": 3000,
+     "content": true,
+     "attempts": 3,
+     "steps": [
+      {
+       "do": "launch",
+       "app": "com.blainemiller.Blip -blip.route network {locale_args}"
+      }
+     ],
+     "appearance": "light",
+     "seed": {
+      "blip.demoNetworkMode": "ping"
+     }
+    },
+    {
+     "name": "traceroute",
+     "settleMs": 3000,
+     "content": true,
+     "attempts": 3,
+     "steps": [
+      {
+       "do": "launch",
+       "app": "com.blainemiller.Blip -blip.route network {locale_args}"
+      }
+     ],
+     "appearance": "dark",
+     "seed": {
+      "blip.demoNetworkMode": "trace"
+     }
+    }
+   ],
+   "seed": {
+    "blip.demoSeed": true
+   }
+  },
+  {
+   "key": "iphone-duo-inner",
+   "device": "${DEVICE_DUO_INNER}",
+   "boot": false,
+   "prepare": true,
+   "appearance": "light",
+   "baseArgs": "-AppleLanguages ({lang}) -AppleLocale {locale}",
+   "guard": {
+    "appName": "Blip",
+    "strip": 0.03
+   },
+   "content": true,
+   "app": "com.blainemiller.Blip",
+   "locales": "${HANK_LOCALES}",
+   "base": ${HANK_BASE},
+   "scenes": [
+    {
+     "name": "overview",
+     "settleMs": 3000,
+     "content": true,
+     "attempts": 3,
+     "steps": [
+      {
+       "do": "launch",
+       "app": "com.blainemiller.Blip -blip.route overview {locale_args}"
+      }
+     ],
+     "appearance": "dark"
+    },
+    {
+     "name": "bench",
+     "settleMs": 3000,
+     "content": true,
+     "attempts": 3,
+     "steps": [
+      {
+       "do": "launch",
+       "app": "com.blainemiller.Blip -blip.route bench {locale_args}"
+      }
+     ],
+     "appearance": "light"
+    },
+    {
+     "name": "speed",
+     "settleMs": 3000,
+     "content": true,
+     "attempts": 3,
+     "steps": [
+      {
+       "do": "launch",
+       "app": "com.blainemiller.Blip -blip.route speed {locale_args}"
+      }
+     ],
+     "appearance": "dark"
+    },
+    {
+     "name": "ping",
+     "settleMs": 3000,
+     "content": true,
+     "attempts": 3,
+     "steps": [
+      {
+       "do": "launch",
+       "app": "com.blainemiller.Blip -blip.route network {locale_args}"
+      }
+     ],
+     "appearance": "light",
+     "seed": {
+      "blip.demoNetworkMode": "ping"
+     }
+    },
+    {
+     "name": "traceroute",
+     "settleMs": 3000,
+     "content": true,
+     "attempts": 3,
+     "steps": [
+      {
+       "do": "launch",
+       "app": "com.blainemiller.Blip -blip.route network {locale_args}"
+      }
+     ],
+     "appearance": "dark",
+     "seed": {
+      "blip.demoNetworkMode": "trace"
+     }
+    }
+   ],
+   "seed": {
+    "blip.demoSeed": true
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "name": "overview",
+   "settleMs": 3000,
+   "content": true,
+   "attempts": 3,
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Blip -blip.route overview {locale_args}"
+    }
+   ],
+   "appearance": "dark"
+  },
+  {
+   "name": "bench",
+   "settleMs": 3000,
+   "content": true,
+   "attempts": 3,
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Blip -blip.route bench {locale_args}"
+    }
+   ],
+   "appearance": "light"
+  },
+  {
+   "name": "speed",
+   "settleMs": 3000,
+   "content": true,
+   "attempts": 3,
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Blip -blip.route speed {locale_args}"
+    }
+   ],
+   "appearance": "dark"
+  },
+  {
+   "name": "ping",
+   "settleMs": 3000,
+   "content": true,
+   "attempts": 3,
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Blip -blip.route network {locale_args}"
+    }
+   ],
+   "appearance": "light",
+   "seed": {
+    "blip.demoNetworkMode": "ping"
+   }
+  },
+  {
+   "name": "traceroute",
+   "settleMs": 3000,
+   "content": true,
+   "attempts": 3,
+   "steps": [
+    {
+     "do": "launch",
+     "app": "com.blainemiller.Blip -blip.route network {locale_args}"
+    }
+   ],
+   "appearance": "dark",
+   "seed": {
+    "blip.demoNetworkMode": "trace"
+   }
+  }
+ ]
+}
