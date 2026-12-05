@@ -46,7 +46,7 @@ jobs:
           java-version: '17'
 
       # Also validates the checked-in Gradle wrapper jar.
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
 
       - name: Rust toolchain, NDK and cargo-ndk
         run: |
@@ -194,7 +194,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
         if: steps.key.outputs.ready == 'true'
         with:
           cache-read-only: true
