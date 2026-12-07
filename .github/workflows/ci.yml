@@ -20,6 +20,9 @@ jobs:
   build:
     name: Build & QA
     runs-on: macos-26
+    env:
+      # The signed pre-release needs secrets, which Dependabot and fork pull requests do not get.
+      PRERELEASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]' }}
     steps:
       - uses: actions/checkout@v7
 
@@ -118,7 +121,7 @@ jobs:
       # ---- PR Pre-release: signed, notarized DMGs ----
 
       - name: Import Signing Certificate
-        if: github.event_name == 'pull_request'
+        if: env.PRERELEASE == 'true'
         env:
           CERTIFICATE_P12: ${{ secrets.DEVELOPER_ID_CERTIFICATE_P12 }}
           CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
@@ -144,7 +147,7 @@ jobs:
           echo "IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
 
       - name: Build Release (Blip)
-        if: github.event_name == 'pull_request'
+        if: env.PRERELEASE == 'true'
         run: |
           xcodebuild -scheme Blip -configuration Release \
             -derivedDataPath .build/ReleaseDerivedData \
@@ -157,7 +160,7 @@ jobs:
             -quiet
 
       - name: Build Release (BlipHelper)
-        if: github.event_name == 'pull_request'
+        if: env.PRERELEASE == 'true'
         run: |
           xcodebuild -scheme BlipHelper -configuration Release \
             -derivedDataPath .build/ReleaseDerivedData \
@@ -170,11 +173,11 @@ jobs:
             -quiet
 
       - name: Generate Brand Assets
-        if: github.event_name == 'pull_request'
+        if: env.PRERELEASE == 'true'
         run: swift Scripts/generate-assets.swift .build/assets
 
       - name: Package Pre-release DMGs
-        if: github.event_name == 'pull_request'
+        if: env.PRERELEASE == 'true'
         run: |
           APP=".build/ReleaseDerivedData/Build/Products/Release/Blip.app"
           PR_NUM="${{ github.event.pull_request.number }}"
@@ -285,7 +288,7 @@ jobs:
           fi
 
       - name: Notarize Pre-release DMGs
-        if: github.event_name == 'pull_request'
+        if: env.PRERELEASE == 'true'
         env:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
@@ -310,7 +313,7 @@ jobs:
           fi
 
       - name: Create Pre-release
-        if: github.event_name == 'pull_request'
+        if: env.PRERELEASE == 'true'
         uses: softprops/action-gh-release@v3
         with:
           tag_name: pr-${{ github.event.pull_request.number }}

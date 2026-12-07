@@ -9,7 +9,7 @@ publish.workspace = true
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
-sha2 = "0.10"
+sha2 = "0.11"
 lzfse_rust = "0.2"
 rustfft = "6"
 maxminddb = "0.33"
