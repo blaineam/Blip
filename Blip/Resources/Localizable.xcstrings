@@ -4264,54 +4264,54 @@
         }
       }
     },
-    "Colorize bars at high utilization" : {
+    "Colorize at high utilization" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Balken bei hoher Auslastung einfärben"
+            "value" : "Bei hoher Auslastung einfärben"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colorear las barras con uso elevado"
+            "value" : "Colorear con uso elevado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colorer les barres en cas d'utilisation élevée"
+            "value" : "Colorer en cas d'utilisation élevée"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colora le barre con utilizzo elevato"
+            "value" : "Colora con utilizzo elevato"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用率が高いときにバーを色付け"
+            "value" : "使用率が高いときに色付け"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "사용률이 높을 때 막대에 색상 표시"
+            "value" : "사용률이 높을 때 색상 표시"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Colorir barras em uso elevado"
+            "value" : "Colorir em uso elevado"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "高占用时为条形图着色"
+            "value" : "高占用时着色"
           }
         }
       }

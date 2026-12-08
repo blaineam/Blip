@@ -496,7 +496,7 @@ struct SettingsView: View {
             Section("Display") {
                 Toggle("Show Measurement Labels", isOn: $showMeasurementLabels)
                 Toggle("Show Value Labels", isOn: $showValueLabels)
-                Toggle("Colorize bars at high utilization", isOn: $colorizeUtilization)
+                Toggle("Colorize at high utilization", isOn: $colorizeUtilization)
             }
 
             Section {

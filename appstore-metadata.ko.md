@@ -58,9 +58,9 @@ Blip Stats 2.0은 Mac, iPhone, iPad에서 함께 쓰는 무료 앱입니다. iOS
 이제 iPhone과 iPad에서도. 라이브 통계, Neural Engine 채점을 포함한 Blip Bench, 등급이 있는 속도 테스트, 홉 지도가 있는 트레이스라우트 — Mac과 iOS에서 쓰는 무료 앱 하나.
 
 ## whats_new
-2.0.11 — 소소한 안정성 개선.
+2.0.13 — 레이블 색상이 막대와 일치합니다.
 
-* 메뉴 막대 팝오버의 작은 안정성 수정.
+* 사용률이 높을 때 MEM, CPU, HD, GPU 레이블이 막대와 같은 색으로 바뀝니다. 설정의 “사용률이 높을 때 색상 표시”에서 끌 수 있습니다.
 
 ## description_ios
 Blip은 믿을 수 있는 기기 정보, 제대로 된 벤치마크, 실용적인 네트워크 도구를 iPhone과 iPad에 담았습니다. Mac용 Blip과 같은 가벼움은 그대로, 하나의 앱에서 무료로 사용할 수 있습니다.
@@ -83,9 +83,9 @@ Blip Bench — CPU, 메모리, GPU, Neural Engine 처리량을 Blip 고유의 �
 2.0.12 — 안정성 및 보안 업데이트.
 
 ## whats_new_macos
-2.0.11 — 소소한 안정성 개선.
+2.0.13 — 레이블 색상이 막대와 일치합니다.
 
-* 메뉴 막대 팝오버의 작은 안정성 수정.
+* 사용률이 높을 때 MEM, CPU, HD, GPU 레이블이 막대와 같은 색으로 바뀝니다. 설정의 “사용률이 높을 때 색상 표시”에서 끌 수 있습니다.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

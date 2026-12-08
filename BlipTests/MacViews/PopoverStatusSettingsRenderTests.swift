@@ -53,6 +53,11 @@ final class PopoverStatusSettingsRenderTests: XCTestCase {
         }
         let hot = monitor { $0.cpu.totalUsage = 99; $0.memory.pressureLevel = 4; $0.network.downloadSpeed = 0 }
         ViewHost.smoke(StatusItemView(monitor: hot))
+        for layout in ["horizontal", "stacked"] {
+            for colorize in [true, false] {
+                ViewHost.smoke(StatusItemView(monitor: hot), prefs: ["menuBarLayout": layout, "colorizeUtilization": colorize])
+            }
+        }
         ViewHost.smoke(StatusItemView(monitor: monitor { $0.network = NetworkStats() }))
     }
 

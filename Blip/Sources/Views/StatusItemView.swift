@@ -46,10 +46,10 @@ struct StatusItemView: View {
         HStack(alignment: .center, spacing: 3) {
             if showMeasurementLabels {
                 VStack(alignment: .trailing, spacing: 2) {
-                    if showCPU { stackedLabel("CPU", color: .blue) }
-                    if showMemory { stackedLabel("MEM", color: .green) }
-                    if showDisk { stackedLabel(" HD", color: .orange) }
-                    if showGPURow { stackedLabel("GPU", color: .purple) }
+                    if showCPU { stackedLabel("CPU", value: monitor.snapshot.cpu.totalUsage, color: .blue) }
+                    if showMemory { stackedLabel("MEM", value: monitor.snapshot.memory.usagePercent, color: .green) }
+                    if showDisk { stackedLabel(" HD", value: monitor.snapshot.disk.primaryUsagePercent, color: .orange) }
+                    if showGPURow { stackedLabel("GPU", value: monitor.snapshot.gpu.utilization, color: .purple) }
                 }
             }
 
@@ -92,7 +92,7 @@ struct StatusItemView: View {
             if showMeasurementLabels {
                 Text(label)
                     .font(.system(size: 9, weight: .medium, design: .monospaced))
-                    .foregroundStyle(resolvedColor(color))
+                    .foregroundStyle(barColor(value, base: color))
             }
 
             ZStack(alignment: .leading) {
@@ -144,17 +144,17 @@ struct StatusItemView: View {
         .frame(width: 20, height: 3)
     }
 
-    private func stackedLabel(_ text: String, color: Color) -> some View {
+    private func stackedLabel(_ text: String, value: Double, color: Color) -> some View {
         Text(text)
             .font(.system(size: 6, weight: .semibold, design: .monospaced))
-            .foregroundStyle(resolvedColor(color))
+            .foregroundStyle(barColor(value, base: color))
             .frame(height: 5)
     }
 
     private func tinyPercent(_ value: Double, color: Color) -> some View {
         Text(String(format: "%2.0f", value))
             .font(.system(size: 7, weight: .medium, design: .monospaced))
-            .foregroundStyle(resolvedColor(color))
+            .foregroundStyle(barColor(value, base: color))
             .frame(height: 5)
     }
 

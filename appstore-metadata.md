@@ -100,14 +100,14 @@ system monitor,cpu usage,memory pressure,menu bar,activity monitor,gpu,battery h
 Now on iPhone and iPad too. Live vitals, Blip Bench with Neural Engine scoring, graded speed tests, traceroute with a hop map — one free app across Mac and iOS.
 
 ## whats_new
-2.0.11 — Small stability fix.
+2.0.13 — Menu-bar labels match their bars.
 
-* A small stability fix in the menu-bar popover.
+* The MEM, CPU, HD and GPU labels now turn the same colour as their bar when usage runs high. Turn it off with “Colorize at high utilization” in Settings.
 
 ## whats_new_macos
-2.0.11 — Small stability fix.
+2.0.13 — Menu-bar labels match their bars.
 
-* A small stability fix in the menu-bar popover.
+* The MEM, CPU, HD and GPU labels now turn the same colour as their bar when usage runs high. Turn it off with “Colorize at high utilization” in Settings.
 
 ## whats_new_ios
 2.0.12 — Stability and security updates.

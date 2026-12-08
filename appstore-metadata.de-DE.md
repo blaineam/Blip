@@ -58,9 +58,9 @@ systemmonitor,cpu auslastung,arbeitsspeicher,menüleiste,aktivitätsanzeige,gpu,
 Jetzt auch für iPhone und iPad. Live-Werte, Blip Bench mit Neural-Engine-Score, benotete Speedtests, Traceroute mit Hop-Karte — eine kostenlose App für Mac und iOS.
 
 ## whats_new
-2.0.11 – Kleine Stabilitätsverbesserung.
+2.0.13 — Die Beschriftungen passen zu den Balken.
 
-* Eine kleine Stabilitätskorrektur beim Menüleisten-Popover.
+* Die Beschriftungen MEM, CPU, HD und GPU färben sich bei hoher Auslastung jetzt wie ihr Balken. Mit „Bei hoher Auslastung einfärben“ in den Einstellungen lässt sich das abschalten.
 
 ## description_ios
 Blip bringt aussagekräftige Gerätewerte, einen echten Benchmark und leistungsfähige Netzwerk-Tools auf dein iPhone und iPad — mit derselben federleichten Philosophie wie Blip für Mac, kostenlos und in einer App.
@@ -83,9 +83,9 @@ Keine Accounts, keine Werbung, kein Tracking. Blip zeigt genau das, was iOS eine
 2.0.12 — Stabilitäts- und Sicherheitsupdates.
 
 ## whats_new_macos
-2.0.11 – Kleine Stabilitätsverbesserung.
+2.0.13 — Die Beschriftungen passen zu den Balken.
 
-* Eine kleine Stabilitätskorrektur beim Menüleisten-Popover.
+* Die Beschriftungen MEM, CPU, HD und GPU färben sich bei hoher Auslastung jetzt wie ihr Balken. Mit „Bei hoher Auslastung einfärben“ in den Einstellungen lässt sich das abschalten.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

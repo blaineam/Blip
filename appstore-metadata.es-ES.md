@@ -58,9 +58,9 @@ monitor sistema,uso cpu,memoria ram,barra menús,actividad,gpu,batería,temperat
 Ahora también en iPhone y iPad. Datos en vivo, Blip Bench con Neural Engine, tests con nota, traceroute con mapa de saltos — una app gratis para Mac e iOS.
 
 ## whats_new
-2.0.11 — Pequeña mejora de estabilidad.
+2.0.13 — Las etiquetas combinan con sus barras.
 
-* Una pequeña corrección de estabilidad en el popover de la barra de menús.
+* Las etiquetas MEM, CPU, HD y GPU ahora toman el mismo color que su barra cuando el uso es alto. Puedes desactivarlo con «Colorear con uso elevado» en Ajustes.
 
 ## description_ios
 Blip lleva a tu iPhone y iPad estadísticas fiables del dispositivo, un benchmark de verdad y herramientas de red completas — con la misma filosofía ultraligera de Blip para Mac, gratis y en una sola app.
@@ -83,9 +83,9 @@ Sin cuentas, sin anuncios, sin seguimiento. Todo lo que muestra Blip es lo que i
 2.0.12 — Actualizaciones de estabilidad y seguridad.
 
 ## whats_new_macos
-2.0.11 — Pequeña mejora de estabilidad.
+2.0.13 — Las etiquetas combinan con sus barras.
 
-* Una pequeña corrección de estabilidad en el popover de la barra de menús.
+* Las etiquetas MEM, CPU, HD y GPU ahora toman el mismo color que su barra cuando el uso es alto. Puedes desactivarlo con «Colorear con uso elevado» en Ajustes.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

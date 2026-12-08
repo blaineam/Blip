@@ -58,9 +58,9 @@ Blip Stats 2.0は無料のまま、Mac・iPhone・iPadで同じAppが使えま�
 iPhoneとiPadにも登場。ライブ統計、Neural Engine採点のBlip Bench、評価つきスピードテスト、ホップマップつきトレースルート — MacとiOSで使える無料App。
 
 ## whats_new
-2.0.11 — 小さな安定性の改善。
+2.0.13 — ラベルの色がバーと一致します。
 
-* メニューバーのポップオーバーに関する小さな安定性の修正。
+* 使用率が高いとき、MEM・CPU・HD・GPU のラベルがバーと同じ色になります。設定の「使用率が高いときに色付け」でオフにできます。
 
 ## description_ios
 Blipは、信頼できるデバイス情報、本格的なベンチマーク、実用的なネットワークツールをiPhoneとiPadに。Mac版Blipと同じ軽快さはそのままに、すべて無料、ひとつのアプリで使えます。
@@ -83,9 +83,9 @@ Blip Bench — CPU、メモリ、GPU、Neural Engineの処理性能を、Blip独
 2.0.12 — 安定性とセキュリティの更新。
 
 ## whats_new_macos
-2.0.11 — 小さな安定性の改善。
+2.0.13 — ラベルの色がバーと一致します。
 
-* メニューバーのポップオーバーに関する小さな安定性の修正。
+* 使用率が高いとき、MEM・CPU・HD・GPU のラベルがバーと同じ色になります。設定の「使用率が高いときに色付け」でオフにできます。
 
 ## marketing_url
 https://wemiller.com/apps/blip/

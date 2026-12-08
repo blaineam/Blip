@@ -99,6 +99,11 @@ The first full release, for x64 and ARM64: GitHub release `windows-v2.1.0`. It i
 ### Security — Windows/Linux builds
 - **No GTK in the dependency graph (Dependabot alert #1, glib `VariantStrIter` unsoundness).** The tray icon now uses the pure D-Bus StatusNotifierItem backend on Linux instead of libappindicator/GTK 3, and the Windows WebView no longer enables wry's WebKitGTK feature. The gtk-rs 3 bindings are frozen at glib 0.18, so dropping them was the only fix. Windows never compiled glib, so Windows builds were never affected.
 
+## 2.0.13 — 2026-12-07 (Mac)
+
+### Fixed — Mac
+- **The menu-bar labels now follow their bars.** When usage ran high the bar turned orange or red but its MEM, CPU, HD or GPU label stayed green, blue or orange, so the two disagreed. The label (and, in the stacked layout, the number) now takes the bar's colour. **Colorize at high utilization** in Settings › Menu Bar turns the high-usage colour off for the bar and its label together; they then keep your category, monochrome or custom colour. Reported by a new user.
+
 ## 2.0.10 — 2026-10-23 (Mac)
 
 Supersedes 2.0.9, which was still in review and never reached users: same contents, plus the fix below.

@@ -58,9 +58,9 @@ Blip Stats 2.0 是一款免费 App，在 Mac、iPhone、iPad 上通用。iOS 版
 现已同时登陆 iPhone 与 iPad。实时数据、含神经网络引擎评分的 Blip Bench、分级速度测试、带跳数地图的路由跟踪 —— Mac 与 iOS 通用的一款免费 App。
 
 ## whats_new
-2.0.11 — 小幅稳定性改进。
+2.0.13 — 标签颜色与条形图一致。
 
-* 对菜单栏弹出窗口做了一项小的稳定性修复。
+* 用量偏高时，MEM、CPU、HD 和 GPU 标签现在与各自的条形图同色。可在设置的“高占用时着色”中关闭。
 
 ## description_ios
 Blip 为你的 iPhone 和 iPad 带来可靠的设备数据、真正的性能跑分和实用的网络工具。延续 Mac 版 Blip 一贯的轻巧设计，完全免费，全部集成在一个 App 中。
@@ -83,9 +83,9 @@ Blip Bench——以 Blip 统一的固定参考单位衡量 CPU、内存、GPU �
 2.0.12 — 稳定性与安全性更新。
 
 ## whats_new_macos
-2.0.11 — 小幅稳定性改进。
+2.0.13 — 标签颜色与条形图一致。
 
-* 对菜单栏弹出窗口做了一项小的稳定性修复。
+* 用量偏高时，MEM、CPU、HD 和 GPU 标签现在与各自的条形图同色。可在设置的“高占用时着色”中关闭。
 
 ## marketing_url
 https://wemiller.com/apps/blip/
