@@ -33,9 +33,9 @@ jobs:
         if: runner.os == 'Windows' && runner.arch == 'ARM64'
         shell: pwsh
         run: icacls $env:RUNNER_TEMP /inheritance:r /grant:r "$($env:USERNAME):(OI)(CI)F" "SYSTEM:(OI)(CI)F" "Administrators:(OI)(CI)F"
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with: { path: Blip, persist-credentials: false }
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           repository: blaineam/ark
           ssh-key: ${{ secrets.ARK_DEPLOY_KEY }}
@@ -105,9 +105,9 @@ jobs:
             zypper)
               zypper --non-interactive install bash git openssh-clients curl ca-certificates gcc glibc-devel tar gzip which fontconfig xvfb-run xorg-x11-server-Xvfb xauth dbus-1-daemon Mesa-dri Mesa-libEGL1 Mesa-libGL1 libxkbcommon-x11-0 libX11-xcb1 libXcursor1 libXrandr2 libXi6 dejavu-fonts ;;
           esac
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with: { path: Blip, persist-credentials: false }
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           repository: blaineam/ark
           ssh-key: ${{ secrets.ARK_DEPLOY_KEY }}
