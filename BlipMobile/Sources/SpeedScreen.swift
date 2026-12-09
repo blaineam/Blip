@@ -30,6 +30,10 @@ struct SpeedScreen: View {
                         }
                     }
                     runButton
+                    NavigationLink { ScrollView { LineQualityView().padding() }.navigationTitle("Line quality") } label: {
+                        Label("Test a cable run (iperf3, up to 10 Gbit/s)", systemImage: "cable.connector")
+                    }
+                    .accessibilityIdentifier("speed.lineQuality")
                     if let r = tester.lastResult, !tester.isRunning {
                         resultCard(r, isLatest: true)
                     }

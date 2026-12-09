@@ -1,0 +1,247 @@
+import XCTest
+#if os(iOS)
+@testable import BlipMobile
+#else
+@testable import Blip
+#endif
+
+// Line-quality verdict: every rule and boundary. Mirrors desktop/crates/core/src/linetest/verdict.rs.
+
+final class LineQualityVerdictTests: XCTestCase {
+    private func link(_ speed: Int? = 10_000, full: Bool? = true, medium: LineLinkInfo.Medium = .ethernet) -> LineLinkInfo {
+        LineLinkInfo(interface: "en7", medium: medium, speedMbps: speed, fullDuplex: full)
+    }
+    private func tcp(_ mbps: Double = 9_300, retrans: Int? = 0, seconds: Int = 30, intervals: [Double]? = nil,
+                     serverCPU: Double? = 40, clientCores: Double? = 1.0, streams: Int = 4) -> LineTCPResult {
+        let bytes = Int64(mbps * 1e6 / 8 * Double(seconds))
+        return LineTCPResult(mbps: mbps, bytes: bytes, streams: streams, retransmits: retrans,
+                             intervals: intervals ?? Array(repeating: mbps, count: seconds),
+                             serverCPUPercent: serverCPU, clientCPUCores: clientCores)
+    }
+    private func udp(loss: Int = 0, packets: Int = 1_000_000, jitter: Double = 0.02) -> LineUDPResult {
+        LineUDPResult(offeredMbps: 500, achievedMbps: 500, packets: packets, lost: loss, jitterMs: jitter,
+                      outOfOrder: 0, receiveBufferBytes: 8 << 20)
+    }
+    private func clean(target: LineTarget = .g10) -> LineMeasurements {
+        LineMeasurements(target: target, link: link(Int(target.mbps)),
+                         latency: LineLatencyStats.compute(samplesMs: Array(repeating: 0.4, count: 100), sent: 100),
+                         download: tcp(), upload: tcp(), udpDownload: udp(), udpUpload: udp())
+    }
+    private func finding(_ v: LineVerdict, _ code: String) -> LineFinding? { v.findings.first { $0.code == code } }
+
+    func testTargetsAndThresholds() {
+        XCTAssertEqual(LineTarget.g10.throughputPass, 8_460, accuracy: 0.5)
+        XCTAssertEqual(LineTarget.g5.throughputPass, 4_230, accuracy: 0.5)
+        XCTAssertEqual(LineTarget.g2_5.throughputPass, 2_115, accuracy: 0.5)
+        XCTAssertEqual(LineTarget.g1.throughputPass, 846, accuracy: 0.5)
+        XCTAssertEqual(LineTarget.g10.udpOfferedMbps, 500)
+        XCTAssertEqual(LineTarget.g2_5.udpOfferedMbps, 500)
+        XCTAssertEqual(LineTarget.g1.udpOfferedMbps, 400)
+    }
+
+    func testCleanRunQualifies() {
+        let v = LineQualityVerdict.evaluate(clean())
+        XCTAssertEqual(v.overall, .pass)
+        XCTAssertEqual(v.title, "Qualified for 10G")
+        XCTAssertTrue(v.findings.allSatisfy { $0.severity == .pass })
+    }
+
+    func testNegotiatedBelowTargetFailsTheLine() {
+        var m = clean(); m.link = link(1_000)
+        let v = LineQualityVerdict.evaluate(m)
+        XCTAssertEqual(v.overall, .fail)
+        XCTAssertEqual(finding(v, "link.speed")?.severity, .fail)
+        XCTAssertEqual(finding(v, "link.speed")?.category, .link)
+    }
+
+    func testHalfDuplexFails() {
+        var m = clean(); m.link = link(10_000, full: false)
+        XCTAssertEqual(LineQualityVerdict.evaluate(m).overall, .fail)
+    }
+
+    func testWifiWarnsAndUnknownSpeedIsInfo() {
+        var m = clean(); m.link = link(nil, full: nil, medium: .wifi)
+        let v = LineQualityVerdict.evaluate(m)
+        XCTAssertEqual(finding(v, "link.medium")?.severity, .warn)
+        XCTAssertEqual(v.overall, .marginal)
+        m.link = link(nil, full: nil, medium: .unknown)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "link.speed")?.category, .info)
+    }
+
+    func testRetransmitBoundaries() {
+        // 9.3 Gbit/s × 30 s ≈ 34.9 GB ≈ 24.1 M segments.
+        var m = clean()
+        let segments = Int(Double(m.download!.bytes) / 1448)
+        m.download = tcp(retrans: Int(Double(segments) * 0.0005))
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "tcp.retransmits.down")?.severity, .pass)
+        m.download = tcp(retrans: Int(Double(segments) * 0.002))
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "tcp.retransmits.down")?.severity, .warn)
+        m.download = tcp(retrans: Int(Double(segments) * 0.02))
+        let v = LineQualityVerdict.evaluate(m)
+        XCTAssertEqual(finding(v, "tcp.retransmits.down")?.severity, .fail)
+        XCTAssertEqual(v.overall, .fail)
+    }
+
+    func testUnknownRetransmitsAreNotZero() {
+        var m = clean(); m.upload = tcp(retrans: nil)
+        let f = finding(LineQualityVerdict.evaluate(m), "tcp.retransmits.up")
+        XCTAssertEqual(f?.category, .info)
+    }
+
+    func testStabilityStallsAndFlaps() {
+        var m = clean()
+        var iv = Array(repeating: 9_300.0, count: 30); iv[10] = 3_000
+        m.download = tcp(intervals: iv)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "stability.down")?.severity, .warn)
+        iv[11] = 3_000; iv[12] = 3_000
+        m.download = tcp(intervals: iv)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "stability.down")?.severity, .fail)
+        var crater = Array(repeating: 9_300.0, count: 30); crater[20] = 100
+        m.download = tcp(intervals: crater)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "stability.down")?.severity, .fail)
+        // The 2 s ramp is ignored.
+        var ramp = Array(repeating: 9_300.0, count: 30); ramp[0] = 100; ramp[1] = 2_000
+        m.download = tcp(intervals: ramp)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "stability.down")?.severity, .pass)
+    }
+
+    func testLatencyLossAndTail() {
+        var m = clean()
+        m.latency = LineLatencyStats.compute(samplesMs: Array(repeating: 0.4, count: 99), sent: 100)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "latency.loss")?.severity, .warn)
+        m.latency = LineLatencyStats.compute(samplesMs: Array(repeating: 0.4, count: 95), sent: 100)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "latency.loss")?.severity, .fail)
+        m.latency = LineLatencyStats.compute(samplesMs: Array(repeating: 0.4, count: 98) + [9, 9], sent: 100)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "latency.p99")?.severity, .warn)
+    }
+
+    func testUDPLossWithCleanTCPIsHostNotCable() {
+        var m = clean(); m.udpUpload = udp(loss: 20_000)   // 2%
+        let v = LineQualityVerdict.evaluate(m)
+        let f = finding(v, "udp.loss.up")
+        XCTAssertEqual(f?.category, .host)
+        XCTAssertEqual(f?.severity, .warn)
+        XCTAssertEqual(v.overall, .marginal)
+    }
+
+    func testUDPLossWithRetransmitsIsCable() {
+        var m = clean()
+        m.upload = tcp(retrans: 1_000_000)        // >1% of segments
+        m.udpUpload = udp(loss: 5_000)            // 0.5%
+        let v = LineQualityVerdict.evaluate(m)
+        XCTAssertEqual(finding(v, "udp.loss.up")?.category, .cable)
+        XCTAssertEqual(finding(v, "udp.loss.up")?.severity, .fail)
+        XCTAssertEqual(v.overall, .fail)
+    }
+
+    func testUDPLossBoundariesAndJitter() {
+        var m = clean(); m.udpDownload = udp(loss: 50)      // 0.005%
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "udp.loss.down")?.severity, .pass)
+        m.udpDownload = udp(loss: 500)                      // 0.05%
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "udp.loss.down")?.severity, .warn)
+        m.udpDownload = udp(jitter: 1.5)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "udp.jitter.down")?.severity, .warn)
+        m.udpDownload = udp(jitter: 6)
+        let v = LineQualityVerdict.evaluate(m)
+        XCTAssertEqual(finding(v, "udp.jitter.down")?.severity, .fail)
+        XCTAssertEqual(v.overall, .fail)
+    }
+
+    /// The owner's real case: download fine, upload 5.2 Gbit/s, no retransmits — NOT the cable.
+    func testSlowUploadOnCleanLineIsHostLimited() {
+        var m = clean(); m.upload = tcp(5_200, retrans: 0, serverCPU: 97)
+        let v = LineQualityVerdict.evaluate(m)
+        XCTAssertEqual(v.overall, .hostLimited)
+        XCTAssertEqual(v.title, "Line clean, host-limited")
+        let f = finding(v, "throughput.up")
+        XCTAssertEqual(f?.category, .host)
+        XCTAssertEqual(f?.severity, .fail)
+        XCTAssertTrue(f!.message.contains("not the cable"))
+        XCTAssertTrue(f!.message.contains("server's CPU"), "server CPU evidence is attached")
+        XCTAssertEqual(finding(v, "throughput.down")?.severity, .pass)
+    }
+
+    func testClientCPUSaturationIsReported() {
+        var m = clean(); m.download = tcp(4_000, clientCores: 3.9)
+        XCTAssertTrue(finding(LineQualityVerdict.evaluate(m), "throughput.down")!.message.contains("this device's CPU"))
+    }
+
+    func testSlowBecauseLinkDownshiftedNamesTheLink() {
+        var m = clean(); m.link = link(1_000); m.download = tcp(940)
+        let v = LineQualityVerdict.evaluate(m)
+        XCTAssertEqual(v.overall, .fail)
+        XCTAssertTrue(finding(v, "throughput.down")!.message.contains("negotiated"))
+    }
+
+    func testEachTargetPassesAtItsOwnThreshold() {
+        for t in LineTarget.allCases {
+            var m = clean(target: t)
+            m.download = tcp(t.throughputPass + 1); m.upload = tcp(t.throughputPass + 1)
+            XCTAssertEqual(LineQualityVerdict.evaluate(m).overall, .pass, "\(t)")
+            m.download = tcp(t.throughputPass - 5)
+            XCTAssertEqual(LineQualityVerdict.evaluate(m).overall, .hostLimited, "\(t)")
+        }
+    }
+
+    func testNotesAreInfoNeverPass() {
+        var m = clean(); m.udpUpload = nil; m.notes = ["UDP upload couldn't run: blocked"]
+        let f = finding(LineQualityVerdict.evaluate(m), "note.0")
+        XCTAssertEqual(f?.category, .info)
+    }
+
+    func testFindingsSortWorstFirst() {
+        var m = clean(); m.link = link(1_000); m.udpUpload = udp(loss: 500)
+        let sev = LineQualityVerdict.evaluate(m).findings.map(\.severity.rawValue)
+        XCTAssertEqual(sev, sev.sorted(by: >))
+    }
+
+    func testLatencyStats() throws {
+        let s = try XCTUnwrap(LineLatencyStats.compute(samplesMs: (1...100).map(Double.init), sent: 102))
+        XCTAssertEqual(s.minMs, 1); XCTAssertEqual(s.maxMs, 100); XCTAssertEqual(s.p50Ms, 51, accuracy: 1)
+        XCTAssertEqual(s.p99Ms, 100, accuracy: 1); XCTAssertEqual(s.jitterMs, 1, accuracy: 0.001)
+        XCTAssertEqual(s.lost, 2); XCTAssertEqual(s.lossPercent, 2 / 102 * 100, accuracy: 0.01)
+        XCTAssertNil(LineLatencyStats.compute(samplesMs: [], sent: 10))
+    }
+
+    func testLinkMediaDecoding() {
+        // IFM_ETHER | IFM_10G_T | IFM_FDX, valid + active.
+        let ten = LineLinkProbe.decode(active: 0x20 | 21 | 0x0010_0000, status: 3)
+        XCTAssertEqual(ten, .init(medium: .ethernet, speedMbps: 10_000, fullDuplex: true, active: true))
+        XCTAssertEqual(LineLinkProbe.decode(active: 0x20 | 22 | 0x0010_0000, status: 3).speedMbps, 2_500)
+        XCTAssertEqual(LineLinkProbe.decode(active: 0x20 | 23, status: 3).speedMbps, 5_000)
+        XCTAssertEqual(LineLinkProbe.decode(active: 0x20 | 16 | 0x0020_0000, status: 3).fullDuplex, false)
+        XCTAssertEqual(LineLinkProbe.decode(active: 0x20 | 6, status: 3).speedMbps, 100)
+        XCTAssertEqual(LineLinkProbe.decode(active: 0x80 | 3, status: 3).medium, .wifi)
+        XCTAssertFalse(LineLinkProbe.decode(active: 0x20 | 16, status: 1).active)
+    }
+
+    func testMediaOfLoopbackAndMissingInterface() {
+        XCTAssertNil(LineLinkProbe.media(of: "nonexistent9"))
+        // lo0 answers SIOCGIFMEDIA on some OS versions and not others; if it does, it isn't Ethernet.
+        if let m = LineLinkProbe.media(of: "lo0") { XCTAssertNotEqual(m.medium, .ethernet) }
+    }
+
+    func testLoopbackInterfaceLookup() {
+        XCTAssertEqual(LineLinkProbe.interface(toward: "127.0.0.1"), "lo0")
+    }
+
+    func testPlanAndDurations() {
+        XCTAssertEqual(LineDuration.quick.tcpSeconds, 10)
+        XCTAssertEqual(LineDuration.sustained.tcpSeconds, 120)
+        XCTAssertEqual(LineDuration.sustained.udpSeconds, 30)
+        XCTAssertEqual(LineDuration.custom(seconds: 1_000).udpSeconds, 60)
+        let plan = LineQualityRunner.plan(LineTestConfig(host: "x"))
+        XCTAssertEqual(plan.map(\.0), LinePhase.allCases)
+    }
+
+    func testUDPReceiveStatsCountsLossReorderAndJitter() {
+        var s = UDPReceiveStats()
+        for c in [0, 1, 2, 4, 3, 5, 8] as [Int64] { s.record(count: c, sentSec: 100, sentUsec: 0, nowSec: 100.001) }
+        XCTAssertEqual(s.received, 7)
+        XCTAssertEqual(s.lost, 2)          // 6 and 7 never arrived (highest 8 → 9 expected, 7 received)
+        XCTAssertEqual(s.outOfOrder, 1)
+        XCTAssertEqual(s.jitter, 0, accuracy: 1e-9)
+        s.record(count: 9, sentSec: 100, sentUsec: 0, nowSec: 100.017)   // transit jumps 16 ms
+        XCTAssertEqual(s.jitter, 0.016 / 16, accuracy: 1e-6)
+    }
+}

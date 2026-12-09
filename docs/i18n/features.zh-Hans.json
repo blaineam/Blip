@@ -27,6 +27,8 @@
   "direct-download-for-mac.1c7de5": "Mac 版直接下载",
   "disk.ef9952": "磁盘",
   "download-and-upload-draw.p2b004": "下载与上传分别绘制曲线，延迟分空闲与负载测量，每次结果按用途分级 —— 从视频通话到云游戏。",
+  "cable-run-qualification.p9a090": "🔌 线缆链路认证",
+  "point-blip-at-any.p9b091": "把 Blip 指向任意 iperf3 服务器，即可测试最高 10 Gbit/s 的有线链路：多流双向吞吐、重传、UDP 丢包与抖动、延迟分布以及协商的链路速率，然后判定这条线路是否达到 1、2.5、5 或 10 Gbit/s，以及速度不足是线缆问题还是主机繁忙所致。",
   "download-on-the-app.a9096a": "从 App Store 下载",
   "eight-actions-put-blip.7cef12": "十个操作可将 Blip 的数据、测试和保持唤醒放进你自己的自动化流程，在 Mac 上还有 37 项实时指标可串联使用。",
   "everything-blip-does.ea491d": "Blip 能做的一切",

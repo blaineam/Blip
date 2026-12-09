@@ -27,6 +27,8 @@
   "direct-download-for-mac.1c7de5": "Mac 版を直接ダウンロード",
   "disk.ef9952": "ディスク",
   "download-and-upload-draw.p2b004": "ダウンロードとアップロードを別々のカーブで描画。レイテンシはアイドル時と負荷時の両方を測定し、ビデオ通話からクラウドゲームまで用途別に評価します。",
+  "cable-run-qualification.p9a090": "🔌 ケーブル配線の品質判定",
+  "point-blip-at-any.p9b091": "任意のiperf3サーバーをBlipに指定すると、最大10Gbit/sの有線リンクをテストします。複数ストリームでの双方向スループット、再送、UDPの損失とジッター、遅延のばらつき、ネゴシエーションされたリンク速度を測定し、その配線が1・2.5・5・10Gbit/sに適合するか、不足の原因がケーブルなのか負荷の高いホストなのかを判定します。",
   "download-on-the-app.a9096a": "App Storeからダウンロード",
   "eight-actions-put-blip.7cef12": "10個のアクションで Blip の数値、テスト、スリープ防止を自分のオートメーションに組み込めます。Mac では37種類のライブ指標をつなげて使えます。",
   "everything-blip-does.ea491d": "Blip でできること",

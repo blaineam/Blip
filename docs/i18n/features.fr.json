@@ -27,6 +27,8 @@
   "direct-download-for-mac.1c7de5": "Téléchargement direct pour Mac",
   "disk.ef9952": "Disque",
   "download-and-upload-draw.p2b004": "Téléchargement et envoi en courbes séparées, latence au repos et sous charge, chaque résultat noté par activité — des appels vidéo au cloud gaming.",
+  "cable-run-qualification.p9a090": "🔌 Qualification des liaisons câblées",
+  "point-blip-at-any.p9b091": "Pointez Blip vers n’importe quel serveur iperf3 : il teste une liaison filaire jusqu’à 10 Gbit/s (débit dans les deux sens sur plusieurs flux, retransmissions, perte et gigue UDP, dispersion de la latence, vitesse de liaison négociée), puis indique si la liaison est qualifiée pour 1, 2,5, 5 ou 10 Gbit/s, et si un manque vient du câble ou simplement d’un hôte saturé.",
   "download-on-the-app.a9096a": "Télécharger dans l’App Store",
   "eight-actions-put-blip.7cef12": "Dix actions intègrent les chiffres, les tests et Garder éveillé de Blip à vos propres automatisations, avec 37 mesures en direct à enchaîner sur le Mac.",
   "everything-blip-does.ea491d": "Tout ce que fait Blip",
