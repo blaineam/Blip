@@ -4,6 +4,11 @@
 
 - **Fix:** `Scripts/asc-upload.sh` now re-signs the archive's nested resource bundles (`Contents/Resources/*.bundle`, e.g. `MillerKit_MillerKit.bundle`) with the Apple Distribution identity before exporting. The archive is built with Apple Development signing, which also dev-signed those bundles, and App Store Connect rejected the Mac upload with "ITMS-90284 Invalid Code Signing". 2.0.14 had needed a manual `codesign` of that bundle; the script now does it, and fails early if no Apple Distribution identity for the team is in the keychain.
 
+## Line Test — verdict no longer calls a clean line Marginal — 2026-12-09
+
+- **Fix:** a perfect 10G run (9.39/9.42 Gbit/s, 0 retransmits, UDP up 0.049% loss, jitter 0.009 ms, 10G full duplex) read "Marginal" because of that 0.049% UDP loss. Audited every warning path in Swift and the Rust core: UDP loss up to 0.1% is now a note, never a downgrade; UDP jitter only warns above 5 ms and never fails the line on its own; a single stray lost ping (up to 1%) and a latency p99 under 20 ms are noise; a single slow second is host noise (it takes two to warn). Retransmit, link, flapping and corroborated-loss failures are unchanged. Boundary tests for the owner's exact run in both implementations.
+- Windows: the Line Test mock server now opens its UDP port before announcing stream creation, fixing four core tests that failed only on Windows.
+
 ## Unreleased — Line Quality: qualify an Ethernet run up to 10 Gbit/s
 
 A new **Line Test** (Mac: Settings → Line Test; iPhone/iPad: Speed tab → "Test a cable run"; Windows and Linux: `blip-cli line-test` and a Network-panel section; Android: JNI bridge only) that answers "is this cable run good for 1 / 2.5 / 5 / 10 Gbit/s?". Point it at any stock `iperf3 -s` (port 5201); Blip speaks the iperf3 protocol itself, so nothing is bundled.

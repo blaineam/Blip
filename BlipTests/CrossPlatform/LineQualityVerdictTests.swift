@@ -92,8 +92,11 @@ final class LineQualityVerdictTests: XCTestCase {
         var m = clean()
         var iv = Array(repeating: 9_300.0, count: 30); iv[10] = 3_000
         m.download = tcp(intervals: iv)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "stability.down")?.severity, .pass, "one slow second is host noise")
+        iv[11] = 3_000
+        m.download = tcp(intervals: iv)
         XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "stability.down")?.severity, .warn)
-        iv[11] = 3_000; iv[12] = 3_000
+        iv[12] = 3_000
         m.download = tcp(intervals: iv)
         XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "stability.down")?.severity, .fail)
         var crater = Array(repeating: 9_300.0, count: 30); crater[20] = 100
@@ -108,10 +111,14 @@ final class LineQualityVerdictTests: XCTestCase {
     func testLatencyLossAndTail() {
         var m = clean()
         m.latency = LineLatencyStats.compute(samplesMs: Array(repeating: 0.4, count: 99), sent: 100)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "latency.loss")?.severity, .pass, "one stray ping is noise")
+        m.latency = LineLatencyStats.compute(samplesMs: Array(repeating: 0.4, count: 98), sent: 100)
         XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "latency.loss")?.severity, .warn)
         m.latency = LineLatencyStats.compute(samplesMs: Array(repeating: 0.4, count: 95), sent: 100)
         XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "latency.loss")?.severity, .fail)
         m.latency = LineLatencyStats.compute(samplesMs: Array(repeating: 0.4, count: 98) + [9, 9], sent: 100)
+        XCTAssertNil(finding(LineQualityVerdict.evaluate(m), "latency.p99"))
+        m.latency = LineLatencyStats.compute(samplesMs: Array(repeating: 0.4, count: 98) + [30, 30], sent: 100)
         XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "latency.p99")?.severity, .warn)
     }
 
@@ -138,13 +145,25 @@ final class LineQualityVerdictTests: XCTestCase {
         var m = clean(); m.udpDownload = udp(loss: 50)      // 0.005%
         XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "udp.loss.down")?.severity, .pass)
         m.udpDownload = udp(loss: 500)                      // 0.05%
-        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "udp.loss.down")?.severity, .warn)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "udp.loss.down")?.severity, .pass)
         m.udpDownload = udp(jitter: 1.5)
-        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "udp.jitter.down")?.severity, .warn)
+        XCTAssertEqual(finding(LineQualityVerdict.evaluate(m), "udp.jitter.down")?.severity, .pass)
         m.udpDownload = udp(jitter: 6)
         let v = LineQualityVerdict.evaluate(m)
-        XCTAssertEqual(finding(v, "udp.jitter.down")?.severity, .fail)
-        XCTAssertEqual(v.overall, .fail)
+        XCTAssertEqual(finding(v, "udp.jitter.down")?.severity, .warn)
+        XCTAssertEqual(v.overall, .marginal)
+    }
+
+    /// The owner's 10G run against a Firewalla: 9.39/9.42 Gbit/s, 0 retransmits, UDP up 0.049% loss,
+    /// jitter 0.009 ms, 10G full duplex. A perfect line: must read Qualified.
+    func testOwnersCleanTenGigRunWithTinyUDPLossIsQualified() {
+        var m = clean()
+        m.udpUpload = LineUDPResult(offeredMbps: 500, achievedMbps: 500, packets: 1_000_000, lost: 490, jitterMs: 0.009,
+                                    outOfOrder: 0, receiveBufferBytes: nil)
+        let v = LineQualityVerdict.evaluate(m)
+        XCTAssertEqual(finding(v, "udp.loss.up")?.severity, .pass)
+        XCTAssertEqual(v.overall, .pass)
+        XCTAssertFalse(v.findings.contains { $0.severity == .warn })
     }
 
     /// The owner's real case: download fine, upload 5.2 Gbit/s, no retransmits — NOT the cable.

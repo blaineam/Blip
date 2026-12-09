@@ -197,7 +197,7 @@ enum LineQualityVerdict {
                     let sc = "stability.\(key)"
                     if low >= 3 || crater {
                         add(.cable, .fail, sc, String(localized: "\(name) throughput collapsed in \(low) of \(steady.count) seconds. The link is flapping or renegotiating."))
-                    } else if low >= 1 {
+                    } else if low >= 2 {
                         add(.cable, .warn, sc, String(localized: "\(name) throughput dipped below half in \(low) of \(steady.count) seconds."))
                     } else {
                         add(.cable, .pass, sc, String(localized: "\(name) throughput held steady for \(steady.count) seconds."))
@@ -209,16 +209,17 @@ enum LineQualityVerdict {
         // ── latency ──
         if let l = m.latency {
             if l.lost > 0 {
-                let s: LineFinding.Severity = l.lossPercent > 2 ? .fail : .warn
+                // One stray ping of a hundred is noise on a loaded host, not a cable fault.
+                let s: LineFinding.Severity = l.lossPercent > 2 ? .fail : (l.lossPercent > 1 ? .warn : .pass)
                 add(.cable, s, "latency.loss", String(localized: "\(l.lost) of \(l.sent) pings were lost."))
             } else {
                 add(.cable, .pass, "latency.loss", String(localized: "No ping loss (\(l.sent) pings)."))
             }
-            if l.p99Ms > 5 {
+            if l.p99Ms > 20 {
                 add(.cable, .warn, "latency.p99", String(format: String(localized: "Latency is high for a wired LAN: 99th percentile %.1f ms."), l.p99Ms))
             }
         }
-        let latencyBad = (m.latency?.lost ?? 0) > 0
+        let latencyBad = (m.latency?.lossPercent ?? 0) > 1
 
         // ── UDP ──
         let udps: [(String, String, LineUDPResult?)] = [
@@ -240,14 +241,13 @@ enum LineQualityVerdict {
                     add(.cable, .fail, lc, String(format: String(localized: "%@: %.2f%% UDP loss at %@ offered."), name, lossPct, mbpsText(u.offeredMbps)))
                 }
             } else if lossPct > 0.01 {
-                add(.cable, .warn, lc, String(format: String(localized: "%@: %.3f%% UDP loss."), name, lossPct))
+                // Well under 0.1% with clean TCP and link is host receive-buffer noise: a note, never a downgrade.
+                add(.cable, .pass, lc, String(format: String(localized: "%@: %.3f%% UDP loss, within normal noise."), name, lossPct))
             } else {
                 add(.cable, .pass, lc, String(format: String(localized: "%@: no UDP loss at %@ offered."), name, mbpsText(u.offeredMbps)))
             }
             let jc = "udp.jitter.\(key)"
             if u.jitterMs > 5 {
-                add(.cable, .fail, jc, String(format: String(localized: "%@: UDP jitter %.2f ms."), name, u.jitterMs))
-            } else if u.jitterMs > 1 {
                 add(.cable, .warn, jc, String(format: String(localized: "%@: UDP jitter %.2f ms, high for a LAN."), name, u.jitterMs))
             } else {
                 add(.cable, .pass, jc, String(format: String(localized: "%@: UDP jitter %.3f ms."), name, u.jitterMs))

@@ -427,21 +427,27 @@ pub fn evaluate(m: &Measurements) -> Verdict {
             Pass
         } else if loss > 2.0 {
             Fail
-        } else {
+        } else if loss > 1.0 {
             Warn
+        } else {
+            Pass // a stray probe in a hundred is noise on a loaded host, not a cable fault
         };
-        latency_loss = l.lost > 0;
+        latency_loss = loss > 1.0;
         f.push(finding(
             Cable,
             sev,
             "latency.loss",
             match sev {
-                Pass => format!("{} latency probes, none lost.", l.sent),
+                Pass if l.lost == 0 => format!("{} latency probes, none lost.", l.sent),
+                Pass => format!(
+                    "{} of {} latency probes were lost ({loss:.1}%), within noise.",
+                    l.lost, l.sent
+                ),
                 _ => format!("{} of {} latency probes were lost ({loss:.1}%).", l.lost, l.sent),
             },
         ));
         if let Some(p99) = l.p99_ms {
-            let sev = if p99 > 5.0 { Warn } else { Pass };
+            let sev = if p99 > 20.0 { Warn } else { Pass };
             f.push(finding(
                 Cable,
                 sev,
@@ -449,7 +455,7 @@ pub fn evaluate(m: &Measurements) -> Verdict {
                 if sev == Pass {
                     format!("Latency p99 {p99:.2} ms.")
                 } else {
-                    format!("Latency p99 {p99:.1} ms is high for a LAN (over 5 ms).")
+                    format!("Latency p99 {p99:.1} ms is high for a LAN (over 20 ms).")
                 },
             ));
         }
@@ -464,7 +470,7 @@ pub fn evaluate(m: &Measurements) -> Verdict {
         };
         let sev = if crater || dips >= 3 {
             Fail
-        } else if dips >= 1 {
+        } else if dips >= 2 {
             Warn
         } else {
             Pass
@@ -496,10 +502,14 @@ pub fn evaluate(m: &Measurements) -> Verdict {
                 format!("{name}: UDP loss {loss:.3}% at {}.", gbit(u.offered_mbps)),
             )
         } else if loss <= 0.1 {
+            // Well under 0.1% with a clean line is host receive-buffer noise: a note, never a downgrade.
             (
                 Cable,
-                Warn,
-                format!("{name}: UDP loss {loss:.3}% at {}.", gbit(u.offered_mbps)),
+                Pass,
+                format!(
+                    "{name}: UDP loss {loss:.3}% at {}, within normal noise.",
+                    gbit(u.offered_mbps)
+                ),
             )
         } else if others_bad {
             (
@@ -524,13 +534,7 @@ pub fn evaluate(m: &Measurements) -> Verdict {
         f.push(finding(cat, sev, &lc, msg));
         let jc = format!("udp.jitter.{code}");
         let j = u.jitter_ms;
-        let sev = if j > 5.0 {
-            Fail
-        } else if j > 1.0 {
-            Warn
-        } else {
-            Pass
-        };
+        let sev = if j > 5.0 { Warn } else { Pass };
         f.push(finding(
             Cable,
             sev,
@@ -794,17 +798,37 @@ mod tests {
         assert_eq!(get(&evaluate(&m), "udp.loss.up").severity, Severity::Pass);
         m.udp_up = Some(udp(0.05, 0.0));
         let v = evaluate(&m);
-        assert_eq!(get(&v, "udp.loss.up").severity, Severity::Warn);
-        assert_eq!(get(&v, "udp.loss.up").category, Category::Cable);
-        assert_eq!(v.overall, Overall::Warn);
+        assert_eq!(get(&v, "udp.loss.up").severity, Severity::Pass);
+        assert_eq!(v.overall, Overall::Pass);
         m.udp_up = Some(udp(0.1, 0.0));
-        assert_eq!(get(&evaluate(&m), "udp.loss.up").severity, Severity::Warn);
+        assert_eq!(get(&evaluate(&m), "udp.loss.up").severity, Severity::Pass);
         m.udp_up = Some(udp(0.5, 0.0));
         assert_eq!(get(&evaluate(&m), "udp.loss.up").severity, Severity::Pass); // clean line: a host note
         m.up = Some(retrans(0.5));
         let v = evaluate(&m);
         assert_eq!(get(&v, "udp.loss.up").severity, Severity::Fail);
         assert_eq!(v.overall, Overall::Fail);
+    }
+
+    /// The owner's 10G run against a Firewalla: 9.39/9.42 Gbit/s, no retransmits, UDP up 0.049% loss,
+    /// jitter 0.009 ms. A perfect line must read Qualified.
+    #[test]
+    fn owners_clean_ten_gig_run_with_tiny_udp_loss_is_qualified() {
+        let mut m = good();
+        m.udp_up = Some(udp(0.049, 0.009));
+        let v = evaluate(&m);
+        assert_eq!(get(&v, "udp.loss.up").severity, Severity::Pass);
+        assert_eq!(v.overall, Overall::Pass);
+        assert!(!v.findings.iter().any(|f| f.severity == Severity::Warn));
+    }
+
+    #[test]
+    fn jitter_and_latency_noise_are_not_marginal() {
+        let mut m = good();
+        m.udp_down = Some(udp(0.0, 3.0));
+        assert_eq!(evaluate(&m).overall, Overall::Pass);
+        m.udp_down = Some(udp(0.0, 6.0));
+        assert_eq!(evaluate(&m).overall, Overall::Warn);
     }
 
     #[test]
@@ -861,7 +885,7 @@ mod tests {
         let mut m = good();
         m.udp_up = Some(udp(3.0, 0.0));
         m.latency = Some(LatencyResult::from_samples(
-            &(0..100).map(|i| (i != 5).then_some(0.3)).collect::<Vec<_>>(),
+            &(0..100).map(|i| (i > 2).then_some(0.3)).collect::<Vec<_>>(),
         ));
         assert_eq!(get(&evaluate(&m), "udp.loss.up").category, Category::Cable);
         // Stability dip.
@@ -882,13 +906,13 @@ mod tests {
         m.udp_up = Some(udp(0.0, 1.0));
         assert_eq!(get(&evaluate(&m), "udp.jitter.up").severity, Severity::Pass);
         m.udp_up = Some(udp(0.0, 1.5));
-        assert_eq!(get(&evaluate(&m), "udp.jitter.up").severity, Severity::Warn);
+        assert_eq!(get(&evaluate(&m), "udp.jitter.up").severity, Severity::Pass);
         m.udp_up = Some(udp(0.0, 5.0));
-        assert_eq!(get(&evaluate(&m), "udp.jitter.up").severity, Severity::Warn);
+        assert_eq!(get(&evaluate(&m), "udp.jitter.up").severity, Severity::Pass);
         m.udp_up = Some(udp(0.0, 5.1));
         let v = evaluate(&m);
-        assert_eq!(get(&v, "udp.jitter.up").severity, Severity::Fail);
-        assert_eq!(v.overall, Overall::Fail);
+        assert_eq!(get(&v, "udp.jitter.up").severity, Severity::Warn);
+        assert_eq!(v.overall, Overall::Warn);
     }
 
     fn lat(lost: usize, p99_spike: Option<f64>) -> LatencyResult {
@@ -909,17 +933,19 @@ mod tests {
         let mut m = good();
         m.latency = Some(lat(1, None));
         let v = evaluate(&m);
+        assert_eq!(get(&v, "latency.loss").severity, Severity::Pass);
+        assert_eq!(v.overall, Overall::Pass);
+        m.latency = Some(lat(2, None));
+        let v = evaluate(&m);
         assert_eq!(get(&v, "latency.loss").severity, Severity::Warn);
         assert_eq!(v.overall, Overall::Warn);
-        m.latency = Some(lat(2, None));
-        assert_eq!(get(&evaluate(&m), "latency.loss").severity, Severity::Warn);
         m.latency = Some(lat(3, None));
         let v = evaluate(&m);
         assert_eq!(get(&v, "latency.loss").severity, Severity::Fail);
         assert_eq!(v.overall, Overall::Fail);
-        m.latency = Some(lat(0, Some(5.0)));
+        m.latency = Some(lat(0, Some(20.0)));
         assert_eq!(get(&evaluate(&m), "latency.p99").severity, Severity::Pass);
-        m.latency = Some(lat(0, Some(6.0)));
+        m.latency = Some(lat(0, Some(21.0)));
         let v = evaluate(&m);
         assert_eq!(get(&v, "latency.p99").severity, Severity::Warn);
         assert_eq!(v.overall, Overall::Warn);
@@ -959,7 +985,10 @@ mod tests {
         // Exactly 50% is not a dip.
         m.down = Some(with_dips(&[(4, 4500.0)]));
         assert_eq!(get(&evaluate(&m), "stability.down").severity, Severity::Pass);
+        // One slow second is host noise; two are a warning.
         m.down = Some(with_dips(&[(4, 4400.0)]));
+        assert_eq!(get(&evaluate(&m), "stability.down").severity, Severity::Pass);
+        m.down = Some(with_dips(&[(4, 4400.0), (5, 4400.0)]));
         let v = evaluate(&m);
         assert_eq!(get(&v, "stability.down").severity, Severity::Warn);
         assert_eq!(v.overall, Overall::Warn);
@@ -972,7 +1001,7 @@ mod tests {
         // One second under 10% fails on its own; exactly 10% does not.
         m.down = Some(with_dips(&[(6, 899.0)]));
         assert_eq!(get(&evaluate(&m), "stability.down").severity, Severity::Fail);
-        m.down = Some(with_dips(&[(6, 900.0)]));
+        m.down = Some(with_dips(&[(6, 900.0), (7, 900.0)]));
         assert_eq!(get(&evaluate(&m), "stability.down").severity, Severity::Warn);
         // Upload is checked too, and short or idle runs are skipped.
         let mut m = good();
@@ -1065,14 +1094,14 @@ mod tests {
     fn line_failure_beats_host_limited() {
         let mut m = good();
         m.down = Some(tcp(3000.0));
-        m.udp_up = Some(udp(0.0, 9.0));
+        m.up = Some(retrans(5.0));
         assert_eq!(evaluate(&m).overall, Overall::Fail);
     }
 
     #[test]
     fn findings_sort_worst_first_and_serialize() {
         let mut m = good();
-        m.udp_up = Some(udp(0.0, 9.0));
+        m.up = Some(retrans(5.0));
         m.latency = Some(lat(1, None));
         let v = evaluate(&m);
         let sev: Vec<Severity> = v.findings.iter().map(|f| f.severity).collect();

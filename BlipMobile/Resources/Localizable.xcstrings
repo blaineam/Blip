@@ -640,54 +640,54 @@
         }
       }
     },
-    "%@: %.3f%% UDP loss." : {
+    "%@: %.3f%% UDP loss, within normal noise." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: %.3f%% UDP-Verlust."
+            "value" : "%@: %.3f%% UDP-Verlust, im normalen Rauschen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: %.3f%% de pérdida UDP."
+            "value" : "%@: %.3f%% de pérdida UDP, dentro del ruido normal."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ : %.3f %% de perte UDP."
+            "value" : "%@ : %.3f%% de perte UDP, dans la marge normale."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: %.3f%% di perdita UDP."
+            "value" : "%@: %.3f%% di perdita UDP, nella norma."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: UDP 損失 %.3f%%。"
+            "value" : "%@: UDP損失 %.3f%%、通常の範囲内。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: UDP 손실 %.3f%%."
+            "value" : "%@: UDP 손실 %.3f%%, 정상 범위입니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: %.3f%% de perda UDP."
+            "value" : "%@: %.3f%% de perda UDP, dentro do ruído normal."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@: UDP 丢包 %.3f%%。"
+            "value" : "%@：UDP 丢包 %.3f%%，属正常波动。"
           }
         }
       }
