@@ -63,6 +63,25 @@ xcodebuild \
   DEVELOPMENT_TEAM="$TEAM_ID" \
   archive
 
+print "▶ re-signing nested resource bundles with the distribution identity"
+# The archive is built with "Apple Development", which also dev-signs SwiftPM
+# resource bundles (Contents/Resources/MillerKit_MillerKit.bundle). The manual
+# export only re-signs the app and its code, so App Store Connect rejects the
+# upload with ITMS-90284 ("must be signed with the certificate contained in the
+# provisioning profile"). Re-sign every nested bundle before exporting.
+DIST_ID=$(security find-identity -v -p codesigning \
+  | grep "Apple Distribution" | grep "($TEAM_ID)" | head -1 | awk -F'"' '{print $2}')
+[[ -n "$DIST_ID" ]] || { print "✗ no 'Apple Distribution' identity for team $TEAM_ID in the keychain"; exit 1 }
+APP="$ARCHIVE/Products/Applications/Blip.app"
+[[ -d "$APP" ]] || { print "✗ archived app not found: $APP"; exit 1 }
+RESIGNED=0
+while IFS= read -r -d '' B; do
+  codesign --force --sign "$DIST_ID" "$B"
+  print "  re-signed ${B#$APP/}"
+  RESIGNED=$((RESIGNED + 1))
+done < <(find "$APP/Contents/Resources" -name '*.bundle' -type d -prune -print0)
+print "  $RESIGNED bundle(s) re-signed as: $DIST_ID"
+
 print "▶ ensuring App Store distribution profile (via ASC API)"
 # Creates/installs the MAC_APP_STORE profile for the bundle id if missing.
 # Prints "NAME<TAB>UUID<TAB>PATH"; we only need the NAME for the export map.

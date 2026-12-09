@@ -1,5 +1,9 @@
 # Changelog
 
+## Build tooling — App Store upload no longer fails ITMS-90284 — 2026-12-09
+
+- **Fix:** `Scripts/asc-upload.sh` now re-signs the archive's nested resource bundles (`Contents/Resources/*.bundle`, e.g. `MillerKit_MillerKit.bundle`) with the Apple Distribution identity before exporting. The archive is built with Apple Development signing, which also dev-signed those bundles, and App Store Connect rejected the Mac upload with "ITMS-90284 Invalid Code Signing". 2.0.14 had needed a manual `codesign` of that bundle; the script now does it, and fails early if no Apple Distribution identity for the team is in the keychain.
+
 ## Unreleased — Line Quality: qualify an Ethernet run up to 10 Gbit/s
 
 A new **Line Test** (Mac: Settings → Line Test; iPhone/iPad: Speed tab → "Test a cable run"; Windows and Linux: `blip-cli line-test` and a Network-panel section; Android: JNI bridge only) that answers "is this cable run good for 1 / 2.5 / 5 / 10 Gbit/s?". Point it at any stock `iperf3 -s` (port 5201); Blip speaks the iperf3 protocol itself, so nothing is bundled.
