@@ -10,6 +10,216 @@
 "zh-Hans"
 ],
 "strings": {
+" The server's CPU was %@%% busy.": [
+" Die CPU des Servers war zu %@ %% ausgelastet.",
+" La CPU del servidor estaba al %@ %%.",
+" Le processeur du serveur était occupé à %@ %%.",
+" La CPU del server era occupata al %@%%.",
+" サーバの CPU 使用率は %@%% でした。",
+" 서버 CPU 사용률이 %@%% 였습니다.",
+" A CPU do servidor estava em %@%%.",
+" 服务器 CPU 占用率为 %@%%。"
+],
+" This device was near its CPU limit (%@%% of one core).": [
+" Dieses Gerät war nahe an seiner CPU-Grenze (%@ %% eines Kerns).",
+" Este dispositivo estaba cerca de su límite de CPU (%@ %% de un núcleo).",
+" Cet appareil approchait de sa limite de processeur (%@ %% d’un cœur).",
+" Questo dispositivo era vicino al limite della CPU (%@%% di un core).",
+" このデバイスは CPU の上限に近づいていました(1 コアの %@%%)。",
+" 이 기기는 CPU 한계에 가까웠습니다(1코어의 %@%%).",
+" Este dispositivo estava perto do limite de CPU (%@%% de um núcleo).",
+" 此设备的 CPU 接近上限(单核的 %@%%)。"
+],
+"%1$@ negotiated %2$@ but %3$@ needs %4$@. A worn or too-short-rated cable, a bad connector or a port that can't do %3$@ makes the link drop to a lower speed.": [
+"%1$@ hat %2$@ ausgehandelt, %3$@ braucht aber %4$@. Ein verschlissenes oder zu schwach ausgelegtes Kabel, ein defekter Stecker oder ein Port, der %3$@ nicht kann, lässt die Verbindung auf eine niedrigere Geschwindigkeit zurückfallen.",
+"%1$@ negoció %2$@, pero %3$@ necesita %4$@. Un cable desgastado o de categoría insuficiente, un conector defectuoso o un puerto que no admite %3$@ hace que el enlace baje a una velocidad menor.",
+"%1$@ a négocié %2$@, mais %3$@ exige %4$@. Un câble usé ou de catégorie insuffisante, un connecteur défectueux ou un port incapable de %3$@ fait retomber la liaison à un débit inférieur.",
+"%1$@ ha negoziato %2$@, ma %3$@ richiede %4$@. Un cavo usurato o di categoria insufficiente, un connettore difettoso o una porta che non supporta %3$@ fa scendere il collegamento a una velocità inferiore.",
+"%1$@ は %2$@ でリンクしましたが、%3$@ には %4$@ が必要です。劣化したケーブルや規格不足のケーブル、不良コネクタ、%3$@ に対応しないポートがあると、リンク速度が下がります。",
+"%1$@ 는 %2$@ 로 연결되었지만 %3$@ 에는 %4$@ 가 필요합니다. 낡았거나 등급이 부족한 케이블, 불량 커넥터, %3$@ 를 지원하지 않는 포트는 링크 속도를 낮춥니다.",
+"%1$@ negociou %2$@, mas %3$@ precisa de %4$@. Um cabo desgastado ou de categoria insuficiente, um conector ruim ou uma porta que não suporta %3$@ faz o link cair para uma velocidade menor.",
+"%1$@ 协商速率为 %2$@，但 %3$@ 需要 %4$@。网线老化或规格不足、接头不良，或端口不支持 %3$@，都会使链路降速。"
+],
+"%1$@ negotiated %2$@.": [
+"%1$@ hat %2$@ ausgehandelt.",
+"%1$@ negoció %2$@.",
+"%1$@ a négocié %2$@.",
+"%1$@ ha negoziato %2$@.",
+"%1$@ は %2$@ でリンクしました。",
+"%1$@ 는 %2$@ 로 연결되었습니다.",
+"%1$@ negociou %2$@.",
+"%1$@ 协商速率为 %2$@。"
+],
+"%1$@ of %2$@ latency probes were lost (%3$@%%), within noise.": [
+"%1$@ von %2$@ Latenzmessungen gingen verloren (%3$@ %%), im Rauschbereich.",
+"Se perdieron %1$@ de %2$@ sondas de latencia (%3$@ %%), dentro del ruido.",
+"%1$@ sondes de latence sur %2$@ perdues (%3$@ %%), dans la marge de bruit.",
+"%1$@ sonde di latenza su %2$@ perse (%3$@%%), nel rumore di fondo.",
+"遅延プローブ %2$@ 回中 %1$@ 回が欠落(%3$@%%)。誤差の範囲です。",
+"지연 시간 프로브 %2$@ 개 중 %1$@ 개 손실(%3$@%%), 오차 범위 내입니다.",
+"%1$@ de %2$@ sondas de latência foram perdidas (%3$@%%), dentro do ruído.",
+"%2$@ 个延迟探测包中丢失 %1$@ 个(%3$@%%),在正常波动范围内。"
+],
+"%1$@ of %2$@ latency probes were lost (%3$@%%).": [
+"%1$@ von %2$@ Latenzmessungen gingen verloren (%3$@ %%).",
+"Se perdieron %1$@ de %2$@ sondas de latencia (%3$@ %%).",
+"%1$@ sondes de latence sur %2$@ perdues (%3$@ %%).",
+"%1$@ sonde di latenza su %2$@ perse (%3$@%%).",
+"遅延プローブ %2$@ 回中 %1$@ 回が欠落しました(%3$@%%)。",
+"지연 시간 프로브 %2$@ 개 중 %1$@ 개가 손실되었습니다(%3$@%%).",
+"%1$@ de %2$@ sondas de latência foram perdidas (%3$@%%).",
+"%2$@ 个延迟探测包中丢失 %1$@ 个(%3$@%%)。"
+],
+"%1$@: %2$@ (needs %3$@).": [
+"%1$@: %2$@ (benötigt %3$@).",
+"%1$@: %2$@ (necesita %3$@).",
+"%1$@ : %2$@ (il faut %3$@).",
+"%1$@: %2$@ (richiesti %3$@).",
+"%1$@: %2$@(必要: %3$@)。",
+"%1$@: %2$@(필요: %3$@).",
+"%1$@: %2$@ (precisa de %3$@).",
+"%1$@:%2$@(需要 %3$@)。"
+],
+"%1$@: %2$@ is below target because the link negotiated %3$@.": [
+"%1$@: %2$@ liegt unter dem Ziel, weil die Verbindung nur %3$@ ausgehandelt hat.",
+"%1$@: %2$@ está por debajo del objetivo porque el enlace negoció %3$@.",
+"%1$@ : %2$@ est sous l’objectif car la liaison a négocié %3$@.",
+"%1$@: %2$@ è sotto l’obiettivo perché il collegamento ha negoziato %3$@.",
+"%1$@: リンクが %3$@ だったため、%2$@ は目標に届いていません。",
+"%1$@: 링크가 %3$@ 로 협상되어 %2$@ 는 목표에 미달합니다.",
+"%1$@: %2$@ está abaixo da meta porque o link negociou %3$@.",
+"%1$@:链路协商为 %3$@,因此 %2$@ 低于目标。"
+],
+"%1$@: %2$@ is below the %3$@ needed, alongside line errors.%4$@%5$@": [
+"%1$@: %2$@ liegt unter den benötigten %3$@, zusammen mit Leitungsfehlern.%4$@%5$@",
+"%1$@: %2$@ está por debajo de los %3$@ necesarios, junto con errores de línea.%4$@%5$@",
+"%1$@ : %2$@ est sous les %3$@ requis, avec des erreurs de ligne.%4$@%5$@",
+"%1$@: %2$@ è sotto i %3$@ richiesti, insieme a errori di linea.%4$@%5$@",
+"%1$@: %2$@ は必要な %3$@ に届かず、回線エラーも出ています。%4$@%5$@",
+"%1$@: %2$@ 는 필요한 %3$@ 에 미달하며 회선 오류도 있습니다.%4$@%5$@",
+"%1$@: %2$@ está abaixo dos %3$@ necessários, junto com erros de linha.%4$@%5$@",
+"%1$@:%2$@ 低于所需的 %3$@,且伴有线路错误。%4$@%5$@"
+],
+"%1$@: %2$@ is the ceiling of this USB connection (about %3$@), so this device is the limit, not the cable. Use a USB 3 port and adapter.%4$@%5$@": [
+"%1$@: %2$@ ist die Obergrenze dieser USB-Verbindung (etwa %3$@), das Gerät ist also die Grenze, nicht das Kabel. Nutze einen USB-3-Port und -Adapter.%4$@%5$@",
+"%1$@: %2$@ es el tope de esta conexión USB (unos %3$@), así que el límite es el dispositivo, no el cable. Usa un puerto y un adaptador USB 3.%4$@%5$@",
+"%1$@ : %2$@ est le plafond de cette connexion USB (environ %3$@) ; la limite vient de l’appareil, pas du câble. Utilisez un port et un adaptateur USB 3.%4$@%5$@",
+"%1$@: %2$@ è il tetto di questa connessione USB (circa %3$@), quindi il limite è il dispositivo, non il cavo. Usa una porta e un adattatore USB 3.%4$@%5$@",
+"%1$@: %2$@ はこの USB 接続の上限(約 %3$@)で、制限はケーブルではなくこのデバイスです。USB 3 のポートとアダプタを使ってください。%4$@%5$@",
+"%1$@: %2$@ 는 이 USB 연결의 한계(약 %3$@)입니다. 케이블이 아니라 이 기기가 한계입니다. USB 3 포트와 어댑터를 사용하세요.%4$@%5$@",
+"%1$@: %2$@ é o teto desta conexão USB (cerca de %3$@), então o limite é o dispositivo, não o cabo. Use uma porta e um adaptador USB 3.%4$@%5$@",
+"%1$@:%2$@ 是此 USB 连接的上限(约 %3$@),瓶颈在设备而非网线。请使用 USB 3 端口和适配器。%4$@%5$@"
+],
+"%1$@: %2$@ retransmits (%3$@%%), clean.": [
+"%1$@: %2$@ Neuübertragungen (%3$@ %%), sauber.",
+"%1$@: %2$@ retransmisiones (%3$@ %%), limpio.",
+"%1$@ : %2$@ retransmissions (%3$@ %%), propre.",
+"%1$@: %2$@ ritrasmissioni (%3$@%%), pulito.",
+"%1$@: 再送 %2$@ 件(%3$@%%)、問題なし。",
+"%1$@: 재전송 %2$@ 건(%3$@%%), 정상.",
+"%1$@: %2$@ retransmissões (%3$@%%), limpo.",
+"%1$@:重传 %2$@ 次(%3$@%%),正常。"
+],
+"%1$@: %2$@%% of TCP segments were retransmitted (%3$@); the line is dropping or corrupting some frames.": [
+"%1$@: %2$@ %% der TCP-Segmente wurden neu gesendet (%3$@); die Leitung verliert oder verfälscht einzelne Frames.",
+"%1$@: se retransmitió el %2$@ %% de los segmentos TCP (%3$@); la línea pierde o corrompe algunas tramas.",
+"%1$@ : %2$@ %% des segments TCP ont été retransmis (%3$@) ; la ligne perd ou corrompt des trames.",
+"%1$@: il %2$@%% dei segmenti TCP è stato ritrasmesso (%3$@); la linea perde o corrompe alcuni frame.",
+"%1$@: TCP セグメントの %2$@%% が再送されました(%3$@)。回線でフレームの欠落または破損が起きています。",
+"%1$@: TCP 세그먼트의 %2$@%% 가 재전송되었습니다(%3$@). 회선에서 일부 프레임이 손실되거나 손상됩니다.",
+"%1$@: %2$@%% dos segmentos TCP foram retransmitidos (%3$@); a linha está perdendo ou corrompendo alguns quadros.",
+"%1$@:%2$@%% 的 TCP 段被重传(%3$@);线路存在丢帧或损坏。"
+],
+"%1$@: %2$@%% of TCP segments were retransmitted (%3$@); the line is losing frames, which is typical of a bad cable or connector.": [
+"%1$@: %2$@ %% der TCP-Segmente wurden neu gesendet (%3$@); die Leitung verliert Frames, typisch für ein defektes Kabel oder einen defekten Stecker.",
+"%1$@: se retransmitió el %2$@ %% de los segmentos TCP (%3$@); la línea pierde tramas, típico de un cable o conector defectuoso.",
+"%1$@ : %2$@ %% des segments TCP ont été retransmis (%3$@) ; la ligne perd des trames, typique d’un câble ou connecteur défectueux.",
+"%1$@: il %2$@%% dei segmenti TCP è stato ritrasmesso (%3$@); la linea perde frame, tipico di un cavo o connettore difettosi.",
+"%1$@: TCP セグメントの %2$@%% が再送されました(%3$@)。回線でフレームが失われており、ケーブルやコネクタの不良によくある症状です。",
+"%1$@: TCP 세그먼트의 %2$@%% 가 재전송되었습니다(%3$@). 회선에서 프레임이 손실되며, 불량 케이블이나 커넥터에서 흔한 증상입니다.",
+"%1$@: %2$@%% dos segmentos TCP foram retransmitidos (%3$@); a linha está perdendo quadros, típico de cabo ou conector ruim.",
+"%1$@:%2$@%% 的 TCP 段被重传(%3$@);线路在丢帧,常见于网线或接头不良。"
+],
+"%1$@: UDP jitter %2$@ ms is high for a LAN.": [
+"%1$@: UDP-Jitter %2$@ ms ist für ein LAN hoch.",
+"%1$@: el jitter UDP de %2$@ ms es alto para una LAN.",
+"%1$@ : la gigue UDP de %2$@ ms est élevée pour un réseau local.",
+"%1$@: il jitter UDP di %2$@ ms è alto per una LAN.",
+"%1$@: UDP ジッター %2$@ ms は LAN としては高めです。",
+"%1$@: UDP 지터 %2$@ ms 는 LAN으로는 높습니다.",
+"%1$@: o jitter UDP de %2$@ ms é alto para uma LAN.",
+"%1$@:UDP 抖动 %2$@ ms 对局域网来说偏高。"
+],
+"%1$@: UDP jitter %2$@ ms.": [
+"%1$@: UDP-Jitter %2$@ ms.",
+"%1$@: jitter UDP %2$@ ms.",
+"%1$@ : gigue UDP %2$@ ms.",
+"%1$@: jitter UDP %2$@ ms.",
+"%1$@: UDP ジッター %2$@ ms。",
+"%1$@: UDP 지터 %2$@ ms.",
+"%1$@: jitter UDP %2$@ ms.",
+"%1$@:UDP 抖动 %2$@ ms。"
+],
+"%1$@: UDP loss %2$@%% at %3$@, the line is dropping packets.": [
+"%1$@: UDP-Verlust %2$@ %% bei %3$@, die Leitung verliert Pakete.",
+"%1$@: pérdida UDP %2$@ %% a %3$@, la línea pierde paquetes.",
+"%1$@ : perte UDP %2$@ %% à %3$@, la ligne perd des paquets.",
+"%1$@: perdita UDP %2$@%% a %3$@, la linea perde pacchetti.",
+"%1$@: UDP 損失 %2$@%%(%3$@)。回線でパケットが失われています。",
+"%1$@: UDP 손실 %2$@%%(%3$@). 회선에서 패킷이 손실됩니다.",
+"%1$@: perda UDP %2$@%% a %3$@, a linha está perdendo pacotes.",
+"%1$@:UDP 丢包 %2$@%%(%3$@),线路在丢包。"
+],
+"%1$@: UDP loss %2$@%% at %3$@, within normal noise.": [
+"%1$@: UDP-Verlust %2$@ %% bei %3$@, im normalen Rauschbereich.",
+"%1$@: pérdida UDP %2$@ %% a %3$@, dentro del ruido normal.",
+"%1$@ : perte UDP %2$@ %% à %3$@, dans la marge normale.",
+"%1$@: perdita UDP %2$@%% a %3$@, nel rumore normale.",
+"%1$@: UDP 損失 %2$@%%(%3$@)。通常の誤差の範囲です。",
+"%1$@: UDP 손실 %2$@%%(%3$@), 정상 오차 범위입니다.",
+"%1$@: perda UDP %2$@%% a %3$@, dentro do ruído normal.",
+"%1$@:UDP 丢包 %2$@%%(%3$@),在正常波动范围内。"
+],
+"%1$@: UDP loss %2$@%% at %3$@.": [
+"%1$@: UDP-Verlust %2$@ %% bei %3$@.",
+"%1$@: pérdida UDP %2$@ %% a %3$@.",
+"%1$@ : perte UDP %2$@ %% à %3$@.",
+"%1$@: perdita UDP %2$@%% a %3$@.",
+"%1$@: UDP 損失 %2$@%%(%3$@)。",
+"%1$@: UDP 손실 %2$@%%(%3$@).",
+"%1$@: perda UDP %2$@%% a %3$@.",
+"%1$@:UDP 丢包 %2$@%%(%3$@)。"
+],
+"%1$@: UDP loss %2$@%% with TCP, latency and the link all clean; likely a receive-buffer or CPU limit (got %3$@ MiB SO_RCVBUF), since a cable fault would drop TCP frames too.": [
+"%1$@: UDP-Verlust %2$@ %% bei sauberem TCP, sauberer Latenz und sauberer Verbindung; vermutlich ein Empfangspuffer- oder CPU-Limit (%3$@ MiB SO_RCVBUF), denn ein Kabelfehler würde auch TCP-Frames verlieren.",
+"%1$@: pérdida UDP %2$@ %% con TCP, latencia y enlace limpios; probablemente un límite del búfer de recepción o de CPU (%3$@ MiB SO_RCVBUF), ya que un fallo de cable también perdería tramas TCP.",
+"%1$@ : perte UDP %2$@ %% alors que TCP, latence et liaison sont propres ; probablement une limite du tampon de réception ou du processeur (%3$@ Mio SO_RCVBUF), car un défaut de câble ferait aussi perdre des trames TCP.",
+"%1$@: perdita UDP %2$@%% con TCP, latenza e collegamento puliti; probabilmente un limite del buffer di ricezione o della CPU (%3$@ MiB SO_RCVBUF), perché un guasto al cavo farebbe perdere anche frame TCP.",
+"%1$@: TCP・遅延・リンクが正常なのに UDP 損失 %2$@%%。受信バッファまたは CPU の制限(SO_RCVBUF %3$@ MiB)の可能性が高く、ケーブル不良なら TCP フレームも失われるはずです。",
+"%1$@: TCP, 지연 시간, 링크가 모두 정상인데 UDP 손실 %2$@%%. 수신 버퍼 또는 CPU 한계(SO_RCVBUF %3$@ MiB)일 가능성이 큽니다. 케이블 결함이라면 TCP 프레임도 손실되기 때문입니다.",
+"%1$@: perda UDP %2$@%% com TCP, latência e link limpos; provavelmente um limite do buffer de recepção ou da CPU (%3$@ MiB SO_RCVBUF), pois uma falha de cabo também perderia quadros TCP.",
+"%1$@:TCP、延迟和链路都正常,但 UDP 丢包 %2$@%%;很可能是接收缓冲区或 CPU 限制(SO_RCVBUF %3$@ MiB),因为网线故障同样会丢 TCP 帧。"
+],
+"%1$@: UDP loss %2$@%% with TCP, latency and the link all clean; likely a receive-buffer or CPU limit, since a cable fault would drop TCP frames too.": [
+"%1$@: UDP-Verlust %2$@ %% bei sauberem TCP, sauberer Latenz und sauberer Verbindung; vermutlich ein Empfangspuffer- oder CPU-Limit, denn ein Kabelfehler würde auch TCP-Frames verlieren.",
+"%1$@: pérdida UDP %2$@ %% con TCP, latencia y enlace limpios; probablemente un límite del búfer de recepción o de CPU, ya que un fallo de cable también perdería tramas TCP.",
+"%1$@ : perte UDP %2$@ %% alors que TCP, latence et liaison sont propres ; probablement une limite du tampon de réception ou du processeur, car un défaut de câble ferait aussi perdre des trames TCP.",
+"%1$@: perdita UDP %2$@%% con TCP, latenza e collegamento puliti; probabilmente un limite del buffer di ricezione o della CPU, perché un guasto al cavo farebbe perdere anche frame TCP.",
+"%1$@: TCP・遅延・リンクが正常なのに UDP 損失 %2$@%%。受信バッファまたは CPU の制限の可能性が高く、ケーブル不良なら TCP フレームも失われるはずです。",
+"%1$@: TCP, 지연 시간, 링크가 모두 정상인데 UDP 손실 %2$@%%. 수신 버퍼 또는 CPU 한계일 가능성이 큽니다. 케이블 결함이라면 TCP 프레임도 손실되기 때문입니다.",
+"%1$@: perda UDP %2$@%% com TCP, latência e link limpos; provavelmente um limite do buffer de recepção ou da CPU, pois uma falha de cabo também perderia quadros TCP.",
+"%1$@:TCP、延迟和链路都正常,但 UDP 丢包 %2$@%%;很可能是接收缓冲区或 CPU 限制,因为网线故障同样会丢 TCP 帧。"
+],
+"%1$@: throughput collapsed for %2$@ second(s) (link flapping or renegotiating).": [
+"%1$@: Durchsatz brach für %2$@ Sekunde(n) ein (Verbindung schwankt oder handelt neu aus).",
+"%1$@: el rendimiento se desplomó durante %2$@ segundo(s) (enlace inestable o renegociando).",
+"%1$@ : le débit s’est effondré pendant %2$@ seconde(s) (liaison instable ou en renégociation).",
+"%1$@: il throughput è crollato per %2$@ second(i) (collegamento instabile o in rinegoziazione).",
+"%1$@: スループットが %2$@ 秒間急落しました(リンクの不安定または再ネゴシエーション)。",
+"%1$@: 처리량이 %2$@ 초 동안 급락했습니다(링크 불안정 또는 재협상).",
+"%1$@: a vazão despencou por %2$@ segundo(s) (link instável ou renegociando).",
+"%1$@:吞吐骤降 %2$@ 秒(链路抖动或重新协商)。"
+],
 "%@ available to apps": [
 "%@ für Apps verfügbar",
 "%@ disponible para apps",
@@ -169,6 +379,16 @@
 "스왑 %@ 사용 중",
 "%@ de swap em uso",
 "正在使用 %@ 交换空间"
+],
+"%@ ran over Wi-Fi, which says nothing about a cable run.": [
+"%@ lief über WLAN, was nichts über die Kabelstrecke aussagt.",
+"%@ funcionó por Wi-Fi, lo que no dice nada del cableado.",
+"%@ a fonctionné en Wi-Fi, ce qui ne dit rien du câblage.",
+"%@ ha funzionato via Wi-Fi, il che non dice nulla sul cavo.",
+"%@ は Wi-Fi 経由で実行されたため、ケーブルの状態は分かりません。",
+"%@ 는 Wi-Fi로 실행되어 케이블 상태를 알 수 없습니다.",
+"%@ rodou por Wi-Fi, o que não diz nada sobre o cabeamento.",
+"%@ 通过 Wi-Fi 运行，无法反映网线情况。"
 ],
 "%@ reports a S.M.A.R.T. warning": [
 "%@ meldet eine S.M.A.R.T.-Warnung",
@@ -695,10 +915,10 @@
 "%lld %% de %@",
 "%lld %% de %@",
 "%lld%% di %@",
-"%@ の %lld%%",
-"%@의 %lld%%",
+"%2$@ の %1$lld%%",
+"%2$@의 %1$lld%%",
 "%lld%% de %@",
-"%@ 的 %lld%%"
+"%2$@ 的 %1$lld%%"
 ],
 "%lld%% vs best": [
 "%lld%% ggü. Bestwert",
@@ -2920,6 +3140,16 @@
 "Teste de velocidade do disco",
 "硬盘速度测试"
 ],
+"Duplex isn't reported for this connection.": [
+"Für diese Verbindung wird kein Duplexmodus gemeldet.",
+"Esta conexión no informa del dúplex.",
+"Le mode duplex n’est pas indiqué pour cette connexion.",
+"Il duplex non è indicato per questa connessione.",
+"この接続では二重モードを取得できません。",
+"이 연결에서는 이중 모드가 보고되지 않습니다.",
+"O duplex não é informado para esta conexão.",
+"此连接未报告双工模式。"
+],
 "Duration": [
 "Dauer",
 "Duración",
@@ -3960,6 +4190,16 @@
 "A latência está alta para uma LAN cabeada: percentil 99 de %.1f ms.",
 "对有线局域网而言延迟偏高：第 99 百分位为 %.1f ms。"
 ],
+"Latency p99 %@ ms is high for a LAN (over 20 ms).": [
+"Latenz p99 %@ ms ist für ein LAN hoch (über 20 ms).",
+"La latencia p99 de %@ ms es alta para una LAN (más de 20 ms).",
+"La latence p99 de %@ ms est élevée pour un réseau local (plus de 20 ms).",
+"La latenza p99 di %@ ms è alta per una LAN (oltre 20 ms).",
+"遅延 p99 %@ ms は LAN としては高めです(20 ms 超)。",
+"지연 시간 p99 %@ ms 는 LAN으로는 높습니다(20 ms 초과).",
+"A latência p99 de %@ ms é alta para uma LAN (acima de 20 ms).",
+"延迟 p99 %@ ms 对局域网来说偏高(超过 20 ms)。"
+],
 "Latency p99 %@ ms is high for a LAN.": [
 "Latenz p99 %@ ms ist für ein LAN hoch.",
 "La latencia p99 de %@ ms es alta para una LAN.",
@@ -4139,6 +4379,16 @@
 "회선 정상, 호스트가 한계",
 "Linha limpa, limitada pelo host",
 "线路正常，受限于主机"
+],
+"Line is clean; %1$@ throughput %2$@ is limited by the host/server (CPU, buffers, offload), not the cable.%3$@%4$@": [
+"Die Leitung ist sauber; der %1$@-Durchsatz von %2$@ wird vom Host/Server begrenzt (CPU, Puffer, Offload), nicht vom Kabel.%3$@%4$@",
+"La línea está limpia; el rendimiento de %1$@ de %2$@ lo limita el equipo o el servidor (CPU, búferes, offload), no el cable.%3$@%4$@",
+"La ligne est propre ; le débit de %1$@ de %2$@ est limité par l’hôte ou le serveur (processeur, tampons, offload), pas par le câble.%3$@%4$@",
+"La linea è pulita; il throughput di %1$@ di %2$@ è limitato dall’host o dal server (CPU, buffer, offload), non dal cavo.%3$@%4$@",
+"回線は正常です。%1$@ のスループット %2$@ はケーブルではなくホストまたはサーバ(CPU、バッファ、オフロード)が上限です。%3$@%4$@",
+"회선은 정상입니다. %1$@ 처리량 %2$@ 는 케이블이 아니라 호스트/서버(CPU, 버퍼, 오프로드)가 한계입니다.%3$@%4$@",
+"A linha está limpa; a vazão de %1$@ de %2$@ é limitada pelo host ou servidor (CPU, buffers, offload), não pelo cabo.%3$@%4$@",
+"线路正常;%1$@ 吞吐 %2$@ 受限于主机或服务器(CPU、缓冲区、卸载),而非网线。%3$@%4$@"
 ],
 "Line quality": [
 "Leitungsqualität",
@@ -7570,6 +7820,26 @@
 "Download TCP",
 "TCP 下载"
 ],
+"TCP retransmits weren't reported for the download.": [
+"TCP-Neuübertragungen wurden für den Download nicht gemeldet.",
+"No se informaron retransmisiones TCP en la descarga.",
+"Les retransmissions TCP n’ont pas été indiquées pour le téléchargement.",
+"Le ritrasmissioni TCP non sono state indicate per il download.",
+"ダウンロードの TCP 再送は報告されませんでした。",
+"다운로드의 TCP 재전송이 보고되지 않았습니다.",
+"Retransmissões TCP não foram informadas para o download.",
+"下载未报告 TCP 重传。"
+],
+"TCP retransmits weren't reported for the upload.": [
+"TCP-Neuübertragungen wurden für den Upload nicht gemeldet.",
+"No se informaron retransmisiones TCP en la subida.",
+"Les retransmissions TCP n’ont pas été indiquées pour l’envoi.",
+"Le ritrasmissioni TCP non sono state indicate per l’upload.",
+"アップロードの TCP 再送は報告されませんでした。",
+"업로드의 TCP 재전송이 보고되지 않았습니다.",
+"Retransmissões TCP não foram informadas para o upload.",
+"上传未报告 TCP 重传。"
+],
 "TCP upload": [
 "TCP-Upload",
 "Subida TCP",
@@ -7980,6 +8250,16 @@
 "O link negociou %@.",
 "链路协商速率为 %@。"
 ],
+"The link negotiated half duplex, a sign of a bad cable or port.": [
+"Die Verbindung hat Halbduplex ausgehandelt, ein Zeichen für ein schlechtes Kabel oder einen defekten Port.",
+"El enlace negoció half duplex, señal de un cable o puerto defectuoso.",
+"La liaison a négocié le half duplex, signe d’un mauvais câble ou port.",
+"Il collegamento ha negoziato half duplex, segno di un cavo o di una porta difettosi.",
+"リンクが半二重になりました。ケーブルまたはポートの不良が疑われます。",
+"링크가 반이중으로 협상되었습니다. 케이블이나 포트 불량의 징후입니다.",
+"O link negociou half duplex, sinal de cabo ou porta ruim.",
+"链路协商为半双工,说明网线或端口有问题。"
+],
 "The link negotiated half duplex, usually a bad cable or a forced setting.": [
 "Die Verbindung hat Halbduplex ausgehandelt, meist wegen eines schlechten Kabels oder einer erzwungenen Einstellung.",
 "El enlace negoció dúplex medio, normalmente por un cable defectuoso o un ajuste forzado.",
@@ -7990,6 +8270,16 @@
 "O link negociou half duplex, geralmente por cabo ruim ou configuração forçada.",
 "链路协商为半双工，通常是线缆不良或强制设置所致。"
 ],
+"The local link speed couldn't be read.": [
+"Die lokale Verbindungsgeschwindigkeit konnte nicht gelesen werden.",
+"No se pudo leer la velocidad del enlace local.",
+"Impossible de lire le débit de la liaison locale.",
+"Impossibile leggere la velocità del collegamento locale.",
+"ローカルのリンク速度を読み取れませんでした。",
+"로컬 링크 속도를 읽을 수 없습니다.",
+"Não foi possível ler a velocidade do link local.",
+"无法读取本地链路速率。"
+],
 "The map needs the free offline GeoIP database (about 130 MB).": [
 "Die Karte benötigt die kostenlose Offline-GeoIP-Datenbank (ca. 130 MB).",
 "El mapa necesita la base de datos GeoIP gratuita sin conexión (unos 130 MB).",
@@ -7999,6 +8289,16 @@
 "지도에는 무료 오프라인 GeoIP 데이터베이스(약 130 MB)가 필요합니다.",
 "O mapa precisa do banco de dados GeoIP offline gratuito (cerca de 130 MB).",
 "地图需要免费的离线 GeoIP 数据库（约 130 MB）。"
+],
+"The negotiated link speed isn't available for this connection (Wi-Fi or a virtual adapter).": [
+"Die ausgehandelte Verbindungsgeschwindigkeit ist für diese Verbindung nicht verfügbar (WLAN oder virtueller Adapter).",
+"La velocidad negociada no está disponible para esta conexión (Wi-Fi o adaptador virtual).",
+"Le débit négocié n’est pas disponible pour cette connexion (Wi-Fi ou adaptateur virtuel).",
+"La velocità negoziata non è disponibile per questa connessione (Wi-Fi o adattatore virtuale).",
+"この接続ではリンク速度を取得できません(Wi-Fi または仮想アダプタ)。",
+"이 연결에서는 협상된 링크 속도를 알 수 없습니다(Wi-Fi 또는 가상 어댑터).",
+"A velocidade negociada não está disponível para esta conexão (Wi-Fi ou adaptador virtual).",
+"此连接无法获取协商速率(Wi-Fi 或虚拟适配器)。"
 ],
 "The picture never includes addresses, hostnames or MACs.": [
 "Das Bild enthält nie Adressen, Hostnamen oder MAC-Adressen.",
@@ -9359,6 +9659,16 @@
 "가장 최근 결과와 네트워크, 경과 시간 — 탭하여 새로 테스트하세요.",
 "Seu resultado mais recente, a rede e a idade — toque para executar um novo.",
 "最近一次结果、所用网络及其时间 —— 轻点即可重新测试。"
+],
+"a lower speed": [
+"eine niedrigere Geschwindigkeit",
+"una velocidad menor",
+"un débit inférieur",
+"una velocità inferiore",
+"より低い速度",
+"더 낮은 속도",
+"uma velocidade menor",
+"较低的速率"
 ],
 "all": [
 "alle",
