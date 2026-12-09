@@ -144,7 +144,8 @@ fn loc_arg(a: &str) -> String {
             let mut parts = rest.split(SEP);
             let tpl = parts.next().unwrap_or("");
             let args: Vec<String> = parts.map(str::to_string).collect();
-            let refs: Vec<&dyn std::fmt::Display> = args.iter().map(|a| a as &dyn std::fmt::Display).collect();
+            let refs: Vec<&dyn std::fmt::Display> =
+                args.iter().map(|a| a as &dyn std::fmt::Display).collect();
             crate::i18n::tf(tpl, &refs)
         }
         None => crate::i18n::t(a),
@@ -158,7 +159,8 @@ fn plain_arg(a: &str) -> String {
             let mut parts = rest.split(SEP);
             let tpl = parts.next().unwrap_or("");
             let args: Vec<String> = parts.map(str::to_string).collect();
-            let refs: Vec<&dyn std::fmt::Display> = args.iter().map(|a| a as &dyn std::fmt::Display).collect();
+            let refs: Vec<&dyn std::fmt::Display> =
+                args.iter().map(|a| a as &dyn std::fmt::Display).collect();
             crate::i18n::format_apple(tpl, &refs)
         }
         None => a.to_string(),
@@ -550,7 +552,10 @@ pub fn evaluate(m: &Measurements) -> Verdict {
             let (tpl, args) = if sev == Pass {
                 ("Latency p99 %@ ms.", vec![format!("{p99:.2}")])
             } else {
-                ("Latency p99 %@ ms is high for a LAN (over 20 ms).", vec![format!("{p99:.1}")])
+                (
+                    "Latency p99 %@ ms is high for a LAN (over 20 ms).",
+                    vec![format!("{p99:.1}")],
+                )
             };
             f.push(finding_t(Cable, sev, "latency.p99", tpl, args));
         }
@@ -633,7 +638,10 @@ pub fn evaluate(m: &Measurements) -> Verdict {
         let (tpl, args) = if sev == Pass {
             ("%1$@: UDP jitter %2$@ ms.", vec![s(name), format!("{j:.3}")])
         } else {
-            ("%1$@: UDP jitter %2$@ ms is high for a LAN.", vec![s(name), format!("{j:.2}")])
+            (
+                "%1$@: UDP jitter %2$@ ms is high for a LAN.",
+                vec![s(name), format!("{j:.2}")],
+            )
         };
         f.push(finding_t(Cable, sev, &jc, tpl, args));
     }
@@ -664,7 +672,10 @@ pub fn evaluate(m: &Measurements) -> Verdict {
         }
         if let Some(c) = r.client_cpu_pct {
             if r.streams > 0 && c / r.streams as f64 >= 85.0 {
-                hint_dev = nested(" This device was near its CPU limit (%@%% of one core).", &[format!("{c:.0}")]);
+                hint_dev = nested(
+                    " This device was near its CPU limit (%@%% of one core).",
+                    &[format!("{c:.0}")],
+                );
             }
         }
         let usb = m
@@ -1344,7 +1355,10 @@ mod tests {
             scenarios.push(m);
         }
         let mut m = good();
-        m.down = Some(TcpResult { retransmits: None, ..tcp(9000.0) });
+        m.down = Some(TcpResult {
+            retransmits: None,
+            ..tcp(9000.0)
+        });
         scenarios.push(m);
         for lost in [0, 1, 5] {
             let mut m = good();
@@ -1354,7 +1368,11 @@ mod tests {
         let mut m = good();
         m.down = Some(with_dips(&[(4, 100.0), (5, 100.0), (6, 100.0)]));
         scenarios.push(m);
-        for (loss, jit, buf) in [(0.05, 0.01, Some(8u64 << 20)), (0.5, 9.0, Some(8 << 20)), (0.5, 9.0, None)] {
+        for (loss, jit, buf) in [
+            (0.05, 0.01, Some(8u64 << 20)),
+            (0.5, 9.0, Some(8 << 20)),
+            (0.5, 9.0, None),
+        ] {
             let mut m = good();
             let mut u = udp(loss, jit);
             u.rcvbuf_bytes = buf;
@@ -1368,7 +1386,12 @@ mod tests {
         m.udp_down = Some(u);
         m.down = Some(retrans(3.0));
         scenarios.push(m);
-        for (link_speed, usb, retr) in [(None, Some(5000u64), 0.0), (Some(1000u64), None, 0.0), (None, None, 0.0), (None, None, 3.0)] {
+        for (link_speed, usb, retr) in [
+            (None, Some(5000u64), 0.0),
+            (Some(1000u64), None, 0.0),
+            (None, None, 0.0),
+            (None, None, 3.0),
+        ] {
             let mut m = good();
             if let Some(l) = m.link.as_mut() {
                 l.usb_limit_mbps = usb;
@@ -1398,19 +1421,27 @@ mod tests {
                         if !inner.replace("%@", "").trim().is_empty() {
                             check(inner, &mut seen); // a pure `%@ %@` joiner needs no translation
                         }
-                    } else if matches!(a.as_str(), "a lower speed" | "Download" | "Upload" | "download" | "upload") {
+                    } else if matches!(
+                        a.as_str(),
+                        "a lower speed" | "Download" | "Upload" | "download" | "upload"
+                    ) {
                         check(a, &mut seen);
                     }
                 }
                 // English message is exactly the template rendered with the plain arguments.
                 let plain: Vec<String> = f.args.iter().map(|a| plain_arg(a)).collect();
-                let refs: Vec<&dyn std::fmt::Display> = plain.iter().map(|a| a as &dyn std::fmt::Display).collect();
+                let refs: Vec<&dyn std::fmt::Display> =
+                    plain.iter().map(|a| a as &dyn std::fmt::Display).collect();
                 assert_eq!(f.message, crate::i18n::format_apple(&f.tpl, &refs));
             }
         }
         seen.sort();
         seen.dedup();
-        assert!(seen.len() >= 28, "scenarios only reached {} templates", seen.len());
+        assert!(
+            seen.len() >= 28,
+            "scenarios only reached {} templates",
+            seen.len()
+        );
     }
 
     #[test]

@@ -464,9 +464,7 @@ fn result_view(ui: &mut egui::Ui, c: &mut Ctx, r: &blip_core::linetest::Report) 
             // A host or server limit is not the cable's fault: never paint it red (the overall
             // verdict reads "host-limited", not "fail").
             let dot = match f.severity {
-                Severity::Fail if matches!(f.category, Category::Host | Category::Server) => {
-                    theme::MARGINAL
-                }
+                Severity::Fail if matches!(f.category, Category::Host | Category::Server) => theme::MARGINAL,
                 Severity::Fail => theme::RED,
                 Severity::Warn => theme::MARGINAL,
                 Severity::Pass => secondary(ui),
