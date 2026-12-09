@@ -2,6 +2,7 @@
 //! A pure iperf3 client (no bundled binary): link negotiation, latency, TCP down/up, UDP up/down,
 //! then a verdict. The Swift app implements the same phases and rules (`LINE-QUALITY-SPEC.md`).
 
+pub mod card;
 pub mod iperf3;
 pub mod link;
 mod sys;
@@ -389,6 +390,11 @@ impl LineTester {
         if let Some(f) = self.notify.lock().unwrap().clone() {
             f();
         }
+    }
+
+    /// Puts the UI in a given state without running anything (render tests, screenshots).
+    pub fn preview(&self, state: LineState) {
+        *self.state.lock().unwrap() = state;
     }
 
     pub fn state(&self) -> LineState {

@@ -1748,5 +1748,195 @@
     "ko": "iperf3 서버 주소",
     "pt-BR": "Endereço do servidor iperf3",
     "zh-Hans": "iperf3 服务器地址"
+  },
+  "%lld%% of %@": {
+    "de": "%lld %% von %@",
+    "es": "%lld %% de %@",
+    "fr": "%lld %% de %@",
+    "it": "%lld%% di %@",
+    "ja": "%@ の %lld%%",
+    "ko": "%@의 %lld%%",
+    "pt-BR": "%lld%% de %@",
+    "zh-Hans": "%@ 的 %lld%%"
+  },
+  "Checks an Ethernet run against an iperf3 server on your network (iperf3 -s).": {
+    "de": "Prüft eine Ethernet-Leitung gegen einen iperf3-Server in Ihrem Netzwerk (iperf3 -s).",
+    "es": "Comprueba un tramo de Ethernet con un servidor iperf3 de tu red (iperf3 -s).",
+    "fr": "Vérifie une liaison Ethernet avec un serveur iperf3 de votre réseau (iperf3 -s).",
+    "it": "Verifica un collegamento Ethernet con un server iperf3 della tua rete (iperf3 -s).",
+    "ja": "ネットワーク上の iperf3 サーバ（iperf3 -s）を使って、イーサネット配線を検査します。",
+    "ko": "네트워크의 iperf3 서버(iperf3 -s)로 이더넷 배선을 검사합니다.",
+    "pt-BR": "Verifica um trecho de Ethernet com um servidor iperf3 da sua rede (iperf3 -s).",
+    "zh-Hans": "通过网络中的 iperf3 服务器（iperf3 -s）检测以太网线路。"
+  },
+  "Copy image": {
+    "de": "Bild kopieren",
+    "es": "Copiar imagen",
+    "fr": "Copier l’image",
+    "it": "Copia immagine",
+    "ja": "画像をコピー",
+    "ko": "이미지 복사",
+    "pt-BR": "Copiar imagem",
+    "zh-Hans": "拷贝图像"
+  },
+  "Enter your iperf3 server's address to begin.": {
+    "de": "Geben Sie zum Starten die Adresse Ihres iperf3-Servers ein.",
+    "es": "Introduce la dirección de tu servidor iperf3 para empezar.",
+    "fr": "Saisissez l’adresse de votre serveur iperf3 pour commencer.",
+    "it": "Inserisci l’indirizzo del tuo server iperf3 per iniziare.",
+    "ja": "開始するには iperf3 サーバのアドレスを入力してください。",
+    "ko": "시작하려면 iperf3 서버 주소를 입력하세요.",
+    "pt-BR": "Digite o endereço do seu servidor iperf3 para começar.",
+    "zh-Hans": "请输入 iperf3 服务器地址以开始。"
+  },
+  "Full duplex": {
+    "de": "Vollduplex",
+    "es": "Dúplex completo",
+    "fr": "Duplex intégral",
+    "it": "Full duplex",
+    "ja": "全二重",
+    "ko": "전이중",
+    "pt-BR": "Full duplex",
+    "zh-Hans": "全双工"
+  },
+  "Half duplex": {
+    "de": "Halbduplex",
+    "es": "Semidúplex",
+    "fr": "Semi-duplex",
+    "it": "Half duplex",
+    "ja": "半二重",
+    "ko": "반이중",
+    "pt-BR": "Half duplex",
+    "zh-Hans": "半双工"
+  },
+  "Jitter": {
+    "de": "Jitter",
+    "es": "Fluctuación (jitter)",
+    "fr": "Gigue",
+    "it": "Jitter",
+    "ja": "ジッター",
+    "ko": "지터",
+    "pt-BR": "Jitter",
+    "zh-Hans": "抖动"
+  },
+  "Label (optional)": {
+    "de": "Beschriftung (optional)",
+    "es": "Etiqueta (opcional)",
+    "fr": "Libellé (facultatif)",
+    "it": "Etichetta (facoltativa)",
+    "ja": "ラベル（任意）",
+    "ko": "레이블(선택 사항)",
+    "pt-BR": "Rótulo (opcional)",
+    "zh-Hans": "标签（可选）"
+  },
+  "Link speed unknown": {
+    "de": "Verbindungsgeschwindigkeit unbekannt",
+    "es": "Velocidad del enlace desconocida",
+    "fr": "Débit de la liaison inconnu",
+    "it": "Velocità del collegamento sconosciuta",
+    "ja": "リンク速度は不明",
+    "ko": "링크 속도 알 수 없음",
+    "pt-BR": "Velocidade do link desconhecida",
+    "zh-Hans": "链路速度未知"
+  },
+  "Recent": {
+    "de": "Zuletzt",
+    "es": "Recientes",
+    "fr": "Récents",
+    "it": "Recenti",
+    "ja": "最近",
+    "ko": "최근",
+    "pt-BR": "Recentes",
+    "zh-Hans": "最近"
+  },
+  "Run again": {
+    "de": "Erneut starten",
+    "es": "Repetir",
+    "fr": "Relancer",
+    "it": "Ripeti",
+    "ja": "もう一度実行",
+    "ko": "다시 실행",
+    "pt-BR": "Executar de novo",
+    "zh-Hans": "再次运行"
+  },
+  "Save PNG": {
+    "de": "PNG sichern",
+    "es": "Guardar PNG",
+    "fr": "Enregistrer en PNG",
+    "it": "Salva PNG",
+    "ja": "PNG を保存",
+    "ko": "PNG 저장",
+    "pt-BR": "Salvar PNG",
+    "zh-Hans": "存储 PNG"
+  },
+  "Saved to %@": {
+    "de": "Gesichert unter %@",
+    "es": "Guardado en %@",
+    "fr": "Enregistré dans %@",
+    "it": "Salvato in %@",
+    "ja": "%@ に保存しました",
+    "ko": "%@에 저장됨",
+    "pt-BR": "Salvo em %@",
+    "zh-Hans": "已存储到 %@"
+  },
+  "Share result": {
+    "de": "Ergebnis teilen",
+    "es": "Compartir resultado",
+    "fr": "Partager le résultat",
+    "it": "Condividi risultato",
+    "ja": "結果を共有",
+    "ko": "결과 공유",
+    "pt-BR": "Compartilhar resultado",
+    "zh-Hans": "分享结果"
+  },
+  "Target %@": {
+    "de": "Ziel %@",
+    "es": "Objetivo %@",
+    "fr": "Objectif %@",
+    "it": "Obiettivo %@",
+    "ja": "目標 %@",
+    "ko": "목표 %@",
+    "pt-BR": "Meta %@",
+    "zh-Hans": "目标 %@"
+  },
+  "The card shows no addresses or names; only the label below, if you add one.": {
+    "de": "Die Karte zeigt keine Adressen oder Namen, nur die Beschriftung unten, falls Sie eine hinzufügen.",
+    "es": "La tarjeta no muestra direcciones ni nombres; solo la etiqueta de abajo, si añades una.",
+    "fr": "La carte n’affiche aucune adresse ni aucun nom, seulement le libellé ci-dessous si vous en ajoutez un.",
+    "it": "La scheda non mostra indirizzi né nomi, solo l’etichetta qui sotto, se ne aggiungi una.",
+    "ja": "カードにはアドレスも名前も表示されません。下のラベルを付けた場合のみ表示されます。",
+    "ko": "카드에는 주소나 이름이 표시되지 않으며, 아래 레이블을 추가한 경우에만 표시됩니다.",
+    "pt-BR": "O cartão não mostra endereços nem nomes; apenas o rótulo abaixo, se você adicionar um.",
+    "zh-Hans": "卡片不显示任何地址或名称；仅在你添加标签时显示下方的标签。"
+  },
+  "Cable Speed Test": {
+    "de": "Kabel-Speedtest",
+    "es": "Prueba de velocidad del cable",
+    "fr": "Test de débit du câble",
+    "it": "Test di velocità del cavo",
+    "ja": "ケーブル速度テスト",
+    "ko": "케이블 속도 테스트",
+    "pt-BR": "Teste de velocidade do cabo",
+    "zh-Hans": "网线测速"
+  },
+  "Go": {
+    "de": "Los",
+    "es": "Iniciar",
+    "fr": "Lancer",
+    "it": "Via",
+    "ja": "開始",
+    "ko": "시작",
+    "pt-BR": "Iniciar",
+    "zh-Hans": "开始"
+  },
+  "Options": {
+    "de": "Optionen",
+    "es": "Opciones",
+    "fr": "Options",
+    "it": "Opzioni",
+    "ja": "オプション",
+    "ko": "옵션",
+    "pt-BR": "Opções",
+    "zh-Hans": "选项"
   }
 }

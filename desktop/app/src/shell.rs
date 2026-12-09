@@ -36,3 +36,20 @@ pub fn save_snapshot(markdown: &str) -> Option<String> {
     std::fs::write(&path, markdown).ok()?;
     Some(path.display().to_string())
 }
+
+/// Saves a PNG where the user chooses (Windows/Linux), else on the Desktop; returns the path.
+pub fn save_png(bytes: &[u8], stem: &str) -> Option<String> {
+    let name = format!("{stem} {}.png", chrono::Local::now().format("%Y-%m-%d %H%M"));
+    #[cfg(any(windows, target_os = "linux"))]
+    let path = rfd::FileDialog::new()
+        .set_file_name(&name)
+        .add_filter("PNG", &["png"])
+        .save_file();
+    #[cfg(not(any(windows, target_os = "linux")))]
+    let path = std::env::var("HOME")
+        .ok()
+        .map(|h| std::path::PathBuf::from(h).join("Desktop").join(&name));
+    let path = path?;
+    std::fs::write(&path, bytes).ok()?;
+    Some(path.display().to_string())
+}

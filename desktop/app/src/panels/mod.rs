@@ -3,6 +3,7 @@
 
 mod bench;
 mod disk;
+mod linetest;
 mod map;
 mod network;
 pub mod system;
@@ -46,6 +47,15 @@ impl Ctx<'_> {
     pub fn color(&self, s: Section) -> Color32 {
         theme::category_color(s.category())
     }
+}
+
+/// The Line Test section on its own (render tests, store screenshots).
+#[cfg(test)]
+pub use linetest::share_open_id;
+
+#[cfg(test)]
+pub fn show_line_test(ui: &mut egui::Ui, c: &mut Ctx) {
+    linetest::show(ui, c);
 }
 
 /// Header: icon + title (+ trailing status), pin button when floating beside the popover.

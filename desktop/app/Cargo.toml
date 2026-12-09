@@ -24,6 +24,7 @@ blip-platform.workspace = true
 serde_json.workspace = true
 eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts"] }
 tray-icon = { version = "0.27", default-features = false, features = ["ksni"] }
+png = { version = "0.18", default-features = false }
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
 
 [target.'cfg(any(windows, target_os = "linux"))'.dependencies]

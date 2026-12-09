@@ -132,6 +132,8 @@ pub const ORANGE: Color32 = Color32::from_rgb(0xFF, 0x95, 0x00);
 pub const RED: Color32 = Color32::from_rgb(0xFF, 0x3B, 0x30);
 pub const BLUE: Color32 = Color32::from_rgb(0x0A, 0x84, 0xFF);
 pub const YELLOW: Color32 = Color32::from_rgb(0xFF, 0xCC, 0x00);
+/// Line Test "Marginal": purple, as on the Mac. Never yellow, gold or amber.
+pub const MARGINAL: Color32 = Color32::from_rgb(0xAF, 0x52, 0xDE);
 pub const MINT: Color32 = Color32::from_rgb(0x00, 0xC7, 0xBE);
 
 pub fn ping_color(ms: f64) -> Color32 {

@@ -87,6 +87,12 @@ pub struct Settings {
     /// "quick" | "sustained".
     pub line_test_length: String,
     pub line_test_expanded: bool,
+    /// Servers used lately, newest first.
+    pub line_test_recent: Vec<String>,
+    /// Optional text printed on the share card.
+    pub line_test_label: String,
+    /// The target/length/streams disclosure.
+    pub line_test_advanced: bool,
     // Disk
     pub disk_speed_auto_run: bool,
     pub disk_speed_interval: u32,
@@ -142,7 +148,10 @@ impl Default for Settings {
             line_test_target: "10g".into(),
             line_test_streams: 4,
             line_test_length: "quick".into(),
-            line_test_expanded: false,
+            line_test_expanded: true,
+            line_test_recent: Vec::new(),
+            line_test_label: String::new(),
+            line_test_advanced: false,
             disk_speed_auto_run: false,
             disk_speed_interval: 60,
             disk_speed_size: 512,

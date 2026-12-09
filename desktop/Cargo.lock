@@ -370,6 +370,7 @@ dependencies = [
  "chrono",
  "eframe",
  "egui_kittest",
+ "png",
  "raw-window-handle",
  "rfd",
  "serde_json",

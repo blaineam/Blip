@@ -17,6 +17,7 @@ pub mod demo;
 mod fit;
 #[cfg(windows)]
 pub mod install;
+mod linecard;
 mod panels;
 mod popover;
 mod publictest;
