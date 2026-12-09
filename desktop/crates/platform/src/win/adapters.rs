@@ -379,7 +379,15 @@ impl NetSampler {
             return;
         }
         self.metered_at = Some(Instant::now());
-        self.metered = metered().unwrap_or(false);
+        // On its own short-lived thread: WinRT's connection-profile call crashed (access violation)
+        // when run on a test thread that already hosted other COM users; a fresh thread has a clean
+        // apartment every time.
+        self.metered = std::thread::Builder::new()
+            .name("blip-metered".into())
+            .spawn(|| metered().unwrap_or(false))
+            .ok()
+            .and_then(|h| h.join().ok())
+            .unwrap_or(false);
     }
 }
 
