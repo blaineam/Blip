@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased — Line Quality: qualify an Ethernet run up to 10 Gbit/s
+
+A new **Line Test** (Mac: Settings → Line Test; iPhone/iPad: Speed tab → "Test a cable run"; Windows and Linux: `blip-cli line-test` and a Network-panel section; Android: JNI bridge only) that answers "is this cable run good for 1 / 2.5 / 5 / 10 Gbit/s?". Point it at any stock `iperf3 -s` (port 5201); Blip speaks the iperf3 protocol itself, so nothing is bundled.
+
+- **Measures:** TCP throughput down and up over several parallel streams (default 4, up to 16) so 10 Gbit/s can be saturated; TCP retransmits (the Mac/iPhone read their own stack's count for uploads, the server's for downloads; "not reported" is never shown as zero); UDP loss and jitter both ways at 40% of the target rate (capped at 500 Mbit/s); 100-probe latency distribution (min, average, p50, p95, p99, max, jitter, loss); per-second throughput stability over the run; the negotiated link speed and duplex of the interface that reaches the server. Quick (about 40 s) or sustained (2, 5 or 10 minutes).
+- **Verdict against a target (1G / 2.5G / 5G / 10G):** *Qualified*, *Marginal*, *Line clean, host-limited* or *Not qualified*, with the reasons. The verdict keeps cable problems apart from host limits: a downshifted link, half duplex, retransmits, UDP loss that comes with them, jitter or throughput collapses fail the **line**; a clean line that falls short of the target (for example a NAS whose iperf3 server is CPU-bound at 97%) is reported as host-limited, with the server's CPU and this device's CPU as evidence, not as a bad cable. A TCP run needs 90% of the achievable goodput (10G: 8.46 Gbit/s).
+- **UDP loss is attributed carefully:** loss with clean TCP, ping and link is flagged as a receive-buffer/CPU limit on one host (a cable fault would drop TCP frames too), not as a cable fault. The UDP sender paces smoothly (no catch-up bursts) because a stock Linux iperf3 server's default receive buffer drops bursts.
+- **Pick a lightly loaded server.** The measuring device at the far end limits the result: a NAS whose iperf3 server runs at 97–99% CPU capped upload near 6 Gbit/s on a clean 10G cable. Blip reports the server's CPU and calls such a run host-limited, but for a clean qualification use a router or spare computer (a Firewalla Gold Pro, 4 cores, qualified the same cable 10G full duplex with clean TCP and ping). Blip's hint under the server field says so.
+- **Share:** the iPhone shares a plain-text report; the Mac copies it.
+- **Under the hood:** `Shared/Net/LineQuality/` (iperf3 client over BSD sockets, link probe via `SIOCGIFMEDIA`, runner, verdict) is shared by the Mac and iOS apps; the Rust core mirrors it (`desktop/crates/core/src/linetest/`), with the same thresholds and finding codes.
+- **Tests:** every verdict rule and boundary, link-media decoding, latency and UDP statistics, and the client against an in-process mock iperf3 server on loopback (TCP and UDP both ways, busy/denied, cancel, UDP blocked). Run against a real 10GbE NAS: 8.4–8.7 Gbit/s download, 5.8–7.3 Gbit/s upload with the server's iperf3 at 97–99% CPU, no retransmits, link 10 Gbit/s full duplex → "Line clean, host-limited".
+- **Note (macOS Local Network privacy):** a command-line binary that isn't Apple's can fail to reach LAN hosts with "No route to host" until it is allowed under Privacy & Security → Local Network. The Blip app asks like any app.
+- **Known gap:** Android has the Rust bridge but no screen yet. The new strings are English-only until the next localization pass.
+
 ## Blip for Windows 2.1.1 — 2026-12-02
 
 Updated libraries; no behavior change.

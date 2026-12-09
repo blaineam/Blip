@@ -97,7 +97,7 @@ struct LineQualityView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Qualify an Ethernet run. Start `iperf3 -s` on a computer or NAS at the other end of the cable, then enter its address.")
+            Text("Qualify an Ethernet run. Start `iperf3 -s` on a device at the other end of the cable, then enter its address. Pick a lightly loaded one, such as a router or a spare computer: a busy NAS can run out of CPU first and cap the result.")
                 .font(.footnote).foregroundStyle(.secondary)
 
             VStack(alignment: .leading, spacing: 8) {
