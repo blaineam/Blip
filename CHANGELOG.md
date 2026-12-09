@@ -1,5 +1,13 @@
 # Changelog
 
+## Cable Speed Test on Windows and Linux: findings in all nine languages — 2026-12-09
+
+The Windows/Linux Cable Speed Test showed its "Why" findings in English in every language (the Mac, iPhone and Android already translated them).
+
+- **Translatable findings (core):** each finding now carries its English template and arguments (`Finding.tpl` / `args`, optional in saved JSON, so older history still loads) next to the English `message`, and `Finding::localized()` renders it in the active UI language. The Network panel uses it; the CLI report stays English. Direction words, "a lower speed" and the CPU hints are translated fragments, so a German line reads end to end in German.
+- **Nine languages:** 33 new templates (link, duplex, retransmits, latency, stability, UDP, throughput and the host-limit reasons) translated into the 8 languages in `desktop_strings.json`, `strings.rs` regenerated. Positional placeholders keep word order right in Japanese, Korean and Chinese.
+- **Gate:** the new core test `every_finding_template_is_translated` runs every verdict branch and fails when a template lacks a translation in any language or its placeholders differ from English.
+
 ## Cable Speed Test on Android — the Line Test as a speed test — 2026-12-09
 
 Android gets the Line Test as a new **Line** tab beside Speed, with the same design as the Mac, iPhone, Windows and Linux (the first Android version of the feature; nothing existed in `android/` before).

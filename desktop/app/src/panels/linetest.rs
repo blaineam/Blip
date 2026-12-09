@@ -473,7 +473,7 @@ fn result_view(ui: &mut egui::Ui, c: &mut Ctx, r: &blip_core::linetest::Report) 
             };
             ui.horizontal_top(|ui| {
                 ui.label(RichText::new("●").size(9.0).color(dot));
-                ui.add(egui::Label::new(RichText::new(&f.message).size(10.5)).wrap());
+                ui.add(egui::Label::new(RichText::new(f.localized()).size(10.5)).wrap());
             });
         }
     });
