@@ -141,6 +141,36 @@ tap "Speed"
 alive "speed tab"
 shot 8-speed
 
+step "line tab"
+# The Cable Speed Test screen: setup is reachable and readable. With LINE_SERVER=host[:port] set
+# (an iperf3 server this device can reach) the test runs end to end and the verdict is checked.
+tap "Line" last
+alive "line tab"
+expect "iperf3 server" 10
+shot 8b-line-setup
+if [ -n "${LINE_SERVER:-}" ]; then
+    tap "iperf3 server \(host or host:port\)"
+    "$adb" shell input text "$LINE_SERVER"
+    "$adb" shell input keyevent KEYCODE_ESCAPE
+    sleep 1
+    tap "Use this server"
+    tap "Start"
+    expect "Cancel" 20
+    alive "line test running"
+    sleep 20
+    shot 8c-line-running
+    expect "Why" "${LINE_WAIT:-60}"
+    alive "line test result"
+    shot 8d-line-result
+    # The verdict header and gauges sit above the reasons `expect` scrolled to.
+    read -r w h <<<"$("$adb" shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+' | tr x ' ')"
+    for _ in 1 2 3 4; do "$adb" shell input swipe $((w / 2)) $((h * 30 / 100)) $((w / 2)) $((h * 80 / 100)) 300; sleep 1; done
+    shot 8e-line-result-top
+    "$adb" shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+    "$adb" shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -oE 'text="[^"]{3,}"' | head -60 >"$out/line-result-text.txt" || true
+fi
+tap "Overview"
+
 step "benchmark"
 # The benchmark runs in the native core: this proves the JNI bridge works in the shrunk build.
 tap "Bench"
