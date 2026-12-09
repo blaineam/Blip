@@ -77,7 +77,9 @@ mod imp {
 mod imp {
     use std::os::windows::io::AsRawSocket;
 
-    use windows::Win32::Networking::WinSock::{getsockopt, setsockopt, SOCKET, SOL_SOCKET, SO_RCVBUF, SO_SNDBUF};
+    use windows::Win32::Networking::WinSock::{
+        getsockopt, setsockopt, SOCKET, SOL_SOCKET, SO_RCVBUF, SO_SNDBUF,
+    };
 
     pub fn set_buf(sock: usize, recv: bool, bytes: u32) -> Option<u64> {
         let opt = if recv { SO_RCVBUF } else { SO_SNDBUF };
@@ -88,7 +90,13 @@ mod imp {
         // SAFETY: a live socket handle; 4-byte int buffers with matching lengths.
         unsafe {
             setsockopt(s, SOL_SOCKET, opt, Some(&v));
-            let rc = getsockopt(s, SOL_SOCKET, opt, windows::core::PSTR(got.as_mut_ptr()), &mut len);
+            let rc = getsockopt(
+                s,
+                SOL_SOCKET,
+                opt,
+                windows::core::PSTR(got.as_mut_ptr()),
+                &mut len,
+            );
             let n = i32::from_ne_bytes(got);
             (rc == 0 && n > 0).then_some(n as u64)
         }

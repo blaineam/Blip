@@ -379,15 +379,18 @@ impl NetSampler {
             return;
         }
         self.metered_at = Some(Instant::now());
-        // On its own short-lived thread: WinRT's connection-profile call crashed (access violation)
-        // when run on a test thread that already hosted other COM users; a fresh thread has a clean
-        // apartment every time.
-        self.metered = std::thread::Builder::new()
-            .name("blip-metered".into())
-            .spawn(|| metered().unwrap_or(false))
-            .ok()
-            .and_then(|h| h.join().ok())
-            .unwrap_or(false);
+        // Process-wide cache: WinRT's connection-profile call access-violated on its second call in
+        // one process (several samplers in one test binary), so every sampler shares one answer.
+        static CACHE: std::sync::Mutex<Option<(Instant, bool)>> = std::sync::Mutex::new(None);
+        let mut c = CACHE.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some((at, v)) = *c {
+            if at.elapsed().as_secs() < 30 {
+                self.metered = v;
+                return;
+            }
+        }
+        self.metered = metered().unwrap_or(false);
+        *c = Some((Instant::now(), self.metered));
     }
 }
 
