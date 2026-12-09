@@ -470,7 +470,10 @@ fn result_view(ui: &mut egui::Ui, c: &mut Ctx, r: &blip_core::linetest::Report) 
                 Severity::Pass => secondary(ui),
             };
             ui.horizontal_top(|ui| {
-                ui.label(RichText::new("●").size(9.0).color(dot));
+                // Painted, not the "●" glyph: egui panics on a glyph missing from the fonts it
+                // has (a Linux box with no system fonts has no U+25CF).
+                let (rect, _) = ui.allocate_exact_size(egui::vec2(10.0, 14.0), egui::Sense::hover());
+                ui.painter().circle_filled(rect.center(), 3.5, dot);
                 ui.add(egui::Label::new(RichText::new(f.localized()).size(10.5)).wrap());
             });
         }
