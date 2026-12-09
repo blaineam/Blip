@@ -16,6 +16,10 @@ USAGE
   blip-cli ping <host> [--count N]
   blip-cli trace <host> [--passes N]     traceroute / MTR summary
   blip-cli speedtest [--server URL]      self-hosted OpenSpeedTest server (default: Settings)
+  blip-cli line-test <host> [--target 1g|2.5g|5g|10g] [--duration quick|sustained|<secs>]
+                         [--streams N] [--port 5201] [--json]
+                                         qualify an Ethernet run against an iperf3 server
+                                         (exit 0 pass, 2 marginal / host-limited, 1 not qualified, 3 error)
   blip-cli disktest [--size 128|512|1024] [--path DIR]
   blip-cli bench [--quick] [--json]      Blip Bench (records into the app's history)
   blip-cli awake <minutes> [--display]   keep the PC awake while this runs (0 = until Ctrl+C)
@@ -48,7 +52,17 @@ fn positional(args: &[String], n: usize) -> Option<&str> {
         if a.starts_with("--") {
             skip = matches!(
                 a.as_str(),
-                "--seconds" | "--count" | "--passes" | "--server" | "--size" | "--path"
+                "--seconds"
+                    | "--count"
+                    | "--passes"
+                    | "--server"
+                    | "--size"
+                    | "--path"
+                    | "--target"
+                    | "--duration"
+                    | "--streams"
+                    | "--port"
+                    | "--probes"
             );
             continue;
         }
@@ -129,6 +143,7 @@ pub fn run(args: Vec<String>) -> i32 {
         }
         "trace" => trace(&rest),
         "speedtest" => speedtest(&rest, &s),
+        "line-test" => line_test(&rest, &s),
         "disktest" => disktest(&rest, &s),
         "bench" => bench(&rest),
         "awake" => awake(&rest),
@@ -352,6 +367,168 @@ fn speedtest(args: &[String], s: &Settings) -> i32 {
     }
 }
 
+/// Plain-text report: verdict, the numbers, then every finding worst first.
+pub fn line_report_text(r: &blip_core::linetest::Report) -> String {
+    use blip_core::linetest::{Category, Severity};
+    let m = &r.measurements;
+    let mut o = String::new();
+    o += &format!("{}\n", r.verdict.title);
+    o += &format!(
+        "  {}:{}  target {}  {} streams\n\n",
+        r.host,
+        r.port,
+        m.target.label(),
+        r.streams
+    );
+    if let Some(l) = &m.link {
+        let sp = l
+            .speed_mbps
+            .map(|s| fmt::throughput(s as f64))
+            .unwrap_or_else(|| "unknown".into());
+        let du = match l.full_duplex {
+            Some(true) => "full duplex",
+            Some(false) => "half duplex",
+            None => "duplex unknown",
+        };
+        o += &format!("Link        {}  {sp}, {du}\n", l.interface);
+    }
+    if let Some(l) = &m.latency {
+        o += &format!(
+            "Latency     avg {}  p99 {}  jitter {}  loss {:.0}%\n",
+            fmt::ms(l.avg_ms),
+            fmt::ms(l.p99_ms),
+            fmt::ms(l.jitter_ms),
+            l.loss_pct()
+        );
+    }
+    for (name, t) in [("Download", &m.down), ("Upload", &m.up)] {
+        if let Some(t) = t {
+            let rt = match (t.retransmits, t.retransmit_pct()) {
+                (Some(n), Some(p)) => format!("{n} retransmits ({p:.3}%)"),
+                _ => "retransmits not reported".into(),
+            };
+            o += &format!("{name:<11} {}  {rt}\n", fmt::throughput(t.mbps));
+        }
+    }
+    for (name, u) in [("UDP down", &m.udp_down), ("UDP up", &m.udp_up)] {
+        if let Some(u) = u {
+            o += &format!(
+                "{name:<11} loss {:.3}%  jitter {:.3} ms  at {}\n",
+                u.loss_pct(),
+                u.jitter_ms,
+                fmt::throughput(u.offered_mbps)
+            );
+        }
+    }
+    o += "\n";
+    for f in &r.verdict.findings {
+        if f.category == Category::Info && f.severity == Severity::Pass {
+            continue;
+        }
+        let tag = match f.severity {
+            Severity::Fail => "FAIL",
+            Severity::Warn => "WARN",
+            Severity::Pass => "ok  ",
+        };
+        o += &format!("  [{tag}] {}\n", f.message);
+    }
+    o
+}
+
+fn line_test(args: &[String], s: &Settings) -> i32 {
+    use blip_core::linetest::{self, Length, Overall, Target};
+    let host = positional(args, 0)
+        .map(str::to_string)
+        .or_else(|| Some(s.line_test_host.clone()).filter(|h| !h.is_empty()));
+    let Some(host) = host else {
+        return usage();
+    };
+    let Some(target) = Target::parse(opt(args, "--target").unwrap_or(&s.line_test_target)) else {
+        eprintln!("--target must be 1g, 2.5g, 5g or 10g");
+        return 3;
+    };
+    let Some(length) = Length::parse(opt(args, "--duration").unwrap_or(&s.line_test_length)) else {
+        eprintln!("--duration must be quick, sustained or a number of seconds (10 or more)");
+        return 3;
+    };
+    let streams: u32 = match opt(args, "--streams") {
+        Some(v) => match v.parse::<u32>() {
+            Ok(n) if (1..=linetest::MAX_STREAMS).contains(&n) => n,
+            _ => {
+                eprintln!("--streams must be 1 to {}", linetest::MAX_STREAMS);
+                return 3;
+            }
+        },
+        None => s.line_test_streams.clamp(1, linetest::MAX_STREAMS),
+    };
+    let interfaces = blip_platform::snapshot_once(Duration::from_millis(10))
+        .network
+        .interfaces;
+    let mut cfg = linetest::Config::new(&host, target, length, streams, interfaces);
+    cfg.pinger = Some(std::sync::Arc::new(blip_platform::ping));
+    if let Some(p) = opt(args, "--port") {
+        match p.parse() {
+            Ok(p) => cfg.port = p,
+            Err(_) => {
+                eprintln!("--port must be a port number");
+                return 3;
+            }
+        }
+    }
+    if let Some(n) = opt(args, "--probes").and_then(|v| v.parse().ok()) {
+        cfg.latency_probes = n;
+    }
+    let json = flag(args, "--json");
+    if !json {
+        eprintln!(
+            "Qualifying {host} for {} ({} TCP, {} UDP per direction)…",
+            target.label(),
+            Length::tcp_secs(length),
+            Length::udp_secs(length)
+        );
+    }
+    let cancel = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let res = linetest::run(&cfg, &cancel, &mut |e| {
+        if json {
+            return;
+        }
+        if let linetest::Event::Phase(p) = e {
+            let name = match p {
+                linetest::Phase::Link => "Reading link…",
+                linetest::Phase::Latency => "Measuring latency…",
+                linetest::Phase::Download => "TCP download…",
+                linetest::Phase::Upload => "TCP upload…",
+                linetest::Phase::UdpUp => "UDP upload…",
+                linetest::Phase::UdpDown => "UDP download…",
+                _ => return,
+            };
+            eprintln!("  {name}");
+        }
+    });
+    match res {
+        Ok(r) => {
+            if json {
+                println!("{}", serde_json::to_string_pretty(&r).unwrap_or_default());
+            } else {
+                print!("{}", line_report_text(&r));
+            }
+            match r.verdict.overall {
+                Overall::Pass => 0,
+                Overall::Warn | Overall::HostLimited => 2,
+                Overall::Fail => 1,
+            }
+        }
+        Err(e) => {
+            if json {
+                println!("{}", serde_json::json!({ "error": e.to_string() }));
+            } else {
+                eprintln!("{e}");
+            }
+            3
+        }
+    }
+}
+
 fn disktest(args: &[String], s: &Settings) -> i32 {
     let size: u32 = opt(args, "--size")
         .and_then(|v| v.parse().ok())
@@ -460,6 +637,55 @@ fn awake(args: &[String]) -> i32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn line_report_lists_verdict_numbers_and_findings() {
+        use blip_core::linetest::*;
+        let m = Measurements {
+            target: Target::G10,
+            link: Some(LinkInfo {
+                interface: "Ethernet".into(),
+                speed_mbps: Some(2500),
+                full_duplex: Some(true),
+                wifi: false,
+            }),
+            down: Some(TcpResult {
+                mbps: 2300.0,
+                bytes: 1_000_000_000,
+                streams: 4,
+                retransmits: None,
+                intervals: vec![2300.0; 10],
+                ..Default::default()
+            }),
+            ..Default::default()
+        };
+        let verdict = evaluate(&m);
+        let r = Report {
+            host: "nas".into(),
+            port: 5201,
+            tcp_secs: 10,
+            udp_secs: 5,
+            streams: 4,
+            measurements: m,
+            verdict,
+        };
+        let text = line_report_text(&r);
+        assert!(text.starts_with("Not qualified for 10G"), "{text}");
+        assert!(text.contains("2.5 Gbit/s"), "{text}");
+        assert!(text.contains("retransmits not reported"), "{text}");
+        assert!(text.contains("[FAIL]"), "{text}");
+    }
+
+    #[test]
+    fn line_test_argument_errors_exit_3() {
+        let a = |v: &[&str]| -> Vec<String> { v.iter().map(|s| s.to_string()).collect() };
+        let s = Settings::default();
+        assert_eq!(line_test(&a(&["h", "--target", "40g"]), &s), 3);
+        assert_eq!(line_test(&a(&["h", "--duration", "2"]), &s), 3);
+        assert_eq!(line_test(&a(&["h", "--streams", "99"]), &s), 3);
+        assert_eq!(line_test(&a(&["h", "--port", "x"]), &s), 3);
+        assert_eq!(line_test(&a(&[]), &s), 1);
+    }
 
     #[test]
     fn positional_skips_option_values() {

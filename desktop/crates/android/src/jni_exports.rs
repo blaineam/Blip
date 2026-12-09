@@ -337,3 +337,26 @@ pub extern "system" fn Java_com_blainemiller_blip_core_Native_translate<'l>(
         })
         .resolve::<LogErrorAndDefault>()
 }
+
+#[no_mangle]
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_lineTest<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+    input: JString<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let i = arg(env, &input);
+            let out = bridge::line_test(&i);
+            Ok(ret(env, out))
+        })
+        .resolve::<LogErrorAndDefault>()
+}
+
+#[no_mangle]
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_lineTestCancel<'l>(
+    _: EnvUnowned<'l>,
+    _: JClass<'l>,
+) {
+    bridge::line_test_cancel();
+}

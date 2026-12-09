@@ -79,6 +79,14 @@ pub struct Settings {
     pub net_speed_interval: u32,
     pub net_speed_expanded: bool,
     pub trace_expanded: bool,
+    // Line quality (iperf3 Ethernet qualification)
+    pub line_test_host: String,
+    /// "1g" | "2.5g" | "5g" | "10g".
+    pub line_test_target: String,
+    pub line_test_streams: u32,
+    /// "quick" | "sustained".
+    pub line_test_length: String,
+    pub line_test_expanded: bool,
     // Disk
     pub disk_speed_auto_run: bool,
     pub disk_speed_interval: u32,
@@ -130,6 +138,11 @@ impl Default for Settings {
             net_speed_interval: 60,
             net_speed_expanded: true,
             trace_expanded: false,
+            line_test_host: String::new(),
+            line_test_target: "10g".into(),
+            line_test_streams: 4,
+            line_test_length: "quick".into(),
+            line_test_expanded: false,
             disk_speed_auto_run: false,
             disk_speed_interval: 60,
             disk_speed_size: 512,
@@ -277,6 +290,22 @@ mod tests {
         assert!(s.set("diskSpeedSize", "300").is_err());
         assert!(s.set("firstRunDone", "true").is_err());
         assert_eq!(s.get("pingTarget").as_deref(), Some("1.1.1.1"));
+    }
+
+    #[test]
+    fn line_test_settings_default_and_persist_keys() {
+        let s = Settings::default();
+        assert_eq!(s.line_test_target, "10g");
+        assert_eq!(s.line_test_streams, 4);
+        let v = serde_json::to_value(&s).unwrap();
+        for k in [
+            "lineTestHost",
+            "lineTestTarget",
+            "lineTestStreams",
+            "lineTestLength",
+        ] {
+            assert!(v.get(k).is_some(), "{k}");
+        }
     }
 
     #[test]

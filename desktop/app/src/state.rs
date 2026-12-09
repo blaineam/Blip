@@ -63,6 +63,7 @@ pub struct Shared {
     pub settings: RwLock<Settings>,
     pub bench: BenchEngine,
     pub speed: SpeedTester,
+    pub line: blip_core::linetest::LineTester,
     pub disk: DiskTester,
     pub trace: Traceroute,
     pub geo: GeoDb,
@@ -115,6 +116,7 @@ impl Shared {
             settings: RwLock::new(settings),
             bench,
             speed,
+            line: blip_core::linetest::LineTester::new(),
             disk,
             trace: Traceroute::new(),
             geo: GeoDb::new(),
@@ -130,6 +132,7 @@ impl Shared {
 
     pub fn set_repaint(&self, f: Arc<dyn Fn() + Send + Sync>) {
         self.speed.set_notify(f.clone());
+        self.line.set_notify(f.clone());
         self.disk.set_notify(f.clone());
         *self.repaint.lock().unwrap() = Some(f);
     }

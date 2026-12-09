@@ -8,6 +8,7 @@ pub mod geoip;
 pub mod grades;
 pub mod history;
 pub mod i18n;
+pub mod linetest;
 pub mod log;
 pub mod metrics;
 pub mod model;

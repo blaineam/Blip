@@ -360,6 +360,60 @@ pub fn translate(key: &str) -> String {
     blip_core::t(key)
 }
 
+static LINE_CANCEL: std::sync::LazyLock<Arc<AtomicBool>> =
+    std::sync::LazyLock::new(|| Arc::new(AtomicBool::new(false)));
+
+/// Runs a Line Quality test (iperf3 against `host`) on the calling thread and returns the report
+/// as JSON, or `{"error": "..."}`. Input: `{"host", "port"?, "target"?: "1g|2.5g|5g|10g",
+/// "duration"?: "quick|sustained|<secs>", "streams"?, "linkSpeedMbps"?, "fullDuplex"?,
+/// "wifi"?, "interface"?}`. The caller supplies the link facts Android knows (it has no sysfs
+/// access); omitted means unknown.
+pub fn line_test(input: &str) -> String {
+    use blip_core::linetest::{Config, Length, LinkInfo, Target};
+    let v: Value = serde_json::from_str(input).unwrap_or(Value::Null);
+    let err = |m: &str| json!({ "error": m }).to_string();
+    let Some(host) = v["host"].as_str().filter(|h| !h.trim().is_empty()) else {
+        return err("No server address.");
+    };
+    let Some(target) = Target::parse(v["target"].as_str().unwrap_or("10g")) else {
+        return err("Unknown target speed.");
+    };
+    let Some(length) = Length::parse(v["duration"].as_str().unwrap_or("quick")) else {
+        return err("Unknown duration.");
+    };
+    let mut cfg = Config::new(
+        host,
+        target,
+        length,
+        v["streams"]
+            .as_u64()
+            .unwrap_or(blip_core::linetest::DEFAULT_STREAMS as u64) as u32,
+        Vec::new(),
+    );
+    cfg.pinger = Some(Arc::new(blip_platform::ping));
+    if let Some(p) = v["port"].as_u64().and_then(|p| u16::try_from(p).ok()) {
+        cfg.port = p;
+    }
+    let wifi = v["wifi"].as_bool().unwrap_or(false);
+    if wifi || v["linkSpeedMbps"].is_u64() || v["fullDuplex"].is_boolean() {
+        cfg.link_override = Some(LinkInfo {
+            interface: v["interface"].as_str().unwrap_or("network").to_string(),
+            speed_mbps: v["linkSpeedMbps"].as_u64(),
+            full_duplex: v["fullDuplex"].as_bool(),
+            wifi,
+        });
+    }
+    LINE_CANCEL.store(false, Ordering::Relaxed);
+    match blip_core::linetest::run(&cfg, &LINE_CANCEL, &mut |_| {}) {
+        Ok(r) => serde_json::to_string(&r).unwrap_or_else(|e| err(&e.to_string())),
+        Err(e) => err(&e.to_string()),
+    }
+}
+
+pub fn line_test_cancel() {
+    LINE_CANCEL.store(true, Ordering::Relaxed);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -383,5 +437,31 @@ mod tests {
         assert!(speed_start_self_hosted("").is_some());
         assert_eq!(translate("Memory"), "Speicher");
         let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn line_test_validates_input_and_reports_unreachable() {
+        let e = |s: &str| {
+            serde_json::from_str::<Value>(&line_test(s)).unwrap()["error"]
+                .as_str()
+                .map(str::to_string)
+        };
+        assert_eq!(e("{}").as_deref(), Some("No server address."));
+        assert_eq!(
+            e(r#"{"host":"h","target":"40g"}"#).as_deref(),
+            Some("Unknown target speed.")
+        );
+        assert_eq!(
+            e(r#"{"host":"h","duration":"1"}"#).as_deref(),
+            Some("Unknown duration.")
+        );
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = l.local_addr().unwrap().port();
+        drop(l);
+        let out = line_test(&format!(
+            r#"{{"host":"127.0.0.1","port":{port},"linkSpeedMbps":1000,"wifi":true}}"#
+        ));
+        assert!(out.contains("Couldn't"), "{out}");
+        line_test_cancel();
     }
 }

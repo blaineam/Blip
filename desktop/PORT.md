@@ -53,6 +53,20 @@ The identity comes from the repository variables `BLIP_MSIX_NAME`, `BLIP_MSIX_PU
 development identity the Store would refuse. The Store needs a higher X.Y.Z for each update.
 Packaged behaviour is `blip_platform::is_packaged()` (`crates/platform/src/win/package.rs`).
 
+## Line quality (iperf3)
+`crates/core/src/linetest/`: a std-only iperf3 client (`iperf3.rs`, control + N data streams, TCP/UDP,
+both directions; retransmits from `TCP_INFO` on Linux/Android, unknown elsewhere), link lookup
+(`link.rs`: interface list + sysfs duplex), the pure verdict (`verdict.rs`; same thresholds and finding
+codes as the Swift side) and the runner (`mod.rs`: link, latency, TCP down/up, UDP up/down). Tests run
+against an in-process mock iperf3 server (`iperf3/mock.rs`). `blip-cli line-test <host>` (exit 0 pass,
+2 marginal/host-limited, 1 not qualified, 3 error), a "Line quality" section in the Network panel, and
+the Android `lineTest` JNI entry (JSON in/out, blocking; no Kotlin UI). Real-server traps handled:
+stock `iperf3 -s` refuses/denies connections for ~1 s after each test (retried for ~6 s once one test
+has worked); data sockets must stay open until the results exchange is over (closing them early makes
+the server reset the control connection); latency uses ICMP (`blip_platform::ping`), because TCP probes
+to 5201 make the server drop its queued connections. UI strings fall back to English until
+`tools/desktop_strings.json` gets translations for the new keys (gen_strings.py needs all 8 languages).
+
 ## Coverage
 `sh tools/coverage.sh` (cargo-llvm-cov); the `coverage` jobs in `windows.yml` and `linux.yml`
 hold each system's floor in `BLIP_COVERAGE_FLOOR`. Android: `android/tools/coverage.py`.
