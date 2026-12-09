@@ -12,7 +12,7 @@ A new **Line Test** (Mac: Settings → Line Test; iPhone/iPad: Speed tab → "Te
 - **Under the hood:** `Shared/Net/LineQuality/` (iperf3 client over BSD sockets, link probe via `SIOCGIFMEDIA`, runner, verdict) is shared by the Mac and iOS apps; the Rust core mirrors it (`desktop/crates/core/src/linetest/`), with the same thresholds and finding codes.
 - **Tests:** every verdict rule and boundary, link-media decoding, latency and UDP statistics, and the client against an in-process mock iperf3 server on loopback (TCP and UDP both ways, busy/denied, cancel, UDP blocked). Run against a real 10GbE NAS: 8.4–8.7 Gbit/s download, 5.8–7.3 Gbit/s upload with the server's iperf3 at 97–99% CPU, no retransmits, link 10 Gbit/s full duplex → "Line clean, host-limited".
 - **Note (macOS Local Network privacy):** a command-line binary that isn't Apple's can fail to reach LAN hosts with "No route to host" until it is allowed under Privacy & Security → Local Network. The Blip app asks like any app.
-- **Known gap:** Android has the Rust bridge but no screen yet. The new strings are English-only until the next localization pass.
+- **Known gap:** Android has the Rust bridge but no screen yet. Everything else is translated into the Big 8.
 
 ## Blip for Windows 2.1.1 — 2026-12-02
 
