@@ -10,6 +10,9 @@ struct SpeedScreen: View {
     /// Observed (not just read) so the source menu and Configure link update the moment the
     /// address is edited in Settings — reading UserDefaults in `body` alone left them stale.
     @AppStorage("mobile.speed.server") private var customServer = ""
+    /// The cable (local) speed test lives beside the internet test; it keeps its own model so a run
+    /// survives leaving the screen.
+    @StateObject private var lineModel = LineQualityModel()
 
     var body: some View {
         NavigationStack {
@@ -30,10 +33,7 @@ struct SpeedScreen: View {
                         }
                     }
                     runButton
-                    NavigationLink { ScrollView { LineQualityView().padding() }.navigationTitle("Line quality") } label: {
-                        Label("Test a cable run (iperf3, up to 10 Gbit/s)", systemImage: "cable.connector")
-                    }
-                    .accessibilityIdentifier("speed.lineQuality")
+                    cableTestEntry
                     if let r = tester.lastResult, !tester.isRunning {
                         resultCard(r, isLatest: true)
                     }
@@ -49,6 +49,38 @@ struct SpeedScreen: View {
                 }
             }
         }
+    }
+
+    /// Entry to the cable speed test: same card language as the speed results.
+    private var cableTestEntry: some View {
+        NavigationLink {
+            LineQualityScreen(model: lineModel)
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: lineModel.verdict?.overall.icon ?? "cable.connector")
+                    .font(.title2).foregroundStyle(lineModel.verdict?.overall.tint ?? .teal)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Cable speed test").font(.headline).foregroundStyle(.primary)
+                    Text(cableSubtitle).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.leading)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.tertiary)
+            }
+            .padding(12)
+            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("speed.lineQuality")
+    }
+
+    private var cableSubtitle: String {
+        if lineModel.running { return String(localized: "Running…") }
+        if let v = lineModel.verdict, let m = lineModel.measurements {
+            let d = m.download.map { LineQualityVerdict.mbpsText($0.mbps) } ?? "—"
+            let u = m.upload.map { LineQualityVerdict.mbpsText($0.mbps) } ?? "—"
+            return "\(v.title) · ↓ \(d) · ↑ \(u)"
+        }
+        return String(localized: "Test a wired run against a local server, up to 10 Gbit/s.")
     }
 
     private var pathBanner: some View {
@@ -244,5 +276,24 @@ struct SpeedScreen: View {
                 }
             }
         }
+    }
+}
+
+
+/// The cable speed test as a pushed screen.
+struct LineQualityScreen: View {
+    @ObservedObject var model: LineQualityModel
+
+    var body: some View {
+        GeometryReader { geo in
+            ScrollView {
+                LineQualityView(model: model)
+                    .padding()
+                    .frame(maxWidth: 560)
+                    .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .center)
+            }
+        }
+        .navigationTitle("Cable Speed Test")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

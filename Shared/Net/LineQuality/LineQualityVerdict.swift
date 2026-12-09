@@ -106,6 +106,12 @@ struct LineMeasurements: Equatable, Sendable {
     var udpUpload: LineUDPResult?
     /// Phases that couldn't run (for example UDP blocked by a firewall); shown as info, never a pass.
     var notes: [String] = []
+    /// The most this device's own USB port can carry (Mbit/s), when the test ran through a USB
+    /// Ethernet adapter on a device whose port is slower than the target (a non-Pro iPhone's
+    /// USB 2.0 is 480). nil = no known host limit. A host limit never blames the cable.
+    var hostUSBLimitMbps: Int?
+    /// True when the sockets were bound to the wired interface (iOS with a USB-C Ethernet adapter).
+    var boundToWired = false
 }
 
 struct LineFinding: Identifiable, Equatable, Sendable {
@@ -147,11 +153,18 @@ enum LineQualityVerdict {
 
         // ── link ──
         var linkBelowTarget: Int?
+        // A device whose own USB port is slower than the target can't tell a slow cable from a slow port.
+        let usbLimit: Int? = m.hostUSBLimitMbps.flatMap { Double($0) < target.mbps ? $0 : nil }
+        if let cap = usbLimit {
+            add(.info, .pass, "host.usb", String(localized: "This device's USB port tops out at \(mbpsText(Double(cap))), so it can't carry \(target.label) however good the cable is."))
+        }
         if let link = m.link {
             if link.medium == .wifi {
                 add(.link, .warn, "link.medium", String(localized: "The test ran over Wi-Fi (\(link.interface)), so it says nothing about a cable run. Plug in by Ethernet."))
             } else if let speed = link.speedMbps {
-                if Double(speed) + 0.5 < target.mbps {
+                if Double(speed) + 0.5 < target.mbps, let cap = usbLimit {
+                    add(.host, .fail, "link.speed", String(localized: "\(link.interface) negotiated \(mbpsText(Double(speed))), below the \(target.label) target, but this device's USB port is limited to \(mbpsText(Double(cap))), so the cable can't be judged from here. Test from a computer or a device with a faster port."))
+                } else if Double(speed) + 0.5 < target.mbps {
                     linkBelowTarget = speed
                     add(.link, .fail, "link.speed", String(localized: "\(link.interface) negotiated \(mbpsText(Double(speed))), below the \(target.label) target. A marginal cable or port makes both ends fall back to a slower speed."))
                 } else {
@@ -265,7 +278,9 @@ enum LineQualityVerdict {
                 continue
             }
             var msg: String
-            if let slow = linkBelowTarget {
+            if let cap = usbLimit {
+                msg = String(localized: "\(name): \(mbpsText(r.mbps)), short of \(mbpsText(need)). This device's USB port is limited to \(mbpsText(Double(cap))), so the shortfall is the device, not the cable.")
+            } else if let slow = linkBelowTarget {
                 msg = String(localized: "\(name): \(mbpsText(r.mbps)), short of \(mbpsText(need)) because the link only negotiated \(mbpsText(Double(slow))).")
             } else if lineClean {
                 msg = String(localized: "\(name): \(mbpsText(r.mbps)), short of \(mbpsText(need)). The line is clean, so this is the host or server (CPU, buffers, offload), not the cable.")
@@ -287,7 +302,8 @@ enum LineQualityVerdict {
         if f.contains(where: { $0.isLine && $0.severity == .fail }) {
             overall = .fail; title = String(localized: "Not qualified for \(target.label)")
         } else if f.contains(where: { $0.category == .host && $0.severity == .fail }) {
-            overall = .hostLimited; title = String(localized: "Line clean, host-limited")
+            overall = .hostLimited
+            title = usbLimit != nil ? String(localized: "Limited by this device's USB port") : String(localized: "Line clean, host-limited")
         } else if f.contains(where: { $0.severity == .warn }) {
             overall = .marginal; title = String(localized: "Marginal")
         } else {

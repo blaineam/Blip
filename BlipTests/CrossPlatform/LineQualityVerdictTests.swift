@@ -263,4 +263,80 @@ final class LineQualityVerdictTests: XCTestCase {
         s.record(count: 9, sentSec: 100, sentUsec: 0, nowSec: 100.017)   // transit jumps 16 ms
         XCTAssertEqual(s.jitter, 0.016 / 16, accuracy: 1e-6)
     }
+
+    // MARK: - Wired interface + host USB limit (iPhone/iPad with a USB-C Ethernet adapter)
+
+    func testUSBTableNamesLimitsPerModel() {
+        XCTAssertEqual(DeviceUSBLimit.mbps(forModel: "iPhone15,4"), 480)    // 15
+        XCTAssertEqual(DeviceUSBLimit.mbps(forModel: "iPhone15,5"), 480)    // 15 Plus
+        XCTAssertEqual(DeviceUSBLimit.mbps(forModel: "iPhone16,1"), 10_000) // 15 Pro
+        XCTAssertEqual(DeviceUSBLimit.mbps(forModel: "iPhone17,3"), 480)    // 16
+        XCTAssertEqual(DeviceUSBLimit.mbps(forModel: "iPhone17,2"), 10_000) // 16 Pro Max
+        XCTAssertEqual(DeviceUSBLimit.mbps(forModel: "iPhone14,5"), 480)    // Lightning
+        XCTAssertNil(DeviceUSBLimit.mbps(forModel: "iPhone99,1"))           // newer than the table: no guess
+        XCTAssertNil(DeviceUSBLimit.mbps(forModel: "arm64"))                // simulator
+        XCTAssertNil(DeviceUSBLimit.mbps(forModel: "iPad14,1"))
+    }
+
+    func testUSB2PhoneIsHostLimitedNotACableFailure() {
+        // 1G adapter, 1G target, phone's USB 2.0 port caps the run near 380 Mbit/s: not the cable's fault.
+        var m = clean(target: .g1)
+        m.download = tcp(380); m.upload = tcp(360)
+        m.hostUSBLimitMbps = 480; m.boundToWired = true
+        let v = LineQualityVerdict.evaluate(m)
+        XCTAssertEqual(v.overall, .hostLimited)
+        XCTAssertEqual(v.title, "Limited by this device's USB port")
+        XCTAssertNotNil(finding(v, "host.usb"))
+        XCTAssertEqual(finding(v, "throughput.down")?.category, .host)
+        XCTAssertTrue(finding(v, "throughput.down")?.message.contains("USB") == true)
+        XCTAssertFalse(v.findings.contains { $0.isLine && $0.severity == .fail })
+    }
+
+    func testUSB2PhoneOnA10GTargetCannotBlameTheCable() {
+        // Adapter negotiated 1G on a 10G target: normally a cable fail, but a USB 2.0 phone can't tell.
+        var m = clean(target: .g10)
+        m.link = link(1_000)
+        m.download = tcp(380); m.upload = tcp(360)
+        m.hostUSBLimitMbps = 480; m.boundToWired = true
+        let v = LineQualityVerdict.evaluate(m)
+        XCTAssertEqual(finding(v, "link.speed")?.category, .host)
+        XCTAssertEqual(v.overall, .hostLimited)
+    }
+
+    func testRealLineFaultStillFailsOnAUSB2Phone() {
+        var m = clean(target: .g1)
+        m.download = tcp(380, retrans: 500_000); m.upload = tcp(360)
+        m.hostUSBLimitMbps = 480; m.boundToWired = true
+        XCTAssertEqual(LineQualityVerdict.evaluate(m).overall, .fail)
+    }
+
+    func testFastUSBHostLimitIsIgnored() {
+        var m = clean(target: .g10)
+        m.hostUSBLimitMbps = 10_000      // Pro-class port: not below the target, not a limit
+        XCTAssertEqual(LineQualityVerdict.evaluate(m).overall, .pass)
+        XCTAssertNil(finding(LineQualityVerdict.evaluate(m), "host.usb"))
+    }
+
+    func testBindingPinsSocketToTheInterface() {
+        let idx = if_nametoindex("lo0")
+        XCTAssertNotEqual(idx, 0)
+        let fd = socket(AF_INET, SOCK_STREAM, 0)
+        defer { close(fd) }
+        IPerf3Client.bind(fd, family: AF_INET, toInterface: idx)
+        var got: UInt32 = 0; var len = socklen_t(4)
+        XCTAssertEqual(getsockopt(fd, IPPROTO_IP, IP_BOUND_IF, &got, &len), 0)
+        XCTAssertEqual(got, idx)
+        // Index 0 means "don't bind".
+        let fd2 = socket(AF_INET, SOCK_STREAM, 0)
+        defer { close(fd2) }
+        IPerf3Client.bind(fd2, family: AF_INET, toInterface: 0)
+        var none: UInt32 = 99
+        XCTAssertEqual(getsockopt(fd2, IPPROTO_IP, IP_BOUND_IF, &none, &len), 0)
+        XCTAssertEqual(none, 0)
+    }
+
+    func testWiredLookupNeverCrashesWithoutAdapter() {
+        // On a Mac/simulator without a wired link this is nil or a real interface; either way it returns.
+        if let w = WiredInterface.find(timeout: 0.3) { XCTAssertFalse(w.name.isEmpty); XCTAssertNotEqual(w.index, 0) }
+    }
 }

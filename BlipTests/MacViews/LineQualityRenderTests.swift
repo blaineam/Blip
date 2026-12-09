@@ -20,25 +20,52 @@ final class LineQualityRenderTests: XCTestCase {
     }
 
     func testScreenIdle() {
-        ViewHost.smoke(LineQualityView().padding(), width: 460,
-                       prefs: ["lineTest.host": "10.0.0.10", "lineTest.target": "5G", "lineTest.minutes": 5])
+        let defaults = UserDefaults(suiteName: "linetest.render.\(UUID().uuidString)")!
+        defaults.set("10.0.0.10", forKey: "lineTest.host"); defaults.set("5G", forKey: "lineTest.target"); defaults.set(5, forKey: "lineTest.minutes")
+        defaults.set(["10.0.0.10", "router.lan"], forKey: "lineTest.recent")
+        let model = LineQualityModel(defaults: defaults)
+        XCTAssertTrue(model.canStart)
+        XCTAssertEqual(model.target, .g5)
+        XCTAssertEqual(model.recent.count, 2)
+        ViewHost.smoke(LineQualityView(model: model).padding(), width: 520)
+        ViewHost.smoke(LineTestSection(model: model, onOpenWindow: {}).padding(), width: 260)
+        ViewHost.smoke(LineTestWindowView(model: model), width: 560)
     }
 
     func testVerdictCardInEveryOutcome() {
         for link in [10_000, 1_000] {
             let m = measurements(link: link)
             let v = LineQualityVerdict.evaluate(m)
-            ViewHost.smoke(LineVerdictCard(verdict: v, measurements: m).padding(), width: 460)
+            ViewHost.smoke(LineResultView(verdict: v, measurements: m).padding(), width: 520)
         }
         var clean = measurements()
         clean.upload = clean.download; clean.notes = []
         let v = LineQualityVerdict.evaluate(clean)
-        ViewHost.smoke(LineVerdictCard(verdict: v, measurements: clean).padding(), width: 460)
+        ViewHost.smoke(LineResultView(verdict: v, measurements: clean).padding(), width: 520)
     }
 
-    func testModelReportTextAndErrorPath() {
-        let model = LineQualityModel()
-        XCTAssertEqual(model.report(host: "x"), "")
+    func testShareCardView() {
+        let m = measurements()
+        let c = LineShareCard(measurements: m, verdict: LineQualityVerdict.evaluate(m), label: "Office run")
+        ViewHost.smoke(LineShareCardView(card: c), width: 720)
+    }
+
+    func testRecentServersAreRememberedDedupedAndCapped() {
+        let defaults = UserDefaults(suiteName: "linetest.recent.\(UUID().uuidString)")!
+        let model = LineQualityModel(defaults: defaults)
+        for i in 0..<8 { model.remember("srv\(i).lan") }
+        model.remember("  srv5.lan ")
+        XCTAssertEqual(model.recent.count, LineQualityModel.recentLimit)
+        XCTAssertEqual(model.recent.first, "srv5.lan")
+        XCTAssertEqual(Set(model.recent).count, model.recent.count, "deduped")
+        XCTAssertEqual(LineQualityModel(defaults: defaults).recent, model.recent, "persisted")
+    }
+
+    func testModelCardAndErrorPath() {
+        let defaults = UserDefaults(suiteName: "linetest.err.\(UUID().uuidString)")!
+        let model = LineQualityModel(defaults: defaults)
+        XCTAssertNil(model.card)
+        XCTAssertFalse(model.canStart)
         var cfg = LineTestConfig(host: "127.0.0.1", port: 1)        // nothing listens → connect error, no verdict
         cfg.latencyCount = 2; cfg.latencyIntervalMs = 1
         model.start(cfg)

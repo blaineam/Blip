@@ -73,12 +73,6 @@ struct SettingsView: View {
                     Label("Menu Bar", systemImage: "menubar.rectangle")
                 }
                 .tag(2)
-
-            ScrollView { LineQualityView().padding() }
-                .tabItem {
-                    Label("Line Test", systemImage: "cable.connector")
-                }
-                .tag(3)
         }
         .frame(minWidth: 440, idealWidth: 460, maxWidth: .infinity,
                minHeight: 320, idealHeight: 360, maxHeight: .infinity)

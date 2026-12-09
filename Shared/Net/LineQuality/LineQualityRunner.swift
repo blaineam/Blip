@@ -47,6 +47,11 @@ struct LineTestConfig: Equatable, Sendable {
     var duration = LineDuration.quick
     var latencyCount = 100
     var latencyIntervalMs = 100
+    /// Bind every socket to the wired (USB-C Ethernet) interface instead of following the routing
+    /// table. On for iPhone and iPad, where Wi-Fi usually wins the route.
+    var preferWired = false
+    /// The device's own USB ceiling (Mbit/s), applied only when the run really is bound to a wired adapter.
+    var hostUSBLimitMbps: Int?
 }
 
 struct LineProgress: Sendable {
@@ -79,12 +84,23 @@ enum LineQualityRunner {
 
         // Link.
         onProgress(LineProgress(phase: .link, fraction: 0, liveMbps: nil))
-        m.link = LineLinkProbe.info(toward: c.host)
+        var bound: UInt32 = 0
+        if c.preferWired {
+            if let w = WiredInterface.find() {
+                bound = w.index
+                m.boundToWired = true
+                m.hostUSBLimitMbps = c.hostUSBLimitMbps
+                m.link = LineLinkProbe.info(forInterface: w.name)
+            } else {
+                m.notes.append(String(localized: "No wired network adapter was found, so the test used the default connection."))
+            }
+        }
+        if m.link == nil { m.link = LineLinkProbe.info(toward: c.host) }
         finish(.link)
 
         // Latency.
         let latencyBase = done, latencyCost = cost(.latency)
-        m.latency = try measureLatency(host: c.host, port: c.port, count: c.latencyCount, intervalMs: c.latencyIntervalMs, cancel: cancel) { w in
+        m.latency = try measureLatency(host: c.host, port: c.port, count: c.latencyCount, intervalMs: c.latencyIntervalMs, boundInterface: bound, cancel: cancel) { w in
             onProgress(LineProgress(phase: .latency, fraction: min(1, (latencyBase + latencyCost * w) / total), liveMbps: nil))
         }
         finish(.latency)
@@ -92,7 +108,7 @@ enum LineQualityRunner {
         let reached = ReachedFlag()
         func tcp(_ phase: LinePhase, reverse: Bool) throws -> LineTCPResult {
             var p = IPerf3Params(host: c.host, port: c.port)
-            p.reverse = reverse; p.streams = c.streams; p.seconds = c.duration.tcpSeconds
+            p.reverse = reverse; p.streams = c.streams; p.seconds = c.duration.tcpSeconds; p.boundInterface = bound
             let secs = Double(p.seconds), base = done, phaseCost = cost(phase)
             let r = try runWithRetry(p, cancel: cancel, retryRefused: reached.value) { sec, mbps in
                 onProgress(LineProgress(phase: phase, fraction: min(1, (base + phaseCost * Double(sec) / secs) / total), liveMbps: mbps))
@@ -104,7 +120,7 @@ enum LineQualityRunner {
         }
         func udp(_ phase: LinePhase, reverse: Bool) -> LineUDPResult? {
             var p = IPerf3Params(host: c.host, port: c.port)
-            p.udp = true; p.reverse = reverse; p.streams = 2; p.seconds = c.duration.udpSeconds
+            p.udp = true; p.reverse = reverse; p.streams = 2; p.seconds = c.duration.udpSeconds; p.boundInterface = bound
             p.udpBitsPerSecond = c.target.udpOfferedMbps * 1e6
             let secs = Double(p.seconds), base = done, phaseCost = cost(phase)
             do {
@@ -163,8 +179,10 @@ enum LineQualityRunner {
 
     /// 100 probes, 100 ms apart. ICMP echo where the platform allows it, TCP-connect time otherwise.
     static func measureLatency(host: String, port: Int, count: Int = 100, intervalMs: Int = 100,
+                               boundInterface: UInt32 = 0,
                                cancel: LineCancelToken, progress: (Double) -> Void) throws -> LineLatencyStats? {
-        let icmp = try? ICMPProbe.resolveIPv4(host)
+        // ICMP can't be pinned to an interface here, so a bound run times TCP connects instead.
+        let icmp = boundInterface == 0 ? try? ICMPProbe.resolveIPv4(host) : nil
         var samples: [Double] = []
         for i in 0..<count {
             try check(cancel)
@@ -173,7 +191,7 @@ enum LineQualityRunner {
                 if let r = try? ICMPProbe.probe(addr: addr, ttl: nil, sequence: UInt16(i), timeout: 1), r.reachedDestination {
                     samples.append(r.rttMs)
                 }
-            } else if let fd = try? IPerf3Client.connectTCP(host: host, port: port, timeout: 1) {
+            } else if let fd = try? IPerf3Client.connectTCP(host: host, port: port, timeout: 1, boundInterface: boundInterface) {
                 samples.append((IPerf3Client.now() - t0) * 1000)
                 close(fd)
             }

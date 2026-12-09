@@ -16,6 +16,10 @@ struct NetworkDetailPanel: View {
     var tracePoll: (() async -> (hops: [HelperTraceHop], running: Bool))? = nil
     var onOpenTracerouteWindow: (() -> Void)? = nil
 
+    /// Cable (local) speed test, shown beside the internet Speed Test.
+    var lineTestModel: LineQualityModel? = nil
+    var onOpenLineTestWindow: (() -> Void)? = nil
+
     @State private var wanIP: String? = nil
     @State private var showWAN = false
     @State private var loadingWAN = false
@@ -227,6 +231,11 @@ struct NetworkDetailPanel: View {
             Divider()
             SpeedTestSection(tester: speedTester,
                              isExpensiveNetwork: stats.isExpensive || stats.isConstrained)
+
+            if let lineTestModel, !BlipScreenshotMode.isActive {
+                Divider()
+                LineTestSection(model: lineTestModel, onOpenWindow: { onOpenLineTestWindow?() })
+            }
         }
         .padding(12)
         .frame(width: 260)

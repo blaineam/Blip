@@ -43,6 +43,8 @@ struct IPerf3Params: Sendable {
     var seconds = 10
     /// UDP only: total offered rate in bits per second, split across streams.
     var udpBitsPerSecond: Double = 0
+    /// Interface index to bind every socket to (IP_BOUND_IF); 0 = let the routing table choose.
+    var boundInterface: UInt32 = 0
     var blockLength: Int { udp ? 1448 : 131_072 }
 }
 
@@ -119,7 +121,15 @@ final class IPerf3Client: @unchecked Sendable {
 
     private func checkCancel() throws { if cancel.isCancelled { throw IPerf3Error.cancelled } }
 
-    static func connectTCP(host: String, port: Int, bufferBytes: Int = 0, timeout: Double = 5) throws -> Int32 {
+    /// Pins a socket to one interface (the wired adapter) whatever the routing table prefers.
+    static func bind(_ fd: Int32, family: Int32, toInterface index: UInt32) {
+        guard index != 0 else { return }
+        var i = index
+        if family == AF_INET6 { setsockopt(fd, IPPROTO_IPV6, IPV6_BOUND_IF, &i, 4) }
+        else { setsockopt(fd, IPPROTO_IP, IP_BOUND_IF, &i, 4) }
+    }
+
+    static func connectTCP(host: String, port: Int, bufferBytes: Int = 0, timeout: Double = 5, boundInterface: UInt32 = 0) throws -> Int32 {
         var hints = addrinfo(ai_flags: 0, ai_family: AF_UNSPEC, ai_socktype: SOCK_STREAM, ai_protocol: 0,
                              ai_addrlen: 0, ai_canonname: nil, ai_addr: nil, ai_next: nil)
         var res: UnsafeMutablePointer<addrinfo>?
@@ -133,6 +143,7 @@ final class IPerf3Client: @unchecked Sendable {
             if fd >= 0 {
                 var one: Int32 = 1
                 setsockopt(fd, SOL_SOCKET, SO_NOSIGPIPE, &one, 4)
+                bind(fd, family: ai.pointee.ai_family, toInterface: boundInterface)
                 if bufferBytes > 0 {
                     var b = Int32(bufferBytes)
                     setsockopt(fd, SOL_SOCKET, SO_SNDBUF, &b, 4)
@@ -248,7 +259,7 @@ final class IPerf3Client: @unchecked Sendable {
 
     func run() throws -> IPerf3Result {
         let cookie = Self.randomCookie()
-        let control = try Self.connectTCP(host: params.host, port: params.port)
+        let control = try Self.connectTCP(host: params.host, port: params.port, boundInterface: params.boundInterface)
         var dataFDs: [Int32] = []
         defer { close(control); dataFDs.forEach { close($0) } }
         Self.setTimeouts(control, seconds: 1)
@@ -282,7 +293,7 @@ final class IPerf3Client: @unchecked Sendable {
         for _ in 0..<params.streams {
             try checkCancel()
             if params.udp {
-                let fd = try Self.connectUDP(host: params.host, port: params.port, buffer: 8 << 20)
+                let fd = try Self.connectUDP(host: params.host, port: params.port, buffer: 8 << 20, boundInterface: params.boundInterface)
                 dataFDs.append(fd)
                 rcvBuf = rcvBuf ?? Self.granted(fd, SO_RCVBUF)
                 var hello: [UInt8] = [0x39, 0x38, 0x37, 0x36]
@@ -291,7 +302,7 @@ final class IPerf3Client: @unchecked Sendable {
                 Self.setTimeouts(fd, seconds: 5)
                 guard recv(fd, &reply, 4, 0) == 4 else { throw IPerf3Error.timedOut }
             } else {
-                let fd = try Self.connectTCP(host: params.host, port: params.port, bufferBytes: buffer)
+                let fd = try Self.connectTCP(host: params.host, port: params.port, bufferBytes: buffer, boundInterface: params.boundInterface)
                 dataFDs.append(fd)
                 try writeAll(fd, cookie)
             }
@@ -509,7 +520,7 @@ final class IPerf3Client: @unchecked Sendable {
         box.store(index, stats)
     }
 
-    private static func connectUDP(host: String, port: Int, buffer: Int) throws -> Int32 {
+    private static func connectUDP(host: String, port: Int, buffer: Int, boundInterface: UInt32 = 0) throws -> Int32 {
         var hints = addrinfo(ai_flags: 0, ai_family: AF_UNSPEC, ai_socktype: SOCK_DGRAM, ai_protocol: 0,
                              ai_addrlen: 0, ai_canonname: nil, ai_addr: nil, ai_next: nil)
         var res: UnsafeMutablePointer<addrinfo>?
@@ -518,6 +529,7 @@ final class IPerf3Client: @unchecked Sendable {
         defer { freeaddrinfo(res) }
         let fd = socket(ai.pointee.ai_family, SOCK_DGRAM, 0)
         guard fd >= 0 else { throw IPerf3Error.connectFailed(String(cString: strerror(errno))) }
+        bind(fd, family: ai.pointee.ai_family, toInterface: boundInterface)
         var b = Int32(buffer)
         setsockopt(fd, SOL_SOCKET, SO_RCVBUF, &b, 4)
         setsockopt(fd, SOL_SOCKET, SO_SNDBUF, &b, 4)

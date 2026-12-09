@@ -130,6 +130,10 @@ enum LineLinkProbe {
 
     static func info(toward host: String) -> LineLinkInfo? {
         guard let name = interface(toward: host) else { return nil }
+        return info(forInterface: name)
+    }
+
+    static func info(forInterface name: String) -> LineLinkInfo? {
         guard let m = media(of: name) else {
             return LineLinkInfo(interface: name, medium: .unknown, speedMbps: nil, fullDuplex: nil)
         }

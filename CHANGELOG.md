@@ -1,5 +1,15 @@
 # Changelog
 
+## Cable Speed Test — the Line Test redesigned as the local speed test — 2026-12-09
+
+The Line Test is now the local sibling of the internet speed test (Mac and iPhone/iPad; the Rust and Android lanes follow separately).
+
+- **Placement:** Mac: a "Cable Speed Test" section in the Network panel beside the internet Speed Test (server, Start, live figure, last verdict) with "Open full view" for the full window; the Settings tab is gone, Settings keeps configuration only. iPhone/iPad: the Speed tab entry is now a card showing the last verdict and figures.
+- **Speed-test feel:** one big Go button once a server is set; the server is remembered, with a menu of recent servers; target, length, streams and an optional share label sit behind an Options disclosure. While it runs: animated download and upload gauges (scaled to the target), a live throughput graph, the phase (link, latency, download, upload, UDP) and a progress bar. The result shows big figures with a bar against the target (tick = what a healthy run needs), a verdict header, the per-second graph, latency/jitter/loss/retransmit tiles, a link-speed/duplex badge and readable reasons. Marginal is purple (no yellow or amber).
+- **Share card:** a PNG card (verdict and target, big down/up, link speed and duplex, latency and loss, small graph, date, Blip mark) with an optional label such as "Office run". It never carries a server address, hostname, IP, MAC or interface name. Mac: Share menu with Copy image, Save PNG… and the system share sheet. iPhone/iPad: share sheet with the image and the plain-text report. `LineShareCard` is a pure model with unit tests for contents and omissions.
+- **Wired interface on iPhone/iPad:** with a USB-C Ethernet adapter, every socket is bound to the wired interface (`IP_BOUND_IF` / `IPV6_BOUND_IF`) instead of following Wi-Fi's route, and latency uses TCP connects on that interface. Devices whose own USB port is slower than the target (Lightning iPhones, iPhone 15/15 Plus/16/16 Plus/16e: USB 2.0, 480 Mbit/s) are reported as **Limited by this device's USB port**, a host limit, never a bad cable; real line faults (retransmits, flapping) still fail. iOS has no API for the port's speed, so this is a per-model table and unknown newer models are not guessed.
+- **Nine languages** for every new string; site feature card and README updated.
+
 ## Build tooling — App Store upload no longer fails ITMS-90284 — 2026-12-09
 
 - **Fix:** `Scripts/asc-upload.sh` now re-signs the archive's nested resource bundles (`Contents/Resources/*.bundle`, e.g. `MillerKit_MillerKit.bundle`) with the Apple Distribution identity before exporting. The archive is built with Apple Development signing, which also dev-signed those bundles, and App Store Connect rejected the Mac upload with "ITMS-90284 Invalid Code Signing". 2.0.14 had needed a manual `codesign` of that bundle; the script now does it, and fails early if no Apple Distribution identity for the team is in the keychain.

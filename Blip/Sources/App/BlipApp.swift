@@ -78,6 +78,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     private var currentSection: PopoverSection?
     private var settingsWindow: NSWindow?
     private var tracerouteWindow: NSWindow?
+    private var lineTestWindow: NSWindow?
+    /// Shared by the Network panel section and the Cable Speed Test window.
+    private let lineTestModel = LineQualityModel()
     private var screenshotWindow: NSWindow?
     private var dismissWorkItem: DispatchWorkItem?
     private var appMenuObserver: NSObjectProtocol?
@@ -566,7 +569,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
                 traceStart: { host in await self.traceStart(host) },
                 traceStop: { await self.traceStop() },
                 tracePoll: { await self.tracePoll() },
-                onOpenTracerouteWindow: { [weak self] in self?.openTracerouteWindow() }
+                onOpenTracerouteWindow: { [weak self] in self?.openTracerouteWindow() },
+                lineTestModel: lineTestModel,
+                onOpenLineTestWindow: { [weak self] in self?.openLineTestWindow() }
             )
         case .gpu:
             GPUDetailPanel(
@@ -738,6 +743,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         NSApp.activate(ignoringOtherApps: true)
     }
 
+    // MARK: - Cable Speed Test Window
+
+    func openLineTestWindow() {
+        closeAll()
+        if let existing = lineTestWindow {
+            existing.makeKeyAndOrderFront(nil)
+            showDockIconForWindows()
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+        let hostingController = NSHostingController(rootView: LineTestWindowView(model: lineTestModel))
+        let window = NSWindow(contentViewController: hostingController)
+        window.title = String(localized: "Cable Speed Test", comment: "Title of the local (iperf3) cable speed test window")
+        window.identifier = NSUserInterfaceItemIdentifier("blip-linetest")
+        window.styleMask = [.titled, .closable, .resizable, .miniaturizable]
+        window.setContentSize(NSSize(width: 560, height: 680))
+        window.center()
+        window.setFrameAutosaveName("BlipLineTest")
+        window.isReleasedWhenClosed = false
+        window.delegate = self
+        lineTestWindow = window
+
+        window.makeKeyAndOrderFront(nil)
+        showDockIconForWindows()
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
     // MARK: - Dock icon (only while a real window is open)
 
     /// Shows the app in the Dock when any Blip window is visible — the menu-bar
@@ -747,7 +779,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     }
 
     private func updateActivationPolicyForOpenWindows() {
-        let anyVisible = [settingsWindow, tracerouteWindow].contains { $0?.isVisible == true }
+        let anyVisible = [settingsWindow, tracerouteWindow, lineTestWindow].contains { $0?.isVisible == true }
         NSApp.setActivationPolicy(anyVisible ? .regular : .accessory)
     }
 
