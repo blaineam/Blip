@@ -26,4 +26,9 @@ ureq = { workspace = true, features = ["rustls"] }
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
 
+# Socket buffer sizes for the line test (declared through the crate, not a hand-written extern block).
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.101"
+features = ["Win32_Foundation", "Win32_Networking_WinSock"]
+
 [dev-dependencies]

@@ -77,25 +77,20 @@ mod imp {
 mod imp {
     use std::os::windows::io::AsRawSocket;
 
-    extern "system" {
-        fn setsockopt(s: usize, level: i32, name: i32, val: *const u8, len: i32) -> i32;
-        fn getsockopt(s: usize, level: i32, name: i32, val: *mut u8, len: *mut i32) -> i32;
-    }
-
-    const SOL_SOCKET: i32 = 0xffff;
-    const SO_SNDBUF: i32 = 0x1001;
-    const SO_RCVBUF: i32 = 0x1002;
+    use windows::Win32::Networking::WinSock::{getsockopt, setsockopt, SOCKET, SOL_SOCKET, SO_RCVBUF, SO_SNDBUF};
 
     pub fn set_buf(sock: usize, recv: bool, bytes: u32) -> Option<u64> {
         let opt = if recv { SO_RCVBUF } else { SO_SNDBUF };
-        let v = bytes as i32;
-        let mut got: i32 = 0;
+        let s = SOCKET(sock);
+        let v = (bytes as i32).to_ne_bytes();
+        let mut got = [0u8; 4];
         let mut len: i32 = 4;
-        // SAFETY: valid socket handle, 4-byte int in and out.
+        // SAFETY: a live socket handle; 4-byte int buffers with matching lengths.
         unsafe {
-            setsockopt(sock, SOL_SOCKET, opt, &v as *const i32 as *const u8, 4);
-            let rc = getsockopt(sock, SOL_SOCKET, opt, &mut got as *mut i32 as *mut u8, &mut len);
-            (rc == 0 && got > 0).then_some(got as u64)
+            setsockopt(s, SOL_SOCKET, opt, Some(&v));
+            let rc = getsockopt(s, SOL_SOCKET, opt, windows::core::PSTR(got.as_mut_ptr()), &mut len);
+            let n = i32::from_ne_bytes(got);
+            (rc == 0 && n > 0).then_some(n as u64)
         }
     }
 
