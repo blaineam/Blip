@@ -74,10 +74,12 @@ fn render_popover_and_panels() {
                         );
                     });
             });
+        eprintln!("render popover ({suffix})");
         h.run();
         save(&mut h, &format!("popover-{suffix}"));
 
         for sec in ALL {
+            eprintln!("render panel {} ({suffix})", sec.key());
             let a = app.clone();
             let mut icons = IconCache::default();
             let mut geo = GeoCache::default();
