@@ -123,6 +123,9 @@ final class IPerf3ClientTests: XCTestCase {
     func testRefusedIsNotRetriedBeforeTheServerHasAnswered() {
         XCTAssertFalse(LineQualityRunner.isTransient(.connectFailed(String(cString: strerror(ECONNREFUSED))), retryRefused: false))
         XCTAssertTrue(LineQualityRunner.isTransient(.connectFailed(String(cString: strerror(ECONNREFUSED))), retryRefused: true))
+        // A connection queued on the listener when iperf3 closes it is reset (seen on a loaded guest).
+        XCTAssertTrue(LineQualityRunner.isTransient(.connectFailed(String(cString: strerror(ECONNRESET))), retryRefused: true))
+        XCTAssertFalse(LineQualityRunner.isTransient(.connectFailed(String(cString: strerror(ECONNRESET))), retryRefused: false))
         XCTAssertTrue(LineQualityRunner.isTransient(.busy, retryRefused: false))
         XCTAssertFalse(LineQualityRunner.isTransient(.timedOut, retryRefused: true))
     }

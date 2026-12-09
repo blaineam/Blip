@@ -155,7 +155,8 @@ enum LineQualityRunner {
 
     /// iperf3 serves one test at a time and needs a moment to reset between ours: a stock server
     /// answers "access denied" (busy) while a test is finishing and even REFUSES connections for a
-    /// beat after one ends (it closes its listener while a test runs). Once the server has answered
+    /// beat after one ends (it closes its listener while a test runs, and resets a connection that was
+    /// already queued on it). Once the server has answered
     /// us once, both are retried for up to ~6 s; before that, a refusal means the server isn't there.
     static func runWithRetry(_ p: IPerf3Params, cancel: LineCancelToken, retryRefused: Bool = true,
                              progress: @escaping @Sendable (Int, Double) -> Void) throws -> IPerf3Result {
@@ -172,7 +173,9 @@ enum LineQualityRunner {
     static func isTransient(_ e: IPerf3Error, retryRefused: Bool) -> Bool {
         switch e {
         case .busy: return true
-        case .connectFailed(let why): return retryRefused && why == String(cString: strerror(ECONNREFUSED))
+        // A connection that was already queued when the server closed its listener is RESET, not refused.
+        case .connectFailed(let why):
+            return retryRefused && (why == String(cString: strerror(ECONNREFUSED)) || why == String(cString: strerror(ECONNRESET)))
         default: return false
         }
     }
