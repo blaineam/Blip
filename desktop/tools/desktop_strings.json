@@ -1754,10 +1754,10 @@
     "es": "%lld %% de %@",
     "fr": "%lld %% de %@",
     "it": "%lld%% di %@",
-    "ja": "%@ の %lld%%",
-    "ko": "%@의 %lld%%",
+    "ja": "%2$@ の %1$lld%%",
+    "ko": "%2$@의 %1$lld%%",
     "pt-BR": "%lld%% de %@",
-    "zh-Hans": "%@ 的 %lld%%"
+    "zh-Hans": "%2$@ 的 %1$lld%%"
   },
   "Checks an Ethernet run against an iperf3 server on your network (iperf3 -s).": {
     "de": "Prüft eine Ethernet-Leitung gegen einen iperf3-Server in Ihrem Netzwerk (iperf3 -s).",

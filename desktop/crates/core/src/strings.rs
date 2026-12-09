@@ -49,7 +49,7 @@ pub static TABLE: [(&str, [&str; 8]); 697] = [
     ("%lld passes", ["%lld Durchgänge", "%lld pasadas", "%lld passages", "%lld passaggi", "%lld 回", "%lld회", "%lld passagens", "%lld 轮"]),
     ("%lld streams", ["%lld Streams", "%lld flujos", "%lld flux", "%lld stream", "%lld ストリーム", "스트림 %lld개", "%lld streams", "%lld 个流"]),
     ("%lld%% held", ["%lld %% gehalten", "%lld %% mantenido", "%lld %% maintenu", "%lld%% mantenuto", "%lld%%維持", "%lld%% 유지", "%lld%% mantido", "保持 %lld%%"]),
-    ("%lld%% of %@", ["%lld %% von %@", "%lld %% de %@", "%lld %% de %@", "%lld%% di %@", "%@ の %lld%%", "%@의 %lld%%", "%lld%% de %@", "%@ 的 %lld%%"]),
+    ("%lld%% of %@", ["%lld %% von %@", "%lld %% de %@", "%lld %% de %@", "%lld%% di %@", "%2$@ の %1$lld%%", "%2$@의 %1$lld%%", "%lld%% de %@", "%2$@ 的 %1$lld%%"]),
     ("%lld%% vs best", ["%lld%% ggü. Bestwert", "%lld%% vs mejor", "%lld%% vs record", "%lld%% vs migliore", "ベスト比 %lld%%", "최고 대비 %lld%%", "%lld%% vs melhor", "较最佳 %lld%%"]),
     ("(receive buffer granted: %lld KiB)", ["(gewährter Empfangspuffer: %lld KiB)", "(búfer de recepción concedido: %lld KiB)", "(tampon de réception accordé : %lld KiB)", "(buffer di ricezione concesso: %lld KiB)", "（受信バッファ許可値: %lld KiB）", "(수신 버퍼 할당: %lld KiB)", "(buffer de recepção concedido: %lld KiB)", "（接收缓冲区已授予：%lld KiB）"]),
     ("+%lld%% vs best", ["+%lld%% ggü. Bestwert", "+%lld%% vs mejor", "+%lld%% vs record", "+%lld%% vs migliore", "ベスト比 +%lld%%", "최고 대비 +%lld%%", "+%lld%% vs melhor", "较最佳 +%lld%%"]),
