@@ -42,9 +42,20 @@ mod imp {
 
     #[cfg(any(target_os = "linux", target_os = "android"))]
     pub fn tcp_retrans(fd: i32) -> Option<u64> {
-        // SAFETY: zeroed `tcp_info` is a valid all-integers struct; the kernel fills `len` bytes.
-        let mut info: libc::tcp_info = unsafe { std::mem::zeroed() };
-        let mut len = std::mem::size_of::<libc::tcp_info>() as libc::socklen_t;
+        // The head of the kernel's `struct tcp_info` (include/uapi/linux/tcp.h): eight one-byte
+        // fields, then 32-bit counters up to `tcpi_total_retrans`. libc has no `tcp_info` for
+        // Android, and the kernel copies at most `len` bytes, so a prefix is all that's needed.
+        #[repr(C)]
+        struct TcpInfoHead {
+            bytes: [u8; 8],
+            words: [u32; 24],
+        }
+        const TOTAL_RETRANS: usize = 23; // rto ato snd_mss rcv_mss unacked sacked lost retrans fackets,
+                                         // 4 last_* times, pmtu rcv_ssthresh rtt rttvar snd_ssthresh
+                                         // snd_cwnd advmss reordering, rcv_rtt rcv_space, total_retrans
+                                         // SAFETY: all-integer struct, so zeroed is valid; the kernel fills at most `len` bytes.
+        let mut info: TcpInfoHead = unsafe { std::mem::zeroed() };
+        let mut len = std::mem::size_of::<TcpInfoHead>() as libc::socklen_t;
         let rc = unsafe {
             libc::getsockopt(
                 fd,
@@ -54,7 +65,7 @@ mod imp {
                 &mut len,
             )
         };
-        (rc == 0).then_some(info.tcpi_total_retrans as u64)
+        (rc == 0 && len as usize >= 8 + 4 * (TOTAL_RETRANS + 1)).then_some(info.words[TOTAL_RETRANS] as u64)
     }
 
     #[cfg(not(any(target_os = "linux", target_os = "android")))]
