@@ -517,7 +517,7 @@ pub fn evaluate(m: &Measurements) -> Verdict {
                 .unwrap_or_default();
             (
                 Host,
-                Warn,
+                Pass,
                 format!("{name}: UDP loss {loss:.2}% with TCP, latency and the link all clean; likely a receive-buffer or CPU limit{buf}, since a cable fault would drop TCP frames too."),
             )
         };
@@ -800,7 +800,7 @@ mod tests {
         m.udp_up = Some(udp(0.1, 0.0));
         assert_eq!(get(&evaluate(&m), "udp.loss.up").severity, Severity::Warn);
         m.udp_up = Some(udp(0.5, 0.0));
-        assert_eq!(get(&evaluate(&m), "udp.loss.up").severity, Severity::Warn);
+        assert_eq!(get(&evaluate(&m), "udp.loss.up").severity, Severity::Pass); // clean line: a host note
         m.up = Some(retrans(0.5));
         let v = evaluate(&m);
         assert_eq!(get(&v, "udp.loss.up").severity, Severity::Fail);
@@ -829,9 +829,13 @@ mod tests {
         let v = evaluate(&m);
         let f = get(&v, "udp.loss.down");
         assert_eq!(f.category, Category::Host);
-        assert_eq!(f.severity, Severity::Warn);
+        assert_eq!(
+            f.severity,
+            Severity::Pass,
+            "a host-side UDP limit is a note, not a downgrade"
+        );
         assert!(f.message.contains("8 MiB SO_RCVBUF"));
-        assert_eq!(v.overall, Overall::Warn);
+        assert_eq!(v.overall, Overall::Pass);
         // Any loss over 0.1% with a clean line is the host, whatever the size.
         m.udp_down = Some(udp(0.5, 0.0));
         assert_eq!(get(&evaluate(&m), "udp.loss.down").category, Category::Host);

@@ -235,7 +235,7 @@ enum LineQualityVerdict {
                 if !otherBad {
                     var msg = String(format: String(localized: "%@: %.2f%% UDP loss at %@ offered, but TCP retransmits, ping, stability and the link are clean. A cable fault drops TCP frames too, so this looks like a receive-buffer or CPU limit on one host, not the cable."), name, lossPct, mbpsText(u.offeredMbps))
                     if let b = u.receiveBufferBytes { msg += " " + String(localized: "(receive buffer granted: \(b / 1024) KiB)") }
-                    add(.host, .warn, lc, msg)
+                    add(.host, .pass, lc, msg)   // a note: the line is proven clean by TCP, ping and link
                 } else {
                     add(.cable, .fail, lc, String(format: String(localized: "%@: %.2f%% UDP loss at %@ offered."), name, lossPct, mbpsText(u.offeredMbps)))
                 }

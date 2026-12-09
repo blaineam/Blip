@@ -229,7 +229,7 @@ struct LineVerdictCard: View {
             .font(.footnote)
 
             Divider()
-            ForEach(verdict.findings.filter { $0.severity != .pass || $0.category == .info }) { f in
+            ForEach(verdict.findings.filter { $0.severity != .pass || $0.category == .info || $0.code.hasPrefix("udp.loss") }) { f in
                 Label {
                     Text(f.message).font(.footnote).fixedSize(horizontal: false, vertical: true)
                 } icon: {

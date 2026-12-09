@@ -120,8 +120,8 @@ final class LineQualityVerdictTests: XCTestCase {
         let v = LineQualityVerdict.evaluate(m)
         let f = finding(v, "udp.loss.up")
         XCTAssertEqual(f?.category, .host)
-        XCTAssertEqual(f?.severity, .warn)
-        XCTAssertEqual(v.overall, .marginal)
+        XCTAssertEqual(f?.severity, .pass, "a host-side UDP limit is a note, not a downgrade")
+        XCTAssertEqual(v.overall, .pass)
     }
 
     func testUDPLossWithRetransmitsIsCable() {
