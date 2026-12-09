@@ -140,13 +140,19 @@ fn handle(
     let udp = params.get("udp").is_some();
     let reverse = params.get("reverse").is_some();
     let n = params["parallel"].as_u64()? as usize;
+    // Bind the UDP port BEFORE announcing CREATE_STREAMS: a hello that lands on an unbound port
+    // draws an ICMP unreachable, which Windows turns into WSAECONNRESET on the client's recv.
+    let udp_sock = if udp {
+        Some(UdpSocket::bind(("127.0.0.1", port)).ok()?)
+    } else {
+        None
+    };
     ctl.write_all(&[10]).ok()?;
 
     let stop = Arc::new(AtomicBool::new(false));
     let total = Arc::new(AtomicU64::new(0));
     let mut workers = Vec::new();
-    if udp {
-        let sock = UdpSocket::bind(("127.0.0.1", port)).ok()?;
+    if let Some(sock) = udp_sock {
         sock.set_read_timeout(Some(Duration::from_secs(10))).ok();
         let mut peers = Vec::new();
         for _ in 0..n {
