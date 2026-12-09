@@ -17,6 +17,7 @@ struct Core {
     trace: Traceroute,
     geo: GeoDb,
     external: Mutex<Option<ExternalRun>>,
+    line: blip_core::linetest::LineTester,
 }
 
 static CORE: OnceLock<Core> = OnceLock::new();
@@ -25,6 +26,7 @@ static CORE: OnceLock<Core> = OnceLock::new();
 static THERMAL_STATE: AtomicI32 = AtomicI32::new(0);
 static TEMPERATURE_BITS: AtomicU64 = AtomicU64::new(u64::MAX);
 static INITIALIZED: AtomicBool = AtomicBool::new(false);
+static INIT_LOCK: Mutex<()> = Mutex::new(());
 
 struct AppThermal;
 
@@ -44,6 +46,8 @@ impl ThermalSource for AppThermal {
 /// Call once from `Application.onCreate`: where Blip keeps its files (the app's files dir), the
 /// UI language ("de-DE"), and the device's marketing name and Android version for bench results.
 pub fn init(data_dir: &str, language: &str, device_model: &str, os_version: &str) {
+    // One initialiser at a time: a second caller must not see `INITIALIZED` before `CORE` is set.
+    let _guard = INIT_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     if INITIALIZED.swap(true, Ordering::SeqCst) {
         blip_core::i18n::set_language(language);
         return;
@@ -79,6 +83,7 @@ pub fn init(data_dir: &str, language: &str, device_model: &str, os_version: &str
             trace: Traceroute::new(),
             geo,
             external: Mutex::new(None),
+            line: blip_core::linetest::LineTester::new(),
         }
     });
 }
@@ -369,17 +374,31 @@ static LINE_CANCEL: std::sync::LazyLock<Arc<AtomicBool>> =
 /// "wifi"?, "interface"?}`. The caller supplies the link facts Android knows (it has no sysfs
 /// access); omitted means unknown.
 pub fn line_test(input: &str) -> String {
+    let err = |m: &str| json!({ "error": m }).to_string();
+    let cfg = match line_config(input) {
+        Ok(c) => c,
+        Err(m) => return err(&m),
+    };
+    LINE_CANCEL.store(false, Ordering::Relaxed);
+    match blip_core::linetest::run(&cfg, &LINE_CANCEL, &mut |_| {}) {
+        Ok(r) => serde_json::to_string(&r).unwrap_or_else(|e| err(&e.to_string())),
+        Err(e) => err(&e.to_string()),
+    }
+}
+
+/// Parses the line-test input (see [`line_test`]); `usbLimitMbps` is the USB bus ceiling the app
+/// found for a USB Ethernet adapter, so a slow run reads host-limited rather than a bad cable.
+fn line_config(input: &str) -> Result<blip_core::linetest::Config, String> {
     use blip_core::linetest::{Config, Length, LinkInfo, Target};
     let v: Value = serde_json::from_str(input).unwrap_or(Value::Null);
-    let err = |m: &str| json!({ "error": m }).to_string();
     let Some(host) = v["host"].as_str().filter(|h| !h.trim().is_empty()) else {
-        return err("No server address.");
+        return Err("No server address.".into());
     };
     let Some(target) = Target::parse(v["target"].as_str().unwrap_or("10g")) else {
-        return err("Unknown target speed.");
+        return Err("Unknown target speed.".into());
     };
     let Some(length) = Length::parse(v["duration"].as_str().unwrap_or("quick")) else {
-        return err("Unknown duration.");
+        return Err("Unknown duration.".into());
     };
     let mut cfg = Config::new(
         host,
@@ -395,23 +414,63 @@ pub fn line_test(input: &str) -> String {
         cfg.port = p;
     }
     let wifi = v["wifi"].as_bool().unwrap_or(false);
-    if wifi || v["linkSpeedMbps"].is_u64() || v["fullDuplex"].is_boolean() {
+    let usb = v["usbLimitMbps"].as_u64().filter(|u| *u > 0);
+    if wifi || usb.is_some() || v["linkSpeedMbps"].is_u64() || v["fullDuplex"].is_boolean() {
         cfg.link_override = Some(LinkInfo {
             interface: v["interface"].as_str().unwrap_or("network").to_string(),
             speed_mbps: v["linkSpeedMbps"].as_u64(),
             full_duplex: v["fullDuplex"].as_bool(),
             wifi,
+            usb_limit_mbps: usb,
         });
     }
-    LINE_CANCEL.store(false, Ordering::Relaxed);
-    match blip_core::linetest::run(&cfg, &LINE_CANCEL, &mut |_| {}) {
-        Ok(r) => serde_json::to_string(&r).unwrap_or_else(|e| err(&e.to_string())),
-        Err(e) => err(&e.to_string()),
+    Ok(cfg)
+}
+
+/// Starts a polled run on the core's own thread. Returns an error message for bad input, or
+/// `None` once it has started (or one is already running).
+pub fn line_start(input: &str) -> Option<String> {
+    match line_config(input) {
+        Ok(cfg) => {
+            core().line.start(cfg);
+            None
+        }
+        Err(m) => Some(m),
     }
+}
+
+/// `{"running", "phase", "liveMbps", "curve", "down", "up", "report"?, "error"?}`; `down` and `up`
+/// are the per-second Mbit/s of those TCP phases so far (a finished phase keeps its samples).
+pub fn line_state() -> String {
+    use blip_core::linetest::Phase;
+    let s = core().line.state();
+    let mut down: Vec<f64> = Vec::new();
+    let mut up: Vec<f64> = Vec::new();
+    let mut take = |p: Phase, c: &[f64]| match p {
+        Phase::Download => down = c.to_vec(),
+        Phase::Upload => up = c.to_vec(),
+        _ => {}
+    };
+    for (p, c) in &s.past {
+        take(*p, c);
+    }
+    take(s.phase, &s.curve);
+    json!({
+        "running": s.phase.is_running(),
+        "phase": s.phase,
+        "liveMbps": s.live_mbps,
+        "curve": s.curve,
+        "down": down,
+        "up": up,
+        "report": s.report,
+        "error": s.error,
+    })
+    .to_string()
 }
 
 pub fn line_test_cancel() {
     LINE_CANCEL.store(true, Ordering::Relaxed);
+    core().line.cancel();
 }
 
 #[cfg(test)]
@@ -462,6 +521,57 @@ mod tests {
             r#"{{"host":"127.0.0.1","port":{port},"linkSpeedMbps":1000,"wifi":true}}"#
         ));
         assert!(out.contains("Couldn't"), "{out}");
-        line_test_cancel();
+        // Not `line_test_cancel()`: that would also cancel the polled run another test has going.
+        LINE_CANCEL.store(true, Ordering::Relaxed);
+    }
+
+    #[test]
+    fn polled_line_test_reports_state_and_errors() {
+        // Same language as `bridge_round_trips`: the first `init` in the process wins.
+        init(
+            &std::env::temp_dir()
+                .join("blip-android-test-line")
+                .display()
+                .to_string(),
+            "de-DE",
+            "Pixel 9",
+            "Android 16",
+        );
+        assert_eq!(line_start("{}").as_deref(), Some("No server address."));
+        let idle: Value = serde_json::from_str(&line_state()).unwrap();
+        assert_eq!(idle["running"], false);
+        assert!(idle["down"].as_array().unwrap().is_empty());
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = l.local_addr().unwrap().port();
+        drop(l);
+        assert!(line_start(&format!(
+            r#"{{"host":"127.0.0.1","port":{port},"usbLimitMbps":480,"interface":"eth0"}}"#
+        ))
+        .is_none());
+        let end = std::time::Instant::now() + std::time::Duration::from_secs(15);
+        let v = loop {
+            std::thread::sleep(std::time::Duration::from_millis(50));
+            let v: Value = serde_json::from_str(&line_state()).unwrap();
+            if v["running"] == false && !v["error"].is_null() || std::time::Instant::now() > end {
+                break v;
+            }
+        };
+        assert!(v["error"].as_str().unwrap().contains("Couldn't"), "{v}");
+        assert_eq!(v["phase"], "idle");
+    }
+
+    #[test]
+    fn line_config_carries_link_facts() {
+        let c = line_config(
+            r#"{"host":"h","target":"2.5g","usbLimitMbps":480,"linkSpeedMbps":1000,"fullDuplex":true,"interface":"eth0"}"#,
+        )
+        .unwrap();
+        let l = c.link_override.unwrap();
+        assert_eq!(
+            (l.usb_limit_mbps, l.speed_mbps, l.full_duplex),
+            (Some(480), Some(1000), Some(true))
+        );
+        assert!(!l.wifi);
+        assert!(line_config(r#"{"host":"h"}"#).unwrap().link_override.is_none());
     }
 }

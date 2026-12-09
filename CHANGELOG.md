@@ -1,5 +1,19 @@
 # Changelog
 
+## Cable Speed Test on Android — the Line Test as a speed test — 2026-12-09
+
+Android gets the Line Test as a new **Line** tab beside Speed, with the same design as the Mac, iPhone, Windows and Linux (the first Android version of the feature; nothing existed in `android/` before).
+
+- **One big Start:** once an iperf3 server is set a single large button runs the test. The server is remembered, the last five are chips, and target (1G/2.5G/5G/10G), length and streams sit behind an Advanced disclosure. Run again and New test after a result.
+- **Live:** download and upload gauges scaled to the target, a per-second graph of both, and the phase (link, latency, TCP download/upload, UDP). The core now has a polled `lineStart` / `lineState` / `lineTestCancel` JNI bridge (`LineTester`), so the screen follows the run second by second; `LineState` keeps the finished phases' samples so download stays on the graph during upload.
+- **Result:** verdict header (pass green, host-limited blue, Marginal purple, fail red; never yellow or gold), big gauges against the target, latency/jitter/loss tiles, link badge and the reasons. The core's verdict is English, so the app rebuilds each reason from the measured numbers in the UI language (unknown codes fall back to the core's sentence).
+- **Share:** a 1080 x 1350 PNG card through the Android share sheet (verdict and target, big down/up, link speed and duplex, latency/jitter/loss, small graph, date, Blip mark, optional label) and the plain-text report. `ShareCard` has no field for an address, hostname, interface name or MAC, and the report omits them too; tests assert it.
+- **Wired interface:** the Ethernet `Network` is chosen by the server's subnet (else any Ethernet network, else Android's active one) and the process is bound to it for the run (`bindProcessToNetwork`), so a USB Ethernet adapter carries the test even when Wi-Fi is the default route. Wi-Fi is detected and warned about before and in the verdict.
+- **Link facts, honestly:** Android gives apps no negotiated speed or duplex on most devices. Blip reads `/sys/class/net/<if>/speed` and `duplex` where allowed; when unreadable the verdict and the badge say "Link speed unreadable" and lean on throughput, retransmits and loss. `NetworkCapabilities` bandwidth hints are not used: they are placeholders.
+- **USB limit (core, all platforms):** `LinkInfo` gains `usb_limit_mbps`. A run whose throughput sits at or under a USB 2.0 ceiling (about 480 Mbit/s) with no retransmits reads **host-limited, not the cable** (finding `link.usb`, throughput fail in the host category); retransmits keep the cable in the frame. Android finds it from the adapter's USB bus version (`UsbDevice.version`, no permission). Rust tests in `verdict.rs` and the bridge.
+- **Bridge fix:** concurrent first calls to `init` no longer race (a second caller could see the core before it existed).
+- **Nine languages:** 49 new strings in all 8 translations plus the shared catalog; `assets/strings.json` regenerated. New JVM tests: server parsing, recents, network choice, subnet math, sysfs/USB parsing, report parsing, reasons in German and English, the share card, and the Line screen in every state.
+
 ## Cable Speed Test — the Line Test redesigned as the local speed test — 2026-12-09
 
 The Line Test is now the local sibling of the internet speed test (Mac and iPhone/iPad; the Rust and Android lanes follow separately).
@@ -9,6 +23,16 @@ The Line Test is now the local sibling of the internet speed test (Mac and iPhon
 - **Share card:** a PNG card (verdict and target, big down/up, link speed and duplex, latency and loss, small graph, date, Blip mark) with an optional label such as "Office run". It never carries a server address, hostname, IP, MAC or interface name. Mac: Share menu with Copy image, Save PNG… and the system share sheet. iPhone/iPad: share sheet with the image and the plain-text report. `LineShareCard` is a pure model with unit tests for contents and omissions.
 - **Wired interface on iPhone/iPad:** with a USB-C Ethernet adapter, every socket is bound to the wired interface (`IP_BOUND_IF` / `IPV6_BOUND_IF`) instead of following Wi-Fi's route, and latency uses TCP connects on that interface. Devices whose own USB port is slower than the target (Lightning iPhones, iPhone 15/15 Plus/16/16 Plus/16e: USB 2.0, 480 Mbit/s) are reported as **Limited by this device's USB port**, a host limit, never a bad cable; real line faults (retransmits, flapping) still fail. iOS has no API for the port's speed, so this is a per-model table and unknown newer models are not guessed.
 - **Nine languages** for every new string; site feature card and README updated.
+
+## Cable Speed Test on Windows and Linux — the Line Test as a speed test — 2026-12-09
+
+The Network panel's Line Test is now the **Cable Speed Test**, the local sibling of the internet speed test, matching the Mac and iPhone (Android follows separately).
+
+- **One big Go:** once a server is set, a single large button runs the test (Run again after a result). The server is remembered and the last five are one tap away; target, length and streams sit behind an Options disclosure.
+- **Live:** animated download and upload dials scaled to the target, the phase (link, latency, TCP download/upload, UDP), a progress bar and a per-second graph of the run so far.
+- **Result:** verdict header (Marginal is purple, never yellow or amber), big down/up figures each with a bar against the target, link speed and duplex badge, latency/jitter/loss tiles and the readable reasons.
+- **Share card:** a PNG card (verdict and target, big down/up, link speed and duplex, latency and loss, small graph, date, Blip mark) with an optional label. `ShareCard` has no field for a server address, hostname, IP, MAC or interface name, and tests assert none can appear. Save PNG and Copy image render it on the CPU from the same egui drawing as the preview (no window or GPU needed, so it works from the tray popover); Copy report keeps the plain-text report.
+- Translated titles for the verdict; 18 new strings in all 8 languages; new headless render test for the ready, running and finished states.
 
 ## Build tooling — App Store upload no longer fails ITMS-90284 — 2026-12-09
 

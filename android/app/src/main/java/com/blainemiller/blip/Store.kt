@@ -22,6 +22,34 @@ class Store(context: Context) {
         get() = prefs.getString("pingTarget", "1.1.1.1").orEmpty().ifBlank { "1.1.1.1" }
         set(v) = prefs.edit().putString("pingTarget", v.trim()).apply()
 
+    // --- Line Test -----------------------------------------------------------------------------
+
+    /** The iperf3 server the Line Test uses ("host" or "host:port"). */
+    var lineServer: String
+        get() = prefs.getString("lineServer", "").orEmpty()
+        set(v) = prefs.edit().putString("lineServer", v.trim()).apply()
+
+    var lineRecent: List<String>
+        get() = prefs.getString("lineRecent", "").orEmpty().split('\n').filter { it.isNotBlank() }
+        set(v) = prefs.edit().putString("lineRecent", v.joinToString("\n")).apply()
+
+    var lineTarget: String
+        get() = prefs.getString("lineTarget", "10g").orEmpty()
+        set(v) = prefs.edit().putString("lineTarget", v).apply()
+
+    var lineDuration: String
+        get() = prefs.getString("lineDuration", "quick").orEmpty()
+        set(v) = prefs.edit().putString("lineDuration", v).apply()
+
+    var lineStreams: Int
+        get() = prefs.getInt("lineStreams", 4)
+        set(v) = prefs.edit().putInt("lineStreams", v.coerceIn(1, 16)).apply()
+
+    /** The optional name printed on a share card ("Office run 2"). */
+    var lineLabel: String
+        get() = prefs.getString("lineLabel", "").orEmpty()
+        set(v) = prefs.edit().putString("lineLabel", v.trim().take(40)).apply()
+
     // --- widget facts ------------------------------------------------------------------------
 
     fun writeDevice(storageTotal: Long, storageFree: Long, thermal: Int, battery: Double?) {

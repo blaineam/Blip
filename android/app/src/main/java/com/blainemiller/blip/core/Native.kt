@@ -39,6 +39,13 @@ object Native {
     external fun traceState(): String
     external fun icmpAvailable(): Boolean
 
+    /** Blocking whole run; the app uses the polled [lineStart] / [lineState] pair instead. */
+    external fun lineTest(input: String): String
+    /** Starts a Line Test (iperf3) on the core's thread; an error message, or null once running. */
+    external fun lineStart(input: String): String?
+    external fun lineState(): String
+    external fun lineTestCancel()
+
     external fun geoStatus(): String
     external fun geoDownload()
     external fun geoRemove()

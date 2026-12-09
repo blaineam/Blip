@@ -62,6 +62,7 @@ fn describe(i: &Interface, read_sysfs: bool) -> LinkInfo {
         speed_mbps: speed,
         full_duplex: duplex,
         wifi: i.kind == InterfaceKind::WiFi,
+        usb_limit_mbps: None,
     }
 }
 

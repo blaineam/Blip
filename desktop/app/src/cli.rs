@@ -648,6 +648,7 @@ mod tests {
                 speed_mbps: Some(2500),
                 full_duplex: Some(true),
                 wifi: false,
+                ..Default::default()
             }),
             down: Some(TcpResult {
                 mbps: 2300.0,

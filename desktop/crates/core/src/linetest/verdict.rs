@@ -128,6 +128,10 @@ pub struct LinkInfo {
     /// The test ran over Wi-Fi, which says nothing about a cable run.
     #[serde(default)]
     pub wifi: bool,
+    /// The adapter hangs off a USB link that can't carry more than this many Mbit/s (a USB 2.0
+    /// adapter or port: 480). A host limit, never the cable's.
+    #[serde(default)]
+    pub usb_limit_mbps: Option<u64>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -378,6 +382,17 @@ pub fn evaluate(m: &Measurements) -> Verdict {
                     "Duplex isn't reported for this connection.".into(),
                 )),
             }
+            if let Some(u) = l.usb_limit_mbps {
+                f.push(finding(
+                    Info,
+                    Pass,
+                    "link.usb",
+                    format!(
+                        "The adapter is on a USB link limited to about {}.",
+                        gbit(u as f64)
+                    ),
+                ));
+            }
         }
         None => f.push(finding(
             Info,
@@ -572,7 +587,22 @@ pub fn evaluate(m: &Measurements) -> Verdict {
                 hints += &format!(" This device was near its CPU limit ({c:.0}% of one core).");
             }
         }
-        let (cat, sev, msg) = if link_bad {
+        let usb = m
+            .link
+            .as_ref()
+            .and_then(|l| l.usb_limit_mbps)
+            .filter(|u| (*u as f64) < target.mbps() && r.mbps <= *u as f64 && retrans_sev[i] == Pass);
+        let (cat, sev, msg) = if let Some(u) = usb {
+            (
+                Host,
+                Fail,
+                format!(
+                    "{name}: {} is the ceiling of this USB connection (about {}), so this device is the limit, not the cable. Use a USB 3 port and adapter.{hints}",
+                    gbit(r.mbps),
+                    gbit(u as f64)
+                ),
+            )
+        } else if link_bad {
             let l = m.link.as_ref();
             let neg = l
                 .and_then(|l| l.speed_mbps)
@@ -670,6 +700,7 @@ mod tests {
                 speed_mbps: Some(10000),
                 full_duplex: Some(true),
                 wifi: false,
+                usb_limit_mbps: None,
             }),
             latency: Some(LatencyResult::from_samples(&vec![Some(0.3); 100])),
             down: Some(tcp(9000.0)),
@@ -1029,6 +1060,37 @@ mod tests {
             .starts_with("Line is clean; download throughput 5.2 Gbit/s"));
         assert_eq!(v.overall, Overall::HostLimited);
         assert_eq!(v.title, "Line clean — host-limited");
+    }
+
+    #[test]
+    fn usb2_adapter_is_host_limited_not_cable_blame() {
+        let mut m = good();
+        m.target = Target::G1;
+        m.link.as_mut().unwrap().speed_mbps = Some(1000);
+        m.link.as_mut().unwrap().usb_limit_mbps = Some(480);
+        m.down = Some(tcp(330.0));
+        m.up = Some(tcp(310.0));
+        let v = evaluate(&m);
+        let f = get(&v, "throughput.down");
+        assert_eq!((f.category, f.severity), (Category::Host, Severity::Fail));
+        assert!(f.message.contains("USB connection"), "{}", f.message);
+        assert_eq!(get(&v, "link.usb").category, Category::Info);
+        assert_eq!(v.overall, Overall::HostLimited);
+        assert_eq!(v.title, "Line clean — host-limited");
+        // Retransmits in that direction keep the cable in the frame.
+        let mut m2 = m.clone();
+        let mut bad = retrans(0.5);
+        bad.mbps = 330.0;
+        m2.down = Some(bad);
+        let v2 = evaluate(&m2);
+        assert!(!get(&v2, "throughput.down").message.contains("USB connection"));
+        // A USB limit at or above the target changes nothing.
+        let mut m3 = good();
+        m3.target = Target::G1;
+        m3.link.as_mut().unwrap().speed_mbps = Some(1000);
+        m3.link.as_mut().unwrap().usb_limit_mbps = Some(5000);
+        m3.down = Some(tcp(300.0));
+        assert!(!get(&evaluate(&m3), "throughput.down").message.contains("USB"));
     }
 
     #[test]

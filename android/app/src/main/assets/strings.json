@@ -20,6 +20,26 @@
 "%@ disponível para apps",
 "可供 App 使用 %@"
 ],
+"%@ couldn't run: %@": [
+"%@ konnte nicht ausgeführt werden: %@",
+"%@ no se pudo ejecutar: %@",
+"%@ n’a pas pu s’exécuter : %@",
+"%@ non è stato eseguito: %@",
+"%@ を実行できませんでした: %@",
+"%@ 실행 실패: %@",
+"%@ não pôde ser executado: %@",
+"%@ 无法运行：%@"
+],
+"%@ doesn't report a negotiated speed.": [
+"%@ meldet keine ausgehandelte Geschwindigkeit.",
+"%@ no indica una velocidad negociada.",
+"%@ n’indique pas de débit négocié.",
+"%@ non riporta una velocità negoziata.",
+"%@ はネゴシエーション速度を報告しません。",
+"%@은(는) 협상된 속도를 보고하지 않습니다.",
+"%@ não informa uma velocidade negociada.",
+"%@ 未报告协商速率。"
+],
 "%@ free": [
 "%@ frei",
 "%@ libres",
@@ -90,6 +110,56 @@
 "%@ não está disponível neste Mac no momento.",
 "%@ 目前在此 Mac 上不可用。"
 ],
+"%@ latency probes, none lost.": [
+"%@ Latenz-Proben, keine verloren.",
+"%@ sondeos de latencia, ninguno perdido.",
+"%@ sondes de latence, aucune perdue.",
+"%@ sonde di latenza, nessuna persa.",
+"レイテンシ計測 %@ 回、損失なし。",
+"지연 시간 측정 %@회, 손실 없음.",
+"%@ sondas de latência, nenhuma perdida.",
+"%@ 次延迟探测,无丢失。"
+],
+"%@ negotiated %@, below the %@ target, but this device's USB port is limited to %@, so the cable can't be judged from here. Test from a computer or a device with a faster port.": [
+"%@ hat %@ ausgehandelt, unter dem Ziel von %@, aber der USB-Anschluss dieses Geräts ist auf %@ begrenzt, daher lässt sich das Kabel von hier aus nicht beurteilen. Testen Sie von einem Computer oder einem Gerät mit schnellerem Anschluss.",
+"%@ negoció %@, por debajo del objetivo de %@, pero el puerto USB de este dispositivo está limitado a %@, así que desde aquí no se puede juzgar el cable. Prueba desde un ordenador o un dispositivo con un puerto más rápido.",
+"%@ a négocié %@, sous la cible de %@, mais le port USB de cet appareil est limité à %@ ; le câble ne peut donc pas être jugé d’ici. Testez depuis un ordinateur ou un appareil doté d’un port plus rapide.",
+"%@ ha negoziato %@, sotto l’obiettivo di %@, ma la porta USB di questo dispositivo è limitata a %@, quindi da qui non si può giudicare il cavo. Prova da un computer o da un dispositivo con una porta più veloce.",
+"%@ は %@ でネゴシエートし、目標の %@ を下回りましたが、このデバイスのUSBポートは %@ に制限されているため、ここからはケーブルを判定できません。より高速なポートを持つコンピュータやデバイスからテストしてください。",
+"%@ 이(가) %@로 협상되어 목표 %@에 못 미치지만, 이 기기의 USB 포트가 %@로 제한되어 여기서는 케이블을 판단할 수 없습니다. 더 빠른 포트가 있는 컴퓨터나 기기에서 테스트하세요.",
+"%@ negociou %@, abaixo da meta de %@, mas a porta USB deste dispositivo é limitada a %@, então o cabo não pode ser avaliado daqui. Teste a partir de um computador ou dispositivo com porta mais rápida.",
+"%@ 协商为 %@，低于 %@ 的目标，但此设备的 USB 端口限制在 %@，因此无法从这里判断网线。请改用端口更快的电脑或设备测试。"
+],
+"%@ negotiated %@, below the %@ target. A marginal cable or port makes both ends fall back to a slower speed.": [
+"%@ hat %@ ausgehandelt, unter dem Ziel von %@. Ein grenzwertiges Kabel oder ein schwacher Port lässt beide Enden auf eine niedrigere Geschwindigkeit zurückfallen.",
+"%@ negoció %@, por debajo del objetivo de %@. Un cable o puerto al límite hace que ambos extremos bajen a una velocidad menor.",
+"%@ a négocié %@, sous l’objectif de %@. Un câble ou un port limite fait retomber les deux extrémités à un débit inférieur.",
+"%@ ha negoziato %@, sotto l’obiettivo di %@. Un cavo o una porta al limite fa scendere entrambe le estremità a una velocità inferiore.",
+"%@ は %@ でネゴシエーションされ、目標の %@ を下回りました。ケーブルやポートが限界に近いと、両端がより低い速度に切り替わります。",
+"%@은(는) %@로 협상되어 목표인 %@보다 낮습니다. 케이블이나 포트가 불안정하면 양쪽 끝이 더 낮은 속도로 내려갑니다.",
+"%@ negociou %@, abaixo da meta de %@. Um cabo ou porta no limite faz as duas pontas recuarem para uma velocidade menor.",
+"%@ 协商速率为 %@，低于 %@ 的目标。线缆或端口质量临界时，两端会降到更低的速率。"
+],
+"%@ negotiated %@.": [
+"%@ hat %@ ausgehandelt.",
+"%@ negoció %@.",
+"%@ a négocié %@.",
+"%@ ha negoziato %@.",
+"%@ は %@ でネゴシエーションされました。",
+"%@은(는) %@로 협상되었습니다.",
+"%@ negociou %@.",
+"%@ 协商速率为 %@。"
+],
+"%@ of %@ latency probes were lost (%@%).": [
+"%@ von %@ Latenz-Proben gingen verloren (%@ %).",
+"Se perdieron %@ de %@ sondeos de latencia (%@ %).",
+"%@ sondes de latence sur %@ perdues (%@ %).",
+"%@ sonde di latenza su %@ perse (%@%).",
+"レイテンシ計測 %@ / %@ 回が失われました(%@%)。",
+"지연 시간 측정 %@/%@회 손실(%@%).",
+"%@ de %@ sondas de latência foram perdidas (%@%).",
+"%@/%@ 次延迟探测丢失(%@%)。"
+],
 "%@ of swap in use": [
 "%@ Swap in Benutzung",
 "%@ de swap en uso",
@@ -109,6 +179,36 @@
 "%@에서 S.M.A.R.T. 경고를 보고했습니다",
 "%@ relata um alerta S.M.A.R.T.",
 "%@ 报告了 S.M.A.R.T. 警告"
+],
+"%@ throughput collapsed in %lld of %lld seconds. The link is flapping or renegotiating.": [
+"%@-Durchsatz brach in %lld von %lld Sekunden ein. Die Verbindung flattert oder handelt neu aus.",
+"El rendimiento de %@ se desplomó en %lld de %lld segundos. El enlace está inestable o renegociando.",
+"Le débit %@ s’est effondré pendant %lld des %lld secondes. La liaison est instable ou se renégocie.",
+"Il throughput %@ è crollato in %lld secondi su %lld. Il collegamento è instabile o si sta rinegoziando.",
+"%1$@ のスループットが %3$lld 秒中 %2$lld 秒で急落しました。リンクが不安定か、再ネゴシエーション中です。",
+"%@ 처리량이 %lld/%lld초 동안 급락했습니다. 링크가 불안정하거나 재협상 중입니다.",
+"O throughput de %@ despencou em %lld de %lld segundos. O link está oscilando ou renegociando.",
+"%@ 吞吐量在 %lld/%lld 秒内骤降。链路不稳定或正在重新协商。"
+],
+"%@ throughput dipped below half in %lld of %lld seconds.": [
+"%@-Durchsatz fiel in %lld von %lld Sekunden unter die Hälfte.",
+"El rendimiento de %@ cayó por debajo de la mitad en %lld de %lld segundos.",
+"Le débit %@ est passé sous la moitié pendant %lld des %lld secondes.",
+"Il throughput %@ è sceso sotto la metà in %lld secondi su %lld.",
+"%1$@ のスループットが %3$lld 秒中 %2$lld 秒で半分未満に低下しました。",
+"%@ 처리량이 %lld/%lld초 동안 절반 아래로 떨어졌습니다.",
+"O throughput de %@ caiu abaixo da metade em %lld de %lld segundos.",
+"%@ 吞吐量在 %lld/%lld 秒内降至一半以下。"
+],
+"%@ throughput held steady for %lld seconds.": [
+"%@-Durchsatz blieb %lld Sekunden lang stabil.",
+"El rendimiento de %@ se mantuvo estable durante %lld segundos.",
+"Le débit %@ est resté stable pendant %lld secondes.",
+"Il throughput %@ è rimasto stabile per %lld secondi.",
+"%@ のスループットは %lld 秒間安定していました。",
+"%@ 처리량이 %lld초 동안 안정적이었습니다.",
+"O throughput de %@ se manteve estável por %lld segundos.",
+"%@ 吞吐量在 %lld 秒内保持稳定。"
 ],
 "%@ used": [
 "%@ belegt",
@@ -130,6 +230,26 @@
 "%@ · %@ passagens",
 "%@ · %@ 轮"
 ],
+"%@ · full duplex": [
+"%@ · Vollduplex",
+"%@ · dúplex completo",
+"%@ · duplex intégral",
+"%@ · full duplex",
+"%@ · 全二重",
+"%@ · 전이중",
+"%@ · full duplex",
+"%@ · 全双工"
+],
+"%@ · half duplex": [
+"%@ · Halbduplex",
+"%@ · semidúplex",
+"%@ · semi-duplex",
+"%@ · half duplex",
+"%@ · 半二重",
+"%@ · 반이중",
+"%@ · half duplex",
+"%@ · 半双工"
+],
 "%@ × up to %@": [
 "%@ × bis %@",
 "%@ × hasta %@",
@@ -149,6 +269,296 @@
 "부하 시 %@% 느림",
 "%@% mais lento sob carga",
 "负载下慢 %@%"
+],
+"%@: %.2f%% UDP loss at %@ offered, but TCP retransmits, ping, stability and the link are clean. A cable fault drops TCP frames too, so this looks like a receive-buffer or CPU limit on one host, not the cable.": [
+"%1$@: %2$.2f%% UDP-Verlust bei %3$@ Last, aber TCP-Neuübertragungen, Ping, Stabilität und Verbindung sind sauber. Ein Kabelfehler verliert auch TCP-Frames, daher liegt es wohl an Empfangspuffer oder CPU eines Geräts, nicht am Kabel.",
+"%1$@: %2$.2f%% de pérdida UDP con %3$@ ofrecidos, pero las retransmisiones TCP, el ping, la estabilidad y el enlace están limpios. Un fallo de cable también pierde tramas TCP, así que parece un límite de búfer de recepción o de CPU en un equipo, no el cable.",
+"%1$@ : %2$.2f %% de perte UDP à %3$@ offerts, mais les retransmissions TCP, le ping, la stabilité et la liaison sont propres. Un défaut de câble fait aussi perdre des trames TCP ; il s’agit donc plutôt d’une limite de tampon de réception ou de CPU sur une machine, pas du câble.",
+"%1$@: %2$.2f%% di perdita UDP a %3$@ offerti, ma ritrasmissioni TCP, ping, stabilità e collegamento sono puliti. Un guasto al cavo perde anche frame TCP, quindi sembra un limite di buffer di ricezione o di CPU su un host, non il cavo.",
+"%1$@: %3$@ の送信に対し UDP 損失 %2$.2f%%。ただし TCP 再送、ping、安定性、リンクは正常です。ケーブル障害なら TCP フレームも失われるため、原因はケーブルではなく、どちらかのホストの受信バッファまたは CPU の制限と考えられます。",
+"%1$@: %3$@ 전송 시 UDP 손실 %2$.2f%%이지만 TCP 재전송, ping, 안정성, 링크는 모두 정상입니다. 케이블 결함이면 TCP 프레임도 손실되므로, 케이블이 아니라 한쪽 호스트의 수신 버퍼나 CPU 한계로 보입니다.",
+"%1$@: %2$.2f%% de perda UDP com %3$@ oferecidos, mas retransmissões TCP, ping, estabilidade e link estão limpos. Uma falha de cabo também perde quadros TCP, então isso parece um limite de buffer de recepção ou de CPU em um dos hosts, não o cabo.",
+"%1$@: %3$@ 的发送速率下 UDP 丢包 %2$.2f%%，但 TCP 重传、ping、稳定性和链路均正常。线缆故障也会丢 TCP 帧，因此这更像是某一台主机的接收缓冲区或 CPU 限制，而不是线缆。"
+],
+"%@: %.2f%% UDP loss at %@ offered.": [
+"%1$@: %2$.2f%% UDP-Verlust bei %3$@ Last.",
+"%1$@: %2$.2f%% de pérdida UDP con %3$@ ofrecidos.",
+"%1$@ : %2$.2f %% de perte UDP à %3$@ offerts.",
+"%1$@: %2$.2f%% di perdita UDP a %3$@ offerti.",
+"%1$@: %3$@ の送信に対し UDP 損失 %2$.2f%%。",
+"%1$@: %3$@ 전송 시 UDP 손실 %2$.2f%%.",
+"%1$@: %2$.2f%% de perda UDP com %3$@ oferecidos.",
+"%1$@: %3$@ 的发送速率下 UDP 丢包 %2$.2f%%。"
+],
+"%@: %.3f%% UDP loss, within normal noise.": [
+"%@: %.3f%% UDP-Verlust, im normalen Rauschen.",
+"%@: %.3f%% de pérdida UDP, dentro del ruido normal.",
+"%@ : %.3f%% de perte UDP, dans la marge normale.",
+"%@: %.3f%% di perdita UDP, nella norma.",
+"%@: UDP損失 %.3f%%、通常の範囲内。",
+"%@: UDP 손실 %.3f%%, 정상 범위입니다.",
+"%@: %.3f%% de perda UDP, dentro do ruído normal.",
+"%@：UDP 丢包 %.3f%%，属正常波动。"
+],
+"%@: %@ (needs %@).": [
+"%@: %@ (erforderlich: %@).",
+"%@: %@ (requiere %@).",
+"%@ : %@ (%@ requis).",
+"%@: %@ (richiesti %@).",
+"%@: %@（必要値 %@）。",
+"%@: %@ (필요: %@).",
+"%@: %@ (requer %@).",
+"%@：%@（需要 %@）。"
+],
+"%@: %@ retransmits, clean.": [
+"%@: %@ Neuübertragungen, sauber.",
+"%@: %@ retransmisiones, limpio.",
+"%@ : %@ retransmissions, propre.",
+"%@: %@ ritrasmissioni, pulito.",
+"%@: 再送 %@ 回、問題なし。",
+"%@: 재전송 %@회, 양호.",
+"%@: %@ retransmissões, limpo.",
+"%@:重传 %@ 次,正常。"
+],
+"%@: %@% UDP loss at %@ offered. The line is dropping packets.": [
+"%@: %@ % UDP-Verlust bei %@ Last. Die Leitung verliert Pakete.",
+"%@: %@ % de pérdida UDP con %@ ofrecidos. La línea pierde paquetes.",
+"%@ : %@ % de perte UDP à %@ offerts. La ligne perd des paquets.",
+"%@: %@% di perdita UDP con %@ offerti. La linea perde pacchetti.",
+"%@: %@% の UDP 損失(送出 %@)。回線がパケットを落としています。",
+"%@: UDP 손실 %@%(전송 %@). 회선에서 패킷이 유실되고 있습니다.",
+"%@: %@% de perda UDP com %@ oferecidos. A linha está perdendo pacotes.",
+"%@:UDP 丢包 %@%(发送 %@)。线路在丢包。"
+],
+"%@: %@% UDP loss while TCP, latency and the link are clean. Likely a receive-buffer or CPU limit on one device, not the cable.": [
+"%@: %@ % UDP-Verlust, obwohl TCP, Latenz und Verbindung sauber sind. Wahrscheinlich ein Empfangspuffer- oder CPU-Limit eines Geräts, nicht das Kabel.",
+"%@: %@ % de pérdida UDP aunque TCP, latencia y enlace están limpios. Probablemente un límite de búfer de recepción o de CPU en un dispositivo, no el cable.",
+"%@ : %@ % de perte UDP alors que TCP, la latence et le lien sont propres. Probablement une limite de tampon de réception ou de CPU sur un appareil, pas le câble.",
+"%@: %@% di perdita UDP mentre TCP, latenza e collegamento sono puliti. Probabile limite di buffer di ricezione o CPU di un dispositivo, non il cavo.",
+"%@: TCP・遅延・リンクは正常ですが UDP 損失が %@% あります。ケーブルではなく、片方の機器の受信バッファか CPU の限界と思われます。",
+"%@: TCP, 지연 시간, 링크는 정상인데 UDP 손실이 %@%입니다. 케이블이 아니라 한쪽 기기의 수신 버퍼나 CPU 한계일 가능성이 큽니다.",
+"%@: %@% de perda UDP, mas TCP, latência e link estão limpos. Provavelmente um limite de buffer de recepção ou de CPU em um dispositivo, não o cabo.",
+"%@:TCP、延迟和链路都正常,但 UDP 丢包 %@%。很可能是某台设备的接收缓冲区或 CPU 限制,而不是网线。"
+],
+"%@: %@% of TCP segments were retransmitted (%@). The line is dropping or corrupting some frames.": [
+"%@: %@ % der TCP-Segmente wurden erneut gesendet (%@). Die Leitung verliert oder verfälscht einzelne Frames.",
+"%@: se retransmitió el %@ % de los segmentos TCP (%@). La línea pierde o corrompe algunas tramas.",
+"%@ : %@ % des segments TCP ont été retransmis (%@). La ligne perd ou altère certaines trames.",
+"%@: il %@% dei segmenti TCP è stato ritrasmesso (%@). La linea perde o corrompe alcuni frame.",
+"%@: TCP セグメントの %@% を再送しました(%@)。回線がフレームを落とすか壊しています。",
+"%@: TCP 세그먼트의 %@%를 재전송했습니다(%@). 회선에서 일부 프레임이 유실되거나 손상되고 있습니다.",
+"%@: %@% dos segmentos TCP foram retransmitidos (%@). A linha está perdendo ou corrompendo alguns quadros.",
+"%@:%@% 的 TCP 报文段被重传(%@)。线路在丢弃或损坏部分帧。"
+],
+"%@: %@% of TCP segments were retransmitted (%@). The line is losing frames, typical of a bad cable or connector.": [
+"%@: %@ % der TCP-Segmente wurden erneut gesendet (%@). Die Leitung verliert Frames, typisch für ein defektes Kabel oder einen defekten Stecker.",
+"%@: se retransmitió el %@ % de los segmentos TCP (%@). La línea pierde tramas, típico de un cable o conector defectuoso.",
+"%@ : %@ % des segments TCP ont été retransmis (%@). La ligne perd des trames, typique d’un câble ou d’un connecteur défectueux.",
+"%@: il %@% dei segmenti TCP è stato ritrasmesso (%@). La linea perde frame, tipico di un cavo o connettore difettoso.",
+"%@: TCP セグメントの %@% を再送しました(%@)。回線でフレームが失われており、ケーブルやコネクタの不良によくある症状です。",
+"%@: TCP 세그먼트의 %@%를 재전송했습니다(%@). 회선에서 프레임이 유실되고 있으며, 불량 케이블이나 커넥터에서 흔한 증상입니다.",
+"%@: %@% dos segmentos TCP foram retransmitidos (%@). A linha está perdendo quadros, típico de cabo ou conector ruim.",
+"%@:%@% 的 TCP 报文段被重传(%@)。线路在丢帧,这是网线或接头不良的典型表现。"
+],
+"%@: %@, short of %@ because the link only negotiated %@.": [
+"%@: %@, unter %@, weil die Verbindung nur %@ ausgehandelt hat.",
+"%@: %@, por debajo de %@ porque el enlace solo negoció %@.",
+"%@ : %@, sous %@ car la liaison n’a négocié que %@.",
+"%@: %@, sotto %@ perché il collegamento ha negoziato solo %@.",
+"%1$@: %2$@。リンクが %4$@ でしかネゴシエーションされなかったため、%3$@ に届きませんでした。",
+"%1$@: %2$@, 링크가 %4$@로만 협상되어 %3$@에 미치지 못했습니다.",
+"%@: %@, abaixo de %@ porque o link negociou apenas %@.",
+"%@：%@，低于 %@，因为链路仅协商到 %@。"
+],
+"%@: %@, short of %@ because the link only negotiated a lower speed.": [
+"%@: %@, unter %@, weil die Verbindung nur eine niedrigere Geschwindigkeit ausgehandelt hat.",
+"%@: %@, por debajo de %@ porque el enlace solo negoció una velocidad menor.",
+"%@ : %@, sous les %@ car le lien n’a négocié qu’un débit inférieur.",
+"%@: %@, sotto %@ perché il collegamento ha negoziato solo una velocità inferiore.",
+"%@: %@(必要値 %@ 未満)。リンクが低い速度でしかネゴシエートされなかったためです。",
+"%@: %@, 필요한 %@에 못 미칩니다. 링크가 더 낮은 속도로만 협상되었기 때문입니다.",
+"%@: %@, abaixo de %@ porque o link só negociou uma velocidade menor.",
+"%@:%@,低于所需的 %@,因为链路只协商到了较低速率。"
+],
+"%@: %@, short of %@, alongside line errors.": [
+"%@: %@, unter %@, zusammen mit Leitungsfehlern.",
+"%@: %@, por debajo de %@, junto con errores de línea.",
+"%@ : %@, sous les %@, avec des erreurs de ligne.",
+"%@: %@, sotto %@, insieme a errori di linea.",
+"%@: %@(必要値 %@ 未満)で、回線エラーも出ています。",
+"%@: %@, 필요한 %@에 못 미치며 회선 오류도 있습니다.",
+"%@: %@, abaixo de %@, junto com erros de linha.",
+"%@:%@,低于所需的 %@,同时存在线路错误。"
+],
+"%@: %@, short of %@.": [
+"%@: %@, unter %@.",
+"%@: %@, por debajo de %@.",
+"%@ : %@, sous %@.",
+"%@: %@, sotto %@.",
+"%@: %@。%@ に届きませんでした。",
+"%@: %@, %@에 미치지 못했습니다.",
+"%@: %@, abaixo de %@.",
+"%@：%@，低于 %@。"
+],
+"%@: %@, short of %@. The line is clean, so this is the host or server (CPU, buffers, offload), not the cable.": [
+"%@: %@, unter %@. Die Leitung ist sauber, es liegt also am Host oder Server (CPU, Puffer, Offload), nicht am Kabel.",
+"%@: %@, por debajo de %@. La línea está limpia, así que el problema es el equipo o el servidor (CPU, búferes, offload), no el cable.",
+"%@ : %@, sous %@. La ligne est propre : le problème vient de l’hôte ou du serveur (CPU, tampons, offload), pas du câble.",
+"%@: %@, sotto %@. La linea è pulita, quindi il limite è l’host o il server (CPU, buffer, offload), non il cavo.",
+"%@: %@。%@ に届きませんでした。回線は正常なため、原因はケーブルではなくホストまたはサーバ（CPU、バッファ、オフロード）です。",
+"%@: %@, %@에 미치지 못했습니다. 회선은 정상이므로 케이블이 아니라 호스트나 서버(CPU, 버퍼, 오프로드)의 문제입니다.",
+"%@: %@, abaixo de %@. A linha está limpa, então o limite é o host ou o servidor (CPU, buffers, offload), não o cabo.",
+"%@：%@，低于 %@。线路正常，问题出在主机或服务器（CPU、缓冲区、卸载），而不是线缆。"
+],
+"%@: %@, short of %@. This device's USB connection is the ceiling, not the cable. Use a USB 3 port and adapter.": [
+"%@: %@, unter %@. Die USB-Verbindung dieses Geräts ist die Obergrenze, nicht das Kabel. Nutze einen USB-3-Port und -Adapter.",
+"%@: %@, por debajo de %@. El límite es la conexión USB de este dispositivo, no el cable. Usa un puerto y un adaptador USB 3.",
+"%@ : %@, sous les %@. La limite vient de la connexion USB de cet appareil, pas du câble. Utilisez un port et un adaptateur USB 3.",
+"%@: %@, sotto %@. Il limite è la connessione USB di questo dispositivo, non il cavo. Usa una porta e un adattatore USB 3.",
+"%@: %@(必要値 %@ 未満)。上限はこの端末の USB 接続で、ケーブルではありません。USB 3 のポートとアダプタを使ってください。",
+"%@: %@, 필요한 %@에 못 미칩니다. 한계는 케이블이 아니라 이 기기의 USB 연결입니다. USB 3 포트와 어댑터를 사용하세요.",
+"%@: %@, abaixo de %@. O limite é a conexão USB deste dispositivo, não o cabo. Use uma porta e um adaptador USB 3.",
+"%@:%@,低于所需的 %@。瓶颈是这台设备的 USB 连接,而不是网线。请使用 USB 3 接口和适配器。"
+],
+"%@: %@, short of %@. This device's USB port is limited to %@, so the shortfall is the device, not the cable.": [
+"%@: %@, unter %@. Der USB-Anschluss dieses Geräts ist auf %@ begrenzt, die Lücke liegt also am Gerät, nicht am Kabel.",
+"%@: %@, por debajo de %@. El puerto USB de este dispositivo está limitado a %@, así que la diferencia es del dispositivo, no del cable.",
+"%@ : %@, sous %@. Le port USB de cet appareil est limité à %@ ; l’écart vient donc de l’appareil, pas du câble.",
+"%@: %@, sotto %@. La porta USB di questo dispositivo è limitata a %@, quindi il divario dipende dal dispositivo, non dal cavo.",
+"%@：%@、%@に届きません。このデバイスのUSBポートは%@に制限されているため、不足の原因はケーブルではなくデバイスです。",
+"%@: %@, %@에 못 미칩니다. 이 기기의 USB 포트가 %@로 제한되어 있어 부족분은 케이블이 아니라 기기 때문입니다.",
+"%@: %@, abaixo de %@. A porta USB deste dispositivo é limitada a %@, então a diferença é do dispositivo, não do cabo.",
+"%@：%@，未达到 %@。此设备的 USB 端口限制在 %@，所以差距来自设备，而不是网线。"
+],
+"%@: %lld retransmits.": [
+"%@: %lld Neuübertragungen.",
+"%@: %lld retransmisiones.",
+"%@ : %lld retransmissions.",
+"%@: %lld ritrasmissioni.",
+"%@: 再送 %lld 回。",
+"%@: 재전송 %lld회.",
+"%@: %lld retransmissões.",
+"%@：重传 %lld 次。"
+],
+"%@: %lld retransmitted segments (%@%%), slightly high.": [
+"%@: %lld neu übertragene Segmente (%@%%), leicht erhöht.",
+"%@: %lld segmentos retransmitidos (%@%%), algo alto.",
+"%@ : %lld segments retransmis (%@ %%), légèrement élevé.",
+"%@: %lld segmenti ritrasmessi (%@%%), leggermente alto.",
+"%@: 再送セグメント %lld 個（%@%%）、やや多めです。",
+"%@: 재전송된 세그먼트 %lld개(%@%%), 다소 높습니다.",
+"%@: %lld segmentos retransmitidos (%@%%), um pouco alto.",
+"%@：重传 %lld 个段（%@%%），略高。"
+],
+"%@: %lld retransmitted segments (%@%%). Frames are being corrupted or dropped on the wire.": [
+"%@: %lld neu übertragene Segmente (%@%%). Frames werden auf der Leitung beschädigt oder verworfen.",
+"%@: %lld segmentos retransmitidos (%@%%). Las tramas se corrompen o se pierden en el cable.",
+"%@ : %lld segments retransmis (%@ %%). Des trames sont corrompues ou perdues sur le câble.",
+"%@: %lld segmenti ritrasmessi (%@%%). I frame vengono corrotti o persi sul cavo.",
+"%@: 再送セグメント %lld 個（%@%%）。フレームが伝送路上で破損または欠落しています。",
+"%@: 재전송된 세그먼트 %lld개(%@%%). 선로에서 프레임이 손상되거나 손실되고 있습니다.",
+"%@: %lld segmentos retransmitidos (%@%%). Quadros estão sendo corrompidos ou perdidos no cabo.",
+"%@：重传 %lld 个段（%@%%）。帧在线路上被损坏或丢弃。"
+],
+"%@: UDP jitter %.2f ms, high for a LAN.": [
+"%@: UDP-Jitter %.2f ms, hoch für ein LAN.",
+"%@: jitter UDP de %.2f ms, alto para una LAN.",
+"%@ : gigue UDP de %.2f ms, élevée pour un LAN.",
+"%@: jitter UDP di %.2f ms, alto per una LAN.",
+"%@: UDP ジッター %.2f ms、LAN としては高めです。",
+"%@: UDP 지터 %.2f ms, LAN치고는 높습니다.",
+"%@: jitter UDP de %.2f ms, alto para uma LAN.",
+"%@：UDP 抖动 %.2f ms，对局域网而言偏高。"
+],
+"%@: UDP jitter %.2f ms.": [
+"%@: UDP-Jitter %.2f ms.",
+"%@: jitter UDP de %.2f ms.",
+"%@ : gigue UDP de %.2f ms.",
+"%@: jitter UDP di %.2f ms.",
+"%@: UDP ジッター %.2f ms。",
+"%@: UDP 지터 %.2f ms.",
+"%@: jitter UDP de %.2f ms.",
+"%@：UDP 抖动 %.2f ms。"
+],
+"%@: UDP jitter %.3f ms.": [
+"%@: UDP-Jitter %.3f ms.",
+"%@: jitter UDP de %.3f ms.",
+"%@ : gigue UDP de %.3f ms.",
+"%@: jitter UDP di %.3f ms.",
+"%@: UDP ジッター %.3f ms。",
+"%@: UDP 지터 %.3f ms.",
+"%@: jitter UDP de %.3f ms.",
+"%@：UDP 抖动 %.3f ms。"
+],
+"%@: UDP jitter %@ ms is high for a LAN.": [
+"%@: UDP-Jitter %@ ms ist für ein LAN hoch.",
+"%@: el jitter UDP de %@ ms es alto para una LAN.",
+"%@ : la gigue UDP de %@ ms est élevée pour un LAN.",
+"%@: il jitter UDP di %@ ms è alto per una LAN.",
+"%@: UDP ジッタ %@ ms は LAN としては高めです。",
+"%@: UDP 지터 %@ms는 LAN치고 높습니다.",
+"%@: o jitter UDP de %@ ms é alto para uma LAN.",
+"%@:UDP 抖动 %@ ms,对局域网来说偏高。"
+],
+"%@: UDP jitter %@ ms.": [
+"%@: UDP-Jitter %@ ms.",
+"%@: jitter UDP %@ ms.",
+"%@ : gigue UDP %@ ms.",
+"%@: jitter UDP %@ ms.",
+"%@: UDP ジッタ %@ ms。",
+"%@: UDP 지터 %@ms.",
+"%@: jitter UDP %@ ms.",
+"%@:UDP 抖动 %@ ms。"
+],
+"%@: UDP loss %@% at %@.": [
+"%@: UDP-Verlust %@ % bei %@.",
+"%@: pérdida UDP %@ % con %@.",
+"%@ : perte UDP %@ % à %@.",
+"%@: perdita UDP %@% con %@.",
+"%@: UDP 損失 %@%(%@)。",
+"%@: UDP 손실 %@%(%@).",
+"%@: perda UDP %@% com %@.",
+"%@:UDP 丢包 %@%(%@)。"
+],
+"%@: no UDP loss at %@ offered.": [
+"%@: kein UDP-Verlust bei %@ Last.",
+"%@: sin pérdida UDP con %@ ofrecidos.",
+"%@ : aucune perte UDP à %@ offerts.",
+"%@: nessuna perdita UDP a %@ offerti.",
+"%@: %@ の送信で UDP 損失なし。",
+"%@: %@ 전송 시 UDP 손실 없음.",
+"%@: sem perda UDP com %@ oferecidos.",
+"%@：%@ 发送速率下无 UDP 丢包。"
+],
+"%@: retransmits weren't reported by this network stack.": [
+"%@: Dieser Netzwerk-Stack meldet keine Neuübertragungen.",
+"%@: esta pila de red no informó de retransmisiones.",
+"%@ : cette pile réseau n’a pas signalé de retransmissions.",
+"%@: questo stack di rete non ha riportato le ritrasmissioni.",
+"%@: このネットワークスタックは再送を報告しませんでした。",
+"%@: 이 네트워크 스택은 재전송을 보고하지 않았습니다.",
+"%@: esta pilha de rede não informou retransmissões.",
+"%@：此网络协议栈未报告重传。"
+],
+"%@: steady throughput, no dips.": [
+"%@: gleichmäßiger Durchsatz, keine Einbrüche.",
+"%@: rendimiento estable, sin caídas.",
+"%@ : débit stable, sans chute.",
+"%@: throughput stabile, nessun calo.",
+"%@: スループットは安定しており、落ち込みはありません。",
+"%@: 처리량이 안정적이며 저하가 없습니다.",
+"%@: vazão estável, sem quedas.",
+"%@:吞吐量稳定,无骤降。"
+],
+"%@: throughput collapsed for a few seconds (the link is flapping or renegotiating).": [
+"%@: Der Durchsatz brach für einige Sekunden ein (die Verbindung flattert oder handelt neu aus).",
+"%@: el rendimiento se desplomó unos segundos (el enlace oscila o renegocia).",
+"%@ : le débit s’est effondré quelques secondes (le lien oscille ou renégocie).",
+"%@: il throughput è crollato per qualche secondo (il collegamento oscilla o rinegozia).",
+"%@: スループットが数秒間大きく落ち込みました(リンクが不安定か再ネゴシエート中)。",
+"%@: 처리량이 몇 초간 급락했습니다(링크가 흔들리거나 재협상 중).",
+"%@: a vazão despencou por alguns segundos (o link está oscilando ou renegociando).",
+"%@:吞吐量骤降了几秒(链路抖动或在重新协商)。"
 ],
 "%lld MB/s read": [
 "%lld MB/s Lesen",
@@ -240,6 +650,16 @@
 "%lld ms sob carga",
 "%lld ms 负载时"
 ],
+"%lld of %lld pings were lost.": [
+"%lld von %lld Pings gingen verloren.",
+"Se perdieron %lld de %lld pings.",
+"%lld pings sur %lld ont été perdus.",
+"%lld ping su %lld sono andati persi.",
+"ping %2$lld 回中 %1$lld 回が失われました。",
+"ping %2$lld회 중 %1$lld회가 손실되었습니다.",
+"%lld de %lld pings foram perdidos.",
+"%2$lld 个 ping 中有 %1$lld 个丢失。"
+],
 "%lld passes": [
 "%lld Durchgänge",
 "%lld pasadas",
@@ -249,6 +669,16 @@
 "%lld회",
 "%lld passagens",
 "%lld 轮"
+],
+"%lld streams": [
+"%lld Streams",
+"%lld flujos",
+"%lld flux",
+"%lld stream",
+"%lld ストリーム",
+"스트림 %lld개",
+"%lld streams",
+"%lld 个流"
 ],
 "%lld%% held": [
 "%lld %% gehalten",
@@ -260,6 +690,16 @@
 "%lld%% mantido",
 "保持 %lld%%"
 ],
+"%lld%% of %@": [
+"%lld %% von %@",
+"%lld %% de %@",
+"%lld %% de %@",
+"%lld%% di %@",
+"%@ の %lld%%",
+"%@의 %lld%%",
+"%lld%% de %@",
+"%@ 的 %lld%%"
+],
 "%lld%% vs best": [
 "%lld%% ggü. Bestwert",
 "%lld%% vs mejor",
@@ -269,6 +709,16 @@
 "최고 대비 %lld%%",
 "%lld%% vs melhor",
 "较最佳 %lld%%"
+],
+"(receive buffer granted: %lld KiB)": [
+"(gewährter Empfangspuffer: %lld KiB)",
+"(búfer de recepción concedido: %lld KiB)",
+"(tampon de réception accordé : %lld KiB)",
+"(buffer di ricezione concesso: %lld KiB)",
+"（受信バッファ許可値: %lld KiB）",
+"(수신 버퍼 할당: %lld KiB)",
+"(buffer de recepção concedido: %lld KiB)",
+"（接收缓冲区已授予：%lld KiB）"
 ],
 "+%lld%% vs best": [
 "+%lld%% ggü. Bestwert",
@@ -320,6 +770,16 @@
 "1 núcleo",
 "单核"
 ],
+"10 min": [
+"10 Min.",
+"10 min",
+"10 min",
+"10 min",
+"10 分",
+"10분",
+"10 min",
+"10 分钟"
+],
 "15m": [
 "15 Min.",
 "15 min",
@@ -359,6 +819,16 @@
 "2시간",
 "2 h",
 "2 小时"
+],
+"2 min": [
+"2 Min.",
+"2 min",
+"2 min",
+"2 min",
+"2 分",
+"2분",
+"2 min",
+"2 分钟"
 ],
 "30 Minutes": [
 "30 Minuten",
@@ -419,6 +889,16 @@
 "4K 스트리밍",
 "Streaming 4K",
 "4K 流媒体"
+],
+"5 min": [
+"5 Min.",
+"5 min",
+"5 min",
+"5 min",
+"5 分",
+"5분",
+"5 min",
+"5 分钟"
 ],
 "5m": [
 "5 Min.",
@@ -540,6 +1020,16 @@
 "Endereços",
 "地址"
 ],
+"Advanced": [
+"Erweitert",
+"Avanzado",
+"Avancé",
+"Avanzate",
+"詳細設定",
+"고급",
+"Avançado",
+"高级"
+],
 "After a minute without input, the pointer moves one pixel and back so apps don't mark you away.": [
 "Nach einer Minute ohne Eingabe bewegt sich der Zeiger um ein Pixel und zurück, damit Apps dich nicht als abwesend markieren.",
 "Tras un minuto sin actividad, el puntero se mueve un píxel y vuelve, para que las apps no te marquen como ausente.",
@@ -619,6 +1109,16 @@
 "Android",
 "Android",
 "Android"
+],
+"Android doesn't expose this connection's negotiated speed, so the verdict leans on measured throughput, retransmits and loss.": [
+"Android gibt die ausgehandelte Geschwindigkeit dieser Verbindung nicht preis, daher stützt sich das Urteil auf gemessenen Durchsatz, Neuübertragungen und Verlust.",
+"Android no expone la velocidad negociada de esta conexión, así que el veredicto se apoya en el rendimiento medido, las retransmisiones y la pérdida.",
+"Android n’expose pas le débit négocié de cette connexion ; le verdict s’appuie donc sur le débit mesuré, les retransmissions et les pertes.",
+"Android non espone la velocità negoziata di questa connessione, quindi il verdetto si basa su throughput misurato, ritrasmissioni e perdite.",
+"Android はこの接続のネゴシエート速度を公開しないため、判定は実測スループット、再送、損失に基づきます。",
+"Android는 이 연결의 협상 속도를 공개하지 않으므로, 판정은 측정된 처리량, 재전송, 손실을 근거로 합니다.",
+"O Android não expõe a velocidade negociada desta conexão, então o veredito se baseia na vazão medida, nas retransmissões e na perda.",
+"Android 不提供此连接的协商速率,因此结论依据实测吞吐量、重传和丢包。"
 ],
 "Android hides other apps' CPU time, so Blip shows how hard the cores are being clocked against their maximum — what the system is actually asking of the chip.": [
 "Android verbirgt die CPU-Zeit anderer Apps. Blip zeigt deshalb, wie hoch die Kerne im Verhältnis zu ihrem Maximum takten – also was das System dem Chip tatsächlich abverlangt.",
@@ -1130,6 +1630,16 @@
 "Blip Speed",
 "Blip Speed"
 ],
+"Blip cable speed test": [
+"Blip Kabel-Speedtest",
+"Prueba de velocidad del cable de Blip",
+"Test de débit du câble Blip",
+"Test di velocità del cavo Blip",
+"Blip ケーブル速度テスト",
+"Blip 케이블 속도 테스트",
+"Teste de velocidade do cabo do Blip",
+"Blip 网线测速"
+],
 "Blip can install itself for your user: it is copied to your user folder, added to the Start menu and to Settings › Apps, and starts at login. No administrator rights are needed.": [
 "Blip kann sich für deinen Benutzer installieren: Es wird in deinen Benutzerordner kopiert, ins Startmenü und unter Einstellungen › Apps eingetragen und startet bei der Anmeldung. Administratorrechte sind nicht nötig.",
 "Blip puede instalarse para tu usuario: se copia en tu carpeta de usuario, se añade al menú Inicio y a Configuración › Aplicaciones, y se abre al iniciar sesión. No hacen falta permisos de administrador.",
@@ -1320,6 +1830,46 @@
 "CPU · núcleo único",
 "CPU · 单核"
 ],
+"Cable Speed Test": [
+"Kabel-Speedtest",
+"Prueba de velocidad del cable",
+"Test de débit du câble",
+"Test di velocità del cavo",
+"ケーブル速度テスト",
+"케이블 속도 테스트",
+"Teste de velocidade do cabo",
+"网线测速"
+],
+"Cable qualification with Blip": [
+"Kabelprüfung mit Blip",
+"Prueba de cable con Blip",
+"Qualification de câble avec Blip",
+"Qualifica del cavo con Blip",
+"Blip でケーブルを検証",
+"Blip으로 케이블 검증",
+"Qualificação de cabo com o Blip",
+"用 Blip 检测网线"
+],
+"Cable speed test": [
+"Kabel-Speedtest",
+"Prueba de velocidad del cable",
+"Test de débit du câble",
+"Test di velocità del cavo",
+"ケーブル速度テスト",
+"케이블 속도 테스트",
+"Teste de velocidade do cabo",
+"网线测速"
+],
+"Cable speed test · target %@": [
+"Kabel-Speedtest · Ziel %@",
+"Prueba de velocidad del cable · objetivo %@",
+"Test de débit du câble · cible %@",
+"Test di velocità del cavo · obiettivo %@",
+"ケーブル速度テスト · 目標 %@",
+"케이블 속도 테스트 · 목표 %@",
+"Teste de velocidade do cabo · meta %@",
+"网线测速 · 目标 %@"
+],
 "Cached": [
 "Im Cache",
 "En caché",
@@ -1440,6 +1990,16 @@
 "Alterar",
 "更改"
 ],
+"Change server": [
+"Server ändern",
+"Cambiar servidor",
+"Changer de serveur",
+"Cambia server",
+"サーバーを変更",
+"서버 변경",
+"Trocar servidor",
+"更换服务器"
+],
 "Change the target in Settings › Network.": [
 "Ändere das Ziel unter Einstellungen › Netzwerk.",
 "Cambia el destino en Ajustes › Red.",
@@ -1510,6 +2070,26 @@
 "Gráfico: memória disponível para apps nesta sessão (os_proc_available_memory).",
 "图表：本次会话中可供 App 使用的内存（os_proc_available_memory）。"
 ],
+"Checking the link": [
+"Verbindung wird geprüft",
+"Comprobando el enlace",
+"Vérification de la liaison",
+"Controllo del collegamento",
+"リンクを確認中",
+"링크 확인 중",
+"Verificando o link",
+"正在检查链路"
+],
+"Checking the link…": [
+"Verbindung wird geprüft …",
+"Comprobando el enlace…",
+"Vérification du lien…",
+"Controllo del collegamento…",
+"リンクを確認中…",
+"링크 확인 중…",
+"Verificando o link…",
+"正在检查链路…"
+],
 "Checks DB-IP about once a day and downloads a newer monthly release when one is available.": [
 "Prüft etwa einmal täglich bei DB-IP und lädt eine neuere monatliche Version, sobald eine verfügbar ist.",
 "Comprueba DB-IP una vez al día aproximadamente y descarga la nueva versión mensual cuando hay una disponible.",
@@ -1519,6 +2099,16 @@
 "하루에 한 번 정도 DB-IP를 확인하고 새로운 월간 릴리스가 있으면 다운로드합니다.",
 "Verifica o DB-IP cerca de uma vez por dia e baixa uma versão mensal mais recente quando disponível.",
 "每天检查一次 DB-IP，并在有更新的月度版本时下载。"
+],
+"Checks an Ethernet run against an iperf3 server on your network (iperf3 -s).": [
+"Prüft eine Ethernet-Leitung gegen einen iperf3-Server in Ihrem Netzwerk (iperf3 -s).",
+"Comprueba un tramo de Ethernet con un servidor iperf3 de tu red (iperf3 -s).",
+"Vérifie une liaison Ethernet avec un serveur iperf3 de votre réseau (iperf3 -s).",
+"Verifica un collegamento Ethernet con un server iperf3 della tua rete (iperf3 -s).",
+"ネットワーク上の iperf3 サーバ（iperf3 -s）を使って、イーサネット配線を検査します。",
+"네트워크의 iperf3 서버(iperf3 -s)로 이더넷 배선을 검사합니다.",
+"Verifica um trecho de Ethernet com um servidor iperf3 da sua rede (iperf3 -s).",
+"通过网络中的 iperf3 服务器（iperf3 -s）检测以太网线路。"
 ],
 "Chemistry": [
 "Zellchemie",
@@ -1559,6 +2149,16 @@
 "현재 위치에서 계속 실행하려면 ‘아니요’를 선택하세요.",
 "Escolha Não para continuar executando-o de onde está.",
 "选择“否”可继续从当前位置运行。"
+],
+"Clear recent servers": [
+"Zuletzt verwendete Server löschen",
+"Borrar servidores recientes",
+"Effacer les serveurs récents",
+"Cancella i server recenti",
+"最近のサーバーを消去",
+"최근 서버 지우기",
+"Limpar servidores recentes",
+"清除最近的服务器"
 ],
 "Click again to quit %@": [
 "Nochmals klicken, um %@ zu beenden",
@@ -1640,15 +2240,15 @@
 "Colorir a Utilização",
 "按使用率着色"
 ],
-"Colorize bars at high utilization": [
-"Balken bei hoher Auslastung einfärben",
-"Colorear las barras con uso elevado",
-"Colorer les barres en cas d'utilisation élevée",
-"Colora le barre con utilizzo elevato",
-"使用率が高いときにバーを色付け",
-"사용률이 높을 때 막대에 색상 표시",
-"Colorir barras em uso elevado",
-"高占用时为条形图着色"
+"Colorize at high utilization": [
+"Bei hoher Auslastung einfärben",
+"Colorear con uso elevado",
+"Colorer en cas d'utilisation élevée",
+"Colora con utilizzo elevato",
+"使用率が高いときに色付け",
+"사용률이 높을 때 색상 표시",
+"Colorir em uso elevado",
+"高占用时着色"
 ],
 "Colors": [
 "Farben",
@@ -1750,6 +2350,26 @@
 "Copiar",
 "复制"
 ],
+"Copy image": [
+"Bild kopieren",
+"Copiar imagen",
+"Copier l’image",
+"Copia immagine",
+"画像をコピー",
+"이미지 복사",
+"Copiar imagem",
+"拷贝图像"
+],
+"Copy report": [
+"Bericht kopieren",
+"Copiar informe",
+"Copier le rapport",
+"Copia rapporto",
+"レポートをコピー",
+"보고서 복사",
+"Copiar relatório",
+"拷贝报告"
+],
 "Cores": [
 "Kerne",
 "Núcleos",
@@ -1789,6 +2409,16 @@
 "openspeedtest.com에 연결할 수 없습니다. 연결을 확인하거나 직접 호스팅 서버를 사용하세요.",
 "Não foi possível acessar openspeedtest.com. Verifique sua conexão ou use um servidor auto-hospedado.",
 "无法连接 openspeedtest.com。请检查网络连接，或使用自建服务器。"
+],
+"Couldn't reach the iperf3 server: %@": [
+"Der iperf3-Server ist nicht erreichbar: %@",
+"No se pudo conectar con el servidor iperf3: %@",
+"Impossible de joindre le serveur iperf3 : %@",
+"Impossibile raggiungere il server iperf3: %@",
+"iperf3 サーバに接続できませんでした: %@",
+"iperf3 서버에 연결할 수 없습니다: %@",
+"Não foi possível alcançar o servidor iperf3: %@",
+"无法连接到 iperf3 服务器：%@"
 ],
 "Couldn't resolve that host.": [
 "Dieser Host konnte nicht aufgelöst werden.",
@@ -2350,6 +2980,26 @@
 "Digite um host e pressione Iniciar.",
 "输入主机后点按“开始”。"
 ],
+"Enter the iperf3 server as host or host:port.": [
+"Gib den iperf3-Server als Host oder Host:Port ein.",
+"Introduce el servidor iperf3 como host o host:puerto.",
+"Saisissez le serveur iperf3 sous la forme hôte ou hôte:port.",
+"Inserisci il server iperf3 come host oppure host:porta.",
+"iperf3 サーバをホスト、またはホスト:ポートの形式で入力してください。",
+"iperf3 서버를 호스트 또는 호스트:포트 형식으로 입력하세요.",
+"Informe o servidor iperf3 como host ou host:porta.",
+"请以主机或 主机:端口 的形式输入 iperf3 服务器。"
+],
+"Enter your iperf3 server's address to begin.": [
+"Geben Sie zum Starten die Adresse Ihres iperf3-Servers ein.",
+"Introduce la dirección de tu servidor iperf3 para empezar.",
+"Saisissez l’adresse de votre serveur iperf3 pour commencer.",
+"Inserisci l’indirizzo del tuo server iperf3 per iniziare.",
+"開始するには iperf3 サーバのアドレスを入力してください。",
+"시작하려면 iperf3 서버 주소를 입력하세요.",
+"Digite o endereço do seu servidor iperf3 para começar.",
+"请输入 iperf3 服务器地址以开始。"
+],
 "Estimated bandwidth": [
 "Geschätzte Bandbreite",
 "Ancho de banda estimado",
@@ -2369,6 +3019,16 @@
 "간격",
 "A cada",
 "每隔"
+],
+"Every check passed: link speed, duplex, retransmits, UDP loss and jitter, latency and stability.": [
+"Alle Prüfungen bestanden: Verbindungsgeschwindigkeit, Duplex, Neuübertragungen, UDP-Verlust und Jitter, Latenz und Stabilität.",
+"Todas las comprobaciones superadas: velocidad del enlace, dúplex, retransmisiones, pérdida y jitter UDP, latencia y estabilidad.",
+"Tous les contrôles sont réussis : débit de la liaison, duplex, retransmissions, perte et gigue UDP, latence et stabilité.",
+"Tutti i controlli superati: velocità del collegamento, duplex, ritrasmissioni, perdita e jitter UDP, latenza e stabilità.",
+"すべての項目に合格しました: リンク速度、デュプレックス、再送、UDP 損失とジッター、レイテンシ、安定性。",
+"모든 검사를 통과했습니다: 링크 속도, 듀플렉스, 재전송, UDP 손실과 지터, 지연 시간, 안정성.",
+"Todas as verificações passaram: velocidade do link, duplex, retransmissões, perda e jitter UDP, latência e estabilidade.",
+"所有检查均通过：链路速率、双工、重传、UDP 丢包与抖动、延迟和稳定性。"
 ],
 "Everything Blip shows on iOS is what the system honestly exposes to a well-behaved app — no private APIs, no permission grabs. The Mac app's deeper powers (fans, SMART, other apps' processes) have no sandbox-legal iOS equivalent, so they aren't faked here.": [
 "Alles, was Blip auf iOS zeigt, stellt das System einer wohlerzogenen App ehrlich bereit — keine privaten APIs, keine Berechtigungstricks. Die tieferen Fähigkeiten der Mac-App (Lüfter, SMART, Prozesse anderer Apps) haben auf iOS kein Sandbox-konformes Gegenstück und werden hier nicht vorgetäuscht.",
@@ -2520,6 +3180,26 @@
 "Completo (≈90 segundos, carga sustentada + térmica)",
 "完整（≈90 秒，含持续负载与温度）"
 ],
+"Full duplex": [
+"Vollduplex",
+"Dúplex completo",
+"Duplex intégral",
+"Full duplex",
+"全二重",
+"전이중",
+"Full duplex",
+"全双工"
+],
+"Full duplex.": [
+"Vollduplex.",
+"Dúplex completo.",
+"Duplex intégral.",
+"Full duplex.",
+"全二重です。",
+"전이중입니다.",
+"Full duplex.",
+"全双工。"
+],
 "Full performance": [
 "Volle Leistung",
 "Rendimiento completo",
@@ -2650,6 +3330,16 @@
 "GitHub",
 "GitHub"
 ],
+"Go": [
+"Los",
+"Iniciar",
+"Lancer",
+"Via",
+"開始",
+"시작",
+"Iniciar",
+"开始"
+],
 "Good": [
 "Gut",
 "Buena",
@@ -2669,6 +3359,16 @@
 "HD 스트리밍",
 "Streaming HD",
 "高清流媒体"
+],
+"Half duplex": [
+"Halbduplex",
+"Semidúplex",
+"Semi-duplex",
+"Half duplex",
+"半二重",
+"반이중",
+"Half duplex",
+"半双工"
 ],
 "Headroom": [
 "Spielraum",
@@ -3070,6 +3770,16 @@
 "Requer acesso à Acessibilidade",
 "需要辅助功能权限"
 ],
+"Jitter": [
+"Jitter",
+"Fluctuación (jitter)",
+"Gigue",
+"Jitter",
+"ジッター",
+"지터",
+"Jitter",
+"抖动"
+],
 "Keep Awake": [
 "Wach halten",
 "Mantener activo",
@@ -3170,6 +3880,26 @@
 "Manter a tela ligada",
 "保持显示器开启"
 ],
+"Label (optional)": [
+"Beschriftung (optional)",
+"Etiqueta (opcional)",
+"Libellé (facultatif)",
+"Etichetta (facoltativa)",
+"ラベル（任意）",
+"레이블(선택 사항)",
+"Rótulo (opcional)",
+"标签（可选）"
+],
+"Label for the share card (optional)": [
+"Beschriftung für die Teilen-Karte (optional)",
+"Etiqueta para la tarjeta para compartir (opcional)",
+"Légende de la carte de partage (facultatif)",
+"Etichetta per la scheda di condivisione (facoltativa)",
+"共有カードのラベル（任意）",
+"공유 카드 라벨(선택 사항)",
+"Rótulo do cartão de compartilhamento (opcional)",
+"分享卡片的标签（可选）"
+],
 "Language": [
 "Sprache",
 "Idioma",
@@ -3219,6 +3949,36 @@
 "지연 시간",
 "Latência",
 "延迟"
+],
+"Latency is high for a wired LAN: 99th percentile %.1f ms.": [
+"Die Latenz ist für ein kabelgebundenes LAN hoch: 99. Perzentil %.1f ms.",
+"La latencia es alta para una LAN cableada: percentil 99 de %.1f ms.",
+"La latence est élevée pour un LAN filaire : 99e centile à %.1f ms.",
+"La latenza è alta per una LAN cablata: 99º percentile a %.1f ms.",
+"有線 LAN としてはレイテンシが高めです: 99 パーセンタイルで %.1f ms。",
+"유선 LAN치고 지연 시간이 높습니다: 99번째 백분위수 %.1f ms.",
+"A latência está alta para uma LAN cabeada: percentil 99 de %.1f ms.",
+"对有线局域网而言延迟偏高：第 99 百分位为 %.1f ms。"
+],
+"Latency p99 %@ ms is high for a LAN.": [
+"Latenz p99 %@ ms ist für ein LAN hoch.",
+"La latencia p99 de %@ ms es alta para una LAN.",
+"La latence p99 de %@ ms est élevée pour un LAN.",
+"La latenza p99 di %@ ms è alta per una LAN.",
+"レイテンシ p99 %@ ms は LAN としては高めです。",
+"지연 시간 p99 %@ms는 LAN치고 높습니다.",
+"A latência p99 de %@ ms é alta para uma LAN.",
+"延迟 p99 为 %@ ms,对局域网来说偏高。"
+],
+"Latency p99 %@ ms.": [
+"Latenz p99 %@ ms.",
+"Latencia p99 %@ ms.",
+"Latence p99 %@ ms.",
+"Latenza p99 %@ ms.",
+"レイテンシ p99 %@ ms。",
+"지연 시간 p99 %@ms.",
+"Latência p99 %@ ms.",
+"延迟 p99 %@ ms。"
 ],
 "Latency under load": [
 "Latenz unter Last",
@@ -3270,6 +4030,16 @@
 "Manter a sessão do MTR em execução após o resumo (interrompa com Parar traceroute ou pelo painel Rede).",
 "生成摘要后保持 MTR 会话继续运行（可用“停止路由跟踪”或在网络面板中停止）。"
 ],
+"Length": [
+"Dauer",
+"Duración",
+"Durée",
+"Durata",
+"時間",
+"길이",
+"Duração",
+"时长"
+],
 "Let Mac Sleep": [
 "Ruhezustand erlauben",
 "Dejar dormir al Mac",
@@ -3320,6 +4090,76 @@
 "Claro",
 "浅色"
 ],
+"Likely cause: ": [
+"Wahrscheinliche Ursache: ",
+"Causa probable: ",
+"Cause probable : ",
+"Causa probabile: ",
+"考えられる原因: ",
+"예상 원인: ",
+"Causa provável: ",
+"可能原因："
+],
+"Limited by this device's USB port": [
+"Durch den USB-Anschluss dieses Geräts begrenzt",
+"Limitado por el puerto USB de este dispositivo",
+"Limité par le port USB de cet appareil",
+"Limitato dalla porta USB di questo dispositivo",
+"このデバイスのUSBポートが上限",
+"이 기기의 USB 포트로 제한됨",
+"Limitado pela porta USB deste dispositivo",
+"受此设备 USB 端口限制"
+],
+"Line": [
+"Leitung",
+"Línea",
+"Ligne",
+"Linea",
+"回線",
+"회선",
+"Linha",
+"线路"
+],
+"Line Test": [
+"Leitungstest",
+"Prueba de línea",
+"Test de ligne",
+"Test di linea",
+"回線テスト",
+"회선 테스트",
+"Teste de linha",
+"线路测试"
+],
+"Line clean, host-limited": [
+"Leitung sauber, Host begrenzt",
+"Línea limpia, limitada por el equipo",
+"Ligne propre, limitée par l’hôte",
+"Linea pulita, limitata dall’host",
+"回線は正常、ホストが上限",
+"회선 정상, 호스트가 한계",
+"Linha limpa, limitada pelo host",
+"线路正常，受限于主机"
+],
+"Line quality": [
+"Leitungsqualität",
+"Calidad de la línea",
+"Qualité de la ligne",
+"Qualità della linea",
+"回線品質",
+"회선 품질",
+"Qualidade da linha",
+"线路质量"
+],
+"Link": [
+"Verbindung",
+"Enlace",
+"Liaison",
+"Collegamento",
+"リンク",
+"링크",
+"Link",
+"链路"
+],
 "Link speed": [
 "Verbindungsgeschwindigkeit",
 "Velocidad de vínculo",
@@ -3329,6 +4169,36 @@
 "링크 속도",
 "Velocidade do link",
 "链接速度"
+],
+"Link speed unknown": [
+"Verbindungsgeschwindigkeit unbekannt",
+"Velocidad del enlace desconocida",
+"Débit de la liaison inconnu",
+"Velocità del collegamento sconosciuta",
+"リンク速度は不明",
+"링크 속도 알 수 없음",
+"Velocidade do link desconhecida",
+"链路速度未知"
+],
+"Link speed unreadable": [
+"Verbindungsgeschwindigkeit nicht lesbar",
+"Velocidad de enlace ilegible",
+"Débit du lien illisible",
+"Velocità del collegamento non leggibile",
+"リンク速度を取得できません",
+"링크 속도를 읽을 수 없음",
+"Velocidade do link ilegível",
+"无法读取链路速率"
+],
+"Link unknown": [
+"Verbindung unbekannt",
+"Enlace desconocido",
+"Lien inconnu",
+"Collegamento sconosciuto",
+"リンク不明",
+"링크 알 수 없음",
+"Link desconhecido",
+"链路未知"
 ],
 "Load": [
 "Auslastung",
@@ -3539,6 +4409,16 @@
 "지도",
 "Mapa",
 "地图"
+],
+"Marginal": [
+"Grenzwertig",
+"Al límite",
+"Limite",
+"Al limite",
+"ぎりぎり",
+"불안정",
+"No limite",
+"临界"
 ],
 "Max: %lld": [
 "Max: %lld",
@@ -3910,6 +4790,16 @@
 "Nome",
 "名称"
 ],
+"Name this run (optional)": [
+"Name für diesen Lauf (optional)",
+"Nombre de esta prueba (opcional)",
+"Nom de ce test (facultatif)",
+"Nome di questa prova (facoltativo)",
+"このテストの名前(任意)",
+"이 테스트의 이름(선택)",
+"Nome deste teste (opcional)",
+"为此次测试命名(可选)"
+],
 "Network": [
 "Netzwerk",
 "Red",
@@ -3990,6 +4880,16 @@
 "Neural",
 "神经引擎"
 ],
+"New test": [
+"Neuer Test",
+"Nueva prueba",
+"Nouveau test",
+"Nuovo test",
+"新しいテスト",
+"새 테스트",
+"Novo teste",
+"新测试"
+],
 "No battery detected": [
 "Keine Batterie erkannt",
 "No se detectó ninguna batería",
@@ -4019,6 +4919,26 @@
 "인터넷에 연결되어 있지 않습니다.",
 "Sem conexão com a internet.",
 "没有互联网连接。"
+],
+"No network connection.": [
+"Keine Netzwerkverbindung.",
+"Sin conexión de red.",
+"Aucune connexion réseau.",
+"Nessuna connessione di rete.",
+"ネットワークに接続されていません。",
+"네트워크에 연결되어 있지 않습니다.",
+"Sem conexão de rede.",
+"没有网络连接。"
+],
+"No ping loss (%lld pings).": [
+"Kein Ping-Verlust (%lld Pings).",
+"Sin pérdida de ping (%lld pings).",
+"Aucune perte de ping (%lld pings).",
+"Nessuna perdita di ping (%lld ping).",
+"ping 損失なし（%lld 回）。",
+"ping 손실 없음(%lld회).",
+"Sem perda de ping (%lld pings).",
+"无 ping 丢包（%lld 个 ping）。"
 ],
 "No public hops to plot yet.": [
 "Noch keine öffentlichen Hops zum Anzeigen.",
@@ -4059,6 +4979,26 @@
 "지속 부하에서도 스로틀링 없음",
 "Sem throttling sob carga sustentada",
 "持续负载下无降频"
+],
+"No wired link found. The test will use the connection Android is using.": [
+"Keine kabelgebundene Verbindung gefunden. Der Test nutzt die Verbindung, die Android gerade verwendet.",
+"No se encontró un enlace por cable. La prueba usará la conexión que Android esté usando.",
+"Aucun lien filaire trouvé. Le test utilisera la connexion qu’Android utilise.",
+"Nessun collegamento cablato trovato. Il test userà la connessione usata da Android.",
+"有線接続が見つかりません。テストは Android が使用中の接続を使います。",
+"유선 링크를 찾지 못했습니다. 테스트는 Android가 사용 중인 연결을 이용합니다.",
+"Nenhum link com fio encontrado. O teste usará a conexão que o Android estiver usando.",
+"未找到有线链路。测试将使用 Android 当前使用的连接。"
+],
+"No wired network adapter was found, so the test used the default connection.": [
+"Es wurde kein kabelgebundener Netzwerkadapter gefunden, deshalb nutzte der Test die Standardverbindung.",
+"No se encontró ningún adaptador de red por cable, así que la prueba usó la conexión predeterminada.",
+"Aucun adaptateur réseau filaire n’a été trouvé ; le test a donc utilisé la connexion par défaut.",
+"Non è stato trovato alcun adattatore di rete cablato, quindi il test ha usato la connessione predefinita.",
+"有線ネットワークアダプタが見つからなかったため、テストは既定の接続を使いました。",
+"유선 네트워크 어댑터를 찾지 못해 기본 연결로 테스트했습니다.",
+"Nenhum adaptador de rede cabeada foi encontrado, então o teste usou a conexão padrão.",
+"未找到有线网络适配器，因此测试使用了默认连接。"
 ],
 "Nominal": [
 "Normal",
@@ -4149,6 +5089,16 @@
 "설치되지 않음",
 "Não instalado",
 "未安装"
+],
+"Not qualified for %@": [
+"Nicht qualifiziert für %@",
+"No apto para %@",
+"Non qualifié pour %@",
+"Non qualificato per %@",
+"%@ の基準を満たしていません",
+"%@ 기준 미달",
+"Não qualificado para %@",
+"未达到 %@ 标准"
 ],
 "Notification area": [
 "Infobereich",
@@ -4320,6 +5270,16 @@
 "Abrir pasta de dados",
 "打开数据文件夹"
 ],
+"Open full view": [
+"Vollansicht öffnen",
+"Abrir vista completa",
+"Ouvrir la vue complète",
+"Apri vista completa",
+"全体表示を開く",
+"전체 보기 열기",
+"Abrir visão completa",
+"打开完整视图"
+],
 "Open in a window": [
 "In einem Fenster öffnen",
 "Abrir en una ventana",
@@ -4430,6 +5390,16 @@
 "Opcional. O mapa de traceroute posiciona os saltos usando este banco de dados no dispositivo — nenhum endereço IP é enviado a serviços de geolocalização de terceiros. Cerca de 130 MB; publicado mensalmente, então você pode atualizá-lo aqui quando quiser.",
 "可选。路由追踪地图使用此本地数据库标定各跃点位置——绝不会向任何第三方地理定位服务发送 IP 地址。约 130 MB；每月发布一次，你可以随时在此更新。"
 ],
+"Options": [
+"Optionen",
+"Opciones",
+"Options",
+"Opzioni",
+"オプション",
+"옵션",
+"Opções",
+"选项"
+],
 "Other": [
 "Andere",
 "Otra",
@@ -4499,6 +5469,16 @@
 "페이징 / 비페이징 풀",
 "Pool paginado / não paginado",
 "分页 / 非分页缓冲池"
+],
+"Parallel streams": [
+"Parallele Streams",
+"Flujos paralelos",
+"Flux parallèles",
+"Stream paralleli",
+"並列ストリーム",
+"병렬 스트림",
+"Streams paralelos",
+"并行流"
 ],
 "Path": [
 "Pfad",
@@ -4900,6 +5880,26 @@
 "O teste público expirou. Tente novamente ou use um servidor auto-hospedado.",
 "公共测试超时。请重试，或使用自建服务器。"
 ],
+"Qualified for %@": [
+"Qualifiziert für %@",
+"Apto para %@",
+"Qualifié pour %@",
+"Qualificato per %@",
+"%@ の基準を満たしています",
+"%@ 기준 충족",
+"Qualificado para %@",
+"已达到 %@ 标准"
+],
+"Qualify an Ethernet run. Run iperf3 -s on a device at the other end of the cable, then enter its address. A router or spare computer works best: a busy NAS can run out of CPU first.": [
+"Prüfe eine Ethernet-Strecke. Starte iperf3 -s auf einem Gerät am anderen Kabelende und gib dessen Adresse ein. Ein Router oder ein freier Rechner eignet sich am besten: Ein ausgelastetes NAS kann zuerst an die CPU-Grenze stoßen.",
+"Califica un tramo Ethernet. Ejecuta iperf3 -s en un dispositivo al otro extremo del cable e introduce su dirección. Lo mejor es un router o un ordenador libre: un NAS ocupado puede quedarse sin CPU antes.",
+"Qualifiez une liaison Ethernet. Lancez iperf3 -s sur un appareil à l’autre bout du câble, puis saisissez son adresse. Un routeur ou un ordinateur libre convient le mieux : un NAS occupé peut manquer de CPU avant.",
+"Qualifica un collegamento Ethernet. Avvia iperf3 -s su un dispositivo all’altro capo del cavo e inserisci il suo indirizzo. Meglio un router o un computer libero: un NAS occupato può esaurire prima la CPU.",
+"Ethernet 配線を検証します。ケーブルの反対側の機器で iperf3 -s を起動し、そのアドレスを入力してください。ルーターや空いているコンピュータが最適です。使用中の NAS は先に CPU が限界になることがあります。",
+"이더넷 배선을 검증합니다. 케이블 반대편 기기에서 iperf3 -s를 실행한 뒤 그 주소를 입력하세요. 공유기나 여유 있는 컴퓨터가 가장 좋습니다. 바쁜 NAS는 CPU가 먼저 한계에 이를 수 있습니다.",
+"Qualifique um trecho Ethernet. Execute iperf3 -s em um dispositivo na outra ponta do cabo e informe o endereço dele. Um roteador ou um computador livre funciona melhor: um NAS ocupado pode ficar sem CPU antes.",
+"检测一段以太网线路。在网线另一端的设备上运行 iperf3 -s,然后输入它的地址。路由器或闲置的电脑最合适:繁忙的 NAS 可能先耗尽 CPU。"
+],
 "Quick": [
 "Schnell",
 "Rápido",
@@ -4909,6 +5909,16 @@
 "빠르게",
 "Rápido",
 "快速"
+],
+"Quick (40 s)": [
+"Schnell (40 s)",
+"Rápida (40 s)",
+"Rapide (40 s)",
+"Rapido (40 s)",
+"クイック（40 秒）",
+"빠르게(40초)",
+"Rápido (40 s)",
+"快速（40 秒）"
 ],
 "Quick (≈6 seconds, no sustained phase)": [
 "Schnell (≈6 Sekunden, ohne Dauerlastphase)",
@@ -5030,6 +6040,16 @@
 "Leitura / Escrita ao longo do tempo",
 "读取/写入趋势"
 ],
+"Reading the link…": [
+"Verbindung wird gelesen …",
+"Leyendo el enlace…",
+"Lecture de la liaison…",
+"Lettura del collegamento…",
+"リンクを読み取り中…",
+"링크 읽는 중…",
+"Lendo o link…",
+"正在读取链路…"
+],
 "Reading…": [
 "Lesen…",
 "Leyendo…",
@@ -5059,6 +6079,26 @@
 "ping 대상이나 메뉴 막대 스위치 등 Blip의 설정 중 하나를 읽습니다.",
 "Lê um dos ajustes do Blip, como o destino do ping ou uma opção da barra de menus.",
 "读取 Blip 的一项设置，例如 ping 目标或某个菜单栏开关。"
+],
+"Recent": [
+"Zuletzt",
+"Recientes",
+"Récents",
+"Recenti",
+"最近",
+"최근",
+"Recentes",
+"最近"
+],
+"Recent servers": [
+"Zuletzt verwendete Server",
+"Servidores recientes",
+"Serveurs récents",
+"Server recenti",
+"最近のサーバー",
+"최근 서버",
+"Servidores recentes",
+"最近的服务器"
 ],
 "Recommendations": [
 "Empfehlungen",
@@ -5149,6 +6189,16 @@
 "닫은 제안 복원",
 "Restaurar sugestões dispensadas",
 "恢复已忽略的建议"
+],
+"Retransmits": [
+"Neuübertragungen",
+"Retransmisiones",
+"Retransmissions",
+"Ritrasmissioni",
+"再送",
+"재전송",
+"Retransmissões",
+"重传"
 ],
 "Retry": [
 "Wiederholen",
@@ -5340,6 +6390,16 @@
 "Executar um teste de velocidade em %@",
 "在 %@ 上运行速度测试"
 ],
+"Run again": [
+"Erneut testen",
+"Repetir",
+"Relancer",
+"Ripeti",
+"もう一度実行",
+"다시 실행",
+"Executar de novo",
+"再测一次"
+],
 "Run your first benchmark": [
 "Ersten Benchmark starten",
 "Ejecuta tu primer benchmark",
@@ -5359,6 +6419,16 @@
 "부하 시 기본 클럭의 %lld%%로 동작 중",
 "Rodando a %lld%% do clock base sob carga",
 "负载下以基准频率的 %lld%% 运行"
+],
+"Running…": [
+"Läuft …",
+"En curso…",
+"En cours…",
+"In corso…",
+"実行中…",
+"실행 중…",
+"Em andamento…",
+"正在运行…"
 ],
 "Runs Blip Bench — CPU (single and all cores), memory bandwidth and latency, and GPU, scored against Blip's fixed reference units. The full profile adds a sustained phase that measures thermal throttling. Returns the composite score; the detailed result appears in the Bench panel's history.": [
 "Führt Blip Bench aus – CPU (einzeln und alle Kerne), Speicherbandbreite und -latenz sowie GPU, bewertet in Blips festen Referenzeinheiten. Das vollständige Profil ergänzt eine Dauerlastphase, die thermische Drosselung misst. Gibt den Gesamtscore zurück; das detaillierte Ergebnis erscheint im Verlauf des Bench-Panels.",
@@ -5440,6 +6510,26 @@
 "Amostrar Por (segundos)",
 "采样时长（秒）"
 ],
+"Save PNG": [
+"PNG sichern",
+"Guardar PNG",
+"Enregistrer en PNG",
+"Salva PNG",
+"PNG を保存",
+"PNG 저장",
+"Salvar PNG",
+"存储 PNG"
+],
+"Save PNG…": [
+"PNG sichern …",
+"Guardar PNG…",
+"Enregistrer le PNG…",
+"Salva PNG…",
+"PNGを保存…",
+"PNG 저장…",
+"Salvar PNG…",
+"存储 PNG…"
+],
 "Saved %@": [
 "Gespeichert: %@",
 "Guardado: %@",
@@ -5449,6 +6539,16 @@
 "저장됨: %@",
 "Salvo: %@",
 "已保存：%@"
+],
+"Saved to %@": [
+"Gesichert unter %@",
+"Guardado en %@",
+"Enregistré dans %@",
+"Salvato in %@",
+"%@ に保存しました",
+"%@에 저장됨",
+"Salvo em %@",
+"已存储到 %@"
 ],
 "Security patch": [
 "Sicherheitspatch",
@@ -5700,6 +6800,36 @@
 "Compartilhar um instantâneo de tudo em um arquivo",
 "将全部统计快照作为一个文件分享"
 ],
+"Share card": [
+"Karte teilen",
+"Compartir tarjeta",
+"Partager la carte",
+"Condividi la scheda",
+"カードを共有",
+"카드 공유",
+"Compartilhar cartão",
+"分享卡片"
+],
+"Share report": [
+"Bericht teilen",
+"Compartir informe",
+"Partager le rapport",
+"Condividi il rapporto",
+"レポートを共有",
+"보고서 공유",
+"Compartilhar relatório",
+"分享报告"
+],
+"Share result": [
+"Ergebnis teilen",
+"Compartir resultado",
+"Partager le résultat",
+"Condividi risultato",
+"結果を共有",
+"결과 공유",
+"Compartilhar resultado",
+"分享结果"
+],
 "Share snapshot": [
 "Snapshot teilen",
 "Compartir instantánea",
@@ -5729,6 +6859,16 @@
 "공유 메모리",
 "Memória compartilhada",
 "共享内存"
+],
+"Share…": [
+"Teilen …",
+"Compartir…",
+"Partager…",
+"Condividi…",
+"共有…",
+"공유…",
+"Compartilhar…",
+"分享…"
 ],
 "Show CPU in Menu Bar": [
 "CPU in der Menüleiste anzeigen",
@@ -6040,6 +7180,16 @@
 "Iniciar ping",
 "开始 Ping"
 ],
+"Start `iperf3 -s` on a device at the other end of the cable. A lightly loaded one, such as a router or a spare computer, works best: a busy NAS can run out of CPU first and cap the result.": [
+"Starten Sie `iperf3 -s` auf einem Gerät am anderen Ende des Kabels. Am besten eignet sich ein wenig ausgelastetes, etwa ein Router oder ein Ersatzcomputer: Ein ausgelastetes NAS kann zuerst an die CPU-Grenze stoßen und das Ergebnis begrenzen.",
+"Inicia `iperf3 -s` en un dispositivo al otro extremo del cable. Lo mejor es uno con poca carga, como un router o un ordenador de repuesto: un NAS ocupado puede quedarse sin CPU primero y limitar el resultado.",
+"Lancez `iperf3 -s` sur un appareil à l’autre bout du câble. Le mieux est un appareil peu sollicité, comme un routeur ou un ordinateur de rechange : un NAS occupé peut manquer de CPU avant et plafonner le résultat.",
+"Avvia `iperf3 -s` su un dispositivo all’altro capo del cavo. Va meglio uno poco carico, come un router o un computer di riserva: un NAS occupato può esaurire prima la CPU e limitare il risultato.",
+"ケーブルの反対側の機器で `iperf3 -s` を起動してください。ルーターや予備のコンピュータなど、負荷の低いものが最適です。忙しいNASはCPUが先に限界に達し、結果が頭打ちになることがあります。",
+"케이블 반대편 기기에서 `iperf3 -s`를 실행하세요. 공유기나 여분의 컴퓨터처럼 부하가 낮은 기기가 가장 좋습니다. 바쁜 NAS는 CPU가 먼저 한계에 도달해 결과가 제한될 수 있습니다.",
+"Inicie `iperf3 -s` em um dispositivo na outra ponta do cabo. O ideal é um com pouca carga, como um roteador ou um computador reserva: um NAS ocupado pode ficar sem CPU antes e limitar o resultado.",
+"在网线另一端的设备上运行 `iperf3 -s`。负载较轻的设备最合适，例如路由器或闲置电脑：繁忙的 NAS 可能先耗尽 CPU，从而限制测试结果。"
+],
 "Starting…": [
 "Wird gestartet…",
 "Iniciando…",
@@ -6209,6 +7359,16 @@
 "저장 공간이 거의 찼습니다(%@ 남음). 약 1GB 미만이면 iOS가 느려지고 업데이트가 실패합니다 — 설정 → 일반 → iPhone 저장 공간에서 안 쓰는 앱이나 큰 비디오를 정리하세요.",
 "O armazenamento está quase cheio (%@ restantes). Abaixo de ~1 GB o iOS fica lento e atualizações falham — descarregue apps sem uso ou vídeos grandes em Ajustes → Geral → Armazenamento do iPhone.",
 "存储空间即将用尽（剩余 %@）。低于约 1 GB 时 iOS 会变慢、更新会失败 —— 请在「设置」→「通用」→「iPhone 存储空间」中卸载未使用的 App 或整理大视频。"
+],
+"Streams": [
+"Streams",
+"Flujos",
+"Flux",
+"Stream",
+"ストリーム",
+"스트림",
+"Streams",
+"流数"
 ],
 "Style": [
 "Stil",
@@ -6400,6 +7560,26 @@
 "Estado térmico do sistema",
 "系统温度状态"
 ],
+"TCP download": [
+"TCP-Download",
+"Descarga TCP",
+"Téléchargement TCP",
+"Download TCP",
+"TCP ダウンロード",
+"TCP 다운로드",
+"Download TCP",
+"TCP 下载"
+],
+"TCP upload": [
+"TCP-Upload",
+"Subida TCP",
+"Téléversement TCP",
+"Upload TCP",
+"TCP アップロード",
+"TCP 업로드",
+"Upload TCP",
+"TCP 上传"
+],
 "Takes about 90 seconds and runs every core flat out.": [
 "Dauert etwa 90 Sekunden und lastet alle Kerne voll aus.",
 "Tarda unos 90 segundos y lleva todos los núcleos al máximo.",
@@ -6429,6 +7609,36 @@
 "대상",
 "Destino",
 "目标"
+],
+"Target %@": [
+"Ziel %@",
+"Objetivo %@",
+"Cible %@",
+"Obiettivo %@",
+"目標 %@",
+"목표 %@",
+"Meta %@",
+"目标 %@"
+],
+"Target %@, passing from %@": [
+"Ziel %@, bestanden ab %@",
+"Objetivo %@, se aprueba desde %@",
+"Cible %@, réussi à partir de %@",
+"Obiettivo %@, superato da %@",
+"目標 %@、%@ 以上で合格",
+"목표 %@, %@ 이상이면 통과",
+"Meta %@, aprovado a partir de %@",
+"目标 %@,达到 %@ 即通过"
+],
+"Target speed": [
+"Zielgeschwindigkeit",
+"Velocidad objetivo",
+"Débit cible",
+"Velocità obiettivo",
+"目標速度",
+"목표 속도",
+"Velocidade-alvo",
+"目标速率"
 ],
 "Temp": [
 "Temp.",
@@ -6490,6 +7700,26 @@
 "Tamanho do Teste",
 "测试大小"
 ],
+"Test a wired run against a local server, up to 10 Gbit/s.": [
+"Testen Sie eine Kabelverbindung gegen einen lokalen Server, bis zu 10 Gbit/s.",
+"Prueba una conexión por cable contra un servidor local, hasta 10 Gbit/s.",
+"Testez une liaison filaire vers un serveur local, jusqu’à 10 Gbit/s.",
+"Prova un collegamento via cavo con un server locale, fino a 10 Gbit/s.",
+"有線接続をローカルサーバーに対してテストします（最大10 Gbit/s）。",
+"유선 연결을 로컬 서버와 최대 10 Gbit/s까지 테스트합니다.",
+"Teste uma conexão cabeada com um servidor local, até 10 Gbit/s.",
+"针对本地服务器测试有线连接，最高 10 Gbit/s。"
+],
+"Test again": [
+"Erneut testen",
+"Probar de nuevo",
+"Tester à nouveau",
+"Prova di nuovo",
+"もう一度テスト",
+"다시 테스트",
+"Testar de novo",
+"再测一次"
+],
 "Test automatically": [
 "Automatisch testen",
 "Probar automáticamente",
@@ -6529,6 +7759,16 @@
 "테스트 크기",
 "Tamanho do teste",
 "测试大小"
+],
+"Test the cable between two devices on your network, up to 10 Gbit/s.": [
+"Teste das Kabel zwischen zwei Geräten in Ihrem Netzwerk, bis zu 10 Gbit/s.",
+"Prueba el cable entre dos dispositivos de tu red, hasta 10 Gbit/s.",
+"Testez le câble entre deux appareils de votre réseau, jusqu’à 10 Gbit/s.",
+"Prova il cavo tra due dispositivi della tua rete, fino a 10 Gbit/s.",
+"ネットワーク内の2台の機器をつなぐケーブルを、最大10 Gbit/sまでテストします。",
+"네트워크의 두 기기 사이 케이블을 최대 10 Gbit/s까지 테스트합니다.",
+"Teste o cabo entre dois dispositivos da sua rede, até 10 Gbit/s.",
+"测试网络中两台设备之间的网线，最高 10 Gbit/s。"
 ],
 "Testing over %@": [
 "Test über %@",
@@ -6610,6 +7850,26 @@
 "O SSD está se desgastando — mantenha backups e planeje uma substituição.",
 "SSD 正在损耗——请保持备份并计划更换。"
 ],
+"The adapter is on a USB link limited to about %@.": [
+"Der Adapter hängt an einer USB-Verbindung, die auf etwa %@ begrenzt ist.",
+"El adaptador está en un enlace USB limitado a unos %@.",
+"L’adaptateur est sur une liaison USB limitée à environ %@.",
+"L’adattatore è su un collegamento USB limitato a circa %@.",
+"アダプタは約 %@ に制限された USB 接続上にあります。",
+"어댑터가 약 %@로 제한된 USB 연결에 있습니다.",
+"O adaptador está em um link USB limitado a cerca de %@.",
+"适配器所在的 USB 链路上限约为 %@。"
+],
+"The card shows no addresses or names; only the label below, if you add one.": [
+"Die Karte zeigt keine Adressen oder Namen, nur die Beschriftung unten, falls Sie eine hinzufügen.",
+"La tarjeta no muestra direcciones ni nombres; solo la etiqueta de abajo, si añades una.",
+"La carte n’affiche aucune adresse ni aucun nom, seulement le libellé ci-dessous si vous en ajoutez un.",
+"La scheda non mostra indirizzi né nomi, solo l’etichetta qui sotto, se ne aggiungi una.",
+"カードにはアドレスも名前も表示されません。下のラベルを付けた場合のみ表示されます。",
+"카드에는 주소나 이름이 표시되지 않으며, 아래 레이블을 추가한 경우에만 표시됩니다.",
+"O cartão não mostra endereços nem nomes; apenas o rótulo abaixo, se você adicionar um.",
+"卡片不显示任何地址或名称；仅在你添加标签时显示下方的标签。"
+],
 "The device is running %@ — performance is being throttled. Take it off the charger or out of the sun; skip benchmarking until nominal.": [
 "Das Gerät läuft %@ — die Leistung wird gedrosselt. Vom Ladegerät oder aus der Sonne nehmen; mit Benchmarks warten, bis es wieder normal ist.",
 "El dispositivo está %@: el rendimiento se está limitando. Quítalo del cargador o del sol; evita benchmarks hasta que esté normal.",
@@ -6650,6 +7910,86 @@
 "O Blip instalado é a versão %@. Atualizar para %@?",
 "已安装的 Blip 版本为 %@。要更新到 %@ 吗?"
 ],
+"The iperf3 server is busy with another test. Try again in a moment.": [
+"Der iperf3-Server ist mit einem anderen Test beschäftigt. Versuche es gleich noch einmal.",
+"El servidor iperf3 está ocupado con otra prueba. Inténtalo de nuevo en un momento.",
+"Le serveur iperf3 est occupé par un autre test. Réessayez dans un instant.",
+"Il server iperf3 è occupato con un altro test. Riprova tra un momento.",
+"iperf3 サーバは別のテストで使用中です。しばらくしてからもう一度お試しください。",
+"iperf3 서버가 다른 테스트를 진행 중입니다. 잠시 후 다시 시도하세요.",
+"O servidor iperf3 está ocupado com outro teste. Tente novamente em instantes.",
+"iperf3 服务器正忙于另一项测试。请稍后再试。"
+],
+"The iperf3 server refused the test (access denied).": [
+"Der iperf3-Server hat den Test abgelehnt (Zugriff verweigert).",
+"El servidor iperf3 rechazó la prueba (acceso denegado).",
+"Le serveur iperf3 a refusé le test (accès refusé).",
+"Il server iperf3 ha rifiutato il test (accesso negato).",
+"iperf3 サーバがテストを拒否しました（アクセス拒否）。",
+"iperf3 서버가 테스트를 거부했습니다(접근 거부).",
+"O servidor iperf3 recusou o teste (acesso negado).",
+"iperf3 服务器拒绝了测试（访问被拒绝）。"
+],
+"The iperf3 server reported an error.": [
+"Der iperf3-Server hat einen Fehler gemeldet.",
+"El servidor iperf3 informó de un error.",
+"Le serveur iperf3 a signalé une erreur.",
+"Il server iperf3 ha segnalato un errore.",
+"iperf3 サーバがエラーを報告しました。",
+"iperf3 서버가 오류를 보고했습니다.",
+"O servidor iperf3 informou um erro.",
+"iperf3 服务器报告了错误。"
+],
+"The iperf3 server stopped responding.": [
+"Der iperf3-Server antwortet nicht mehr.",
+"El servidor iperf3 dejó de responder.",
+"Le serveur iperf3 ne répond plus.",
+"Il server iperf3 ha smesso di rispondere.",
+"iperf3 サーバが応答しなくなりました。",
+"iperf3 서버가 응답하지 않습니다.",
+"O servidor iperf3 parou de responder.",
+"iperf3 服务器已停止响应。"
+],
+"The link": [
+"Die Verbindung",
+"El enlace",
+"La liaison",
+"Il collegamento",
+"リンク",
+"링크",
+"O link",
+"该链路"
+],
+"The link negotiated %@, below the %@ target. A marginal cable or port makes both ends fall back to a slower speed.": [
+"Die Verbindung hat %@ ausgehandelt, unter dem Ziel %@. Ein grenzwertiges Kabel oder ein solcher Port lässt beide Enden auf eine niedrigere Geschwindigkeit zurückfallen.",
+"El enlace negoció %@, por debajo del objetivo de %@. Un cable o puerto marginal hace que ambos extremos bajen a una velocidad menor.",
+"Le lien a négocié %@, sous la cible de %@. Un câble ou un port limite fait retomber les deux extrémités à un débit inférieur.",
+"Il collegamento ha negoziato %@, sotto l’obiettivo di %@. Un cavo o una porta al limite fa scendere entrambe le estremità a una velocità inferiore.",
+"リンクは %@ でネゴシエートされ、目標の %@ に届いていません。ケーブルやポートが限界だと、両端が低い速度に落ちます。",
+"링크가 %@로 협상되어 목표 %@에 못 미칩니다. 케이블이나 포트가 한계에 있으면 양쪽이 더 낮은 속도로 내려갑니다.",
+"O link negociou %@, abaixo da meta de %@. Um cabo ou porta no limite faz as duas pontas caírem para uma velocidade menor.",
+"链路协商速率为 %@,低于目标 %@。线缆或端口质量临界时,两端会降到较低速率。"
+],
+"The link negotiated %@.": [
+"Die Verbindung hat %@ ausgehandelt.",
+"El enlace negoció %@.",
+"Le lien a négocié %@.",
+"Il collegamento ha negoziato %@.",
+"リンクは %@ でネゴシエートされました。",
+"링크가 %@로 협상되었습니다.",
+"O link negociou %@.",
+"链路协商速率为 %@。"
+],
+"The link negotiated half duplex, usually a bad cable or a forced setting.": [
+"Die Verbindung hat Halbduplex ausgehandelt, meist wegen eines schlechten Kabels oder einer erzwungenen Einstellung.",
+"El enlace negoció dúplex medio, normalmente por un cable defectuoso o un ajuste forzado.",
+"La liaison a négocié le semi-duplex, généralement à cause d’un mauvais câble ou d’un réglage forcé.",
+"Il collegamento ha negoziato half duplex, di solito per un cavo difettoso o un’impostazione forzata.",
+"リンクは半二重でネゴシエーションされました。通常はケーブル不良か、設定の強制が原因です。",
+"링크가 반이중으로 협상되었습니다. 보통 케이블 불량이나 강제 설정이 원인입니다.",
+"O link negociou half duplex, geralmente por cabo ruim ou configuração forçada.",
+"链路协商为半双工，通常是线缆不良或强制设置所致。"
+],
 "The map needs the free offline GeoIP database (about 130 MB).": [
 "Die Karte benötigt die kostenlose Offline-GeoIP-Datenbank (ca. 130 MB).",
 "El mapa necesita la base de datos GeoIP gratuita sin conexión (unos 130 MB).",
@@ -6659,6 +7999,16 @@
 "지도에는 무료 오프라인 GeoIP 데이터베이스(약 130 MB)가 필요합니다.",
 "O mapa precisa do banco de dados GeoIP offline gratuito (cerca de 130 MB).",
 "地图需要免费的离线 GeoIP 数据库（约 130 MB）。"
+],
+"The picture never includes addresses, hostnames or MACs.": [
+"Das Bild enthält nie Adressen, Hostnamen oder MAC-Adressen.",
+"La imagen nunca incluye direcciones, nombres de host ni MAC.",
+"L’image n’inclut jamais d’adresses, de noms d’hôte ni d’adresses MAC.",
+"L’immagine non include mai indirizzi, nomi host o MAC.",
+"画像にはアドレス、ホスト名、MAC アドレスは含まれません。",
+"이미지에는 주소, 호스트 이름, MAC 주소가 포함되지 않습니다.",
+"A imagem nunca inclui endereços, nomes de host nem MACs.",
+"图片不会包含地址、主机名或 MAC 地址。"
 ],
 "The public test didn't finish. Try again, or use a self-hosted server.": [
 "Der öffentliche Test wurde nicht beendet. Versuche es erneut oder nutze einen eigenen Server.",
@@ -6730,6 +8080,16 @@
 "O teste terminou sem resultado.",
 "测试结束，但没有结果。"
 ],
+"The test ran over Wi-Fi (%@), so it says nothing about a cable run. Plug in by Ethernet.": [
+"Der Test lief über Wi-Fi (%@) und sagt daher nichts über eine Kabelstrecke aus. Verbinde dich per Ethernet.",
+"La prueba se hizo por Wi-Fi (%@), así que no dice nada sobre un tendido de cable. Conecta por Ethernet.",
+"Le test a été réalisé en Wi-Fi (%@) et ne dit donc rien d’une liaison filaire. Branchez-vous en Ethernet.",
+"Il test è stato eseguito via Wi-Fi (%@), quindi non dice nulla su un collegamento via cavo. Collegati via Ethernet.",
+"テストは Wi-Fi（%@）経由で実行されたため、ケーブル配線については何も分かりません。Ethernet で接続してください。",
+"테스트가 Wi-Fi(%@)로 실행되어 케이블 배선에 대해서는 알 수 없습니다. Ethernet으로 연결하세요.",
+"O teste foi feito por Wi-Fi (%@), então não diz nada sobre um trecho cabeado. Conecte por Ethernet.",
+"测试通过 Wi-Fi（%@）运行，因此无法反映线缆布线情况。请改用 Ethernet 连接。"
+],
 "The volume “%@” isn't mounted.": [
 "Das Volume „%@“ ist nicht aktiviert.",
 "El volumen “%@” no está montado.",
@@ -6800,6 +8160,16 @@
 "Este PC não informa temperaturas a usuários padrão.",
 "此电脑不向标准用户报告温度。"
 ],
+"This USB adapter is on a USB 2.0 link (about %@), so it can't carry %@ whatever the cable. A slow result will read host-limited, not a bad cable.": [
+"Dieser USB-Adapter hängt an einer USB-2.0-Verbindung (etwa %@) und kann %@ unabhängig vom Kabel nicht übertragen. Ein langsames Ergebnis gilt als geräte-, nicht als kabelbedingt.",
+"Este adaptador USB está en un enlace USB 2.0 (unos %@), así que no puede llevar %@ sea cual sea el cable. Un resultado lento se leerá como límite del dispositivo, no como cable defectuoso.",
+"Cet adaptateur USB est sur une liaison USB 2.0 (environ %@) et ne peut pas transporter %@, quel que soit le câble. Un résultat lent sera attribué à l’appareil, pas à un mauvais câble.",
+"Questo adattatore USB è su un collegamento USB 2.0 (circa %@) e non può trasportare %@ qualunque sia il cavo. Un risultato lento sarà attribuito al dispositivo, non a un cavo difettoso.",
+"この USB アダプタは USB 2.0 接続(約 %@)なので、ケーブルに関係なく %@ は流せません。結果が遅くても、ケーブル不良ではなく端末側の制限と判定されます。",
+"이 USB 어댑터는 USB 2.0 연결(약 %@)이라 케이블과 관계없이 %@를 전달할 수 없습니다. 결과가 느려도 케이블 불량이 아니라 기기 한계로 판정됩니다.",
+"Este adaptador USB está em um link USB 2.0 (cerca de %@) e não consegue transportar %@, seja qual for o cabo. Um resultado lento será lido como limite do dispositivo, não como cabo ruim.",
+"此 USB 适配器位于 USB 2.0 链路(约 %@),无论网线如何都无法承载 %@。结果偏慢将判为设备受限,而非网线不良。"
+],
 "This device blocks unprivileged ICMP, so ping and traceroute can't run here.": [
 "Dieses Gerät blockiert ICMP ohne Sonderrechte, daher sind Ping und Traceroute hier nicht möglich.",
 "Este dispositivo bloquea ICMP sin privilegios, así que ping y traceroute no pueden funcionar aquí.",
@@ -6809,6 +8179,16 @@
 "이 기기는 권한 없는 ICMP를 차단하므로 ping과 트레이스라우트를 실행할 수 없습니다.",
 "Este dispositivo bloqueia ICMP sem privilégios, então ping e traceroute não funcionam aqui.",
 "此设备阻止非特权 ICMP，因此无法在此运行 Ping 和路由跟踪。"
+],
+"This ran over Wi-Fi, so it says nothing about a cable run. Plug in by Ethernet.": [
+"Der Test lief über WLAN und sagt daher nichts über eine Kabelstrecke aus. Verbinde per Ethernet.",
+"Se ejecutó por Wi-Fi, así que no dice nada sobre un tramo de cable. Conecta por Ethernet.",
+"Le test s’est déroulé en Wi-Fi et ne dit rien d’une liaison filaire. Branchez-vous en Ethernet.",
+"Il test è passato dal Wi-Fi, quindi non dice nulla su un collegamento via cavo. Collegati via Ethernet.",
+"Wi-Fi 経由で実行されたため、有線区間の評価にはなりません。Ethernet で接続してください。",
+"Wi-Fi로 실행되어 유선 구간에 대해서는 아무것도 알 수 없습니다. 이더넷으로 연결하세요.",
+"Rodou por Wi-Fi, então não diz nada sobre um trecho cabeado. Conecte por Ethernet.",
+"测试经由 Wi-Fi 进行,无法说明有线线路的情况。请改用以太网连接。"
 ],
 "This removes Blip, its Start menu entry and its settings.": [
 "Dadurch werden Blip, sein Startmenüeintrag und seine Einstellungen entfernt.",
@@ -6829,6 +8209,16 @@
 "스로틀링, 충전이 느려질 수 있음",
 "Throttling; a carga pode desacelerar",
 "正在降频；充电可能变慢"
+],
+"Throughput per second": [
+"Durchsatz pro Sekunde",
+"Rendimiento por segundo",
+"Débit par seconde",
+"Throughput al secondo",
+"1 秒ごとのスループット",
+"초당 처리량",
+"Vazão por segundo",
+"每秒吞吐量"
 ],
 "Time": [
 "Zeit",
@@ -7150,6 +8540,46 @@
 "Tipo",
 "类型"
 ],
+"UDP down": [
+"UDP ↓",
+"UDP ↓",
+"UDP ↓",
+"UDP ↓",
+"UDP ↓",
+"UDP ↓",
+"UDP ↓",
+"UDP ↓"
+],
+"UDP download": [
+"UDP-Download",
+"Descarga UDP",
+"Téléchargement UDP",
+"Download UDP",
+"UDP ダウンロード",
+"UDP 다운로드",
+"Download UDP",
+"UDP 下载"
+],
+"UDP up": [
+"UDP ↑",
+"UDP ↑",
+"UDP ↑",
+"UDP ↑",
+"UDP ↑",
+"UDP ↑",
+"UDP ↑",
+"UDP ↑"
+],
+"UDP upload": [
+"UDP-Upload",
+"Subida UDP",
+"Téléversement UDP",
+"Upload UDP",
+"UDP アップロード",
+"UDP 업로드",
+"Upload UDP",
+"UDP 上传"
+],
 "USB": [
 "USB",
 "USB",
@@ -7169,6 +8599,16 @@
 "사용 불가",
 "Indisponível",
 "不可用"
+],
+"Unexpected reply from the server: %@": [
+"Unerwartete Antwort vom Server: %@",
+"Respuesta inesperada del servidor: %@",
+"Réponse inattendue du serveur : %@",
+"Risposta inattesa dal server: %@",
+"サーバから予期しない応答がありました: %@",
+"서버로부터 예상치 못한 응답: %@",
+"Resposta inesperada do servidor: %@",
+"服务器返回了意外的响应：%@"
 ],
 "Uninstall Blip?": [
 "Blip deinstallieren?",
@@ -7450,6 +8890,16 @@
 "Usar unidade do sistema",
 "使用系统驱动器"
 ],
+"Use this server": [
+"Diesen Server verwenden",
+"Usar este servidor",
+"Utiliser ce serveur",
+"Usa questo server",
+"このサーバを使う",
+"이 서버 사용",
+"Usar este servidor",
+"使用此服务器"
+],
 "Used": [
 "Verbraucht",
 "Usado",
@@ -7680,6 +9130,16 @@
 "O que cada estado significa",
 "各状态的含义"
 ],
+"Why": [
+"Warum",
+"Por qué",
+"Pourquoi",
+"Perché",
+"理由",
+"이유",
+"Por quê",
+"原因"
+],
 "Wi-Fi": [
 "WLAN",
 "Wi-Fi",
@@ -7719,6 +9179,26 @@
 "유선",
 "Com fio",
 "有线"
+],
+"Wired link found, negotiated %@.": [
+"Kabelverbindung gefunden, ausgehandelt: %@.",
+"Enlace por cable encontrado, negociado a %@.",
+"Lien filaire trouvé, négocié à %@.",
+"Collegamento cablato trovato, negoziato a %@.",
+"有線接続が見つかりました(ネゴシエート速度 %@)。",
+"유선 링크를 찾았습니다. 협상 속도 %@.",
+"Link com fio encontrado, negociado a %@.",
+"找到有线链路,协商速率 %@。"
+],
+"Wired link found. Android doesn't share its negotiated speed, so the verdict leans on measured throughput, retransmits and loss.": [
+"Kabelverbindung gefunden. Android gibt deren ausgehandelte Geschwindigkeit nicht preis, daher stützt sich das Urteil auf gemessenen Durchsatz, Neuübertragungen und Verlust.",
+"Enlace por cable encontrado. Android no comparte su velocidad negociada, así que el veredicto se apoya en el rendimiento medido, las retransmisiones y la pérdida.",
+"Lien filaire trouvé. Android ne partage pas son débit négocié ; le verdict s’appuie donc sur le débit mesuré, les retransmissions et les pertes.",
+"Collegamento cablato trovato. Android non condivide la velocità negoziata, quindi il verdetto si basa su throughput misurato, ritrasmissioni e perdite.",
+"有線接続が見つかりました。Android はネゴシエート速度を公開しないため、判定は実測スループット、再送、損失に基づきます。",
+"유선 링크를 찾았습니다. Android는 협상 속도를 공개하지 않으므로, 판정은 측정된 처리량, 재전송, 손실을 근거로 합니다.",
+"Link com fio encontrado. O Android não compartilha a velocidade negociada, então o veredito se baseia na vazão medida, nas retransmissões e na perda.",
+"找到有线链路。Android 不提供其协商速率,因此结论依据实测吞吐量、重传和丢包。"
 ],
 "Wired memory": [
 "Reservierter Speicher",
@@ -7799,6 +9279,16 @@
 "총 쓰기",
 "Gravado (total)",
 "写入总量"
+],
+"You're on Wi-Fi. A cable run can only be judged over Ethernet: plug in a USB Ethernet adapter first.": [
+"Du bist per WLAN verbunden. Eine Kabelstrecke lässt sich nur über Ethernet beurteilen: Schließe zuerst einen USB-Ethernet-Adapter an.",
+"Estás en Wi-Fi. Un tramo de cable solo se puede juzgar por Ethernet: conecta primero un adaptador USB Ethernet.",
+"Vous êtes en Wi-Fi. Une liaison filaire ne se juge qu’en Ethernet : branchez d’abord un adaptateur USB Ethernet.",
+"Sei sul Wi-Fi. Un collegamento via cavo si può giudicare solo in Ethernet: collega prima un adattatore USB Ethernet.",
+"Wi-Fi に接続中です。有線区間は Ethernet でしか評価できません。まず USB Ethernet アダプタを接続してください。",
+"Wi-Fi에 연결되어 있습니다. 유선 구간은 이더넷으로만 판단할 수 있습니다. 먼저 USB 이더넷 어댑터를 연결하세요.",
+"Você está no Wi-Fi. Um trecho cabeado só pode ser julgado por Ethernet: conecte primeiro um adaptador USB Ethernet.",
+"您正在使用 Wi-Fi。有线线路只能通过以太网来评估:请先接上 USB 以太网适配器。"
 ],
 "Your Mac can sleep normally again.": [
 "Dein Mac kann wieder normal in den Ruhezustand wechseln.",
@@ -7960,6 +9450,16 @@
 "completo",
 "完整"
 ],
+"full duplex": [
+"Vollduplex",
+"dúplex completo",
+"full duplex",
+"full duplex",
+"全二重",
+"전이중",
+"full duplex",
+"全双工"
+],
 "full run": [
 "Volllauf",
 "prueba completa",
@@ -8029,6 +9529,26 @@
 "iOS는 잔량을 1% 단위로 보고하며 배터리 성능 상태, 사이클 수, 전력은 앱에 공개하지 않습니다 — 정확한 정보는 설정 → 배터리뿐입니다.",
 "O iOS informa o nível em passos de 1% e não expõe saúde da bateria, ciclos nem potência aos apps — Ajustes → Bateria é a única fonte honesta.",
 "iOS 以 1% 为步长报告电量，且不向 App 公开电池健康、循环次数或功率 —— 「设置」→「电池」才是唯一可信来源。"
+],
+"iperf3 server (host or host:port)": [
+"iperf3-Server (Host oder Host:Port)",
+"Servidor iperf3 (host o host:puerto)",
+"Serveur iperf3 (hôte ou hôte:port)",
+"Server iperf3 (host o host:porta)",
+"iperf3 サーバ（ホストまたはホスト:ポート）",
+"iperf3 서버(호스트 또는 호스트:포트)",
+"Servidor iperf3 (host ou host:porta)",
+"iperf3 服务器（主机或主机:端口）"
+],
+"iperf3 server address": [
+"iperf3-Serveradresse",
+"Dirección del servidor iperf3",
+"Adresse du serveur iperf3",
+"Indirizzo del server iperf3",
+"iperf3 サーバのアドレス",
+"iperf3 서버 주소",
+"Endereço do servidor iperf3",
+"iperf3 服务器地址"
 ],
 "just now": [
 "gerade eben",
@@ -8280,6 +9800,16 @@
 "sustentado −%lld%%",
 "持续 −%lld%%"
 ],
+"target": [
+"Ziel",
+"objetivo",
+"cible",
+"obiettivo",
+"目標",
+"목표",
+"meta",
+"目标"
+],
 "tested %@ ago · tap to retest": [
 "vor %@ getestet · tippen zum Wiederholen",
 "probado hace %@ · toca para repetir",
@@ -8289,6 +9819,36 @@
 "%@ 전 측정 · 탭하여 재측정",
 "testado há %@ · toque para repetir",
 "%@前测试 · 轻点重新测试"
+],
+"the server closed the connection": [
+"der Server hat die Verbindung geschlossen",
+"el servidor cerró la conexión",
+"le serveur a fermé la connexion",
+"il server ha chiuso la connessione",
+"サーバが接続を閉じました",
+"서버가 연결을 닫았습니다",
+"o servidor fechou a conexão",
+"服务器关闭了连接"
+],
+"the server's CPU was %.0f%% busy": [
+"die CPU des Servers war zu %.0f%% ausgelastet",
+"la CPU del servidor estaba al %.0f%% de uso",
+"le CPU du serveur était occupé à %.0f %%",
+"la CPU del server era occupata al %.0f%%",
+"サーバの CPU 使用率が %.0f%% でした",
+"서버 CPU 사용률이 %.0f%%였습니다",
+"a CPU do servidor estava %.0f%% ocupada",
+"服务器 CPU 占用率为 %.0f%%"
+],
+"this device's CPU was saturated (%.1f cores busy)": [
+"die CPU dieses Geräts war ausgelastet (%.1f Kerne belegt)",
+"la CPU de este dispositivo estaba saturada (%.1f núcleos ocupados)",
+"le CPU de cet appareil était saturé (%.1f cœurs occupés)",
+"la CPU di questo dispositivo era satura (%.1f core occupati)",
+"このデバイスの CPU が飽和していました（%.1f コア使用中）",
+"이 기기의 CPU가 포화 상태였습니다(%.1f코어 사용 중)",
+"a CPU deste dispositivo estava saturada (%.1f núcleos ocupados)",
+"此设备的 CPU 已饱和（占用 %.1f 个核心）"
 ],
 "timeout": [
 "Zeitüberschreitung",

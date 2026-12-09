@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Cable
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.IosShare
@@ -30,6 +31,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -49,6 +51,9 @@ import com.blainemiller.blip.ui.CpuDetail
 import com.blainemiller.blip.ui.DeviceDetail
 import com.blainemiller.blip.ui.GpuName
 import com.blainemiller.blip.ui.MemoryDetail
+import com.blainemiller.blip.line.LineOptions
+import com.blainemiller.blip.line.LineShare
+import com.blainemiller.blip.ui.LineScreen
 import com.blainemiller.blip.ui.NetworkDetail
 import com.blainemiller.blip.ui.NetworkToolsScreen
 import com.blainemiller.blip.ui.OverviewScreen
@@ -114,6 +119,7 @@ private fun App(model: BlipModel, action: String?, consumed: () -> Unit) {
         Tab("overview", t("Overview"), Icons.Filled.Dashboard),
         Tab("bench", t("Bench"), Icons.Filled.Timer),
         Tab("speed", t("Speed"), Icons.Filled.Speed),
+        Tab("line", t("Line"), Icons.Filled.Cable),
         Tab("network", t("Network"), Icons.Filled.Hub),
     )
     val entry by nav.currentBackStackEntryAsState()
@@ -189,6 +195,32 @@ private fun App(model: BlipModel, action: String?, consumed: () -> Unit) {
                     SpeedScreen(
                         speed, model.store.speedServerPublic, model.store.selfHostedUrl,
                         start = model::startSpeed, cancel = model::cancelSpeed, openSettings = { nav.navigate("settings") },
+                    )
+                }
+                composable("line") {
+                    val line by model.line.collectAsState()
+                    val link by model.lineLink.collectAsState()
+                    val startError by model.lineStartError.collectAsState()
+                    var server by remember { mutableStateOf(model.store.lineServer) }
+                    var recent by remember { mutableStateOf(model.store.lineRecent) }
+                    var options by remember {
+                        mutableStateOf(LineOptions(model.store.lineTarget, model.store.lineDuration, model.store.lineStreams))
+                    }
+                    var label by remember { mutableStateOf(model.store.lineLabel) }
+                    LaunchedEffect(server) { model.refreshLineLink(server) }
+                    LineScreen(
+                        state = line, link = link, startError = startError, server = server, recent = recent,
+                        options = options, label = label,
+                        onServer = { server = it; model.store.lineServer = it },
+                        onOptions = { options = it },
+                        onLabel = { label = it; model.store.lineLabel = it },
+                        start = {
+                            model.startLine(server, options)?.let { msg -> android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show() }
+                            recent = model.store.lineRecent
+                        },
+                        cancel = model::cancelLine,
+                        shareCard = { LineShare.shareCard(context, it, label) },
+                        shareReport = { LineShare.shareReport(context, it, label) },
                     )
                 }
                 composable("network") {

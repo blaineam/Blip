@@ -1,4 +1,24 @@
 {
+  "%@ latency probes, none lost.": {
+    "de": "%@ Latenz-Proben, keine verloren.",
+    "es": "%@ sondeos de latencia, ninguno perdido.",
+    "fr": "%@ sondes de latence, aucune perdue.",
+    "it": "%@ sonde di latenza, nessuna persa.",
+    "ja": "レイテンシ計測 %@ 回、損失なし。",
+    "ko": "지연 시간 측정 %@회, 손실 없음.",
+    "pt-BR": "%@ sondas de latência, nenhuma perdida.",
+    "zh-Hans": "%@ 次延迟探测,无丢失。"
+  },
+  "%@ of %@ latency probes were lost (%@%).": {
+    "de": "%@ von %@ Latenz-Proben gingen verloren (%@ %).",
+    "es": "Se perdieron %@ de %@ sondeos de latencia (%@ %).",
+    "fr": "%@ sondes de latence sur %@ perdues (%@ %).",
+    "it": "%@ sonde di latenza su %@ perse (%@%).",
+    "ja": "レイテンシ計測 %@ / %@ 回が失われました(%@%)。",
+    "ko": "지연 시간 측정 %@/%@회 손실(%@%).",
+    "pt-BR": "%@ de %@ sondas de latência foram perdidas (%@%).",
+    "zh-Hans": "%@/%@ 次延迟探测丢失(%@%)。"
+  },
   "%@ · %@ passes": {
     "de": "%@ · %@ Durchläufe",
     "es": "%@ · %@ pasadas",
@@ -28,6 +48,136 @@
     "ko": "부하 시 %@% 느림",
     "pt-BR": "%@% mais lento sob carga",
     "zh-Hans": "负载下慢 %@%"
+  },
+  "%@: %@ retransmits, clean.": {
+    "de": "%@: %@ Neuübertragungen, sauber.",
+    "es": "%@: %@ retransmisiones, limpio.",
+    "fr": "%@ : %@ retransmissions, propre.",
+    "it": "%@: %@ ritrasmissioni, pulito.",
+    "ja": "%@: 再送 %@ 回、問題なし。",
+    "ko": "%@: 재전송 %@회, 양호.",
+    "pt-BR": "%@: %@ retransmissões, limpo.",
+    "zh-Hans": "%@:重传 %@ 次,正常。"
+  },
+  "%@: %@% UDP loss at %@ offered. The line is dropping packets.": {
+    "de": "%@: %@ % UDP-Verlust bei %@ Last. Die Leitung verliert Pakete.",
+    "es": "%@: %@ % de pérdida UDP con %@ ofrecidos. La línea pierde paquetes.",
+    "fr": "%@ : %@ % de perte UDP à %@ offerts. La ligne perd des paquets.",
+    "it": "%@: %@% di perdita UDP con %@ offerti. La linea perde pacchetti.",
+    "ja": "%@: %@% の UDP 損失(送出 %@)。回線がパケットを落としています。",
+    "ko": "%@: UDP 손실 %@%(전송 %@). 회선에서 패킷이 유실되고 있습니다.",
+    "pt-BR": "%@: %@% de perda UDP com %@ oferecidos. A linha está perdendo pacotes.",
+    "zh-Hans": "%@:UDP 丢包 %@%(发送 %@)。线路在丢包。"
+  },
+  "%@: %@% UDP loss while TCP, latency and the link are clean. Likely a receive-buffer or CPU limit on one device, not the cable.": {
+    "de": "%@: %@ % UDP-Verlust, obwohl TCP, Latenz und Verbindung sauber sind. Wahrscheinlich ein Empfangspuffer- oder CPU-Limit eines Geräts, nicht das Kabel.",
+    "es": "%@: %@ % de pérdida UDP aunque TCP, latencia y enlace están limpios. Probablemente un límite de búfer de recepción o de CPU en un dispositivo, no el cable.",
+    "fr": "%@ : %@ % de perte UDP alors que TCP, la latence et le lien sont propres. Probablement une limite de tampon de réception ou de CPU sur un appareil, pas le câble.",
+    "it": "%@: %@% di perdita UDP mentre TCP, latenza e collegamento sono puliti. Probabile limite di buffer di ricezione o CPU di un dispositivo, non il cavo.",
+    "ja": "%@: TCP・遅延・リンクは正常ですが UDP 損失が %@% あります。ケーブルではなく、片方の機器の受信バッファか CPU の限界と思われます。",
+    "ko": "%@: TCP, 지연 시간, 링크는 정상인데 UDP 손실이 %@%입니다. 케이블이 아니라 한쪽 기기의 수신 버퍼나 CPU 한계일 가능성이 큽니다.",
+    "pt-BR": "%@: %@% de perda UDP, mas TCP, latência e link estão limpos. Provavelmente um limite de buffer de recepção ou de CPU em um dispositivo, não o cabo.",
+    "zh-Hans": "%@:TCP、延迟和链路都正常,但 UDP 丢包 %@%。很可能是某台设备的接收缓冲区或 CPU 限制,而不是网线。"
+  },
+  "%@: %@% of TCP segments were retransmitted (%@). The line is dropping or corrupting some frames.": {
+    "de": "%@: %@ % der TCP-Segmente wurden erneut gesendet (%@). Die Leitung verliert oder verfälscht einzelne Frames.",
+    "es": "%@: se retransmitió el %@ % de los segmentos TCP (%@). La línea pierde o corrompe algunas tramas.",
+    "fr": "%@ : %@ % des segments TCP ont été retransmis (%@). La ligne perd ou altère certaines trames.",
+    "it": "%@: il %@% dei segmenti TCP è stato ritrasmesso (%@). La linea perde o corrompe alcuni frame.",
+    "ja": "%@: TCP セグメントの %@% を再送しました(%@)。回線がフレームを落とすか壊しています。",
+    "ko": "%@: TCP 세그먼트의 %@%를 재전송했습니다(%@). 회선에서 일부 프레임이 유실되거나 손상되고 있습니다.",
+    "pt-BR": "%@: %@% dos segmentos TCP foram retransmitidos (%@). A linha está perdendo ou corrompendo alguns quadros.",
+    "zh-Hans": "%@:%@% 的 TCP 报文段被重传(%@)。线路在丢弃或损坏部分帧。"
+  },
+  "%@: %@% of TCP segments were retransmitted (%@). The line is losing frames, typical of a bad cable or connector.": {
+    "de": "%@: %@ % der TCP-Segmente wurden erneut gesendet (%@). Die Leitung verliert Frames, typisch für ein defektes Kabel oder einen defekten Stecker.",
+    "es": "%@: se retransmitió el %@ % de los segmentos TCP (%@). La línea pierde tramas, típico de un cable o conector defectuoso.",
+    "fr": "%@ : %@ % des segments TCP ont été retransmis (%@). La ligne perd des trames, typique d’un câble ou d’un connecteur défectueux.",
+    "it": "%@: il %@% dei segmenti TCP è stato ritrasmesso (%@). La linea perde frame, tipico di un cavo o connettore difettoso.",
+    "ja": "%@: TCP セグメントの %@% を再送しました(%@)。回線でフレームが失われており、ケーブルやコネクタの不良によくある症状です。",
+    "ko": "%@: TCP 세그먼트의 %@%를 재전송했습니다(%@). 회선에서 프레임이 유실되고 있으며, 불량 케이블이나 커넥터에서 흔한 증상입니다.",
+    "pt-BR": "%@: %@% dos segmentos TCP foram retransmitidos (%@). A linha está perdendo quadros, típico de cabo ou conector ruim.",
+    "zh-Hans": "%@:%@% 的 TCP 报文段被重传(%@)。线路在丢帧,这是网线或接头不良的典型表现。"
+  },
+  "%@: %@, short of %@ because the link only negotiated a lower speed.": {
+    "de": "%@: %@, unter %@, weil die Verbindung nur eine niedrigere Geschwindigkeit ausgehandelt hat.",
+    "es": "%@: %@, por debajo de %@ porque el enlace solo negoció una velocidad menor.",
+    "fr": "%@ : %@, sous les %@ car le lien n’a négocié qu’un débit inférieur.",
+    "it": "%@: %@, sotto %@ perché il collegamento ha negoziato solo una velocità inferiore.",
+    "ja": "%@: %@(必要値 %@ 未満)。リンクが低い速度でしかネゴシエートされなかったためです。",
+    "ko": "%@: %@, 필요한 %@에 못 미칩니다. 링크가 더 낮은 속도로만 협상되었기 때문입니다.",
+    "pt-BR": "%@: %@, abaixo de %@ porque o link só negociou uma velocidade menor.",
+    "zh-Hans": "%@:%@,低于所需的 %@,因为链路只协商到了较低速率。"
+  },
+  "%@: %@, short of %@, alongside line errors.": {
+    "de": "%@: %@, unter %@, zusammen mit Leitungsfehlern.",
+    "es": "%@: %@, por debajo de %@, junto con errores de línea.",
+    "fr": "%@ : %@, sous les %@, avec des erreurs de ligne.",
+    "it": "%@: %@, sotto %@, insieme a errori di linea.",
+    "ja": "%@: %@(必要値 %@ 未満)で、回線エラーも出ています。",
+    "ko": "%@: %@, 필요한 %@에 못 미치며 회선 오류도 있습니다.",
+    "pt-BR": "%@: %@, abaixo de %@, junto com erros de linha.",
+    "zh-Hans": "%@:%@,低于所需的 %@,同时存在线路错误。"
+  },
+  "%@: %@, short of %@. This device's USB connection is the ceiling, not the cable. Use a USB 3 port and adapter.": {
+    "de": "%@: %@, unter %@. Die USB-Verbindung dieses Geräts ist die Obergrenze, nicht das Kabel. Nutze einen USB-3-Port und -Adapter.",
+    "es": "%@: %@, por debajo de %@. El límite es la conexión USB de este dispositivo, no el cable. Usa un puerto y un adaptador USB 3.",
+    "fr": "%@ : %@, sous les %@. La limite vient de la connexion USB de cet appareil, pas du câble. Utilisez un port et un adaptateur USB 3.",
+    "it": "%@: %@, sotto %@. Il limite è la connessione USB di questo dispositivo, non il cavo. Usa una porta e un adattatore USB 3.",
+    "ja": "%@: %@(必要値 %@ 未満)。上限はこの端末の USB 接続で、ケーブルではありません。USB 3 のポートとアダプタを使ってください。",
+    "ko": "%@: %@, 필요한 %@에 못 미칩니다. 한계는 케이블이 아니라 이 기기의 USB 연결입니다. USB 3 포트와 어댑터를 사용하세요.",
+    "pt-BR": "%@: %@, abaixo de %@. O limite é a conexão USB deste dispositivo, não o cabo. Use uma porta e um adaptador USB 3.",
+    "zh-Hans": "%@:%@,低于所需的 %@。瓶颈是这台设备的 USB 连接,而不是网线。请使用 USB 3 接口和适配器。"
+  },
+  "%@: UDP jitter %@ ms is high for a LAN.": {
+    "de": "%@: UDP-Jitter %@ ms ist für ein LAN hoch.",
+    "es": "%@: el jitter UDP de %@ ms es alto para una LAN.",
+    "fr": "%@ : la gigue UDP de %@ ms est élevée pour un LAN.",
+    "it": "%@: il jitter UDP di %@ ms è alto per una LAN.",
+    "ja": "%@: UDP ジッタ %@ ms は LAN としては高めです。",
+    "ko": "%@: UDP 지터 %@ms는 LAN치고 높습니다.",
+    "pt-BR": "%@: o jitter UDP de %@ ms é alto para uma LAN.",
+    "zh-Hans": "%@:UDP 抖动 %@ ms,对局域网来说偏高。"
+  },
+  "%@: UDP jitter %@ ms.": {
+    "de": "%@: UDP-Jitter %@ ms.",
+    "es": "%@: jitter UDP %@ ms.",
+    "fr": "%@ : gigue UDP %@ ms.",
+    "it": "%@: jitter UDP %@ ms.",
+    "ja": "%@: UDP ジッタ %@ ms。",
+    "ko": "%@: UDP 지터 %@ms.",
+    "pt-BR": "%@: jitter UDP %@ ms.",
+    "zh-Hans": "%@:UDP 抖动 %@ ms。"
+  },
+  "%@: UDP loss %@% at %@.": {
+    "de": "%@: UDP-Verlust %@ % bei %@.",
+    "es": "%@: pérdida UDP %@ % con %@.",
+    "fr": "%@ : perte UDP %@ % à %@.",
+    "it": "%@: perdita UDP %@% con %@.",
+    "ja": "%@: UDP 損失 %@%(%@)。",
+    "ko": "%@: UDP 손실 %@%(%@).",
+    "pt-BR": "%@: perda UDP %@% com %@.",
+    "zh-Hans": "%@:UDP 丢包 %@%(%@)。"
+  },
+  "%@: steady throughput, no dips.": {
+    "de": "%@: gleichmäßiger Durchsatz, keine Einbrüche.",
+    "es": "%@: rendimiento estable, sin caídas.",
+    "fr": "%@ : débit stable, sans chute.",
+    "it": "%@: throughput stabile, nessun calo.",
+    "ja": "%@: スループットは安定しており、落ち込みはありません。",
+    "ko": "%@: 처리량이 안정적이며 저하가 없습니다.",
+    "pt-BR": "%@: vazão estável, sem quedas.",
+    "zh-Hans": "%@:吞吐量稳定,无骤降。"
+  },
+  "%@: throughput collapsed for a few seconds (the link is flapping or renegotiating).": {
+    "de": "%@: Der Durchsatz brach für einige Sekunden ein (die Verbindung flattert oder handelt neu aus).",
+    "es": "%@: el rendimiento se desplomó unos segundos (el enlace oscila o renegocia).",
+    "fr": "%@ : le débit s’est effondré quelques secondes (le lien oscille ou renégocie).",
+    "it": "%@: il throughput è crollato per qualche secondo (il collegamento oscilla o rinegozia).",
+    "ja": "%@: スループットが数秒間大きく落ち込みました(リンクが不安定か再ネゴシエート中)。",
+    "ko": "%@: 처리량이 몇 초간 급락했습니다(링크가 흔들리거나 재협상 중).",
+    "pt-BR": "%@: a vazão despencou por alguns segundos (o link está oscilando ou renegociando).",
+    "zh-Hans": "%@:吞吐量骤降了几秒(链路抖动或在重新协商)。"
   },
   "AC": {
     "de": "AC",
@@ -59,6 +209,16 @@
     "pt-BR": "Endereços",
     "zh-Hans": "地址"
   },
+  "Advanced": {
+    "de": "Erweitert",
+    "es": "Avanzado",
+    "fr": "Avancé",
+    "it": "Avanzate",
+    "ja": "詳細設定",
+    "ko": "고급",
+    "pt-BR": "Avançado",
+    "zh-Hans": "高级"
+  },
   "An OpenSpeedTest server on your network or VPS, e.g. the openspeedtest Docker image.": {
     "de": "Ein OpenSpeedTest-Server in deinem Netzwerk oder auf einem VPS, z. B. das Docker-Image openspeedtest.",
     "es": "Un servidor OpenSpeedTest en tu red o en un VPS, p. ej. la imagen de Docker openspeedtest.",
@@ -78,6 +238,16 @@
     "ko": "Android",
     "pt-BR": "Android",
     "zh-Hans": "Android"
+  },
+  "Android doesn't expose this connection's negotiated speed, so the verdict leans on measured throughput, retransmits and loss.": {
+    "de": "Android gibt die ausgehandelte Geschwindigkeit dieser Verbindung nicht preis, daher stützt sich das Urteil auf gemessenen Durchsatz, Neuübertragungen und Verlust.",
+    "es": "Android no expone la velocidad negociada de esta conexión, así que el veredicto se apoya en el rendimiento medido, las retransmisiones y la pérdida.",
+    "fr": "Android n’expose pas le débit négocié de cette connexion ; le verdict s’appuie donc sur le débit mesuré, les retransmissions et les pertes.",
+    "it": "Android non espone la velocità negoziata di questa connessione, quindi il verdetto si basa su throughput misurato, ritrasmissioni e perdite.",
+    "ja": "Android はこの接続のネゴシエート速度を公開しないため、判定は実測スループット、再送、損失に基づきます。",
+    "ko": "Android는 이 연결의 협상 속도를 공개하지 않으므로, 판정은 측정된 처리량, 재전송, 손실을 근거로 합니다.",
+    "pt-BR": "O Android não expõe a velocidade negociada desta conexão, então o veredito se baseia na vazão medida, nas retransmissões e na perda.",
+    "zh-Hans": "Android 不提供此连接的协商速率,因此结论依据实测吞吐量、重传和丢包。"
   },
   "Android hides other apps' CPU time, so Blip shows how hard the cores are being clocked against their maximum — what the system is actually asking of the chip.": {
     "de": "Android verbirgt die CPU-Zeit anderer Apps. Blip zeigt deshalb, wie hoch die Kerne im Verhältnis zu ihrem Maximum takten – also was das System dem Chip tatsächlich abverlangt.",
@@ -169,6 +339,16 @@
     "pt-BR": "O Blip roda como você — sem permissões especiais, sem rastreamento, nada sai do dispositivo a menos que você faça um teste de rede.",
     "zh-Hans": "Blip 以你的身份运行——无需特殊权限，不做跟踪；除非你运行网络测试，否则不会有任何数据离开设备。"
   },
+  "Cable qualification with Blip": {
+    "de": "Kabelprüfung mit Blip",
+    "es": "Prueba de cable con Blip",
+    "fr": "Qualification de câble avec Blip",
+    "it": "Qualifica del cavo con Blip",
+    "ja": "Blip でケーブルを検証",
+    "ko": "Blip으로 케이블 검증",
+    "pt-BR": "Qualificação de cabo com o Blip",
+    "zh-Hans": "用 Blip 检测网线"
+  },
   "Capacity": {
     "de": "Kapazität",
     "es": "Capacidad",
@@ -188,6 +368,16 @@
     "ko": "충전량",
     "pt-BR": "Carga",
     "zh-Hans": "电量"
+  },
+  "Checking the link…": {
+    "de": "Verbindung wird geprüft …",
+    "es": "Comprobando el enlace…",
+    "fr": "Vérification du lien…",
+    "it": "Controllo del collegamento…",
+    "ja": "リンクを確認中…",
+    "ko": "링크 확인 중…",
+    "pt-BR": "Verificando o link…",
+    "zh-Hans": "正在检查链路…"
   },
   "Chip": {
     "de": "Chip",
@@ -298,6 +488,16 @@
     "ko": "긴급",
     "pt-BR": "Emergência",
     "zh-Hans": "紧急"
+  },
+  "Enter the iperf3 server as host or host:port.": {
+    "de": "Gib den iperf3-Server als Host oder Host:Port ein.",
+    "es": "Introduce el servidor iperf3 como host o host:puerto.",
+    "fr": "Saisissez le serveur iperf3 sous la forme hôte ou hôte:port.",
+    "it": "Inserisci il server iperf3 come host oppure host:porta.",
+    "ja": "iperf3 サーバをホスト、またはホスト:ポートの形式で入力してください。",
+    "ko": "iperf3 서버를 호스트 또는 호스트:포트 형식으로 입력하세요.",
+    "pt-BR": "Informe o servidor iperf3 como host ou host:porta.",
+    "zh-Hans": "请以主机或 主机:端口 的形式输入 iperf3 服务器。"
   },
   "Estimated bandwidth": {
     "de": "Geschätzte Bandbreite",
@@ -449,6 +649,26 @@
     "pt-BR": "Latência",
     "zh-Hans": "延迟"
   },
+  "Latency p99 %@ ms is high for a LAN.": {
+    "de": "Latenz p99 %@ ms ist für ein LAN hoch.",
+    "es": "La latencia p99 de %@ ms es alta para una LAN.",
+    "fr": "La latence p99 de %@ ms est élevée pour un LAN.",
+    "it": "La latenza p99 di %@ ms è alta per una LAN.",
+    "ja": "レイテンシ p99 %@ ms は LAN としては高めです。",
+    "ko": "지연 시간 p99 %@ms는 LAN치고 높습니다.",
+    "pt-BR": "A latência p99 de %@ ms é alta para uma LAN.",
+    "zh-Hans": "延迟 p99 为 %@ ms,对局域网来说偏高。"
+  },
+  "Latency p99 %@ ms.": {
+    "de": "Latenz p99 %@ ms.",
+    "es": "Latencia p99 %@ ms.",
+    "fr": "Latence p99 %@ ms.",
+    "it": "Latenza p99 %@ ms.",
+    "ja": "レイテンシ p99 %@ ms。",
+    "ko": "지연 시간 p99 %@ms.",
+    "pt-BR": "Latência p99 %@ ms.",
+    "zh-Hans": "延迟 p99 %@ ms。"
+  },
   "Latency under load": {
     "de": "Latenz unter Last",
     "es": "Latencia bajo carga",
@@ -458,6 +678,46 @@
     "ko": "부하 시 지연 시간",
     "pt-BR": "Latência sob carga",
     "zh-Hans": "负载下延迟"
+  },
+  "Line": {
+    "de": "Leitung",
+    "es": "Línea",
+    "fr": "Ligne",
+    "it": "Linea",
+    "ja": "回線",
+    "ko": "회선",
+    "pt-BR": "Linha",
+    "zh-Hans": "线路"
+  },
+  "Line Test": {
+    "de": "Leitungstest",
+    "es": "Prueba de línea",
+    "fr": "Test de ligne",
+    "it": "Test di linea",
+    "ja": "回線テスト",
+    "ko": "회선 테스트",
+    "pt-BR": "Teste de linha",
+    "zh-Hans": "线路测试"
+  },
+  "Link speed unreadable": {
+    "de": "Verbindungsgeschwindigkeit nicht lesbar",
+    "es": "Velocidad de enlace ilegible",
+    "fr": "Débit du lien illisible",
+    "it": "Velocità del collegamento non leggibile",
+    "ja": "リンク速度を取得できません",
+    "ko": "링크 속도를 읽을 수 없음",
+    "pt-BR": "Velocidade do link ilegível",
+    "zh-Hans": "无法读取链路速率"
+  },
+  "Link unknown": {
+    "de": "Verbindung unbekannt",
+    "es": "Enlace desconocido",
+    "fr": "Lien inconnu",
+    "it": "Collegamento sconosciuto",
+    "ja": "リンク不明",
+    "ko": "링크 알 수 없음",
+    "pt-BR": "Link desconhecido",
+    "zh-Hans": "链路未知"
   },
   "Load 1/5/15": {
     "de": "Last 1/5/15",
@@ -529,6 +789,16 @@
     "pt-BR": "Moderado",
     "zh-Hans": "中等"
   },
+  "Name this run (optional)": {
+    "de": "Name für diesen Lauf (optional)",
+    "es": "Nombre de esta prueba (opcional)",
+    "fr": "Nom de ce test (facultatif)",
+    "it": "Nome di questa prova (facoltativo)",
+    "ja": "このテストの名前(任意)",
+    "ko": "이 테스트의 이름(선택)",
+    "pt-BR": "Nome deste teste (opcional)",
+    "zh-Hans": "为此次测试命名(可选)"
+  },
   "Network tools": {
     "de": "Netzwerk-Tools",
     "es": "Herramientas de red",
@@ -539,6 +809,36 @@
     "pt-BR": "Ferramentas de rede",
     "zh-Hans": "网络工具"
   },
+  "New test": {
+    "de": "Neuer Test",
+    "es": "Nueva prueba",
+    "fr": "Nouveau test",
+    "it": "Nuovo test",
+    "ja": "新しいテスト",
+    "ko": "새 테스트",
+    "pt-BR": "Novo teste",
+    "zh-Hans": "新测试"
+  },
+  "No browser is available to open the test.": {
+    "de": "Kein Browser zum Öffnen des Tests verfügbar.",
+    "es": "No hay ningún navegador para abrir la prueba.",
+    "fr": "Aucun navigateur disponible pour ouvrir le test.",
+    "it": "Nessun browser disponibile per aprire il test.",
+    "ja": "テストを開けるブラウザがありません。",
+    "ko": "테스트를 열 수 있는 브라우저가 없습니다.",
+    "pt-BR": "Nenhum navegador disponível para abrir o teste.",
+    "zh-Hans": "没有可用于打开测试的浏览器。"
+  },
+  "No network connection.": {
+    "de": "Keine Netzwerkverbindung.",
+    "es": "Sin conexión de red.",
+    "fr": "Aucune connexion réseau.",
+    "it": "Nessuna connessione di rete.",
+    "ja": "ネットワークに接続されていません。",
+    "ko": "네트워크에 연결되어 있지 않습니다.",
+    "pt-BR": "Sem conexão de rede.",
+    "zh-Hans": "没有网络连接。"
+  },
   "No throttling": {
     "de": "Keine Drosselung",
     "es": "Sin limitación",
@@ -548,6 +848,16 @@
     "ko": "성능 제한 없음",
     "pt-BR": "Sem limitação",
     "zh-Hans": "无降频"
+  },
+  "No wired link found. The test will use the connection Android is using.": {
+    "de": "Keine kabelgebundene Verbindung gefunden. Der Test nutzt die Verbindung, die Android gerade verwendet.",
+    "es": "No se encontró un enlace por cable. La prueba usará la conexión que Android esté usando.",
+    "fr": "Aucun lien filaire trouvé. Le test utilisera la connexion qu’Android utilise.",
+    "it": "Nessun collegamento cablato trovato. Il test userà la connessione usata da Android.",
+    "ja": "有線接続が見つかりません。テストは Android が使用中の接続を使います。",
+    "ko": "유선 링크를 찾지 못했습니다. 테스트는 Android가 사용 중인 연결을 이용합니다.",
+    "pt-BR": "Nenhum link com fio encontrado. O teste usará a conexão que o Android estiver usando.",
+    "zh-Hans": "未找到有线链路。测试将使用 Android 当前使用的连接。"
   },
   "Not charging": {
     "de": "Lädt nicht",
@@ -578,6 +888,26 @@
     "ko": "측정하려면 Blip을 한 번 여세요",
     "pt-BR": "Abra o Blip uma vez para medir",
     "zh-Hans": "打开一次 Blip 以开始测量"
+  },
+  "Open in browser": {
+    "de": "Im Browser öffnen",
+    "es": "Abrir en el navegador",
+    "fr": "Ouvrir dans le navigateur",
+    "it": "Apri nel browser",
+    "ja": "ブラウザで開く",
+    "ko": "브라우저에서 열기",
+    "pt-BR": "Abrir no navegador",
+    "zh-Hans": "在浏览器中打开"
+  },
+  "Opens OpenSpeedTest's public test in your browser. Its results aren't saved in Blip.": {
+    "de": "Öffnet den öffentlichen Test von OpenSpeedTest in deinem Browser. Seine Ergebnisse werden nicht in Blip gespeichert.",
+    "es": "Abre la prueba pública de OpenSpeedTest en tu navegador. Sus resultados no se guardan en Blip.",
+    "fr": "Ouvre le test public d’OpenSpeedTest dans votre navigateur. Ses résultats ne sont pas enregistrés dans Blip.",
+    "it": "Apre il test pubblico di OpenSpeedTest nel browser. I suoi risultati non vengono salvati in Blip.",
+    "ja": "OpenSpeedTest の公開テストをブラウザで開きます。結果は Blip に保存されません。",
+    "ko": "브라우저에서 OpenSpeedTest의 공개 테스트를 엽니다. 결과는 Blip에 저장되지 않습니다.",
+    "pt-BR": "No navegador, abre o teste público do OpenSpeedTest. Os resultados não são salvos no Blip.",
+    "zh-Hans": "在浏览器中打开 OpenSpeedTest 的公开测试。其结果不会保存在 Blip 中。"
   },
   "Other": {
     "de": "Andere",
@@ -669,6 +999,16 @@
     "pt-BR": "IP público",
     "zh-Hans": "公网 IP"
   },
+  "Qualify an Ethernet run. Run iperf3 -s on a device at the other end of the cable, then enter its address. A router or spare computer works best: a busy NAS can run out of CPU first.": {
+    "de": "Prüfe eine Ethernet-Strecke. Starte iperf3 -s auf einem Gerät am anderen Kabelende und gib dessen Adresse ein. Ein Router oder ein freier Rechner eignet sich am besten: Ein ausgelastetes NAS kann zuerst an die CPU-Grenze stoßen.",
+    "es": "Califica un tramo Ethernet. Ejecuta iperf3 -s en un dispositivo al otro extremo del cable e introduce su dirección. Lo mejor es un router o un ordenador libre: un NAS ocupado puede quedarse sin CPU antes.",
+    "fr": "Qualifiez une liaison Ethernet. Lancez iperf3 -s sur un appareil à l’autre bout du câble, puis saisissez son adresse. Un routeur ou un ordinateur libre convient le mieux : un NAS occupé peut manquer de CPU avant.",
+    "it": "Qualifica un collegamento Ethernet. Avvia iperf3 -s su un dispositivo all’altro capo del cavo e inserisci il suo indirizzo. Meglio un router o un computer libero: un NAS occupato può esaurire prima la CPU.",
+    "ja": "Ethernet 配線を検証します。ケーブルの反対側の機器で iperf3 -s を起動し、そのアドレスを入力してください。ルーターや空いているコンピュータが最適です。使用中の NAS は先に CPU が限界になることがあります。",
+    "ko": "이더넷 배선을 검증합니다. 케이블 반대편 기기에서 iperf3 -s를 실행한 뒤 그 주소를 입력하세요. 공유기나 여유 있는 컴퓨터가 가장 좋습니다. 바쁜 NAS는 CPU가 먼저 한계에 이를 수 있습니다.",
+    "pt-BR": "Qualifique um trecho Ethernet. Execute iperf3 -s em um dispositivo na outra ponta do cabo e informe o endereço dele. Um roteador ou um computador livre funciona melhor: um NAS ocupado pode ficar sem CPU antes.",
+    "zh-Hans": "检测一段以太网线路。在网线另一端的设备上运行 iperf3 -s,然后输入它的地址。路由器或闲置的电脑最合适:繁忙的 NAS 可能先耗尽 CPU。"
+  },
   "Quick": {
     "de": "Schnell",
     "es": "Rápido",
@@ -688,6 +1028,16 @@
     "ko": "Blip에서 벤치마크를 실행하세요",
     "pt-BR": "Execute um benchmark no Blip",
     "zh-Hans": "在 Blip 中运行基准测试"
+  },
+  "Run again": {
+    "de": "Erneut testen",
+    "es": "Repetir",
+    "fr": "Relancer",
+    "it": "Ripeti",
+    "ja": "もう一度実行",
+    "ko": "다시 실행",
+    "pt-BR": "Executar de novo",
+    "zh-Hans": "再测一次"
   },
   "SD card": {
     "de": "SD-Karte",
@@ -738,6 +1088,26 @@
     "ko": "심각",
     "pt-BR": "Grave",
     "zh-Hans": "严重"
+  },
+  "Share card": {
+    "de": "Karte teilen",
+    "es": "Compartir tarjeta",
+    "fr": "Partager la carte",
+    "it": "Condividi la scheda",
+    "ja": "カードを共有",
+    "ko": "카드 공유",
+    "pt-BR": "Compartilhar cartão",
+    "zh-Hans": "分享卡片"
+  },
+  "Share report": {
+    "de": "Bericht teilen",
+    "es": "Compartir informe",
+    "fr": "Partager le rapport",
+    "it": "Condividi il rapporto",
+    "ja": "レポートを共有",
+    "ko": "보고서 공유",
+    "pt-BR": "Compartilhar relatório",
+    "zh-Hans": "分享报告"
   },
   "Share snapshot": {
     "de": "Snapshot teilen",
@@ -819,6 +1189,36 @@
     "pt-BR": "Swap (zram)",
     "zh-Hans": "Swap (zram)"
   },
+  "Target %@": {
+    "de": "Ziel %@",
+    "es": "Objetivo %@",
+    "fr": "Cible %@",
+    "it": "Obiettivo %@",
+    "ja": "目標 %@",
+    "ko": "목표 %@",
+    "pt-BR": "Meta %@",
+    "zh-Hans": "目标 %@"
+  },
+  "Target %@, passing from %@": {
+    "de": "Ziel %@, bestanden ab %@",
+    "es": "Objetivo %@, se aprueba desde %@",
+    "fr": "Cible %@, réussi à partir de %@",
+    "it": "Obiettivo %@, superato da %@",
+    "ja": "目標 %@、%@ 以上で合格",
+    "ko": "목표 %@, %@ 이상이면 통과",
+    "pt-BR": "Meta %@, aprovado a partir de %@",
+    "zh-Hans": "目标 %@,达到 %@ 即通过"
+  },
+  "The adapter is on a USB link limited to about %@.": {
+    "de": "Der Adapter hängt an einer USB-Verbindung, die auf etwa %@ begrenzt ist.",
+    "es": "El adaptador está en un enlace USB limitado a unos %@.",
+    "fr": "L’adaptateur est sur une liaison USB limitée à environ %@.",
+    "it": "L’adattatore è su un collegamento USB limitato a circa %@.",
+    "ja": "アダプタは約 %@ に制限された USB 接続上にあります。",
+    "ko": "어댑터가 약 %@로 제한된 USB 연결에 있습니다.",
+    "pt-BR": "O adaptador está em um link USB limitado a cerca de %@.",
+    "zh-Hans": "适配器所在的 USB 链路上限约为 %@。"
+  },
   "The full run takes about 90 seconds, including 45 seconds of sustained load to measure throttling. Keep Blip open.": {
     "de": "Der volle Durchlauf dauert etwa 90 Sekunden, davon 45 Sekunden Dauerlast zur Messung der Drosselung. Lass Blip geöffnet.",
     "es": "La prueba completa dura unos 90 segundos, incluidos 45 de carga sostenida para medir la limitación. Mantén Blip abierto.",
@@ -828,6 +1228,36 @@
     "ko": "전체 테스트는 약 90초가 걸리며, 그중 45초는 성능 제한을 측정하는 지속 부하입니다. Blip을 열어 두세요.",
     "pt-BR": "O teste completo leva cerca de 90 segundos, incluindo 45 de carga contínua para medir a limitação. Mantenha o Blip aberto.",
     "zh-Hans": "完整测试约需 90 秒，其中 45 秒为持续负载，用于测量降频。请保持 Blip 打开。"
+  },
+  "The link negotiated %@, below the %@ target. A marginal cable or port makes both ends fall back to a slower speed.": {
+    "de": "Die Verbindung hat %@ ausgehandelt, unter dem Ziel %@. Ein grenzwertiges Kabel oder ein solcher Port lässt beide Enden auf eine niedrigere Geschwindigkeit zurückfallen.",
+    "es": "El enlace negoció %@, por debajo del objetivo de %@. Un cable o puerto marginal hace que ambos extremos bajen a una velocidad menor.",
+    "fr": "Le lien a négocié %@, sous la cible de %@. Un câble ou un port limite fait retomber les deux extrémités à un débit inférieur.",
+    "it": "Il collegamento ha negoziato %@, sotto l’obiettivo di %@. Un cavo o una porta al limite fa scendere entrambe le estremità a una velocità inferiore.",
+    "ja": "リンクは %@ でネゴシエートされ、目標の %@ に届いていません。ケーブルやポートが限界だと、両端が低い速度に落ちます。",
+    "ko": "링크가 %@로 협상되어 목표 %@에 못 미칩니다. 케이블이나 포트가 한계에 있으면 양쪽이 더 낮은 속도로 내려갑니다.",
+    "pt-BR": "O link negociou %@, abaixo da meta de %@. Um cabo ou porta no limite faz as duas pontas caírem para uma velocidade menor.",
+    "zh-Hans": "链路协商速率为 %@,低于目标 %@。线缆或端口质量临界时,两端会降到较低速率。"
+  },
+  "The link negotiated %@.": {
+    "de": "Die Verbindung hat %@ ausgehandelt.",
+    "es": "El enlace negoció %@.",
+    "fr": "Le lien a négocié %@.",
+    "it": "Il collegamento ha negoziato %@.",
+    "ja": "リンクは %@ でネゴシエートされました。",
+    "ko": "링크가 %@로 협상되었습니다.",
+    "pt-BR": "O link negociou %@.",
+    "zh-Hans": "链路协商速率为 %@。"
+  },
+  "The picture never includes addresses, hostnames or MACs.": {
+    "de": "Das Bild enthält nie Adressen, Hostnamen oder MAC-Adressen.",
+    "es": "La imagen nunca incluye direcciones, nombres de host ni MAC.",
+    "fr": "L’image n’inclut jamais d’adresses, de noms d’hôte ni d’adresses MAC.",
+    "it": "L’immagine non include mai indirizzi, nomi host o MAC.",
+    "ja": "画像にはアドレス、ホスト名、MAC アドレスは含まれません。",
+    "ko": "이미지에는 주소, 호스트 이름, MAC 주소가 포함되지 않습니다.",
+    "pt-BR": "A imagem nunca inclui endereços, nomes de host nem MACs.",
+    "zh-Hans": "图片不会包含地址、主机名或 MAC 地址。"
   },
   "The public test didn't finish. Try again, or use a self-hosted server.": {
     "de": "Der öffentliche Test wurde nicht beendet. Versuche es erneut oder nutze einen eigenen Server.",
@@ -859,6 +1289,16 @@
     "pt-BR": "Estado térmico",
     "zh-Hans": "温度状态"
   },
+  "This USB adapter is on a USB 2.0 link (about %@), so it can't carry %@ whatever the cable. A slow result will read host-limited, not a bad cable.": {
+    "de": "Dieser USB-Adapter hängt an einer USB-2.0-Verbindung (etwa %@) und kann %@ unabhängig vom Kabel nicht übertragen. Ein langsames Ergebnis gilt als geräte-, nicht als kabelbedingt.",
+    "es": "Este adaptador USB está en un enlace USB 2.0 (unos %@), así que no puede llevar %@ sea cual sea el cable. Un resultado lento se leerá como límite del dispositivo, no como cable defectuoso.",
+    "fr": "Cet adaptateur USB est sur une liaison USB 2.0 (environ %@) et ne peut pas transporter %@, quel que soit le câble. Un résultat lent sera attribué à l’appareil, pas à un mauvais câble.",
+    "it": "Questo adattatore USB è su un collegamento USB 2.0 (circa %@) e non può trasportare %@ qualunque sia il cavo. Un risultato lento sarà attribuito al dispositivo, non a un cavo difettoso.",
+    "ja": "この USB アダプタは USB 2.0 接続(約 %@)なので、ケーブルに関係なく %@ は流せません。結果が遅くても、ケーブル不良ではなく端末側の制限と判定されます。",
+    "ko": "이 USB 어댑터는 USB 2.0 연결(약 %@)이라 케이블과 관계없이 %@를 전달할 수 없습니다. 결과가 느려도 케이블 불량이 아니라 기기 한계로 판정됩니다.",
+    "pt-BR": "Este adaptador USB está em um link USB 2.0 (cerca de %@) e não consegue transportar %@, seja qual for o cabo. Um resultado lento será lido como limite do dispositivo, não como cabo ruim.",
+    "zh-Hans": "此 USB 适配器位于 USB 2.0 链路(约 %@),无论网线如何都无法承载 %@。结果偏慢将判为设备受限,而非网线不良。"
+  },
   "This device blocks unprivileged ICMP, so ping and traceroute can't run here.": {
     "de": "Dieses Gerät blockiert ICMP ohne Sonderrechte, daher sind Ping und Traceroute hier nicht möglich.",
     "es": "Este dispositivo bloquea ICMP sin privilegios, así que ping y traceroute no pueden funcionar aquí.",
@@ -868,6 +1308,26 @@
     "ko": "이 기기는 권한 없는 ICMP를 차단하므로 ping과 트레이스라우트를 실행할 수 없습니다.",
     "pt-BR": "Este dispositivo bloqueia ICMP sem privilégios, então ping e traceroute não funcionam aqui.",
     "zh-Hans": "此设备阻止非特权 ICMP，因此无法在此运行 Ping 和路由跟踪。"
+  },
+  "This ran over Wi-Fi, so it says nothing about a cable run. Plug in by Ethernet.": {
+    "de": "Der Test lief über WLAN und sagt daher nichts über eine Kabelstrecke aus. Verbinde per Ethernet.",
+    "es": "Se ejecutó por Wi-Fi, así que no dice nada sobre un tramo de cable. Conecta por Ethernet.",
+    "fr": "Le test s’est déroulé en Wi-Fi et ne dit rien d’une liaison filaire. Branchez-vous en Ethernet.",
+    "it": "Il test è passato dal Wi-Fi, quindi non dice nulla su un collegamento via cavo. Collegati via Ethernet.",
+    "ja": "Wi-Fi 経由で実行されたため、有線区間の評価にはなりません。Ethernet で接続してください。",
+    "ko": "Wi-Fi로 실행되어 유선 구간에 대해서는 아무것도 알 수 없습니다. 이더넷으로 연결하세요.",
+    "pt-BR": "Rodou por Wi-Fi, então não diz nada sobre um trecho cabeado. Conecte por Ethernet.",
+    "zh-Hans": "测试经由 Wi-Fi 进行,无法说明有线线路的情况。请改用以太网连接。"
+  },
+  "Throughput per second": {
+    "de": "Durchsatz pro Sekunde",
+    "es": "Rendimiento por segundo",
+    "fr": "Débit par seconde",
+    "it": "Throughput al secondo",
+    "ja": "1 秒ごとのスループット",
+    "ko": "초당 처리량",
+    "pt-BR": "Vazão por segundo",
+    "zh-Hans": "每秒吞吐量"
   },
   "Timeout": {
     "de": "Zeitüberschreitung",
@@ -909,6 +1369,16 @@
     "pt-BR": "Desconectado",
     "zh-Hans": "未接通电源"
   },
+  "Use this server": {
+    "de": "Diesen Server verwenden",
+    "es": "Usar este servidor",
+    "fr": "Utiliser ce serveur",
+    "it": "Usa questo server",
+    "ja": "このサーバを使う",
+    "ko": "이 서버 사용",
+    "pt-BR": "Usar este servidor",
+    "zh-Hans": "使用此服务器"
+  },
   "Voltage": {
     "de": "Spannung",
     "es": "Voltaje",
@@ -918,6 +1388,36 @@
     "ko": "전압",
     "pt-BR": "Tensão",
     "zh-Hans": "电压"
+  },
+  "Why": {
+    "de": "Warum",
+    "es": "Por qué",
+    "fr": "Pourquoi",
+    "it": "Perché",
+    "ja": "理由",
+    "ko": "이유",
+    "pt-BR": "Por quê",
+    "zh-Hans": "原因"
+  },
+  "Wired link found, negotiated %@.": {
+    "de": "Kabelverbindung gefunden, ausgehandelt: %@.",
+    "es": "Enlace por cable encontrado, negociado a %@.",
+    "fr": "Lien filaire trouvé, négocié à %@.",
+    "it": "Collegamento cablato trovato, negoziato a %@.",
+    "ja": "有線接続が見つかりました(ネゴシエート速度 %@)。",
+    "ko": "유선 링크를 찾았습니다. 협상 속도 %@.",
+    "pt-BR": "Link com fio encontrado, negociado a %@.",
+    "zh-Hans": "找到有线链路,协商速率 %@。"
+  },
+  "Wired link found. Android doesn't share its negotiated speed, so the verdict leans on measured throughput, retransmits and loss.": {
+    "de": "Kabelverbindung gefunden. Android gibt deren ausgehandelte Geschwindigkeit nicht preis, daher stützt sich das Urteil auf gemessenen Durchsatz, Neuübertragungen und Verlust.",
+    "es": "Enlace por cable encontrado. Android no comparte su velocidad negociada, así que el veredicto se apoya en el rendimiento medido, las retransmisiones y la pérdida.",
+    "fr": "Lien filaire trouvé. Android ne partage pas son débit négocié ; le verdict s’appuie donc sur le débit mesuré, les retransmissions et les pertes.",
+    "it": "Collegamento cablato trovato. Android non condivide la velocità negoziata, quindi il verdetto si basa su throughput misurato, ritrasmissioni e perdite.",
+    "ja": "有線接続が見つかりました。Android はネゴシエート速度を公開しないため、判定は実測スループット、再送、損失に基づきます。",
+    "ko": "유선 링크를 찾았습니다. Android는 협상 속도를 공개하지 않으므로, 판정은 측정된 처리량, 재전송, 손실을 근거로 합니다.",
+    "pt-BR": "Link com fio encontrado. O Android não compartilha a velocidade negociada, então o veredito se baseia na vazão medida, nas retransmissões e na perda.",
+    "zh-Hans": "找到有线链路。Android 不提供其协商速率,因此结论依据实测吞吐量、重传和丢包。"
   },
   "Wireless": {
     "de": "Kabellos",
@@ -939,6 +1439,16 @@
     "pt-BR": "Grava e lê um arquivo de teste sem passar pelo cache e depois o apaga.",
     "zh-Hans": "绕过缓存写入并读取测试文件，然后将其删除。"
   },
+  "You're on Wi-Fi. A cable run can only be judged over Ethernet: plug in a USB Ethernet adapter first.": {
+    "de": "Du bist per WLAN verbunden. Eine Kabelstrecke lässt sich nur über Ethernet beurteilen: Schließe zuerst einen USB-Ethernet-Adapter an.",
+    "es": "Estás en Wi-Fi. Un tramo de cable solo se puede juzgar por Ethernet: conecta primero un adaptador USB Ethernet.",
+    "fr": "Vous êtes en Wi-Fi. Une liaison filaire ne se juge qu’en Ethernet : branchez d’abord un adaptateur USB Ethernet.",
+    "it": "Sei sul Wi-Fi. Un collegamento via cavo si può giudicare solo in Ethernet: collega prima un adattatore USB Ethernet.",
+    "ja": "Wi-Fi に接続中です。有線区間は Ethernet でしか評価できません。まず USB Ethernet アダプタを接続してください。",
+    "ko": "Wi-Fi에 연결되어 있습니다. 유선 구간은 이더넷으로만 판단할 수 있습니다. 먼저 USB 이더넷 어댑터를 연결하세요.",
+    "pt-BR": "Você está no Wi-Fi. Um trecho cabeado só pode ser julgado por Ethernet: conecte primeiro um adaptador USB Ethernet.",
+    "zh-Hans": "您正在使用 Wi-Fi。有线线路只能通过以太网来评估:请先接上 USB 以太网适配器。"
+  },
   "best %@": {
     "de": "Bestwert %@",
     "es": "mejor %@",
@@ -949,34 +1459,14 @@
     "pt-BR": "melhor %@",
     "zh-Hans": "最佳 %@"
   },
-  "Opens OpenSpeedTest's public test in your browser. Its results aren't saved in Blip.": {
-    "de": "Öffnet den öffentlichen Test von OpenSpeedTest in deinem Browser. Seine Ergebnisse werden nicht in Blip gespeichert.",
-    "es": "Abre la prueba pública de OpenSpeedTest en tu navegador. Sus resultados no se guardan en Blip.",
-    "fr": "Ouvre le test public d’OpenSpeedTest dans votre navigateur. Ses résultats ne sont pas enregistrés dans Blip.",
-    "it": "Apre il test pubblico di OpenSpeedTest nel browser. I suoi risultati non vengono salvati in Blip.",
-    "ja": "OpenSpeedTest の公開テストをブラウザで開きます。結果は Blip に保存されません。",
-    "ko": "브라우저에서 OpenSpeedTest의 공개 테스트를 엽니다. 결과는 Blip에 저장되지 않습니다.",
-    "pt-BR": "No navegador, abre o teste público do OpenSpeedTest. Os resultados não são salvos no Blip.",
-    "zh-Hans": "在浏览器中打开 OpenSpeedTest 的公开测试。其结果不会保存在 Blip 中。"
-  },
-  "Open in browser": {
-    "de": "Im Browser öffnen",
-    "es": "Abrir en el navegador",
-    "fr": "Ouvrir dans le navigateur",
-    "it": "Apri nel browser",
-    "ja": "ブラウザで開く",
-    "ko": "브라우저에서 열기",
-    "pt-BR": "Abrir no navegador",
-    "zh-Hans": "在浏览器中打开"
-  },
-  "No browser is available to open the test.": {
-    "de": "Kein Browser zum Öffnen des Tests verfügbar.",
-    "es": "No hay ningún navegador para abrir la prueba.",
-    "fr": "Aucun navigateur disponible pour ouvrir le test.",
-    "it": "Nessun browser disponibile per aprire il test.",
-    "ja": "テストを開けるブラウザがありません。",
-    "ko": "테스트를 열 수 있는 브라우저가 없습니다.",
-    "pt-BR": "Nenhum navegador disponível para abrir o teste.",
-    "zh-Hans": "没有可用于打开测试的浏览器。"
+  "full duplex": {
+    "de": "Vollduplex",
+    "es": "dúplex completo",
+    "fr": "full duplex",
+    "it": "full duplex",
+    "ja": "全二重",
+    "ko": "전이중",
+    "pt-BR": "full duplex",
+    "zh-Hans": "全双工"
   }
 }

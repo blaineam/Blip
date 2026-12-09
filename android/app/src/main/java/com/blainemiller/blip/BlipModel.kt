@@ -2,15 +2,22 @@ package com.blainemiller.blip
 
 import android.app.Application
 import android.os.Build
+import android.net.ConnectivityManager
 import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.blainemiller.blip.core.BenchState
 import com.blainemiller.blip.core.DiskState
 import com.blainemiller.blip.core.GeoStatus
+import com.blainemiller.blip.core.LineState
 import com.blainemiller.blip.core.Native
 import com.blainemiller.blip.core.SpeedState
 import com.blainemiller.blip.core.TraceState
+import com.blainemiller.blip.line.LineOptions
+import com.blainemiller.blip.line.LineServer
+import com.blainemiller.blip.line.LinkFacts
+import com.blainemiller.blip.line.LinkProbe
+import com.blainemiller.blip.line.lineInput
 import com.blainemiller.blip.stats.DemoName
 import com.blainemiller.blip.stats.DeviceSnapshot
 import com.blainemiller.blip.stats.DeviceStats
@@ -47,6 +54,14 @@ class BlipModel(app: Application) : AndroidViewModel(app) {
     val bench: StateFlow<BenchState> = _bench
     private val _speed = MutableStateFlow(SpeedState())
     val speed: StateFlow<SpeedState> = _speed
+    private val _line = MutableStateFlow(LineState())
+    val line: StateFlow<LineState> = _line
+    /** The link the next Line Test would use (probed for the saved server), for the badge. */
+    private val _lineLink = MutableStateFlow<LinkFacts?>(null)
+    val lineLink: StateFlow<LinkFacts?> = _lineLink
+    /** Why a Line Test never started (the core reports errors from a run in [line]). */
+    private val _lineStartError = MutableStateFlow<String?>(null)
+    val lineStartError: StateFlow<String?> = _lineStartError
     private val _disk = MutableStateFlow(DiskState())
     val disk: StateFlow<DiskState> = _disk
     private val _trace = MutableStateFlow(TraceState())
@@ -66,7 +81,7 @@ class BlipModel(app: Application) : AndroidViewModel(app) {
 
     /** A test in flight keeps sampling (and the bench's thermal feed) going in the background. */
     private val busy: Boolean
-        get() = _bench.value.running || _speed.value.running || _disk.value.running ||
+        get() = _bench.value.running || _speed.value.running || _line.value.running || lineStarting || _disk.value.running ||
             _trace.value.running || _geo.value.state == "downloading"
 
     private suspend fun awaitWork() {
@@ -115,6 +130,7 @@ class BlipModel(app: Application) : AndroidViewModel(app) {
                 withContext(Dispatchers.Default) {
                     _bench.value = BenchState.parse(Native.benchState())
                     _speed.value = SpeedState.parse(Native.speedState())
+                    _line.value = LineState.parse(Native.lineState())
                     _disk.value = DiskState.parse(Native.diskState())
                     _trace.value = TraceState.parse(Native.traceState())
                     _geo.value = GeoStatus.parse(Native.geoStatus())
@@ -134,6 +150,7 @@ class BlipModel(app: Application) : AndroidViewModel(app) {
                     }
                     lastSpeed = r.timestamp
                 }
+                if (lineBound && !lineStarting && !_line.value.running) unbindLine()
                 withTimeoutOrNull(if (busy) 250L else 2000L) { wake.receive() }
             }
         }
@@ -171,6 +188,61 @@ class BlipModel(app: Application) : AndroidViewModel(app) {
     fun cancelSpeed() {
         Native.speedCancel()
         _publicRun.value = false
+    }
+
+    // --- Line Test ---------------------------------------------------------------------------
+
+    @Volatile private var lineStarting = false
+    @Volatile private var lineBound = false
+
+    /** Looks up the wired link for [server] (off the main thread); the screen shows it as a badge. */
+    fun refreshLineLink(server: String) {
+        val host = LineServer.parse(server)?.host
+        viewModelScope.launch(Dispatchers.IO) {
+            _lineLink.value = if (host == null) {
+                LinkProbe.probe(getApplication(), "")
+            } else {
+                LinkProbe.probe(getApplication(), host)
+            }
+        }
+    }
+
+    /** Returns an error message for a bad server address; otherwise the run starts. */
+    fun startLine(server: String, options: LineOptions): String? {
+        val parsed = LineServer.parse(server) ?: return L.t("Enter the iperf3 server as host or host:port.")
+        if (_line.value.running || lineStarting) return null
+        store.lineServer = parsed.text
+        store.lineRecent = LineServer.remember(store.lineRecent, parsed.text)
+        store.lineTarget = options.target
+        store.lineDuration = options.duration
+        store.lineStreams = options.streams
+        _lineStartError.value = null
+        lineStarting = true
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val facts = LinkProbe.probe(getApplication(), parsed.host)
+                _lineLink.value = facts
+                // The test must use the wired interface even when Wi-Fi is the default route.
+                facts.network?.let { n ->
+                    val cm = getApplication<Application>().getSystemService(ConnectivityManager::class.java)
+                    if (runCatching { cm.bindProcessToNetwork(n) }.getOrDefault(false)) lineBound = true
+                }
+                _lineStartError.value = Native.lineStart(lineInput(parsed, options, facts))
+            } finally {
+                lineStarting = false
+                wake.trySend(Unit)
+            }
+        }
+        wake.trySend(Unit)
+        return null
+    }
+
+    fun cancelLine() = Native.lineTestCancel()
+
+    private fun unbindLine() {
+        lineBound = false
+        getApplication<Application>().getSystemService(ConnectivityManager::class.java)
+            ?.let { runCatching { it.bindProcessToNetwork(null) } }
     }
 
     fun startDisk(dir: String, sizeMb: Int, label: String) {

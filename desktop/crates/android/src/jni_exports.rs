@@ -360,3 +360,30 @@ pub extern "system" fn Java_com_blainemiller_blip_core_Native_lineTestCancel<'l>
 ) {
     bridge::line_test_cancel();
 }
+
+#[no_mangle]
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_lineStart<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+    input: JString<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let i = arg(env, &input);
+            Ok(ret_opt(env, bridge::line_start(&i)))
+        })
+        .resolve::<LogErrorAndDefault>()
+}
+
+#[no_mangle]
+pub extern "system" fn Java_com_blainemiller_blip_core_Native_lineState<'l>(
+    mut unowned: EnvUnowned<'l>,
+    _: JClass<'l>,
+) -> JString<'l> {
+    unowned
+        .with_env(|env| -> jni::errors::Result<_> {
+            let out = bridge::line_state();
+            Ok(ret(env, out))
+        })
+        .resolve::<LogErrorAndDefault>()
+}

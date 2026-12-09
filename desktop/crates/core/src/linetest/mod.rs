@@ -348,6 +348,10 @@ pub struct LineState {
     pub live_mbps: f64,
     /// Per-second samples of the phase now running (or the last one).
     pub curve: Vec<f64>,
+    /// Finished phases' samples, in order (so a UI can draw download then upload).
+    pub past: Vec<(Phase, Vec<f64>)>,
+    #[doc(hidden)]
+    pub last_sampled: Phase,
     pub report: Option<Report>,
     pub error: Option<String>,
 }
@@ -419,10 +423,15 @@ impl LineTester {
                 match e {
                     Event::Phase(p) => {
                         s.phase = p;
+                        if !s.curve.is_empty() {
+                            let (done, curve) = (s.last_sampled, std::mem::take(&mut s.curve));
+                            s.past.push((done, curve));
+                        }
                         s.curve.clear();
                         s.live_mbps = 0.0;
                     }
-                    Event::Sample { mbps, .. } => {
+                    Event::Sample { phase, mbps, .. } => {
+                        s.last_sampled = phase;
                         s.live_mbps = mbps;
                         s.curve.push(mbps);
                     }
