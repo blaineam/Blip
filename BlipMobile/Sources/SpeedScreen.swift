@@ -290,7 +290,8 @@ struct LineQualityScreen: View {
                 LineQualityView(model: model)
                     .padding()
                     .frame(maxWidth: 560)
-                    .frame(maxWidth: .infinity, minHeight: geo.size.height, alignment: .center)
+                    .frame(maxWidth: .infinity, minHeight: geo.size.height,
+                           alignment: (model.running || model.verdict != nil || model.errorText != nil) ? .top : .center)
             }
         }
         .navigationTitle("Cable Speed Test")

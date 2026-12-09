@@ -166,18 +166,26 @@ struct LineQualityView: View {
     // MARK: Result
 
     @ViewBuilder
+    private var resultActions: some View {
+        LineShareControls(model: model)
+        Button { model.start() } label: { Label("Test again", systemImage: "arrow.clockwise").lineLimit(1).fixedSize() }
+            .buttonStyle(.borderedProminent).tint(.teal)
+            .disabled(!model.canStart)
+            .accessibilityIdentifier("linetest.run")
+        Button { model.clearResult() } label: { Text("Change server").lineLimit(1).fixedSize() }
+            .buttonStyle(.borderless)
+            .accessibilityIdentifier("linetest.change")
+    }
+
+    @ViewBuilder
     private var resultView: some View {
         if let v = model.verdict, let m = model.measurements {
             LineResultView(verdict: v, measurements: m, date: model.finishedAt ?? Date())
-            HStack(spacing: 12) {
-                LineShareControls(model: model)
-                Button { model.start() } label: { Label("Test again", systemImage: "arrow.clockwise") }
-                    .buttonStyle(.borderedProminent).tint(.teal)
-                    .disabled(!model.canStart)
-                    .accessibilityIdentifier("linetest.run")
-                Button { model.clearResult() } label: { Text("Change server") }
-                    .buttonStyle(.borderless)
-                    .accessibilityIdentifier("linetest.change")
+            // One row when it fits; otherwise (narrow phones, long translations) the buttons stack
+            // instead of a label wrapping inside its pill.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 12) { resultActions }
+                VStack(alignment: .leading, spacing: 10) { resultActions }
             }
         }
     }
