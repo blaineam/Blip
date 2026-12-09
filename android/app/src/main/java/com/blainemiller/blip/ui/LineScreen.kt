@@ -312,9 +312,11 @@ private fun LineResult(
     SectionTitle(t("Why"))
     for ((f, text) in LineText.reasons(r)) {
         Row(Modifier.padding(vertical = 4.dp), verticalAlignment = Alignment.Top) {
+            // A host/server limit is not the cable's fault: shown as a notice, never a red failure.
+            val sev = if (f.severity == "fail" && (f.category == "host" || f.category == "server")) "warn" else f.severity
             Text(
-                when (f.severity) { "fail" -> "✗"; "warn" -> "!"; else -> "✓" },
-                color = when (f.severity) { "fail" -> Tint.Red; "warn" -> Tint.Purple; else -> Tint.Green },
+                when (sev) { "fail" -> "✗"; "warn" -> "!"; else -> "✓" },
+                color = when (sev) { "fail" -> Tint.Red; "warn" -> Tint.Purple; else -> Tint.Green },
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(end = 8.dp),
             )

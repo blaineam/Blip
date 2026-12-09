@@ -328,11 +328,14 @@ struct LineResultView: View {
         VStack(alignment: .leading, spacing: 6) {
             let shown = verdict.findings.filter { $0.severity != .pass || $0.category == .info || $0.code.hasPrefix("udp.loss") }
             ForEach(shown) { f in
+                // A host/server limit is not the cable's fault: never red (the overall verdict reads host-limited).
+                let notCable = f.category == .host || f.category == .server
+                let alarming = f.severity == .fail && !notCable
                 Label {
                     Text(f.message).font(.footnote).fixedSize(horizontal: false, vertical: true)
                 } icon: {
-                    Image(systemName: f.severity == .fail ? "xmark.circle.fill" : f.severity == .warn ? "exclamationmark.circle.fill" : "info.circle")
-                        .foregroundStyle(f.severity == .fail ? .red : f.severity == .warn ? .purple : .secondary)
+                    Image(systemName: alarming ? "xmark.circle.fill" : f.severity == .pass ? "info.circle" : "exclamationmark.circle.fill")
+                        .foregroundStyle(alarming ? .red : f.severity == .pass ? .secondary : .purple)
                 }
             }
             if verdict.findings.allSatisfy({ $0.severity == .pass }) {
