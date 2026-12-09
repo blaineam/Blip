@@ -1,16 +1,47 @@
 import Foundation
 import CryptoKit
+import Security
 
 /// RFC 6238 TOTP implementation for helper-app IPC authentication.
-/// Both the main app and helper share a compiled-in secret derived
-/// from a stable seed. This prevents casual injection/manipulation
-/// of the TCP channel while keeping the implementation lightweight.
+/// The HMAC key is derived from a fixed seed AND a random per-install key kept in the
+/// shared container (`bliphelper_key`, owner-only). The seed alone is public (this repo is
+/// open source), so on its own it would let any local process on the machine, sandboxed
+/// apps included, mint valid tokens for the loopback helper port.
 enum TOTP {
     private static let secret: SymmetricKey = {
-        let seed = Data("com.blainemiller.Blip.HelperAuth.v1".utf8)
+        var seed = Data("com.blainemiller.Blip.HelperAuth.v1".utf8)
+        if let key = installKey() { seed.append(key) }
         let hash = SHA256.hash(data: seed)
         return SymmetricKey(data: hash)
     }()
+
+    /// Reads the per-install key, creating it (32 CSPRNG bytes, mode 0600, exclusive create so
+    /// the app and the helper racing at first launch agree on one value) when absent.
+    /// Returns nil only if the shared container is unusable; the seed-only key is then used.
+    private static func installKey() -> Data? {
+        let url = HelperConstants.sharedContainerURL.appendingPathComponent("bliphelper_key")
+        func read() -> Data? {
+            guard let d = try? Data(contentsOf: url), d.count == 32 else { return nil }
+            return d
+        }
+        if let d = read() { return d }
+        var bytes = [UInt8](repeating: 0, count: 32)
+        guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else { return nil }
+        let fd = open(url.path, O_WRONLY | O_CREAT | O_EXCL, 0o600)
+        if fd >= 0 {
+            let written = bytes.withUnsafeBytes { write(fd, $0.baseAddress, 32) }
+            close(fd)
+            if written == 32 { return Data(bytes) }
+            unlink(url.path)
+            return nil
+        }
+        // Lost the race: the winner may not have finished writing yet.
+        for _ in 0..<20 {
+            if let d = read() { return d }
+            usleep(50_000)
+        }
+        return nil
+    }
 
     private static let period: UInt64 = 30
     private static let digits = 6

@@ -106,6 +106,15 @@ final class HelperProtocolSecurityTests: XCTestCase {
 
     // MARK: TOTP
 
+    func testTOTPKeyIsPerInstallAndOwnerOnly() throws {
+        _ = TOTP.generate()   // forces the per-install key to exist
+        let url = HelperConstants.sharedContainerURL.appendingPathComponent("bliphelper_key")
+        let key = try Data(contentsOf: url)
+        XCTAssertEqual(key.count, 32, "the HMAC key must include 32 random per-install bytes, not just the public seed")
+        let attrs = try FileManager.default.attributesOfItem(atPath: url.path)
+        XCTAssertEqual((attrs[.posixPermissions] as? NSNumber)?.intValue, 0o600)
+    }
+
     func testTOTPAcceptsOnlyTheAdjacentWindows() {
         let now = Date(timeIntervalSince1970: 1_800_000_000)
         XCTAssertTrue(TOTP.validate(TOTP.generate(at: now), at: now))
