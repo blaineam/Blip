@@ -14,6 +14,10 @@ A new **Line Test** (Mac: Settings → Line Test; iPhone/iPad: Speed tab → "Te
 - **Note (macOS Local Network privacy):** a command-line binary that isn't Apple's can fail to reach LAN hosts with "No route to host" until it is allowed under Privacy & Security → Local Network. The Blip app asks like any app.
 - **Known gap:** Android has the Rust bridge but no screen yet. Everything else is translated into the Big 8.
 
+## Blip for Windows 2.1.2 and Linux 2.1.0-beta.4 — 2026-12-09
+
+- **New: Line Test.** Qualify an Ethernet cable run for 1, 2.5, 5 or 10 Gbit/s against any stock `iperf3 -s` server, from the Network panel or `blip-cli line-test`. Same measurements, thresholds and verdicts as the Mac and iPhone apps, in the same nine languages.
+
 ## Blip for Windows 2.1.1 — 2026-12-02
 
 Updated libraries; no behavior change.
