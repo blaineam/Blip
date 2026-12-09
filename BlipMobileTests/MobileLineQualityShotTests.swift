@@ -74,4 +74,54 @@ final class MobileLineQualityShotTests: XCTestCase {
             try shoot(SpeedScreen(tester: MobileSpeedTester(), stats: DeviceStats()), size: phone, name: "ios-speedtab", dark: dark)
         }
     }
+
+    /// Live run through the real model against an iperf3 server (TEST_RUNNER_LT_LIVE_SERVER).
+    func testLiveRun() async throws {
+        let env = ProcessInfo.processInfo.environment
+        guard let server = env["LT_LIVE_SERVER"], !server.isEmpty else { throw XCTSkip("LT_LIVE_SERVER not set") }
+        let model = LineQualityModel(defaults: UserDefaults(suiteName: "linetest.live.\(UUID().uuidString)")!)
+        model.host = server
+        model.targetRaw = env["LT_LIVE_TARGET"] ?? "10G"
+        model.minutes = 0
+        model.start()
+        var shotRunning = false
+        let deadline = Date().addingTimeInterval(240)
+        while (model.running || model.verdict == nil && model.errorText == nil) && Date() < deadline {
+            try await Task.sleep(nanoseconds: 300_000_000)
+            if !shotRunning, model.running, model.downCurve.count >= 5, model.progress?.phase == .download {
+                try shoot(NavigationStack { LineQualityScreen(model: model) }, size: CGSize(width: 393, height: 852), name: "live-running", dark: false)
+                shotRunning = true
+            }
+        }
+        XCTAssertNil(model.errorText, "live run failed: \(model.errorText ?? "")")
+        let v = try XCTUnwrap(model.verdict, "no verdict")
+        let m = try XCTUnwrap(model.measurements)
+        print("LIVE-VERDICT overall=\(v.overall) title=\(v.title) down=\(m.download?.mbps ?? -1) up=\(m.upload?.mbps ?? -1) link=\(m.link?.speedMbps ?? -1)")
+        for f in v.findings { print("LIVE-FINDING [\(f.severity)] \(f.code): \(f.message)") }
+        XCTAssertTrue(shotRunning, "never saw the running state")
+        try shoot(NavigationStack { LineQualityScreen(model: model) }, size: CGSize(width: 393, height: 852), name: "live-result", dark: false)
+    }
+
+    /// A clean 10G line (every check green, 9.4 Gbit/s each way) must read Qualified, never Marginal,
+    /// in the UI the person sees.
+    func testCleanTenGigReadsQualified() throws {
+        let d = UserDefaults(suiteName: "linetest.qualified.\(UUID().uuidString)")!
+        d.set("10.0.0.10", forKey: "lineTest.host")
+        let m = LineQualityModel(defaults: d)
+        let steady = Array(repeating: 9_400.0, count: 30)
+        let udp = LineUDPResult(offeredMbps: 500, achievedMbps: 500, packets: 1_000_000, lost: 0, jitterMs: 0.02, outOfOrder: 0, receiveBufferBytes: 8 << 20)
+        let meas = LineMeasurements(
+            target: .g10,
+            link: LineLinkInfo(interface: "en7", medium: .ethernet, speedMbps: 10_000, fullDuplex: true),
+            latency: LineLatencyStats.compute(samplesMs: Array(repeating: 0.3, count: 100), sent: 100),
+            download: LineTCPResult(mbps: 9_400, bytes: 35_000_000_000, streams: 4, retransmits: 0, intervals: steady, serverCPUPercent: 40, clientCPUCores: 1),
+            upload: LineTCPResult(mbps: 9_350, bytes: 35_000_000_000, streams: 4, retransmits: 0, intervals: steady, serverCPUPercent: 40, clientCPUCores: 1),
+            udpDownload: udp, udpUpload: udp, notes: [])
+        m.finish(meas)
+        let v = try XCTUnwrap(m.verdict)
+        XCTAssertEqual(v.overall, .pass)
+        XCTAssertEqual(v.title, "Qualified for 10G")
+        XCTAssertFalse(v.findings.contains { $0.severity != .pass && $0.category != .info }, "\(v.findings)")
+        try shoot(NavigationStack { LineQualityScreen(model: m) }, size: CGSize(width: 393, height: 852), name: "ios-qualified", dark: false)
+    }
 }
