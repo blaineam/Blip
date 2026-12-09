@@ -25,6 +25,8 @@ enum TOTP {
             return d
         }
         if let d = read() { return d }
+        // The App Group container directory may not exist yet (first launch, unsigned CI hosts).
+        try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
         var bytes = [UInt8](repeating: 0, count: 32)
         guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else { return nil }
         let fd = open(url.path, O_WRONLY | O_CREAT | O_EXCL, 0o600)
