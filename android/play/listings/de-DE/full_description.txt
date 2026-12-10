@@ -15,6 +15,7 @@ AUF DIE PROBE STELLEN
 • Test der Speichergeschwindigkeit
 • Speedtest mit deinem eigenen OpenSpeedTest-Server, mit Diagramm in der App. Die öffentliche OpenSpeedTest-Seite öffnet sich im Browser
 • Ping und Traceroute, mit optionaler Offline-Datenbank für den Standort jedes Hops
+• Kabel-Speedtest: prüft eine Ethernet-Strecke bis 10 Gbit/s gegen einen eigenen iperf3-Server und zeigt, ob ein Engpass am Kabel oder nur an einem ausgelasteten Gerät liegt
 
 PRAKTISCHE EXTRAS
 • Widgets für Benchmark-Wert, Speicher und den letzten Speedtest mit eigenem Server

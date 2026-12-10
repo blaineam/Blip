@@ -1,0 +1,63 @@
+name: Line Test translations
+
+# The Cable Speed Test must read in all 8 shipped languages on every platform: Mac, iOS,
+# Windows/Linux and Android. This reads the feature's own source for every user-facing string and
+# fails if one is missing from a catalog, left in English, or has different placeholders.
+# Fast (python only, no builds), so it runs on every change that can touch the feature.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Tools/check_linetest_i18n.py'
+      - 'Tools/linetest_i18n_allow.json'
+      - 'Blip/Resources/Localizable.xcstrings'
+      - 'BlipMobile/Resources/Localizable.xcstrings'
+      - 'Shared/**/LineQuality*'
+      - 'Shared/Net/LineQuality/**'
+      - 'Blip/Sources/Views/Panels/LineTestSection.swift'
+      - 'desktop/tools/desktop_strings.json'
+      - 'desktop/crates/core/src/linetest/**'
+      - 'desktop/app/src/panels/linetest.rs'
+      - 'desktop/app/src/linecard.rs'
+      - 'android/tools/android_strings.json'
+      - 'android/app/src/main/assets/strings.json'
+      - 'android/app/src/main/java/com/blainemiller/blip/line/**'
+      - 'android/app/src/main/java/com/blainemiller/blip/ui/LineScreen.kt'
+  push:
+    branches: [main]
+    paths:
+      - 'Tools/check_linetest_i18n.py'
+      - 'Tools/linetest_i18n_allow.json'
+      - 'Blip/Resources/Localizable.xcstrings'
+      - 'BlipMobile/Resources/Localizable.xcstrings'
+      - 'Shared/**/LineQuality*'
+      - 'Shared/Net/LineQuality/**'
+      - 'Blip/Sources/Views/Panels/LineTestSection.swift'
+      - 'desktop/tools/desktop_strings.json'
+      - 'desktop/crates/core/src/linetest/**'
+      - 'desktop/app/src/panels/linetest.rs'
+      - 'desktop/app/src/linecard.rs'
+      - 'android/tools/android_strings.json'
+      - 'android/app/src/main/assets/strings.json'
+      - 'android/app/src/main/java/com/blainemiller/blip/line/**'
+      - 'android/app/src/main/java/com/blainemiller/blip/ui/LineScreen.kt'
+
+permissions:
+  contents: read
+
+jobs:
+  translations:
+    name: Every Line Test string is translated
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: The gate catches bad translations
+        run: python3 Tools/check_linetest_i18n.py --self-test
+      - name: Strings are current (Windows/Linux and Android tables match their sources)
+        run: |
+          (cd desktop && python3 tools/gen_strings.py) && git diff --exit-code -- desktop/crates/core/src/strings.rs
+          (cd android && python3 tools/gen_strings.py) && git diff --exit-code -- android/app/src/main/assets/strings.json
+      - name: Every Line Test string is translated in all 8 languages
+        run: python3 Tools/check_linetest_i18n.py

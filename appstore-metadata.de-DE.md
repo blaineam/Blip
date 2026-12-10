@@ -60,7 +60,7 @@ Jetzt auch für iPhone und iPad. Live-Werte, Blip Bench mit Neural-Engine-Score,
 ## whats_new
 2.0.14 — Teste deine Kabelstrecken.
 
-* Der neue Line Test prüft eine Ethernet-Strecke mit 1, 2,5, 5 oder 10 Gbit/s gegen einen beliebigen iperf3-Server: Durchsatz in beide Richtungen, Neuübertragungen, UDP-Verlust und Jitter, Latenz und ausgehandelte Verbindungsgeschwindigkeit – mit einem Urteil, das ein schlechtes Kabel von einem ausgelasteten Server unterscheidet.
+* Der neue Kabel-Speedtest prüft eine Ethernet-Strecke mit 1, 2,5, 5 oder 10 Gbit/s gegen einen beliebigen iperf3-Server: Durchsatz in beide Richtungen, Neuübertragungen, UDP-Verlust und Jitter, Latenz und ausgehandelte Verbindungsgeschwindigkeit – mit einem Urteil, das ein schlechtes Kabel von einem ausgelasteten Server unterscheidet.
 
 ## description_ios
 Blip bringt aussagekräftige Gerätewerte, einen echten Benchmark und leistungsfähige Netzwerk-Tools auf dein iPhone und iPad — mit derselben federleichten Philosophie wie Blip für Mac, kostenlos und in einer App.
@@ -82,12 +82,12 @@ Keine Accounts, keine Werbung, kein Tracking. Blip zeigt genau das, was iOS eine
 ## whats_new_ios
 2.0.14 — Teste deine Kabelstrecken.
 
-* Der neue Line Test im Tab „Geschwindigkeit“ prüft eine Ethernet-Strecke mit 1, 2,5, 5 oder 10 Gbit/s gegen einen beliebigen iperf3-Server: Durchsatz in beide Richtungen, Neuübertragungen, UDP-Verlust und Jitter, Latenz und ausgehandelte Verbindungsgeschwindigkeit – mit einem Urteil, das ein schlechtes Kabel von einem ausgelasteten Server unterscheidet.
+* Der neue Kabel-Speedtest im Tab „Geschwindigkeit“ prüft eine Ethernet-Strecke mit 1, 2,5, 5 oder 10 Gbit/s gegen einen beliebigen iperf3-Server: Durchsatz in beide Richtungen, Neuübertragungen, UDP-Verlust und Jitter, Latenz und ausgehandelte Verbindungsgeschwindigkeit – mit einem Urteil, das ein schlechtes Kabel von einem ausgelasteten Server unterscheidet.
 
 ## whats_new_macos
 2.0.14 — Teste deine Kabelstrecken.
 
-* Der neue Line Test in den Einstellungen prüft eine Ethernet-Strecke mit 1, 2,5, 5 oder 10 Gbit/s gegen einen beliebigen iperf3-Server: Durchsatz in beide Richtungen, Neuübertragungen, UDP-Verlust und Jitter, Latenz und ausgehandelte Verbindungsgeschwindigkeit – mit einem Urteil, das ein schlechtes Kabel von einem ausgelasteten Server unterscheidet.
+* Der neue Kabel-Speedtest in den Einstellungen prüft eine Ethernet-Strecke mit 1, 2,5, 5 oder 10 Gbit/s gegen einen beliebigen iperf3-Server: Durchsatz in beide Richtungen, Neuübertragungen, UDP-Verlust und Jitter, Latenz und ausgehandelte Verbindungsgeschwindigkeit – mit einem Urteil, das ein schlechtes Kabel von einem ausgelasteten Server unterscheidet.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

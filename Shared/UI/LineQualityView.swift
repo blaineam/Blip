@@ -487,7 +487,7 @@ struct LineShareCardView: View {
             HStack(spacing: 14) {
                 if let l = card.linkText { Label(l, systemImage: card.wiredAdapter ? "cable.connector" : "network") }
                 if let a = card.latencyAvgMs { Label(String(format: "%.2f ms", a), systemImage: "clock") }
-                if let p = card.lossPercent { Label(String(format: "%.2f%% loss", p), systemImage: "waveform.badge.exclamationmark") }
+                if let p = card.lossPercent { Label(String(format: String(localized: "%.2f%% loss"), p), systemImage: "waveform.badge.exclamationmark") }
                 Spacer()
             }
             .font(.footnote).foregroundStyle(.secondary)

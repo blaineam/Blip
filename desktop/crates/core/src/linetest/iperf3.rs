@@ -50,10 +50,10 @@ pub enum Error {
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Error::Unreachable(m) | Error::ServerError(m) | Error::Protocol(m) => f.write_str(m),
-            Error::AccessDenied => f.write_str(
-                "The server refused the test: it is busy running another test, or it restricts who may connect.",
-            ),
+            Error::Unreachable(m) | Error::ServerError(m) | Error::Protocol(m) => {
+                f.write_str(&super::verdict::plain_arg(m))
+            }
+            Error::AccessDenied => f.write_str(ACCESS_DENIED_TEXT),
             Error::Cancelled => f.write_str("Cancelled."),
         }
     }
@@ -61,17 +61,52 @@ impl fmt::Display for Error {
 
 impl std::error::Error for Error {}
 
+const ACCESS_DENIED_TEXT: &str =
+    "The server refused the test: it is busy running another test, or it restricts who may connect.";
+
+/// A translatable message: the English template with its arguments, encoded so a front end can
+/// render it in its language (`Error::localized`) while `Display` stays English.
+pub(crate) fn msg(tpl: &str, args: &[String]) -> String {
+    super::verdict::nested(tpl, args)
+}
+
+/// What the OS said, as a UI phrase where the kind is a common one and as the OS's own words
+/// otherwise.
+fn os_arg(e: &io::Error) -> String {
+    use io::ErrorKind as K;
+    let phrase = match e.kind() {
+        K::ConnectionRefused => "Connection refused",
+        K::ConnectionReset => "The connection was reset",
+        K::ConnectionAborted => "The connection was aborted",
+        K::NotConnected => "Not connected",
+        K::AddrInUse => "Address already in use",
+        K::AddrNotAvailable => "Address not available",
+        K::BrokenPipe => "The connection was closed",
+        K::TimedOut | K::WouldBlock => "The connection timed out",
+        K::PermissionDenied => "Permission denied",
+        K::NetworkUnreachable => "Network is unreachable",
+        K::HostUnreachable => "No route to host",
+        K::UnexpectedEof => "The server closed the connection.",
+        _ => return e.to_string(),
+    };
+    super::verdict::nested_arg(phrase)
+}
+
 impl Error {
-    /// This error as an argument of a translatable template: the refusal sentence is a UI string
-    /// (a nested fragment, see `verdict`); OS and protocol detail passes through as it came.
+    /// This error as an argument of a translatable template: sentences are UI strings (nested
+    /// fragments, see `verdict`) that a front end renders in its language; only the detail the OS
+    /// or the server itself supplied (a hostname, an unknown error code) passes through as it came.
     pub fn localized_arg(&self) -> String {
         match self {
-            Error::AccessDenied => super::verdict::nested_arg(
-                "The server refused the test: it is busy running another test, or it restricts who may connect.",
-            ),
+            Error::AccessDenied => super::verdict::nested_arg(ACCESS_DENIED_TEXT),
             Error::Cancelled => super::verdict::nested_arg("Cancelled."),
-            other => other.to_string(),
+            Error::Unreachable(m) | Error::ServerError(m) | Error::Protocol(m) => m.clone(),
         }
+    }
+
+    /// The message in the active UI language.
+    pub fn localized(&self) -> String {
+        super::verdict::loc_arg(&self.localized_arg())
     }
 
     /// Whether the server itself turned the test away (busy / access denied / error state).
@@ -83,7 +118,7 @@ impl Error {
 type Res<T> = Result<T, Error>;
 
 fn io_err(what: &str, e: io::Error) -> Error {
-    Error::Protocol(format!("{what}: {e}"))
+    Error::Protocol(msg("%1$@: %2$@", &[super::verdict::nested_arg(what), os_arg(&e)]))
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -185,13 +220,13 @@ pub struct Outcome {
 pub fn resolve(host: &str, port: u16) -> Res<SocketAddr> {
     let mut addrs = (host, port)
         .to_socket_addrs()
-        .map_err(|e| Error::Unreachable(format!("Couldn't resolve {host}: {e}")))?;
+        .map_err(|_| Error::Unreachable(msg("Couldn't resolve %1$@.", &[host.to_string()])))?;
     let all: Vec<SocketAddr> = addrs.by_ref().collect();
     all.iter()
         .find(|a| a.is_ipv4())
         .or(all.first())
         .copied()
-        .ok_or_else(|| Error::Unreachable(format!("Couldn't resolve {host}.")))
+        .ok_or_else(|| Error::Unreachable(msg("Couldn't resolve %1$@.", &[host.to_string()])))
 }
 
 fn make_cookie() -> [u8; COOKIE_LEN] {
@@ -227,11 +262,11 @@ impl Control {
                 return Err(Error::Cancelled);
             }
             match self.sock.read(&mut buf[got..]) {
-                Ok(0) => return Err(Error::Protocol("The server closed the connection.".into())),
+                Ok(0) => return Err(Error::Protocol(msg("The server closed the connection.", &[]))),
                 Ok(n) => got += n,
                 Err(e) if matches!(e.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut) => {
                     if Instant::now() > deadline {
-                        return Err(Error::Protocol("Timed out waiting for the server.".into()));
+                        return Err(Error::Protocol(msg("Timed out waiting for the server.", &[])));
                     }
                 }
                 Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
@@ -249,17 +284,18 @@ impl Control {
             ACCESS_DENIED => Err(Error::AccessDenied),
             SERVER_ERROR => {
                 let mut e = [0u8; 8];
-                let detail = match self.read_full(&mut e, Duration::from_secs(2)) {
-                    Ok(()) => format!(
-                        " (iperf3 error {}, errno {})",
-                        u32::from_be_bytes([e[0], e[1], e[2], e[3]]),
-                        u32::from_be_bytes([e[4], e[5], e[6], e[7]])
-                    ),
-                    Err(_) => String::new(),
-                };
-                Err(Error::ServerError(format!(
-                    "The iperf3 server reported an error{detail}."
-                )))
+                Err(Error::ServerError(
+                    match self.read_full(&mut e, Duration::from_secs(2)) {
+                        Ok(()) => msg(
+                            "The iperf3 server reported an error (iperf3 error %1$@, errno %2$@).",
+                            &[
+                                u32::from_be_bytes([e[0], e[1], e[2], e[3]]).to_string(),
+                                u32::from_be_bytes([e[4], e[5], e[6], e[7]]).to_string(),
+                            ],
+                        ),
+                        Err(_) => msg("The iperf3 server reported an error.", &[]),
+                    },
+                ))
             }
             s => Ok(s),
         }
@@ -270,8 +306,9 @@ impl Control {
         if got == want {
             Ok(())
         } else {
-            Err(Error::Protocol(format!(
-                "Unexpected iperf3 state {got} (expected {want}); is this an iperf3 server?"
+            Err(Error::Protocol(msg(
+                "Unexpected iperf3 state %1$@ (expected %2$@); is this an iperf3 server?",
+                &[got.to_string(), want.to_string()],
             )))
         }
     }
@@ -283,7 +320,8 @@ impl Control {
     }
 
     fn send_json(&mut self, v: &Value) -> Res<()> {
-        let body = serde_json::to_vec(v).map_err(|e| Error::Protocol(e.to_string()))?;
+        let body =
+            serde_json::to_vec(v).map_err(|_| Error::Protocol(msg("Couldn't write to the server", &[])))?;
         let mut msg = (body.len() as u32).to_be_bytes().to_vec();
         msg.extend_from_slice(&body);
         self.sock
@@ -296,14 +334,14 @@ impl Control {
         self.read_full(&mut len, wait)?;
         let n = u32::from_be_bytes(len) as usize;
         if n == 0 || n > 4 << 20 {
-            return Err(Error::Protocol(format!(
-                "Bad results length {n} from the server."
+            return Err(Error::Protocol(msg(
+                "Bad results length %1$@ from the server.",
+                &[n.to_string()],
             )));
         }
         let mut body = vec![0u8; n];
         self.read_full(&mut body, wait)?;
-        serde_json::from_slice(&body)
-            .map_err(|e| Error::Protocol(format!("Bad results from the server: {e}")))
+        serde_json::from_slice(&body).map_err(|_| Error::Protocol(msg("Bad results from the server.", &[])))
     }
 }
 
@@ -502,18 +540,20 @@ fn udp_handshake(addr: SocketAddr) -> Res<(UdpSocket, Option<u64>)> {
                 Err(e) => {
                     // An ICMP "port unreachable" surfaces as a refused connection: nothing is listening.
                     if attempt == 2 || e.kind() == io::ErrorKind::ConnectionRefused {
-                        return Err(Error::Protocol(
-                            "The server's UDP port didn't answer (a firewall may block UDP 5201).".into(),
-                        ));
+                        return Err(Error::Protocol(msg(
+                            "The server's UDP port didn't answer (a firewall may block UDP 5201).",
+                            &[],
+                        )));
                     }
                     break;
                 }
             }
         }
     }
-    Err(Error::Protocol(
-        "The server's UDP port didn't answer (a firewall may block UDP 5201).".into(),
-    ))
+    Err(Error::Protocol(msg(
+        "The server's UDP port didn't answer (a firewall may block UDP 5201).",
+        &[],
+    )))
 }
 
 fn mbps(bytes: u64, secs: f64) -> f64 {
@@ -527,8 +567,12 @@ fn mbps(bytes: u64, secs: f64) -> f64 {
 /// Runs one iperf3 test. `on_sample` is called once per second from the calling thread.
 pub fn run(p: &Params, cancel: &Arc<AtomicBool>, on_sample: &mut dyn FnMut(Sample)) -> Res<Outcome> {
     let addr = resolve(&p.host, p.port)?;
-    let sock = TcpStream::connect_timeout(&addr, Duration::from_secs(5))
-        .map_err(|e| Error::Unreachable(format!("Couldn't connect to {}:{}: {e}", p.host, p.port)))?;
+    let sock = TcpStream::connect_timeout(&addr, Duration::from_secs(5)).map_err(|e| {
+        Error::Unreachable(msg(
+            "Couldn't connect to %1$@:%2$@: %3$@",
+            &[p.host.clone(), p.port.to_string(), os_arg(&e)],
+        ))
+    })?;
     let _ = sock.set_nodelay(true);
     let _ = sock.set_read_timeout(Some(POLL));
     let local_ip = sock.local_addr().ok().map(|a| a.ip());
@@ -575,7 +619,7 @@ fn run_inner(
             conns.push(Conn::Udp(s));
         } else {
             let mut s = TcpStream::connect_timeout(&addr, Duration::from_secs(5))
-                .map_err(|e| Error::Unreachable(format!("Couldn't open a data stream: {e}")))?;
+                .map_err(|e| Error::Unreachable(msg("Couldn't open a data stream: %1$@", &[os_arg(&e)])))?;
             let _ = s.set_nodelay(true);
             s.write_all(&cookie)
                 .map_err(|e| io_err("Couldn't open a data stream", e))?;
@@ -589,8 +633,9 @@ fn run_inner(
             TEST_RUNNING => break,
             TEST_START => {}
             s => {
-                return Err(Error::Protocol(format!(
-                    "Unexpected iperf3 state {s} before the test."
+                return Err(Error::Protocol(msg(
+                    "Unexpected iperf3 state %1$@ before the test.",
+                    &[s.to_string()],
                 )))
             }
         }
@@ -935,7 +980,10 @@ mod tests {
         )
         .unwrap_err();
         match &e {
-            Error::ServerError(m) => assert!(m.contains("iperf3 error 5") && m.contains("errno 9"), "{m}"),
+            Error::ServerError(_) => {
+                let m = e.to_string();
+                assert!(m.contains("iperf3 error 5") && m.contains("errno 9"), "{m}");
+            }
             other => panic!("{other:?}"),
         }
         assert!(e.is_server_refusal());
@@ -1020,6 +1068,113 @@ mod tests {
             .all(|b| b"abcdefghijklmnopqrstuvwxyz234567".contains(b)));
         thread::sleep(Duration::from_millis(2));
         assert_ne!(c, make_cookie());
+    }
+
+    /// Every sentence an error can carry is a UI string with a translation in all 8 languages
+    /// that differs from the English (the OS phrases and the iperf3 protocol messages included).
+    #[test]
+    fn error_sentences_are_translated() {
+        use io::ErrorKind as K;
+        let kinds = [
+            K::ConnectionRefused,
+            K::ConnectionReset,
+            K::ConnectionAborted,
+            K::NotConnected,
+            K::AddrInUse,
+            K::AddrNotAvailable,
+            K::BrokenPipe,
+            K::TimedOut,
+            K::WouldBlock,
+            K::PermissionDenied,
+            K::NetworkUnreachable,
+            K::HostUnreachable,
+            K::UnexpectedEof,
+        ];
+        let mut msgs: Vec<String> = Vec::new();
+        for what in [
+            "Couldn't write to the server",
+            "Couldn't open a data stream",
+            "Couldn't open a UDP socket",
+            "Couldn't connect the UDP socket",
+            "Couldn't reach the server's UDP port",
+            "Lost the control connection",
+        ] {
+            for k in kinds {
+                msgs.push(io_err(what, io::Error::from(k)).localized_arg());
+            }
+        }
+        for e in [
+            Error::Unreachable(msg("Couldn't resolve %1$@.", &["h".into()])),
+            Error::Unreachable(msg(
+                "Couldn't connect to %1$@:%2$@: %3$@",
+                &[
+                    "h".into(),
+                    "1".into(),
+                    os_arg(&io::Error::from(K::ConnectionRefused)),
+                ],
+            )),
+            Error::Unreachable(msg(
+                "Couldn't open a data stream: %1$@",
+                &[os_arg(&io::Error::from(K::TimedOut))],
+            )),
+            Error::Unreachable(msg(
+                "Couldn't reach %1$@:%2$@. Is an iperf3 server running there?",
+                &["h".into(), "1".into()],
+            )),
+            Error::ServerError(msg(
+                "The iperf3 server reported an error (iperf3 error %1$@, errno %2$@).",
+                &["5".into(), "9".into()],
+            )),
+            Error::ServerError(msg("The iperf3 server reported an error.", &[])),
+            Error::Protocol(msg("The server closed the connection.", &[])),
+            Error::Protocol(msg("Timed out waiting for the server.", &[])),
+            Error::Protocol(msg(
+                "Unexpected iperf3 state %1$@ (expected %2$@); is this an iperf3 server?",
+                &["1".into(), "2".into()],
+            )),
+            Error::Protocol(msg(
+                "Unexpected iperf3 state %1$@ before the test.",
+                &["1".into()],
+            )),
+            Error::Protocol(msg("Bad results length %1$@ from the server.", &["1".into()])),
+            Error::Protocol(msg("Bad results from the server.", &[])),
+            Error::Protocol(msg(
+                "The server's UDP port didn't answer (a firewall may block UDP 5201).",
+                &[],
+            )),
+            Error::AccessDenied,
+            Error::Cancelled,
+        ] {
+            msgs.push(e.localized_arg());
+        }
+        let mut seen = std::collections::BTreeSet::new();
+        for m in &msgs {
+            for frag in m.split('\u{1}').skip(1) {
+                seen.insert(frag.split('\u{2}').next().unwrap().to_string());
+            }
+        }
+        assert!(seen.len() >= 25, "{seen:?}");
+        for tpl in seen {
+            if !tpl
+                .replace("%1$@", "")
+                .replace("%2$@", "")
+                .chars()
+                .any(char::is_alphabetic)
+            {
+                continue; // a bare join of two fragments
+            }
+            let row = crate::strings::TABLE
+                .binary_search_by(|(k, _)| (*k).cmp(tpl.as_str()))
+                .map(|i| crate::strings::TABLE[i].1)
+                .unwrap_or_else(|_| panic!("no translations for {tpl:?}"));
+            for (col, tr) in row.iter().enumerate() {
+                assert!(
+                    !tr.is_empty() && *tr != tpl,
+                    "{tpl:?} not translated to {}",
+                    crate::strings::LANGS[col]
+                );
+            }
+        }
     }
 
     #[test]

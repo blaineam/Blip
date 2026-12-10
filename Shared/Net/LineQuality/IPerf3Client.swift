@@ -224,10 +224,10 @@ final class IPerf3Client: @unchecked Sendable {
     private func readJSON(_ fd: Int32) throws -> [String: Any] {
         let head = try readExact(fd, 4, deadline: Self.now() + 30)
         let n = Int(UInt32(bigEndian: head.withUnsafeBytes { $0.loadUnaligned(as: UInt32.self) }))
-        guard n > 0, n < 1_000_000 else { throw IPerf3Error.protocolError("bad results length \(n)") }
+        guard n > 0, n < 1_000_000 else { throw IPerf3Error.protocolError(String(localized: "bad results length \(n)")) }
         let body = try readExact(fd, n, deadline: Self.now() + 30)
         guard let obj = try JSONSerialization.jsonObject(with: Data(body)) as? [String: Any] else {
-            throw IPerf3Error.protocolError("results weren't a JSON object")
+            throw IPerf3Error.protocolError(String(localized: "results weren't a JSON object"))
         }
         return obj
     }
@@ -270,7 +270,7 @@ final class IPerf3Client: @unchecked Sendable {
         case Self.pParamExchange: break
         case -1: throw IPerf3Error.busy            // ACCESS_DENIED: iperf3 answers a 2nd client like this
         case -2: throw IPerf3Error.serverError
-        default: throw IPerf3Error.protocolError("state \(first) instead of PARAM_EXCHANGE")
+        default: throw IPerf3Error.protocolError(String(localized: "state \(Int(first)) instead of PARAM_EXCHANGE"))
         }
 
         var p: [String: Any] = [
@@ -284,7 +284,7 @@ final class IPerf3Client: @unchecked Sendable {
 
         var state = try readState(control, wait: 15)
         guard state == Self.pCreateStreams else {
-            throw state == -1 ? IPerf3Error.busy : IPerf3Error.protocolError("state \(state) instead of CREATE_STREAMS")
+            throw state == -1 ? IPerf3Error.busy : IPerf3Error.protocolError(String(localized: "state \(Int(state)) instead of CREATE_STREAMS"))
         }
 
         // Data streams.
@@ -311,7 +311,7 @@ final class IPerf3Client: @unchecked Sendable {
         // TEST_START (1), TEST_RUNNING (2).
         state = try readState(control, wait: 15)
         if state == 1 { state = try readState(control, wait: 15) }
-        guard state == 2 else { throw IPerf3Error.protocolError("state \(state) instead of TEST_RUNNING") }
+        guard state == 2 else { throw IPerf3Error.protocolError(String(localized: "state \(Int(state)) instead of TEST_RUNNING")) }
 
         let counters = dataFDs.map { _ in ByteCounter() }
         let stop = LineCancelToken()
@@ -378,7 +378,7 @@ final class IPerf3Client: @unchecked Sendable {
         try writeAll(control, [UInt8(bitPattern: 4)])
         Self.setTimeouts(control, seconds: 1)
         state = try readState(control, wait: 30)
-        guard state == 13 else { throw IPerf3Error.protocolError("state \(state) instead of EXCHANGE_RESULTS") }
+        guard state == 13 else { throw IPerf3Error.protocolError(String(localized: "state \(Int(state)) instead of EXCHANGE_RESULTS")) }
 
         let myStreams: [[String: Any]] = (0..<dataFDs.count).map { i in
             let s = udpStats.snapshot(i)

@@ -60,7 +60,7 @@ Désormais sur iPhone et iPad. Données en direct, Blip Bench avec score Neural 
 ## whats_new
 2.0.14 — Testez vos liaisons filaires.
 
-* Le nouveau Line Test qualifie une liaison Ethernet à 1, 2,5, 5 ou 10 Gbit/s face à n’importe quel serveur iperf3 : débit dans les deux sens, retransmissions, perte et gigue UDP, latence et débit de liaison négocié, avec un verdict qui distingue un mauvais câble d’un serveur occupé.
+* Le nouveau test de débit du câble qualifie une liaison Ethernet à 1, 2,5, 5 ou 10 Gbit/s face à n’importe quel serveur iperf3 : débit dans les deux sens, retransmissions, perte et gigue UDP, latence et débit de liaison négocié, avec un verdict qui distingue un mauvais câble d’un serveur occupé.
 
 ## description_ios
 Blip apporte à votre iPhone et à votre iPad des statistiques fiables, un vrai benchmark et des outils réseau complets — avec la même philosophie ultralégère que Blip pour Mac, gratuitement et dans une seule app.
@@ -82,12 +82,12 @@ Aucun compte, aucune publicité, aucun pistage. Tout ce que Blip affiche, iOS le
 ## whats_new_ios
 2.0.14 — Testez vos liaisons filaires.
 
-* Le nouveau Line Test dans l’onglet Débit qualifie une liaison Ethernet à 1, 2,5, 5 ou 10 Gbit/s face à n’importe quel serveur iperf3 : débit dans les deux sens, retransmissions, perte et gigue UDP, latence et débit de liaison négocié, avec un verdict qui distingue un mauvais câble d’un serveur occupé.
+* Le nouveau test de débit du câble dans l’onglet Débit qualifie une liaison Ethernet à 1, 2,5, 5 ou 10 Gbit/s face à n’importe quel serveur iperf3 : débit dans les deux sens, retransmissions, perte et gigue UDP, latence et débit de liaison négocié, avec un verdict qui distingue un mauvais câble d’un serveur occupé.
 
 ## whats_new_macos
 2.0.14 — Testez vos liaisons filaires.
 
-* Le nouveau Line Test dans Réglages qualifie une liaison Ethernet à 1, 2,5, 5 ou 10 Gbit/s face à n’importe quel serveur iperf3 : débit dans les deux sens, retransmissions, perte et gigue UDP, latence et débit de liaison négocié, avec un verdict qui distingue un mauvais câble d’un serveur occupé.
+* Le nouveau test de débit du câble dans Réglages qualifie une liaison Ethernet à 1, 2,5, 5 ou 10 Gbit/s face à n’importe quel serveur iperf3 : débit dans les deux sens, retransmissions, perte et gigue UDP, latence et débit de liaison négocié, avec un verdict qui distingue un mauvais câble d’un serveur occupé.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

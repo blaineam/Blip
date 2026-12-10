@@ -127,7 +127,7 @@ const NEST: char = '\u{1}';
 const SEP: char = '\u{2}';
 
 /// A sentence fragment that is itself a template, embedded as an argument: `NEST tpl SEP a SEP b`.
-fn nested(tpl: &str, args: &[String]) -> String {
+pub(crate) fn nested(tpl: &str, args: &[String]) -> String {
     let mut o = String::new();
     o.push(NEST);
     o.push_str(tpl);
@@ -143,12 +143,14 @@ pub(crate) fn nested_arg(tpl: &str) -> String {
     nested(tpl, &[])
 }
 
-fn loc_arg(a: &str) -> String {
+/// A fragment's arguments may be no-argument fragments themselves (an OS error phrase inside a
+/// sentence), so each is resolved the same way before it is substituted.
+pub(crate) fn loc_arg(a: &str) -> String {
     match a.strip_prefix(NEST) {
         Some(rest) => {
             let mut parts = rest.split(SEP);
             let tpl = parts.next().unwrap_or("");
-            let args: Vec<String> = parts.map(str::to_string).collect();
+            let args: Vec<String> = parts.map(loc_arg).collect();
             let refs: Vec<&dyn std::fmt::Display> =
                 args.iter().map(|a| a as &dyn std::fmt::Display).collect();
             crate::i18n::tf(tpl, &refs)
@@ -158,12 +160,12 @@ fn loc_arg(a: &str) -> String {
 }
 
 /// English rendering of an argument (resolves nested fragments).
-fn plain_arg(a: &str) -> String {
+pub(crate) fn plain_arg(a: &str) -> String {
     match a.strip_prefix(NEST) {
         Some(rest) => {
             let mut parts = rest.split(SEP);
             let tpl = parts.next().unwrap_or("");
-            let args: Vec<String> = parts.map(str::to_string).collect();
+            let args: Vec<String> = parts.map(plain_arg).collect();
             let refs: Vec<&dyn std::fmt::Display> =
                 args.iter().map(|a| a as &dyn std::fmt::Display).collect();
             crate::i18n::format_apple(tpl, &refs)
@@ -755,17 +757,27 @@ pub fn evaluate(m: &Measurements) -> Verdict {
     } else {
         Overall::Pass
     };
-    let title = match overall {
-        Overall::Pass => format!("Qualified for {}", target.label()),
-        Overall::HostLimited => "Line clean — host-limited".to_string(),
-        Overall::Warn => "Marginal".to_string(),
-        Overall::Fail => format!("Not qualified for {}", target.label()),
-    };
+    let title = crate::i18n::format_apple(title_tpl(overall), &[&target.label()]);
     Verdict {
         overall,
         title,
         findings: f,
     }
+}
+
+/// The headline as a translatable template (`%@` is the target, such as `10G`).
+pub(crate) fn title_tpl(overall: Overall) -> &'static str {
+    match overall {
+        Overall::Pass => "Qualified for %@",
+        Overall::HostLimited => "Line clean, host-limited",
+        Overall::Warn => "Marginal",
+        Overall::Fail => "Not qualified for %@",
+    }
+}
+
+/// The headline in the active UI language.
+pub(crate) fn localized_title(overall: Overall, target: Target) -> String {
+    crate::i18n::tf(title_tpl(overall), &[&target.label()])
 }
 
 #[cfg(test)]
@@ -1166,7 +1178,7 @@ mod tests {
             .message
             .starts_with("Line is clean; download throughput 5.2 Gbit/s"));
         assert_eq!(v.overall, Overall::HostLimited);
-        assert_eq!(v.title, "Line clean — host-limited");
+        assert_eq!(v.title, "Line clean, host-limited");
     }
 
     #[test]
@@ -1183,7 +1195,7 @@ mod tests {
         assert!(f.message.contains("USB connection"), "{}", f.message);
         assert_eq!(get(&v, "link.usb").category, Category::Info);
         assert_eq!(v.overall, Overall::HostLimited);
-        assert_eq!(v.title, "Line clean — host-limited");
+        assert_eq!(v.title, "Line clean, host-limited");
         // Retransmits in that direction keep the cable in the frame.
         let mut m2 = m.clone();
         let mut bad = retrans(0.5);

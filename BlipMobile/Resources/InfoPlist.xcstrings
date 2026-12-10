@@ -1,0 +1,66 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSLocalNetworkUsageDescription" : {
+      "comment" : "Local-network permission prompt, shown the first time the Cable Speed Test talks to a server on the LAN.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blip talks to a server on your network (such as an iperf3 server) when you run a Cable Speed Test to qualify a cable run."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blip kommuniziert mit einem Server in Ihrem Netzwerk (z. B. einem iperf3-Server), wenn Sie einen Kabel-Speedtest starten, um eine Kabelstrecke zu prüfen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blip se comunica con un servidor de tu red (por ejemplo, un servidor iperf3) cuando ejecutas una prueba de velocidad del cable para calificar un tendido de cable."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blip communique avec un serveur de votre réseau (par exemple un serveur iperf3) lorsque vous lancez un test de débit du câble pour qualifier une liaison filaire."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blip comunica con un server della tua rete (ad esempio un server iperf3) quando esegui un test di velocità del cavo per qualificare un collegamento via cavo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ケーブル速度テストを実行して配線を検証する際、Blip はネットワーク上のサーバ（iperf3 サーバなど）と通信します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "케이블 속도 테스트로 배선을 검증할 때 Blip이 네트워크의 서버(예: iperf3 서버)와 통신합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Blip se comunica com um servidor da sua rede (como um servidor iperf3) quando você executa um teste de velocidade do cabo para qualificar um trecho de cabo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运行网线测速以检验线路时，Blip 会与你网络中的服务器（例如 iperf3 服务器）通信。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

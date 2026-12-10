@@ -15,6 +15,7 @@ TEST IT
 • Disk speed test
 • Speed test against your own OpenSpeedTest server, graphed in the app. The public OpenSpeedTest page opens in your browser
 • Ping and traceroute, with an optional offline database that adds locations to each hop
+• Cable speed test: qualify an Ethernet run at up to 10 Gbit/s against your own iperf3 server, and see whether a shortfall is the cable or just a busy device
 
 HANDY EXTRAS
 • Home screen widgets for your benchmark score, storage and last self-hosted speed test

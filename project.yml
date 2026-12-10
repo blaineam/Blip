@@ -41,6 +41,7 @@ targets:
       - path: Blip/Resources/Assets.xcassets
       - path: Blip/Resources/Blip.icon
       - path: Blip/Resources/Localizable.xcstrings
+      - path: Blip/Resources/InfoPlist.xcstrings
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.blainemiller.Blip
@@ -96,6 +97,7 @@ targets:
       - path: Blip/Resources/Assets.xcassets
       - path: Blip/Resources/Blip.icon
       - path: Blip/Resources/Localizable.xcstrings
+      - path: Blip/Resources/InfoPlist.xcstrings
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.blainemiller.Blip.uitesthost
@@ -140,6 +142,7 @@ targets:
       - path: Blip/Resources/Assets.xcassets
       - path: Blip/Resources/Blip.icon
       - path: Blip/Resources/Localizable.xcstrings
+      - path: Blip/Resources/InfoPlist.xcstrings
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.blainemiller.Blip

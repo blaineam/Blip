@@ -81,11 +81,11 @@ struct LineShareCard: Equatable, Sendable {
         if let d = downMbps { out.append("\(String(localized: "Download")): \(LineQualityVerdict.mbpsText(d))") }
         if let u = upMbps { out.append("\(String(localized: "Upload")): \(LineQualityVerdict.mbpsText(u))") }
         if let l = linkText { out.append("\(String(localized: "Link")): \(l)") }
-        if let a = latencyAvgMs { out.append("\(String(localized: "Latency")): " + String(format: "%.2f ms", a) + (jitterMs.map { String(format: " · jitter %.2f ms", $0) } ?? "")) }
+        if let a = latencyAvgMs { out.append("\(String(localized: "Latency")): " + String(format: "%.2f ms", a) + (jitterMs.map { " · \(String(localized: "Jitter")) " + String(format: "%.2f ms", $0) } ?? "")) }
         if let p = lossPercent { out.append("\(String(localized: "Loss")): " + String(format: "%.2f%%", p)) }
         if !reasons.isEmpty { out.append(""); out.append(contentsOf: reasons.map { "• \($0)" }) }
         out.append("")
-        out.append("Measured with Blip · wemiller.com/apps/blip")
+        out.append("\(String(localized: "Measured with Blip")) · wemiller.com/apps/blip")
         return out.joined(separator: "\n")
     }
 }

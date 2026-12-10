@@ -45,7 +45,7 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Blip talks to a server on your network (such as an iperf3 server) when you run a Line Test to qualify a cable run.</string>
+	<string>Blip talks to a server on your network (such as an iperf3 server) when you run a Cable Speed Test to qualify a cable run.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>

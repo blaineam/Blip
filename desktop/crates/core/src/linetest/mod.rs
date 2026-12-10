@@ -170,6 +170,7 @@ impl Report {
         for f in &mut r.verdict.findings {
             f.message = f.localized();
         }
+        r.verdict.title = verdict::localized_title(r.verdict.overall, r.measurements.target);
         r
     }
 }
@@ -262,9 +263,9 @@ pub fn run(cfg: &Config, cancel: &Arc<AtomicBool>, on_event: &mut dyn FnMut(Even
     on_event(Event::Phase(Phase::Latency));
     let lat = probe_latency(cfg, addr, cancel)?;
     if lat.sent > 0 && lat.lost == lat.sent {
-        return Err(Error::Unreachable(format!(
-            "Couldn't reach {}:{}. Is an iperf3 server running there?",
-            cfg.host, cfg.port
+        return Err(Error::Unreachable(iperf3::msg(
+            "Couldn't reach %1$@:%2$@. Is an iperf3 server running there?",
+            &[cfg.host.clone(), cfg.port.to_string()],
         )));
     }
     m.latency = Some(lat);
@@ -480,7 +481,7 @@ impl LineTester {
                 Err(Error::Cancelled) => s.phase = Phase::Idle,
                 Err(e) => {
                     s.phase = Phase::Idle;
-                    s.error = Some(e.to_string());
+                    s.error = Some(e.localized());
                 }
             }
             drop(s);

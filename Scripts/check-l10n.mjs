@@ -21,6 +21,8 @@ const CATALOGS = [
   'Blip/Resources/Localizable.xcstrings',
   'BlipMobile/Resources/Localizable.xcstrings',
   'BlipMobileWidgets/Resources/Localizable.xcstrings',
+  'Blip/Resources/InfoPlist.xcstrings',
+  'BlipMobile/Resources/InfoPlist.xcstrings',
 ];
 const PLISTS = [
   'Blip/Resources/Info.plist',

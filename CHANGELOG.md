@@ -1,5 +1,17 @@
 # Changelog
 
+## Cable Speed Test: every string in all nine languages, gated in CI — 2026-12-10
+
+The feature now reads in English plus the 8 shipped languages on the Mac, iPhone, Windows, Linux and Android, down to the runner notes, the OS and protocol errors, the share card and the permission prompt.
+
+- **Gate (new):** `Tools/check_linetest_i18n.py`, run by the new `Line Test translations` workflow (python only, on every change to the feature's sources or catalogs). It reads the feature's own source (Swift `String(localized:)`/`Text`/`Button`/`Label`/`tile`, Rust `t`/`tf` and the core's sentences, Kotlin `t`/`L.t`) and fails when a string is missing from a catalog, empty in any of the 8 languages, has different placeholders from the English, or is still identical to the English. Brand and technical tokens (Mbit/s, iperf3, TCP, UDP, USB, Wi-Fi, ms) don't count as words; the few real cognates (Download, Jitter, Full duplex ...) are listed with a reason in `Tools/linetest_i18n_allow.json`. `--self-test` proves the gate fails on a missing, English or mismatched row. The workflow also runs both `gen_strings.py` and fails on a diff ("Strings are current").
+- **Errors translated (core):** every iperf3 and OS error is a translatable template now (`Couldn't reach %1$@:%2$@...`, `Couldn't resolve %1$@.`, the control, UDP-port and data-stream failures, unexpected state and bad-length replies, server errors), and the common OS failures (connection refused/reset/aborted/timed out, no route, network unreachable, permission denied, address in use) are UI phrases rather than the OS's English. Hostnames, ports and an unknown OS message still pass through as given. `Error::localized()` renders them; `Display` stays English for logs and the CLI. The raw serde and resolver text that used to trail some messages is gone (it was English noise). New core test `error_sentences_are_translated`.
+- **Titles localized:** `Report::localized()` now localizes the verdict headline too (Android's bridge sends it), and the English headline for host-limited is "Line clean, host-limited" on every platform (the desktop core said it with a dash).
+- **Mac and iPhone:** the USB-port sentence, the share card's "Measured with Blip" and its "Jitter" label, the loss caption and the iperf3 protocol messages ("state 3 instead of TEST_RUNNING", "bad results length ...") are now localized; "Loss" was missing from the iPhone catalog. The local-network permission prompt, which was English in every language, is now translated (`InfoPlist.xcstrings` for both apps) and names the feature by its in-app name.
+- **Android:** "duplex intégral" in French; the Rust-side errors and notes arrive in the app language (the polled `lineState` error is localized, so a refused connection reads in German on a German phone).
+- **Store and site copy:** the 2.0.14 notes in all nine `appstore-metadata` files call the feature by its in-app name in each language (it said "Line Test" everywhere); the Google Play and Microsoft Store descriptions gain a Cable speed test bullet in all nine languages (they didn't mention it).
+- **Strings:** 30 new core templates, 8 new Apple keys, `strings.rs` and `assets/strings.json` regenerated.
+
 ## Cable Speed Test on Windows and Linux: findings in all nine languages — 2026-12-09
 
 The Windows/Linux Cable Speed Test showed its "Why" findings in English in every language (the Mac, iPhone and Android already translated them).

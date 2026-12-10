@@ -15,6 +15,7 @@ METTILO ALLA PROVA
 • Test di velocità dell’archiviazione
 • Test di velocità con il tuo server OpenSpeedTest, con grafico nell’app. La pagina pubblica di OpenSpeedTest si apre nel browser
 • Ping e traceroute, con un database offline facoltativo che localizza ogni hop
+• Test di velocità del cavo: qualifica un collegamento Ethernet fino a 10 Gbit/s rispetto a un server iperf3 tutto tuo e mostra se il limite è del cavo o solo di un dispositivo sotto carico
 
 EXTRA UTILI
 • Widget per punteggio, archiviazione e ultimo test con il tuo server

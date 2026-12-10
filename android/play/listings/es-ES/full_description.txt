@@ -15,6 +15,7 @@ PONLO A PRUEBA
 • Test de velocidad del almacenamiento
 • Test de velocidad con tu propio servidor OpenSpeedTest, con gráfica en la app. La página pública de OpenSpeedTest se abre en el navegador
 • Ping y traceroute, con una base de datos opcional sin conexión que ubica cada salto
+• Prueba de velocidad del cable: califica un tendido Ethernet de hasta 10 Gbit/s frente a un servidor iperf3 propio y muestra si la carencia es del cable o solo de un equipo saturado
 
 EXTRAS ÚTILES
 • Widgets con tu puntuación, el almacenamiento y el último test con tu servidor

@@ -60,7 +60,7 @@ Ora anche su iPhone e iPad. Dati live, Blip Bench con Neural Engine, speed test 
 ## whats_new
 2.0.14 — Metti alla prova i tuoi cablaggi.
 
-* Il nuovo Line Test qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
+* Il nuovo test di velocità del cavo qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
 
 ## description_ios
 Blip porta su iPhone e iPad statistiche affidabili sul dispositivo, un vero benchmark e strumenti di rete professionali — con la stessa filosofia ultraleggera di Blip per Mac, gratis e in un'unica app.
@@ -82,12 +82,12 @@ Nessun account, nessuna pubblicità, nessun tracciamento. Tutto ciò che Blip mo
 ## whats_new_ios
 2.0.14 — Metti alla prova i tuoi cablaggi.
 
-* Il nuovo Line Test nella scheda Velocità qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
+* Il nuovo test di velocità del cavo nella scheda Velocità qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
 
 ## whats_new_macos
 2.0.14 — Metti alla prova i tuoi cablaggi.
 
-* Il nuovo Line Test in Impostazioni qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
+* Il nuovo test di velocità del cavo in Impostazioni qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

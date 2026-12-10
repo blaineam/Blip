@@ -1,0 +1,168 @@
+{
+  "//": "Allow-list for Tools/check_linetest_i18n.py. 'tokens' are brand/technical words that are never translated; 'identical' lists a key and the languages where the English word is also the right local word; 'notUI' are literals in the feature's sources that the user never sees (log lines, protocol constants, fixtures).",
+  "tokens": [
+    "Blip",
+    "iperf3",
+    "iperf",
+    "TCP",
+    "UDP",
+    "USB",
+    "Wi",
+    "Fi",
+    "Wi-Fi",
+    "LAN",
+    "CPU",
+    "KiB",
+    "MiB",
+    "Mbit",
+    "Gbit",
+    "s",
+    "ms",
+    "p99",
+    "PNG",
+    "MAC",
+    "IP",
+    "IPv4",
+    "IPv6",
+    "DNS",
+    "Ethernet",
+    "G",
+    "x",
+    "Mbps",
+    "Gbps",
+    "RX",
+    "TX",
+    "RTT",
+    "ID",
+    "OK",
+    "GB",
+    "MB",
+    "kB",
+    "wemiller",
+    "com",
+    "apps",
+    "mbit",
+    "gbit",
+    "min",
+    "Gbps",
+    "Mbps"
+  ],
+  "identical": {
+    "//": "key -> languages where the English word is also the usual local one",
+    "Download": {
+      "langs": [
+        "de",
+        "it",
+        "pt-BR"
+      ],
+      "reason": "'Download' is the everyday word in these languages"
+    },
+    "download": {
+      "langs": [
+        "it",
+        "pt-BR"
+      ],
+      "reason": "as above"
+    },
+    "Upload": {
+      "langs": [
+        "de",
+        "it",
+        "pt-BR",
+        "fr"
+      ],
+      "reason": "'Upload' is the everyday word in these languages"
+    },
+    "upload": {
+      "langs": [
+        "it",
+        "pt-BR",
+        "fr",
+        "de"
+      ],
+      "reason": "as above"
+    },
+    "Full duplex": {
+      "langs": [
+        "it",
+        "pt-BR"
+      ],
+      "reason": "networking term used untranslated"
+    },
+    "Full duplex.": {
+      "langs": [
+        "it",
+        "pt-BR"
+      ],
+      "reason": "networking term used untranslated"
+    },
+    "Half duplex": {
+      "langs": [
+        "it",
+        "pt-BR"
+      ],
+      "reason": "networking term used untranslated"
+    },
+    "full duplex": {
+      "langs": [
+        "it",
+        "pt-BR"
+      ],
+      "reason": "networking term used untranslated"
+    },
+    "%@ · full duplex": {
+      "langs": [
+        "it",
+        "pt-BR"
+      ],
+      "reason": "networking term used untranslated"
+    },
+    "%@ · half duplex": {
+      "langs": [
+        "it",
+        "pt-BR"
+      ],
+      "reason": "networking term used untranslated"
+    },
+    "Jitter": {
+      "langs": [
+        "de",
+        "es",
+        "it",
+        "pt-BR"
+      ],
+      "reason": "'Jitter' is the standard term in these languages"
+    },
+    "Link": {
+      "langs": [
+        "pt-BR"
+      ],
+      "reason": "'Link' is the normal word in Brazilian Portuguese"
+    },
+    "Options": {
+      "langs": [
+        "fr"
+      ],
+      "reason": "same word in French"
+    },
+    "Streams": {
+      "langs": [
+        "de",
+        "pt-BR"
+      ],
+      "reason": "'Streams' is the usual term"
+    },
+    "Server": {
+      "langs": [
+        "de",
+        "it"
+      ],
+      "reason": "'Server' is the German and Italian word"
+    }
+  },
+  "notUI": [
+    "wemiller.com/apps/blip",
+    "Blip Line Test",
+    "Blip cable speed test.png"
+  ]
+}

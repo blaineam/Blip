@@ -15,6 +15,7 @@ METTEZ-LE À L’ÉPREUVE
 • Test de vitesse du stockage
 • Test de débit avec votre propre serveur OpenSpeedTest, avec graphique dans l’application. La page publique d’OpenSpeedTest s’ouvre dans votre navigateur
 • Ping et traceroute, avec une base hors ligne facultative qui localise chaque saut
+• Test de débit du câble : qualifie une liaison Ethernet jusqu’à 10 Gbit/s face à votre propre serveur iperf3 et indique si le manque vient du câble ou d’un appareil simplement chargé
 
 LES PETITS PLUS
 • Widgets pour votre score, le stockage et le dernier test avec votre serveur

@@ -60,7 +60,7 @@ Agora também no iPhone e iPad. Dados ao vivo, Blip Bench com Neural Engine, tes
 ## whats_new
 2.0.14 — Teste seus trechos de cabo.
 
-* O novo Line Test qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
+* O novo teste de velocidade do cabo qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
 
 ## description_ios
 O Blip traz para o seu iPhone e iPad estatísticas confiáveis do aparelho, um benchmark de verdade e ferramentas de rede completas — com a mesma filosofia ultraleve do Blip para Mac, gratuito e em um só app.
@@ -82,12 +82,12 @@ Sem contas, sem anúncios, sem rastreamento. Tudo o que o Blip mostra é o que o
 ## whats_new_ios
 2.0.14 — Teste seus trechos de cabo.
 
-* O novo Line Test na aba Velocidade qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
+* O novo teste de velocidade do cabo na aba Velocidade qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
 
 ## whats_new_macos
 2.0.14 — Teste seus trechos de cabo.
 
-* O novo Line Test em Ajustes qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
+* O novo teste de velocidade do cabo em Ajustes qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

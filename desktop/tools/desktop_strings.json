@@ -2338,5 +2338,295 @@
     "ko": "취소되었습니다.",
     "pt-BR": "Cancelado.",
     "zh-Hans": "已取消。"
+  },
+  "Couldn't reach %1$@:%2$@. Is an iperf3 server running there?": {
+    "de": "%1$@:%2$@ ist nicht erreichbar. Läuft dort ein iperf3-Server?",
+    "es": "No se pudo llegar a %1$@:%2$@. ¿Hay un servidor iperf3 en marcha ahí?",
+    "fr": "Impossible de joindre %1$@:%2$@. Un serveur iperf3 y est-il lancé ?",
+    "it": "Impossibile raggiungere %1$@:%2$@. C’è un server iperf3 in esecuzione?",
+    "ja": "%1$@:%2$@ に接続できませんでした。そこで iperf3 サーバが動作していますか？",
+    "ko": "%1$@:%2$@에 연결할 수 없습니다. 그곳에서 iperf3 서버가 실행 중인가요?",
+    "pt-BR": "Não foi possível alcançar %1$@:%2$@. Há um servidor iperf3 em execução lá?",
+    "zh-Hans": "无法连接到 %1$@:%2$@。那里是否运行着 iperf3 服务器？"
+  },
+  "Couldn't resolve %1$@.": {
+    "de": "%1$@ konnte nicht aufgelöst werden.",
+    "es": "No se pudo resolver %1$@.",
+    "fr": "Impossible de résoudre %1$@.",
+    "it": "Impossibile risolvere %1$@.",
+    "ja": "%1$@ を解決できませんでした。",
+    "ko": "%1$@의 주소를 확인할 수 없습니다.",
+    "pt-BR": "Não foi possível resolver %1$@.",
+    "zh-Hans": "无法解析 %1$@。"
+  },
+  "The server closed the connection.": {
+    "de": "Der Server hat die Verbindung geschlossen.",
+    "es": "El servidor cerró la conexión.",
+    "fr": "Le serveur a fermé la connexion.",
+    "it": "Il server ha chiuso la connessione.",
+    "ja": "サーバが接続を閉じました。",
+    "ko": "서버가 연결을 닫았습니다.",
+    "pt-BR": "O servidor encerrou a conexão.",
+    "zh-Hans": "服务器关闭了连接。"
+  },
+  "Timed out waiting for the server.": {
+    "de": "Zeitüberschreitung beim Warten auf den Server.",
+    "es": "Se agotó el tiempo de espera del servidor.",
+    "fr": "Délai d’attente du serveur dépassé.",
+    "it": "Tempo scaduto in attesa del server.",
+    "ja": "サーバの応答待ちがタイムアウトしました。",
+    "ko": "서버 응답을 기다리다 시간이 초과되었습니다.",
+    "pt-BR": "Tempo esgotado à espera do servidor.",
+    "zh-Hans": "等待服务器响应超时。"
+  },
+  "The iperf3 server reported an error (iperf3 error %1$@, errno %2$@).": {
+    "de": "Der iperf3-Server meldete einen Fehler (iperf3-Fehler %1$@, errno %2$@).",
+    "es": "El servidor iperf3 informó de un error (error de iperf3 %1$@, errno %2$@).",
+    "fr": "Le serveur iperf3 a signalé une erreur (erreur iperf3 %1$@, errno %2$@).",
+    "it": "Il server iperf3 ha segnalato un errore (errore iperf3 %1$@, errno %2$@).",
+    "ja": "iperf3 サーバがエラーを報告しました（iperf3 エラー %1$@、errno %2$@）。",
+    "ko": "iperf3 서버에서 오류가 보고되었습니다(iperf3 오류 %1$@, errno %2$@).",
+    "pt-BR": "O servidor iperf3 informou um erro (erro do iperf3 %1$@, errno %2$@).",
+    "zh-Hans": "iperf3 服务器报告了错误（iperf3 错误 %1$@，errno %2$@）。"
+  },
+  "The iperf3 server reported an error.": {
+    "de": "Der iperf3-Server meldete einen Fehler.",
+    "es": "El servidor iperf3 informó de un error.",
+    "fr": "Le serveur iperf3 a signalé une erreur.",
+    "it": "Il server iperf3 ha segnalato un errore.",
+    "ja": "iperf3 サーバがエラーを報告しました。",
+    "ko": "iperf3 서버에서 오류가 보고되었습니다.",
+    "pt-BR": "O servidor iperf3 informou um erro.",
+    "zh-Hans": "iperf3 服务器报告了错误。"
+  },
+  "Unexpected iperf3 state %1$@ (expected %2$@); is this an iperf3 server?": {
+    "de": "Unerwarteter iperf3-Zustand %1$@ (erwartet: %2$@). Ist das ein iperf3-Server?",
+    "es": "Estado de iperf3 inesperado %1$@ (se esperaba %2$@). ¿Es un servidor iperf3?",
+    "fr": "État iperf3 inattendu %1$@ (attendu : %2$@). S’agit-il bien d’un serveur iperf3 ?",
+    "it": "Stato iperf3 imprevisto %1$@ (atteso: %2$@). È davvero un server iperf3?",
+    "ja": "予期しない iperf3 の状態 %1$@（期待値 %2$@）。iperf3 サーバですか？",
+    "ko": "예상치 못한 iperf3 상태 %1$@(예상: %2$@). iperf3 서버가 맞나요?",
+    "pt-BR": "Estado inesperado do iperf3 %1$@ (esperado: %2$@). Isto é um servidor iperf3?",
+    "zh-Hans": "iperf3 状态 %1$@ 异常（应为 %2$@）。这是 iperf3 服务器吗？"
+  },
+  "Unexpected iperf3 state %1$@ before the test.": {
+    "de": "Unerwarteter iperf3-Zustand %1$@ vor dem Test.",
+    "es": "Estado de iperf3 inesperado %1$@ antes de la prueba.",
+    "fr": "État iperf3 inattendu %1$@ avant le test.",
+    "it": "Stato iperf3 imprevisto %1$@ prima del test.",
+    "ja": "テスト前に予期しない iperf3 の状態 %1$@ になりました。",
+    "ko": "테스트 전에 예상치 못한 iperf3 상태 %1$@ 가 발생했습니다.",
+    "pt-BR": "Estado inesperado do iperf3 %1$@ antes do teste.",
+    "zh-Hans": "测试前出现异常的 iperf3 状态 %1$@。"
+  },
+  "Bad results length %1$@ from the server.": {
+    "de": "Der Server hat eine ungültige Ergebnislänge (%1$@) gesendet.",
+    "es": "El servidor envió una longitud de resultados no válida (%1$@).",
+    "fr": "Le serveur a envoyé une longueur de résultats invalide (%1$@).",
+    "it": "Il server ha inviato una lunghezza dei risultati non valida (%1$@).",
+    "ja": "サーバから不正な長さ（%1$@）の結果が返されました。",
+    "ko": "서버가 잘못된 길이(%1$@)의 결과를 보냈습니다.",
+    "pt-BR": "O servidor enviou um tamanho de resultados inválido (%1$@).",
+    "zh-Hans": "服务器返回的结果长度 %1$@ 无效。"
+  },
+  "Bad results from the server.": {
+    "de": "Die Ergebnisse des Servers waren nicht lesbar.",
+    "es": "Los resultados del servidor no se pudieron leer.",
+    "fr": "Les résultats du serveur sont illisibles.",
+    "it": "I risultati del server non erano leggibili.",
+    "ja": "サーバの結果を読み取れませんでした。",
+    "ko": "서버의 결과를 읽을 수 없습니다.",
+    "pt-BR": "Não foi possível ler os resultados do servidor.",
+    "zh-Hans": "无法读取服务器返回的结果。"
+  },
+  "The server's UDP port didn't answer (a firewall may block UDP 5201).": {
+    "de": "Der UDP-Port des Servers antwortet nicht (eine Firewall blockiert möglicherweise UDP 5201).",
+    "es": "El puerto UDP del servidor no respondió (un cortafuegos puede estar bloqueando UDP 5201).",
+    "fr": "Le port UDP du serveur n’a pas répondu (un pare-feu bloque peut-être UDP 5201).",
+    "it": "La porta UDP del server non ha risposto (un firewall potrebbe bloccare UDP 5201).",
+    "ja": "サーバの UDP ポートが応答しませんでした（ファイアウォールが UDP 5201 を遮断している可能性があります）。",
+    "ko": "서버의 UDP 포트가 응답하지 않습니다(방화벽이 UDP 5201을 차단하고 있을 수 있습니다).",
+    "pt-BR": "A porta UDP do servidor não respondeu (um firewall pode estar bloqueando a UDP 5201).",
+    "zh-Hans": "服务器的 UDP 端口没有响应（防火墙可能拦截了 UDP 5201）。"
+  },
+  "Couldn't connect to %1$@:%2$@: %3$@": {
+    "de": "Verbindung zu %1$@:%2$@ nicht möglich: %3$@",
+    "es": "No se pudo conectar con %1$@:%2$@: %3$@",
+    "fr": "Connexion à %1$@:%2$@ impossible : %3$@",
+    "it": "Impossibile connettersi a %1$@:%2$@: %3$@",
+    "ja": "%1$@:%2$@ に接続できませんでした: %3$@",
+    "ko": "%1$@:%2$@에 연결할 수 없습니다: %3$@",
+    "pt-BR": "Não foi possível conectar a %1$@:%2$@: %3$@",
+    "zh-Hans": "无法连接到 %1$@:%2$@：%3$@"
+  },
+  "Couldn't open a data stream: %1$@": {
+    "de": "Datenstrom konnte nicht geöffnet werden: %1$@",
+    "es": "No se pudo abrir un flujo de datos: %1$@",
+    "fr": "Impossible d’ouvrir un flux de données : %1$@",
+    "it": "Impossibile aprire un flusso di dati: %1$@",
+    "ja": "データストリームを開けませんでした: %1$@",
+    "ko": "데이터 스트림을 열 수 없습니다: %1$@",
+    "pt-BR": "Não foi possível abrir um fluxo de dados: %1$@",
+    "zh-Hans": "无法打开数据流：%1$@"
+  },
+  "Couldn't write to the server": {
+    "de": "Schreiben zum Server nicht möglich",
+    "es": "No se pudo escribir en el servidor",
+    "fr": "Impossible d’écrire sur le serveur",
+    "it": "Impossibile scrivere sul server",
+    "ja": "サーバに書き込めませんでした",
+    "ko": "서버에 쓸 수 없습니다",
+    "pt-BR": "Não foi possível gravar no servidor",
+    "zh-Hans": "无法向服务器写入数据"
+  },
+  "Couldn't open a data stream": {
+    "de": "Datenstrom konnte nicht geöffnet werden",
+    "es": "No se pudo abrir un flujo de datos",
+    "fr": "Impossible d’ouvrir un flux de données",
+    "it": "Impossibile aprire un flusso di dati",
+    "ja": "データストリームを開けませんでした",
+    "ko": "데이터 스트림을 열 수 없습니다",
+    "pt-BR": "Não foi possível abrir um fluxo de dados",
+    "zh-Hans": "无法打开数据流"
+  },
+  "Couldn't open a UDP socket": {
+    "de": "UDP-Socket konnte nicht geöffnet werden",
+    "es": "No se pudo abrir un socket UDP",
+    "fr": "Impossible d’ouvrir un socket UDP",
+    "it": "Impossibile aprire un socket UDP",
+    "ja": "UDP ソケットを開けませんでした",
+    "ko": "UDP 소켓을 열 수 없습니다",
+    "pt-BR": "Não foi possível abrir um socket UDP",
+    "zh-Hans": "无法打开 UDP 套接字"
+  },
+  "Couldn't connect the UDP socket": {
+    "de": "UDP-Socket konnte nicht verbunden werden",
+    "es": "No se pudo conectar el socket UDP",
+    "fr": "Impossible de connecter le socket UDP",
+    "it": "Impossibile collegare il socket UDP",
+    "ja": "UDP ソケットを接続できませんでした",
+    "ko": "UDP 소켓을 연결할 수 없습니다",
+    "pt-BR": "Não foi possível conectar o socket UDP",
+    "zh-Hans": "无法连接 UDP 套接字"
+  },
+  "Couldn't reach the server's UDP port": {
+    "de": "UDP-Port des Servers nicht erreichbar",
+    "es": "No se pudo llegar al puerto UDP del servidor",
+    "fr": "Impossible de joindre le port UDP du serveur",
+    "it": "Impossibile raggiungere la porta UDP del server",
+    "ja": "サーバの UDP ポートに接続できませんでした",
+    "ko": "서버의 UDP 포트에 연결할 수 없습니다",
+    "pt-BR": "Não foi possível alcançar a porta UDP do servidor",
+    "zh-Hans": "无法连接服务器的 UDP 端口"
+  },
+  "Lost the control connection": {
+    "de": "Steuerverbindung verloren",
+    "es": "Se perdió la conexión de control",
+    "fr": "Connexion de contrôle perdue",
+    "it": "Connessione di controllo persa",
+    "ja": "制御接続が切断されました",
+    "ko": "제어 연결이 끊어졌습니다",
+    "pt-BR": "A conexão de controle foi perdida",
+    "zh-Hans": "控制连接已丢失"
+  },
+  "Connection refused": {
+    "de": "Verbindung abgelehnt",
+    "es": "Conexión rechazada",
+    "fr": "Connexion refusée",
+    "it": "Connessione rifiutata",
+    "ja": "接続が拒否されました",
+    "ko": "연결이 거부되었습니다",
+    "pt-BR": "Conexão recusada",
+    "zh-Hans": "连接被拒绝"
+  },
+  "The connection was reset": {
+    "de": "Die Verbindung wurde zurückgesetzt",
+    "es": "La conexión se restableció",
+    "fr": "La connexion a été réinitialisée",
+    "it": "La connessione è stata reimpostata",
+    "ja": "接続がリセットされました",
+    "ko": "연결이 재설정되었습니다",
+    "pt-BR": "A conexão foi redefinida",
+    "zh-Hans": "连接已被重置"
+  },
+  "The connection was aborted": {
+    "de": "Die Verbindung wurde abgebrochen",
+    "es": "La conexión se canceló",
+    "fr": "La connexion a été interrompue",
+    "it": "La connessione è stata interrotta",
+    "ja": "接続が中断されました",
+    "ko": "연결이 중단되었습니다",
+    "pt-BR": "A conexão foi interrompida",
+    "zh-Hans": "连接已中止"
+  },
+  "Address already in use": {
+    "de": "Adresse wird bereits verwendet",
+    "es": "La dirección ya está en uso",
+    "fr": "Adresse déjà utilisée",
+    "it": "Indirizzo già in uso",
+    "ja": "アドレスは既に使用されています",
+    "ko": "주소가 이미 사용 중입니다",
+    "pt-BR": "Endereço já em uso",
+    "zh-Hans": "地址已被占用"
+  },
+  "Address not available": {
+    "de": "Adresse nicht verfügbar",
+    "es": "Dirección no disponible",
+    "fr": "Adresse indisponible",
+    "it": "Indirizzo non disponibile",
+    "ja": "アドレスを利用できません",
+    "ko": "주소를 사용할 수 없습니다",
+    "pt-BR": "Endereço indisponível",
+    "zh-Hans": "地址不可用"
+  },
+  "The connection was closed": {
+    "de": "Die Verbindung wurde geschlossen",
+    "es": "La conexión se cerró",
+    "fr": "La connexion a été fermée",
+    "it": "La connessione è stata chiusa",
+    "ja": "接続が閉じられました",
+    "ko": "연결이 닫혔습니다",
+    "pt-BR": "A conexão foi encerrada",
+    "zh-Hans": "连接已关闭"
+  },
+  "The connection timed out": {
+    "de": "Zeitüberschreitung der Verbindung",
+    "es": "Se agotó el tiempo de la conexión",
+    "fr": "Délai de connexion dépassé",
+    "it": "Connessione scaduta",
+    "ja": "接続がタイムアウトしました",
+    "ko": "연결 시간이 초과되었습니다",
+    "pt-BR": "Tempo de conexão esgotado",
+    "zh-Hans": "连接超时"
+  },
+  "Permission denied": {
+    "de": "Zugriff verweigert",
+    "es": "Permiso denegado",
+    "fr": "Autorisation refusée",
+    "it": "Autorizzazione negata",
+    "ja": "権限がありません",
+    "ko": "권한이 거부되었습니다",
+    "pt-BR": "Permissão negada",
+    "zh-Hans": "权限被拒绝"
+  },
+  "Network is unreachable": {
+    "de": "Netzwerk nicht erreichbar",
+    "es": "La red no es accesible",
+    "fr": "Réseau inaccessible",
+    "it": "Rete non raggiungibile",
+    "ja": "ネットワークに到達できません",
+    "ko": "네트워크에 연결할 수 없습니다",
+    "pt-BR": "Rede inacessível",
+    "zh-Hans": "网络不可达"
+  },
+  "No route to host": {
+    "de": "Keine Route zum Host",
+    "es": "No hay ruta al host",
+    "fr": "Aucune route vers l’hôte",
+    "it": "Nessun percorso verso l’host",
+    "ja": "ホストへの経路がありません",
+    "ko": "호스트로 가는 경로가 없습니다",
+    "pt-BR": "Sem rota para o host",
+    "zh-Hans": "没有到主机的路由"
   }
 }

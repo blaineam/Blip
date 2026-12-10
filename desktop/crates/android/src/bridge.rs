@@ -556,7 +556,10 @@ mod tests {
                 break v;
             }
         };
-        assert!(v["error"].as_str().unwrap().contains("Couldn't"), "{v}");
+        // The language is German (see `init` above): the error reads in it, OS phrase included.
+        let err = v["error"].as_str().unwrap();
+        assert!(err.contains("Verbindung") && err.contains("abgelehnt"), "{v}");
+        assert!(!err.contains("Couldn't"), "{v}");
         assert_eq!(v["phase"], "idle");
     }
 

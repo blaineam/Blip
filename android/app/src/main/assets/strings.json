@@ -30,6 +30,16 @@
 " Este dispositivo estava perto do limite de CPU (%@%% de um núcleo).",
 " 此设备的 CPU 接近上限(单核的 %@%%)。"
 ],
+"%.2f%% loss": [
+"%.2f %% Verlust",
+"%.2f %% de pérdida",
+"%.2f %% de perte",
+"%.2f %% di perdita",
+"損失 %.2f %%",
+"손실 %.2f %%",
+"%.2f %% de perda",
+"丢包 %.2f %%"
+],
 "%1$@ negotiated %2$@ but %3$@ needs %4$@. A worn or too-short-rated cable, a bad connector or a port that can't do %3$@ makes the link drop to a lower speed.": [
 "%1$@ hat %2$@ ausgehandelt, %3$@ braucht aber %4$@. Ein verschlissenes oder zu schwach ausgelegtes Kabel, ein defekter Stecker oder ein Port, der %3$@ nicht kann, lässt die Verbindung auf eine niedrigere Geschwindigkeit zurückfallen.",
 "%1$@ negoció %2$@, pero %3$@ necesita %4$@. Un cable desgastado o de categoría insuficiente, un conector defectuoso o un puerto que no admite %3$@ hace que el enlace baje a una velocidad menor.",
@@ -1230,6 +1240,26 @@
 "Tempo ativo",
 "活动时间"
 ],
+"Address already in use": [
+"Adresse wird bereits verwendet",
+"La dirección ya está en uso",
+"Adresse déjà utilisée",
+"Indirizzo già in uso",
+"アドレスは既に使用されています",
+"주소가 이미 사용 중입니다",
+"Endereço já em uso",
+"地址已被占用"
+],
+"Address not available": [
+"Adresse nicht verfügbar",
+"Dirección no disponible",
+"Adresse indisponible",
+"Indirizzo non disponibile",
+"アドレスを利用できません",
+"주소를 사용할 수 없습니다",
+"Endereço indisponível",
+"地址不可用"
+],
 "Addresses": [
 "Adressen",
 "Direcciones",
@@ -1549,6 +1579,26 @@
 "지금 이 드라이브를 백업하세요. 고장 나고 있을 수 있습니다.",
 "Faça backup desta unidade agora — ela pode estar falhando.",
 "请立即备份该驱动器——它可能即将损坏。"
+],
+"Bad results from the server.": [
+"Die Ergebnisse des Servers waren nicht lesbar.",
+"Los resultados del servidor no se pudieron leer.",
+"Les résultats du serveur sont illisibles.",
+"I risultati del server non erano leggibili.",
+"サーバの結果を読み取れませんでした。",
+"서버의 결과를 읽을 수 없습니다.",
+"Não foi possível ler os resultados do servidor.",
+"无法读取服务器返回的结果。"
+],
+"Bad results length %1$@ from the server.": [
+"Der Server hat eine ungültige Ergebnislänge (%1$@) gesendet.",
+"El servidor envió una longitud de resultados no válida (%1$@).",
+"Le serveur a envoyé une longueur de résultats invalide (%1$@).",
+"Il server ha inviato una lunghezza dei risultati non valida (%1$@).",
+"サーバから不正な長さ（%1$@）の結果が返されました。",
+"서버가 잘못된 길이(%1$@)의 결과를 보냈습니다.",
+"O servidor enviou um tamanho de resultados inválido (%1$@).",
+"服务器返回的结果长度 %1$@ 无效。"
 ],
 "Band": [
 "Band",
@@ -2550,6 +2600,16 @@
 "Conexão",
 "连接"
 ],
+"Connection refused": [
+"Verbindung abgelehnt",
+"Conexión rechazada",
+"Connexion refusée",
+"Connessione rifiutata",
+"接続が拒否されました",
+"연결이 거부되었습니다",
+"Conexão recusada",
+"连接被拒绝"
+],
 "Copied": [
 "Kopiert",
 "Copiado",
@@ -2600,6 +2660,26 @@
 "Núcleos",
 "核心"
 ],
+"Couldn't connect the UDP socket": [
+"UDP-Socket konnte nicht verbunden werden",
+"No se pudo conectar el socket UDP",
+"Impossible de connecter le socket UDP",
+"Impossibile collegare il socket UDP",
+"UDP ソケットを接続できませんでした",
+"UDP 소켓을 연결할 수 없습니다",
+"Não foi possível conectar o socket UDP",
+"无法连接 UDP 套接字"
+],
+"Couldn't connect to %1$@:%2$@: %3$@": [
+"Verbindung zu %1$@:%2$@ nicht möglich: %3$@",
+"No se pudo conectar con %1$@:%2$@: %3$@",
+"Connexion à %1$@:%2$@ impossible : %3$@",
+"Impossibile connettersi a %1$@:%2$@: %3$@",
+"%1$@:%2$@ に接続できませんでした: %3$@",
+"%1$@:%2$@에 연결할 수 없습니다: %3$@",
+"Não foi possível conectar a %1$@:%2$@: %3$@",
+"无法连接到 %1$@:%2$@：%3$@"
+],
 "Couldn't keep the Mac awake with the lid closed.": [
 "Der Mac konnte mit geschlossenem Deckel nicht wach gehalten werden.",
 "No se pudo mantener el Mac activo con la tapa cerrada.",
@@ -2619,6 +2699,46 @@
 "OpenSpeedTest 위젯을 불러올 수 없습니다.",
 "Não foi possível carregar o widget do OpenSpeedTest.",
 "无法加载 OpenSpeedTest 组件。"
+],
+"Couldn't open a UDP socket": [
+"UDP-Socket konnte nicht geöffnet werden",
+"No se pudo abrir un socket UDP",
+"Impossible d’ouvrir un socket UDP",
+"Impossibile aprire un socket UDP",
+"UDP ソケットを開けませんでした",
+"UDP 소켓을 열 수 없습니다",
+"Não foi possível abrir um socket UDP",
+"无法打开 UDP 套接字"
+],
+"Couldn't open a data stream": [
+"Datenstrom konnte nicht geöffnet werden",
+"No se pudo abrir un flujo de datos",
+"Impossible d’ouvrir un flux de données",
+"Impossibile aprire un flusso di dati",
+"データストリームを開けませんでした",
+"데이터 스트림을 열 수 없습니다",
+"Não foi possível abrir um fluxo de dados",
+"无法打开数据流"
+],
+"Couldn't open a data stream: %1$@": [
+"Datenstrom konnte nicht geöffnet werden: %1$@",
+"No se pudo abrir un flujo de datos: %1$@",
+"Impossible d’ouvrir un flux de données : %1$@",
+"Impossibile aprire un flusso di dati: %1$@",
+"データストリームを開けませんでした: %1$@",
+"데이터 스트림을 열 수 없습니다: %1$@",
+"Não foi possível abrir um fluxo de dados: %1$@",
+"无法打开数据流：%1$@"
+],
+"Couldn't reach %1$@:%2$@. Is an iperf3 server running there?": [
+"%1$@:%2$@ ist nicht erreichbar. Läuft dort ein iperf3-Server?",
+"No se pudo llegar a %1$@:%2$@. ¿Hay un servidor iperf3 en marcha ahí?",
+"Impossible de joindre %1$@:%2$@. Un serveur iperf3 y est-il lancé ?",
+"Impossibile raggiungere %1$@:%2$@. C’è un server iperf3 in esecuzione?",
+"%1$@:%2$@ に接続できませんでした。そこで iperf3 サーバが動作していますか？",
+"%1$@:%2$@에 연결할 수 없습니다. 그곳에서 iperf3 서버가 실행 중인가요?",
+"Não foi possível alcançar %1$@:%2$@. Há um servidor iperf3 em execução lá?",
+"无法连接到 %1$@:%2$@。那里是否运行着 iperf3 服务器？"
 ],
 "Couldn't reach openspeedtest.com. Check your connection, or use a self-hosted server.": [
 "openspeedtest.com ist nicht erreichbar. Prüfe deine Verbindung oder nutze einen selbst gehosteten Server.",
@@ -2640,6 +2760,26 @@
 "Não foi possível alcançar o servidor iperf3: %@",
 "无法连接到 iperf3 服务器：%@"
 ],
+"Couldn't reach the server's UDP port": [
+"UDP-Port des Servers nicht erreichbar",
+"No se pudo llegar al puerto UDP del servidor",
+"Impossible de joindre le port UDP du serveur",
+"Impossibile raggiungere la porta UDP del server",
+"サーバの UDP ポートに接続できませんでした",
+"서버의 UDP 포트에 연결할 수 없습니다",
+"Não foi possível alcançar a porta UDP do servidor",
+"无法连接服务器的 UDP 端口"
+],
+"Couldn't resolve %1$@.": [
+"%1$@ konnte nicht aufgelöst werden.",
+"No se pudo resolver %1$@.",
+"Impossible de résoudre %1$@.",
+"Impossibile risolvere %1$@.",
+"%1$@ を解決できませんでした。",
+"%1$@의 주소를 확인할 수 없습니다.",
+"Não foi possível resolver %1$@.",
+"无法解析 %1$@。"
+],
 "Couldn't resolve that host.": [
 "Dieser Host konnte nicht aufgelöst werden.",
 "No se pudo resolver ese host.",
@@ -2649,6 +2789,16 @@
 "해당 호스트를 확인할 수 없습니다.",
 "Não foi possível resolver esse host.",
 "无法解析该主机。"
+],
+"Couldn't write to the server": [
+"Schreiben zum Server nicht möglich",
+"No se pudo escribir en el servidor",
+"Impossible d’écrire sur le serveur",
+"Impossibile scrivere sul server",
+"サーバに書き込めませんでした",
+"서버에 쓸 수 없습니다",
+"Não foi possível gravar no servidor",
+"无法向服务器写入数据"
 ],
 "Count of unsafe/unexpected shutdowns recorded by the drive.": [
 "Anzahl der vom Laufwerk erfassten unsicheren bzw. unerwarteten Abschaltungen.",
@@ -4590,6 +4740,16 @@
 "Perda",
 "丢包"
 ],
+"Lost the control connection": [
+"Steuerverbindung verloren",
+"Se perdió la conexión de control",
+"Connexion de contrôle perdue",
+"Connessione di controllo persa",
+"制御接続が切断されました",
+"제어 연결이 끊어졌습니다",
+"A conexão de controle foi perdida",
+"控制连接已丢失"
+],
 "Low Data Mode is active on this connection — app downloads, quality, and sync are being limited. Intentional? It's per-network in Wi-Fi/Cellular settings.": [
 "Der Datensparmodus ist auf dieser Verbindung aktiv — App-Downloads, Qualität und Synchronisierung werden begrenzt. Absicht? Er gilt pro Netzwerk in den WLAN-/Mobilfunk-Einstellungen.",
 "El modo de datos bajos está activo en esta conexión: descargas de apps, calidad y sincronización se limitan. ¿Es intencional? Se ajusta por red en Wi-Fi/Datos móviles.",
@@ -4789,6 +4949,16 @@
 "이 기기의 실제 성능을 측정하세요 — CPU, 메모리, GPU 처리량을 Blip의 고정 기준 단위로 측정하며, Blip을 실행하는 모든 Mac이나 iPhone과 비교할 수 있습니다. 전체 프로파일은 열 제한이 성능을 얼마나 가져가는지 보여주는 지속 부하 단계를 추가합니다.",
 "Meça o que este dispositivo realmente consegue — desempenho de CPU, memória e GPU nas unidades de referência fixas do Blip, comparável a qualquer Mac ou iPhone com o Blip. O perfil completo adiciona uma fase sustentada que mostra quanto desempenho os limites térmicos tiram.",
 "测量这台设备的真实实力 —— 以 Blip 的固定基准单位衡量 CPU、内存和 GPU 吞吐量，可与任何运行 Blip 的 Mac 或 iPhone 比较。完整测试还包含持续负载阶段，展示散热限制会拿走多少性能。"
+],
+"Measured with Blip": [
+"Gemessen mit Blip",
+"Medido con Blip",
+"Mesuré avec Blip",
+"Misurato con Blip",
+"Blip で測定",
+"Blip으로 측정",
+"Medido com o Blip",
+"由 Blip 测量"
 ],
 "Measuring latency…": [
 "Latenz wird gemessen…",
@@ -5090,6 +5260,16 @@
 "Ferramentas de rede",
 "网络工具"
 ],
+"Network is unreachable": [
+"Netzwerk nicht erreichbar",
+"La red no es accesible",
+"Réseau inaccessible",
+"Rete non raggiungibile",
+"ネットワークに到達できません",
+"네트워크에 연결할 수 없습니다",
+"Rede inacessível",
+"网络不可达"
+],
 "Network status dot": [
 "Netzwerk-Statuspunkt",
 "Punto de estado de red",
@@ -5199,6 +5379,16 @@
 "아직 표시할 공개 홉이 없습니다.",
 "Ainda não há saltos públicos para mostrar.",
 "暂无可标注的公网跃点。"
+],
+"No route to host": [
+"Keine Route zum Host",
+"No hay ruta al host",
+"Aucune route vers l’hôte",
+"Nessun percorso verso l’host",
+"ホストへの経路がありません",
+"호스트로 가는 경로가 없습니다",
+"Sem rota para o host",
+"没有到主机的路由"
 ],
 "No thermal throttling": [
 "Keine thermische Drosselung",
@@ -5779,6 +5969,16 @@
 "성능",
 "Desempenho",
 "性能"
+],
+"Permission denied": [
+"Zugriff verweigert",
+"Permiso denegado",
+"Autorisation refusée",
+"Autorizzazione negata",
+"権限がありません",
+"권한이 거부되었습니다",
+"Permissão negada",
+"权限被拒绝"
 ],
 "Personal best": [
 "Persönlicher Bestwert",
@@ -8150,6 +8350,46 @@
 "O cartão não mostra endereços nem nomes; apenas o rótulo abaixo, se você adicionar um.",
 "卡片不显示任何地址或名称；仅在你添加标签时显示下方的标签。"
 ],
+"The connection timed out": [
+"Zeitüberschreitung der Verbindung",
+"Se agotó el tiempo de la conexión",
+"Délai de connexion dépassé",
+"Connessione scaduta",
+"接続がタイムアウトしました",
+"연결 시간이 초과되었습니다",
+"Tempo de conexão esgotado",
+"连接超时"
+],
+"The connection was aborted": [
+"Die Verbindung wurde abgebrochen",
+"La conexión se canceló",
+"La connexion a été interrompue",
+"La connessione è stata interrotta",
+"接続が中断されました",
+"연결이 중단되었습니다",
+"A conexão foi interrompida",
+"连接已中止"
+],
+"The connection was closed": [
+"Die Verbindung wurde geschlossen",
+"La conexión se cerró",
+"La connexion a été fermée",
+"La connessione è stata chiusa",
+"接続が閉じられました",
+"연결이 닫혔습니다",
+"A conexão foi encerrada",
+"连接已关闭"
+],
+"The connection was reset": [
+"Die Verbindung wurde zurückgesetzt",
+"La conexión se restableció",
+"La connexion a été réinitialisée",
+"La connessione è stata reimpostata",
+"接続がリセットされました",
+"연결이 재설정되었습니다",
+"A conexão foi redefinida",
+"连接已被重置"
+],
 "The device is running %@ — performance is being throttled. Take it off the charger or out of the sun; skip benchmarking until nominal.": [
 "Das Gerät läuft %@ — die Leistung wird gedrosselt. Vom Ladegerät oder aus der Sonne nehmen; mit Benchmarks warten, bis es wieder normal ist.",
 "El dispositivo está %@: el rendimiento se está limitando. Quítalo del cargador o del sol; evita benchmarks hasta que esté normal.",
@@ -8210,13 +8450,23 @@
 "O servidor iperf3 recusou o teste (acesso negado).",
 "iperf3 服务器拒绝了测试（访问被拒绝）。"
 ],
+"The iperf3 server reported an error (iperf3 error %1$@, errno %2$@).": [
+"Der iperf3-Server meldete einen Fehler (iperf3-Fehler %1$@, errno %2$@).",
+"El servidor iperf3 informó de un error (error de iperf3 %1$@, errno %2$@).",
+"Le serveur iperf3 a signalé une erreur (erreur iperf3 %1$@, errno %2$@).",
+"Il server iperf3 ha segnalato un errore (errore iperf3 %1$@, errno %2$@).",
+"iperf3 サーバがエラーを報告しました（iperf3 エラー %1$@、errno %2$@）。",
+"iperf3 서버에서 오류가 보고되었습니다(iperf3 오류 %1$@, errno %2$@).",
+"O servidor iperf3 informou um erro (erro do iperf3 %1$@, errno %2$@).",
+"iperf3 服务器报告了错误（iperf3 错误 %1$@，errno %2$@）。"
+],
 "The iperf3 server reported an error.": [
-"Der iperf3-Server hat einen Fehler gemeldet.",
+"Der iperf3-Server meldete einen Fehler.",
 "El servidor iperf3 informó de un error.",
 "Le serveur iperf3 a signalé une erreur.",
 "Il server iperf3 ha segnalato un errore.",
 "iperf3 サーバがエラーを報告しました。",
-"iperf3 서버가 오류를 보고했습니다.",
+"iperf3 서버에서 오류가 보고되었습니다.",
 "O servidor iperf3 informou um erro.",
 "iperf3 服务器报告了错误。"
 ],
@@ -8370,6 +8620,16 @@
 "As mesmas opções de suporte e feedback, em uma janela que você pode manter aberta enquanto escreve.",
 "相同的支持与反馈选项，显示在一个可在你撰写时保持打开的窗口中。"
 ],
+"The server closed the connection.": [
+"Der Server hat die Verbindung geschlossen.",
+"El servidor cerró la conexión.",
+"Le serveur a fermé la connexion.",
+"Il server ha chiuso la connessione.",
+"サーバが接続を閉じました。",
+"서버가 연결을 닫았습니다.",
+"O servidor encerrou a conexão.",
+"服务器关闭了连接。"
+],
 "The server refused the test: it is busy running another test, or it restricts who may connect.": [
 "Der Server hat den Test abgelehnt: Er führt gerade einen anderen Test aus oder erlaubt nur bestimmte Verbindungen.",
 "El servidor rechazó la prueba: está ejecutando otra prueba o restringe quién puede conectarse.",
@@ -8379,6 +8639,16 @@
 "서버가 테스트를 거부했습니다. 다른 테스트를 실행 중이거나 연결할 수 있는 대상을 제한하고 있습니다.",
 "O servidor recusou o teste: ele está executando outro teste ou restringe quem pode se conectar.",
 "服务器拒绝了测试：它正在运行另一项测试，或限制了可连接的对象。"
+],
+"The server's UDP port didn't answer (a firewall may block UDP 5201).": [
+"Der UDP-Port des Servers antwortet nicht (eine Firewall blockiert möglicherweise UDP 5201).",
+"El puerto UDP del servidor no respondió (un cortafuegos puede estar bloqueando UDP 5201).",
+"Le port UDP du serveur n’a pas répondu (un pare-feu bloque peut-être UDP 5201).",
+"La porta UDP del server non ha risposto (un firewall potrebbe bloccare UDP 5201).",
+"サーバの UDP ポートが応答しませんでした（ファイアウォールが UDP 5201 を遮断している可能性があります）。",
+"서버의 UDP 포트가 응답하지 않습니다(방화벽이 UDP 5201을 차단하고 있을 수 있습니다).",
+"A porta UDP do servidor não respondeu (um firewall pode estar bloqueando a UDP 5201).",
+"服务器的 UDP 端口没有响应（防火墙可能拦截了 UDP 5201）。"
 ],
 "The system reports low memory: apps in the background are being closed.": [
 "Das System meldet wenig Speicher: Apps im Hintergrund werden geschlossen.",
@@ -8500,6 +8770,16 @@
 "Este dispositivo bloqueia ICMP sem privilégios, então ping e traceroute não funcionam aqui.",
 "此设备阻止非特权 ICMP，因此无法在此运行 Ping 和路由跟踪。"
 ],
+"This device's USB port tops out at %@, so it can't carry %@ however good the cable is.": [
+"Der USB-Anschluss dieses Geräts schafft höchstens %@, daher kann es %@ nicht übertragen, egal wie gut das Kabel ist.",
+"El puerto USB de este dispositivo llega como máximo a %@, así que no puede soportar %@ por muy bueno que sea el cable.",
+"Le port USB de cet appareil plafonne à %@ : il ne peut pas tenir %@, aussi bon que soit le câble.",
+"La porta USB di questo dispositivo arriva al massimo a %@, quindi non può gestire %@ per quanto buono sia il cavo.",
+"このデバイスの USB ポートは最大 %@ のため、ケーブルがどれだけ良くても %@ には対応できません。",
+"이 기기의 USB 포트는 최대 %@ 까지만 지원하므로 케이블이 아무리 좋아도 %@ 를 처리할 수 없습니다.",
+"A porta USB deste dispositivo chega no máximo a %@, então não consegue suportar %@, por melhor que seja o cabo.",
+"此设备的 USB 端口最高只有 %@，无论线缆多好都无法达到 %@。"
+],
 "This ran over Wi-Fi, so it says nothing about a cable run. Plug in by Ethernet.": [
 "Der Test lief über WLAN und sagt daher nichts über eine Kabelstrecke aus. Verbinde per Ethernet.",
 "Se ejecutó por Wi-Fi, así que no dice nada sobre un tramo de cable. Conecta por Ethernet.",
@@ -8579,6 +8859,16 @@
 "시간 초과",
 "Tempo esgotado",
 "超时"
+],
+"Timed out waiting for the server.": [
+"Zeitüberschreitung beim Warten auf den Server.",
+"Se agotó el tiempo de espera del servidor.",
+"Délai d’attente du serveur dépassé.",
+"Tempo scaduto in attesa del server.",
+"サーバの応答待ちがタイムアウトしました。",
+"서버 응답을 기다리다 시간이 초과되었습니다.",
+"Tempo esgotado à espera do servidor.",
+"等待服务器响应超时。"
 ],
 "Timeout": [
 "Zeitüberschreitung",
@@ -8919,6 +9209,26 @@
 "사용 불가",
 "Indisponível",
 "不可用"
+],
+"Unexpected iperf3 state %1$@ (expected %2$@); is this an iperf3 server?": [
+"Unerwarteter iperf3-Zustand %1$@ (erwartet: %2$@). Ist das ein iperf3-Server?",
+"Estado de iperf3 inesperado %1$@ (se esperaba %2$@). ¿Es un servidor iperf3?",
+"État iperf3 inattendu %1$@ (attendu : %2$@). S’agit-il bien d’un serveur iperf3 ?",
+"Stato iperf3 imprevisto %1$@ (atteso: %2$@). È davvero un server iperf3?",
+"予期しない iperf3 の状態 %1$@（期待値 %2$@）。iperf3 サーバですか？",
+"예상치 못한 iperf3 상태 %1$@(예상: %2$@). iperf3 서버가 맞나요?",
+"Estado inesperado do iperf3 %1$@ (esperado: %2$@). Isto é um servidor iperf3?",
+"iperf3 状态 %1$@ 异常（应为 %2$@）。这是 iperf3 服务器吗？"
+],
+"Unexpected iperf3 state %1$@ before the test.": [
+"Unerwarteter iperf3-Zustand %1$@ vor dem Test.",
+"Estado de iperf3 inesperado %1$@ antes de la prueba.",
+"État iperf3 inattendu %1$@ avant le test.",
+"Stato iperf3 imprevisto %1$@ prima del test.",
+"テスト前に予期しない iperf3 の状態 %1$@ になりました。",
+"테스트 전에 예상치 못한 iperf3 상태 %1$@ 가 발생했습니다.",
+"Estado inesperado do iperf3 %1$@ antes do teste.",
+"测试前出现异常的 iperf3 状态 %1$@。"
 ],
 "Unexpected reply from the server: %@": [
 "Unerwartete Antwort vom Server: %@",
@@ -9710,6 +10020,16 @@
 "média",
 "平均"
 ],
+"bad results length %lld": [
+"ungültige Ergebnislänge %lld",
+"longitud de resultados no válida %lld",
+"longueur de résultats invalide %lld",
+"lunghezza dei risultati non valida %lld",
+"結果の長さ %lld が不正です",
+"잘못된 결과 길이 %lld",
+"tamanho de resultados inválido %lld",
+"结果长度 %lld 无效"
+],
 "best %@": [
 "Bestwert %@",
 "mejor %@",
@@ -9783,7 +10103,7 @@
 "full duplex": [
 "Vollduplex",
 "dúplex completo",
-"full duplex",
+"duplex intégral",
 "full duplex",
 "全二重",
 "전이중",
@@ -10060,6 +10380,16 @@
 "teste rápido",
 "快速测试"
 ],
+"results weren't a JSON object": [
+"Die Ergebnisse waren kein JSON-Objekt",
+"los resultados no eran un objeto JSON",
+"les résultats n’étaient pas un objet JSON",
+"i risultati non erano un oggetto JSON",
+"結果が JSON オブジェクトではありませんでした",
+"결과가 JSON 객체가 아니었습니다",
+"os resultados não eram um objeto JSON",
+"结果不是 JSON 对象"
+],
 "run": [
 "Start",
 "iniciar",
@@ -10109,6 +10439,46 @@
 "심각",
 "sério",
 "严重"
+],
+"state %lld instead of CREATE_STREAMS": [
+"Zustand %lld statt CREATE_STREAMS",
+"estado %lld en lugar de CREATE_STREAMS",
+"état %lld au lieu de CREATE_STREAMS",
+"stato %lld invece di CREATE_STREAMS",
+"CREATE_STREAMS ではなく状態 %lld",
+"CREATE_STREAMS 대신 상태 %lld",
+"estado %lld em vez de CREATE_STREAMS",
+"状态为 %lld，而不是 CREATE_STREAMS"
+],
+"state %lld instead of EXCHANGE_RESULTS": [
+"Zustand %lld statt EXCHANGE_RESULTS",
+"estado %lld en lugar de EXCHANGE_RESULTS",
+"état %lld au lieu de EXCHANGE_RESULTS",
+"stato %lld invece di EXCHANGE_RESULTS",
+"EXCHANGE_RESULTS ではなく状態 %lld",
+"EXCHANGE_RESULTS 대신 상태 %lld",
+"estado %lld em vez de EXCHANGE_RESULTS",
+"状态为 %lld，而不是 EXCHANGE_RESULTS"
+],
+"state %lld instead of PARAM_EXCHANGE": [
+"Zustand %lld statt PARAM_EXCHANGE",
+"estado %lld en lugar de PARAM_EXCHANGE",
+"état %lld au lieu de PARAM_EXCHANGE",
+"stato %lld invece di PARAM_EXCHANGE",
+"PARAM_EXCHANGE ではなく状態 %lld",
+"PARAM_EXCHANGE 대신 상태 %lld",
+"estado %lld em vez de PARAM_EXCHANGE",
+"状态为 %lld，而不是 PARAM_EXCHANGE"
+],
+"state %lld instead of TEST_RUNNING": [
+"Zustand %lld statt TEST_RUNNING",
+"estado %lld en lugar de TEST_RUNNING",
+"état %lld au lieu de TEST_RUNNING",
+"stato %lld invece di TEST_RUNNING",
+"TEST_RUNNING ではなく状態 %lld",
+"TEST_RUNNING 대신 상태 %lld",
+"estado %lld em vez de TEST_RUNNING",
+"状态为 %lld，而不是 TEST_RUNNING"
 ],
 "struggles": [
 "schwierig",

@@ -60,7 +60,7 @@ Ahora también en iPhone y iPad. Datos en vivo, Blip Bench con Neural Engine, te
 ## whats_new
 2.0.14 — Prueba tus tendidos de cable.
 
-* El nuevo Line Test califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
+* La nueva prueba de velocidad del cable califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
 
 ## description_ios
 Blip lleva a tu iPhone y iPad estadísticas fiables del dispositivo, un benchmark de verdad y herramientas de red completas — con la misma filosofía ultraligera de Blip para Mac, gratis y en una sola app.
@@ -82,12 +82,12 @@ Sin cuentas, sin anuncios, sin seguimiento. Todo lo que muestra Blip es lo que i
 ## whats_new_ios
 2.0.14 — Prueba tus tendidos de cable.
 
-* El nuevo Line Test en la pestaña Velocidad califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
+* La nueva prueba de velocidad del cable en la pestaña Velocidad califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
 
 ## whats_new_macos
 2.0.14 — Prueba tus tendidos de cable.
 
-* El nuevo Line Test en Ajustes califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
+* La nueva prueba de velocidad del cable en Ajustes califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
 
 ## marketing_url
 https://wemiller.com/apps/blip/
