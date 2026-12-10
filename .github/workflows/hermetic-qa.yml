@@ -1,0 +1,52 @@
+# The line-test QA gate needs no attached hardware. The real runner and verdict are driven against
+# a real stock `iperf3 -s`: on loopback (a clean virtual link, link media unknown) and across a
+# veth pair between two network namespaces shaped with `tc netem` (clean, negotiated below target,
+# packet loss, rate limit, jitter). Nothing here needs a cable, a NAS, a router or an adapter.
+name: Hermetic QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/hermetic-qa.yml'
+  pull_request:
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/hermetic-qa.yml'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  line-test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Tools (iperf3, iproute2, netem)
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y iperf3 iproute2 "linux-modules-extra-$(uname -r)" || true
+          sudo modprobe sch_netem
+          iperf3 --version | head -1
+
+      - name: Rust toolchain
+        run: |
+          rustup update stable --no-self-update
+          rustup default stable
+
+      - name: Build the hermetic test
+        run: cargo test -p blip-core --test hermetic_linetest --no-run
+
+      - name: Loopback (clean virtual link, link unknown)
+        run: BLIP_HERMETIC=1 cargo test -p blip-core --test hermetic_linetest -- --nocapture --test-threads=1
+
+      - name: Shaped virtual links (netns + netem)
+        run: |
+          BIN=$(ls -t target/debug/deps/hermetic_linetest-* | grep -v '\.d$' | head -1)
+          sudo BIN="$PWD/$BIN" bash tools/hermetic-linetest.sh
