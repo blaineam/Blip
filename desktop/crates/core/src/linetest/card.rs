@@ -231,7 +231,7 @@ mod tests {
             "Ethernet 3",
             "5201",
         ] {
-            assert!(!blob.contains(secret), "card leaks {secret}: {blob}");
+            assert!(!blob.contains(secret), "the serialized card leaks a private field");
         }
         assert!(c.label.is_empty());
         assert!(c.visible_text().iter().all(|t| !t.contains("nas")));
