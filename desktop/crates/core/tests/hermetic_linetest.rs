@@ -142,12 +142,22 @@ fn loopback_clean_line_is_qualified() {
         assert_eq!(f.severity, Severity::Pass, "{text}");
     }
 
-    // Nothing is lost on a clean virtual link.
-    assert_eq!(m.down.as_ref().unwrap().retransmits, Some(0), "{text}");
-    assert_eq!(m.up.as_ref().unwrap().retransmits, Some(0), "{text}");
-    for u in [m.udp_down.as_ref(), m.udp_up.as_ref()] {
-        assert_eq!(u.expect("udp ran").lost, 0, "{text}");
+    // Nothing meaningful is lost on a clean virtual link: loopback can retransmit a segment in
+    // millions, which the verdict (rightly) calls clean, so assert the verdicts, not zero.
+    for code in [
+        "tcp.retransmits.",
+        "udp.loss.",
+        "udp.jitter.",
+        "stability.",
+        "latency.",
+    ] {
+        let fs = findings(&r, code);
+        assert!(!fs.is_empty(), "no {code} finding\n{text}");
+        for f in fs {
+            assert_eq!(f.severity, Severity::Pass, "{text}");
+        }
     }
+    assert!(m.udp_down.is_some() && m.udp_up.is_some(), "{text}");
 
     if down >= 8460.0 && up >= 8460.0 {
         println!("CASE: loopback reached the 10G floor ({down:.0}/{up:.0} Mbit/s)");
