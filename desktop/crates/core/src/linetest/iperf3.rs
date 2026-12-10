@@ -479,19 +479,25 @@ fn udp_handshake(addr: SocketAddr) -> Res<(UdpSocket, Option<u64>)> {
     let granted = sys::udp_buffers(&sock, UDP_BUF);
     sock.connect(addr)
         .map_err(|e| io_err("Couldn't connect the UDP socket", e))?;
-    // The handshake and its reply are single datagrams: on a lossy or reordering link either can be
-    // lost, delayed or overtaken by a stray datagram (late data from an earlier test). Ignore
-    // anything that isn't the 4-byte reply, and ask again if nothing answers within two seconds.
+    // The handshake and its reply are single datagrams. On a lossy or reordering link the reply can
+    // be lost, delayed, or overtaken by the first data packets of a download. Any datagram from the
+    // server proves it took the handshake, so look (without consuming) and go on if it isn't the
+    // reply; ask again only if nothing at all answers within two seconds.
     sock.set_read_timeout(Some(Duration::from_millis(250))).ok();
-    let mut reply = [0u8; 2048];
+    let mut dgram = [0u8; 2048];
     for attempt in 0..3 {
         sock.send(&[0x39, 0x38, 0x37, 0x36])
             .map_err(|e| io_err("Couldn't reach the server's UDP port", e))?;
         let began = Instant::now();
         while began.elapsed() < Duration::from_secs(2) {
-            match sock.recv(&mut reply) {
-                Ok(4) if reply[..4] == [0x36, 0x37, 0x38, 0x39] => return Ok((sock, granted)),
-                Ok(_) => continue,
+            match sock.peek(&mut dgram) {
+                Ok(4) => {
+                    let _ = sock.recv(&mut dgram); // the reply (or a 4-byte stray): consume it
+                    if dgram[..4] == [0x36, 0x37, 0x38, 0x39] {
+                        return Ok((sock, granted));
+                    }
+                }
+                Ok(_) => return Ok((sock, granted)), // data already flowing; leave it queued
                 Err(e) if matches!(e.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut) => {}
                 Err(e) => {
                     // An ICMP "port unreachable" surfaces as a refused connection: nothing is listening.

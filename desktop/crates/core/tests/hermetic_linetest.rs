@@ -57,11 +57,12 @@ fn loopback_server() -> (Server, u16) {
         .stderr(Stdio::null())
         .spawn()
         .expect("start iperf3");
+    let srv = Server(child); // killed and waited on whatever happens next
     for _ in 0..50 {
         if std::net::TcpStream::connect(("127.0.0.1", port)).is_ok() {
             // A bare connect makes iperf3 log an aborted test; give it a moment to reset.
             std::thread::sleep(Duration::from_millis(1500));
-            return (Server(child), port);
+            return (srv, port);
         }
         std::thread::sleep(Duration::from_millis(100));
     }

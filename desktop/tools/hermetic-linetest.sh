@@ -21,8 +21,12 @@ ip addr add $CIP/24 dev $C; ip link set $C up
 ip netns exec $S ip addr add $SIP/24 dev $P
 ip netns exec $S ip link set $P up
 ip netns exec $S ip link set lo up
-ip netns exec $S iperf3 -s -p $PORT -D --logfile /tmp/bl-iperf3.log
-sleep 1
+start_server() { # a fresh stock server per scenario: a test the client abandoned can leave one busy
+    pkill -f "iperf3 -s -p $PORT" 2>/dev/null; sleep 0.5
+    ip netns exec $S iperf3 -s -p $PORT -D --logfile /tmp/bl-iperf3.log
+    sleep 1
+}
+start_server
 ping -c1 -W2 $SIP >/dev/null || { echo "veth pair isn't passing traffic"; exit 1; }
 
 shape() { # shape "<netem args>" — applied to both ends so both directions see it ("" clears)
@@ -37,6 +41,7 @@ shape() { # shape "<netem args>" — applied to both ends so both directions see
 scenario() { # name netem target expect codes clean iface_speed
     local name=$1 netem=$2 target=$3 expect=$4 codes=$5 clean=$6 speed=${7:-10000}
     echo "=== $name  (netem: ${netem:-none}, target $target, expect $expect)"
+    start_server
     shape "$netem"
     sleep 2
     if BLIP_HERMETIC=1 BLIP_HERMETIC_SERVER=$SIP:$PORT BLIP_HERMETIC_TARGET=$target \
