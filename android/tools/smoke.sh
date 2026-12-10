@@ -190,6 +190,41 @@ if [ -n "${LINE_SERVER:-}" ]; then
     shot 8e-line-result-top
     "$adb" shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
     "$adb" shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -oE 'text="[^"]{3,}"' | head -60 >"$out/line-result-text.txt" || true
+
+    # The same run in another language (LINE_LOCALE, e.g. de): per-app languages exist from
+    # Android 13, so older images skip it. Every label is looked up in the app's own catalog.
+    if [ -n "${LINE_LOCALE:-}" ] && [ "$("$adb" shell getprop ro.build.version.sdk | tr -d '\r')" -ge 33 ]; then
+        step "line test in $LINE_LOCALE"
+        word() { python3 - "$1" "$LINE_LOCALE" "$(dirname "$0")/../app/src/main/assets/strings.json" <<'PY'
+import json, sys
+key, lang, path = sys.argv[1:4]
+d = json.load(open(path, encoding="utf-8"))
+print(d["strings"][key][d["langs"].index(lang)])
+PY
+        }
+        "$adb" shell cmd locale set-app-locales "$pkg" --locales "$LINE_LOCALE" >/dev/null
+        "$adb" shell am force-stop "$pkg"
+        "$adb" shell am start -W -n "$pkg/.MainActivity" >/dev/null
+        sleep 5
+        alive "relaunch in $LINE_LOCALE"
+        tap "$(word Line)" last
+        tap "$(word Start)"
+        expect "$(word 'Cancel')" 20
+        sleep 20
+        shot "8f-line-running-$LINE_LOCALE"
+        expect "$(word Why)" "${LINE_WAIT:-60}"
+        alive "line test result in $LINE_LOCALE"
+        shot "8g-line-result-$LINE_LOCALE"
+        for _ in 1 2 3 4; do "$adb" shell input swipe $((w / 2)) $((h * 30 / 100)) $((w / 2)) $((h * 80 / 100)) 300; sleep 1; done
+        shot "8h-line-result-top-$LINE_LOCALE"
+        dump | grep -qE "text=\"Why\"" && fail "English \"Why\" is still on the $LINE_LOCALE result screen"
+        "$adb" shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true
+        "$adb" shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep -oE 'text="[^"]{3,}"' | head -60 >"$out/line-result-text-$LINE_LOCALE.txt" || true
+        "$adb" shell cmd locale set-app-locales "$pkg" --locales en-US >/dev/null
+        "$adb" shell am force-stop "$pkg"
+        "$adb" shell am start -W -n "$pkg/.MainActivity" >/dev/null
+        sleep 5
+    fi
 fi
 tap "Overview"
 

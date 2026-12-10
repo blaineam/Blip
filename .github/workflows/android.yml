@@ -139,6 +139,8 @@ jobs:
         env:
           LINE_SERVER: 10.0.2.2:5201
           LINE_WAIT: '150'
+          # Per-app languages exist from Android 13: the API 35 run repeats the Line test in German.
+          LINE_LOCALE: ${{ matrix.api == 35 && 'de' || '' }}
         with:
           api-level: ${{ matrix.api }}
           arch: x86_64
