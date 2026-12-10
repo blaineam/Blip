@@ -18,8 +18,8 @@ use serde::{Deserialize, Serialize};
 use crate::model::Interface;
 pub use iperf3::{Error, DEFAULT_PORT};
 pub use verdict::{
-    evaluate, Category, Finding, LatencyResult, LinkInfo, Measurements, Overall, Severity, Target, TcpResult,
-    UdpResult, Verdict,
+    evaluate, Category, Finding, LatencyResult, LinkInfo, Measurements, Note, Overall, Severity, Target,
+    TcpResult, UdpResult, Verdict,
 };
 
 pub const MAX_STREAMS: u32 = 16;
@@ -160,6 +160,18 @@ pub struct Report {
     pub streams: u32,
     pub measurements: Measurements,
     pub verdict: Verdict,
+}
+
+impl Report {
+    /// The report with every finding's `message` in the active UI language, for a front end that
+    /// shows `message` as it is (Android's). `tpl`/`args` stay, so nothing is lost.
+    pub fn localized(&self) -> Report {
+        let mut r = self.clone();
+        for f in &mut r.verdict.findings {
+            f.message = f.localized();
+        }
+        r
+    }
 }
 
 /// One round trip to the host, in ms. The platform's ICMP echo (`blip_platform::ping`).
@@ -326,7 +338,20 @@ pub fn run(cfg: &Config, cancel: &Arc<AtomicBool>, on_event: &mut dyn FnMut(Even
                 }
             }
             Err(Error::Cancelled) => return Err(Error::Cancelled),
-            Err(e) => m.notes.push(format!("The UDP {name} test couldn't run: {e}")),
+            Err(e) => {
+                let (tpl, args) = (
+                    "The UDP %1$@ test couldn't run: %2$@",
+                    vec![name.to_string(), e.localized_arg()],
+                );
+                let plain: Vec<&dyn std::fmt::Display> = vec![&name, &e];
+                // `notes` keeps the English text; `note_tpls` lets a UI show it in its language.
+                m.notes.push(crate::i18n::format_apple(tpl, &plain));
+                m.note_tpls.resize(m.notes.len() - 1, Default::default());
+                m.note_tpls.push(Note {
+                    tpl: tpl.into(),
+                    args,
+                });
+            }
         }
     }
 

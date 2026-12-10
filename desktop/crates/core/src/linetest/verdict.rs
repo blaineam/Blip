@@ -138,6 +138,11 @@ fn nested(tpl: &str, args: &[String]) -> String {
     o
 }
 
+/// A fragment with no arguments that is itself a UI string: shown through `t()` when localized.
+pub(crate) fn nested_arg(tpl: &str) -> String {
+    nested(tpl, &[])
+}
+
 fn loc_arg(a: &str) -> String {
     match a.strip_prefix(NEST) {
         Some(rest) => {
@@ -315,6 +320,17 @@ pub struct Measurements {
     /// by default.
     #[serde(default)]
     pub notes: Vec<String>,
+    /// The translatable form of `notes[i]` (same index) when the runner has one: the template and
+    /// its formatted arguments. Missing or shorter means that note is plain text.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub note_tpls: Vec<Note>,
+}
+
+/// A runner note as a template (`%1$@` placeholders) plus formatted arguments.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct Note {
+    pub tpl: String,
+    pub args: Vec<String>,
 }
 
 fn finding(category: Category, severity: Severity, code: &str, message: String) -> Finding {
@@ -723,7 +739,11 @@ pub fn evaluate(m: &Measurements) -> Verdict {
     }
 
     for (i, n) in m.notes.iter().enumerate() {
-        f.push(finding(Info, Warn, &format!("note.{}", i + 1), n.clone()));
+        let code = format!("note.{}", i + 1);
+        match m.note_tpls.get(i).filter(|t| !t.tpl.is_empty()) {
+            Some(t) => f.push(finding_t(Info, Warn, &code, &t.tpl, t.args.clone())),
+            None => f.push(finding(Info, Warn, &code, n.clone())),
+        }
     }
     f.sort_by_key(|a| std::cmp::Reverse(a.severity));
     let overall = if f.iter().any(|x| x.category.is_line() && x.severity == Fail) {
@@ -794,6 +814,7 @@ mod tests {
             udp_down: Some(udp(0.0, 0.01)),
             udp_up: Some(udp(0.0, 0.01)),
             notes: vec![],
+            note_tpls: vec![],
         }
     }
 
@@ -1339,6 +1360,17 @@ mod tests {
             usb_limit_mbps: Some(480),
         });
         m.notes = vec!["UDP was blocked".into()];
+        scenarios.push(m);
+        // A runner note in its translatable form, with a refusal sentence nested in it.
+        let mut m = good();
+        m.notes = vec!["The UDP upload test couldn't run: refused".into()];
+        m.note_tpls = vec![Note {
+            tpl: "The UDP %1$@ test couldn't run: %2$@".into(),
+            args: vec![
+                "upload".into(),
+                crate::linetest::iperf3::Error::AccessDenied.localized_arg(),
+            ],
+        }];
         scenarios.push(m);
         let mut m = good();
         if let Some(l) = m.link.as_mut() {

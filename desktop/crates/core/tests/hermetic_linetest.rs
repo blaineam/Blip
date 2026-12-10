@@ -46,7 +46,11 @@ impl Drop for Server {
 
 /// A stock iperf3 server on a free loopback port.
 fn loopback_server() -> (Server, u16) {
-    let port = TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
+    let port = TcpListener::bind("127.0.0.1:0")
+        .unwrap()
+        .local_addr()
+        .unwrap()
+        .port();
     let child = Command::new("iperf3")
         .args(["-s", "-B", "127.0.0.1", "-p", &port.to_string()])
         .stdout(Stdio::null())
@@ -99,7 +103,11 @@ fn dump(r: &Report) -> String {
 }
 
 fn findings<'a>(r: &'a Report, code: &str) -> Vec<&'a linetest::Finding> {
-    r.verdict.findings.iter().filter(|f| f.code.starts_with(code)).collect()
+    r.verdict
+        .findings
+        .iter()
+        .filter(|f| f.code.starts_with(code))
+        .collect()
 }
 
 /// The clean-line case on a virtual link with no cable. Loopback on a quiet machine moves far
@@ -112,7 +120,13 @@ fn loopback_clean_line_is_qualified() {
         return;
     }
     let (_srv, port) = loopback_server();
-    let r = run("127.0.0.1", port, Target::G10, Length::Quick, vec![loopback_iface()]);
+    let r = run(
+        "127.0.0.1",
+        port,
+        Target::G10,
+        Length::Quick,
+        vec![loopback_iface()],
+    );
     let text = dump(&r);
     println!("{text}");
     let m = &r.measurements;
@@ -152,7 +166,13 @@ fn loopback_clean_line_is_qualified_at_one_gig() {
         return;
     }
     let (_srv, port) = loopback_server();
-    let r = run("127.0.0.1", port, Target::G1, Length::Quick, vec![loopback_iface()]);
+    let r = run(
+        "127.0.0.1",
+        port,
+        Target::G1,
+        Length::Quick,
+        vec![loopback_iface()],
+    );
     let text = dump(&r);
     println!("{text}");
     assert_eq!(r.verdict.overall, Overall::Pass, "{text}");
@@ -172,7 +192,8 @@ fn scripted_link() {
         return;
     };
     let (host, port) = server.rsplit_once(':').expect("host:port");
-    let target = Target::parse(&std::env::var("BLIP_HERMETIC_TARGET").unwrap_or_else(|_| "1g".into())).unwrap();
+    let target =
+        Target::parse(&std::env::var("BLIP_HERMETIC_TARGET").unwrap_or_else(|_| "1g".into())).unwrap();
     let ifaces = std::env::var("BLIP_HERMETIC_IFACE")
         .ok()
         .map(|v| {
@@ -182,7 +203,10 @@ fn scripted_link() {
                 name: p[0].into(),
                 kind: InterfaceKind::Ethernet,
                 ipv4: vec![p[1].into()],
-                link_speed_bps: p.get(2).and_then(|s| s.parse::<u64>().ok()).map(|m| m * 1_000_000),
+                link_speed_bps: p
+                    .get(2)
+                    .and_then(|s| s.parse::<u64>().ok())
+                    .map(|m| m * 1_000_000),
                 is_up: true,
                 ..Default::default()
             }]
@@ -199,13 +223,24 @@ fn scripted_link() {
         Overall::Fail => "fail",
     };
     assert_eq!(overall, expect, "{text}");
-    for code in std::env::var("BLIP_HERMETIC_CODES").unwrap_or_default().split(',').filter(|c| !c.is_empty()) {
+    for code in std::env::var("BLIP_HERMETIC_CODES")
+        .unwrap_or_default()
+        .split(',')
+        .filter(|c| !c.is_empty())
+    {
         assert!(
-            r.verdict.findings.iter().any(|f| f.code == code && f.severity != Severity::Pass),
+            r.verdict
+                .findings
+                .iter()
+                .any(|f| f.code == code && f.severity != Severity::Pass),
             "expected a warning or failure for {code}\n{text}"
         );
     }
-    for prefix in std::env::var("BLIP_HERMETIC_CLEAN").unwrap_or_default().split(',').filter(|c| !c.is_empty()) {
+    for prefix in std::env::var("BLIP_HERMETIC_CLEAN")
+        .unwrap_or_default()
+        .split(',')
+        .filter(|c| !c.is_empty())
+    {
         for f in findings(&r, prefix) {
             assert_eq!(f.severity, Severity::Pass, "{} should be clean\n{text}", f.code);
         }

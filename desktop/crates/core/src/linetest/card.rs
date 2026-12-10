@@ -188,6 +188,7 @@ mod tests {
             }),
             udp_up: None,
             notes: vec!["UDP blocked for 192.168.1.50".into()],
+            note_tpls: vec![],
         };
         let verdict = evaluate(&m);
         Report {

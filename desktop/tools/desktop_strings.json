@@ -2308,5 +2308,35 @@
     "ko": " 이 기기는 CPU 한계에 가까웠습니다(1코어의 %@%%).",
     "pt-BR": " Este dispositivo estava perto do limite de CPU (%@%% de um núcleo).",
     "zh-Hans": " 此设备的 CPU 接近上限(单核的 %@%%)。"
+  },
+  "The UDP %1$@ test couldn't run: %2$@": {
+    "de": "Der UDP-%1$@-Test konnte nicht laufen: %2$@",
+    "es": "La prueba UDP de %1$@ no pudo ejecutarse: %2$@",
+    "fr": "Le test UDP de %1$@ n’a pas pu s’exécuter : %2$@",
+    "it": "Il test UDP di %1$@ non è stato eseguito: %2$@",
+    "ja": "UDP%1$@テストを実行できませんでした: %2$@",
+    "ko": "UDP %1$@ 테스트를 실행할 수 없었습니다: %2$@",
+    "pt-BR": "O teste UDP de %1$@ não pôde ser executado: %2$@",
+    "zh-Hans": "UDP%1$@测试无法运行：%2$@"
+  },
+  "The server refused the test: it is busy running another test, or it restricts who may connect.": {
+    "de": "Der Server hat den Test abgelehnt: Er führt gerade einen anderen Test aus oder erlaubt nur bestimmte Verbindungen.",
+    "es": "El servidor rechazó la prueba: está ejecutando otra prueba o restringe quién puede conectarse.",
+    "fr": "Le serveur a refusé le test : il exécute déjà un autre test ou limite les connexions autorisées.",
+    "it": "Il server ha rifiutato il test: sta eseguendo un altro test oppure limita chi può connettersi.",
+    "ja": "サーバーがテストを拒否しました。別のテストを実行中か、接続できる相手を制限しています。",
+    "ko": "서버가 테스트를 거부했습니다. 다른 테스트를 실행 중이거나 연결할 수 있는 대상을 제한하고 있습니다.",
+    "pt-BR": "O servidor recusou o teste: ele está executando outro teste ou restringe quem pode se conectar.",
+    "zh-Hans": "服务器拒绝了测试：它正在运行另一项测试，或限制了可连接的对象。"
+  },
+  "Cancelled.": {
+    "de": "Abgebrochen.",
+    "es": "Cancelado.",
+    "fr": "Annulé.",
+    "it": "Annullato.",
+    "ja": "キャンセルしました。",
+    "ko": "취소되었습니다.",
+    "pt-BR": "Cancelado.",
+    "zh-Hans": "已取消。"
   }
 }

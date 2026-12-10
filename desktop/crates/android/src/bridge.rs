@@ -381,7 +381,7 @@ pub fn line_test(input: &str) -> String {
     };
     LINE_CANCEL.store(false, Ordering::Relaxed);
     match blip_core::linetest::run(&cfg, &LINE_CANCEL, &mut |_| {}) {
-        Ok(r) => serde_json::to_string(&r).unwrap_or_else(|e| err(&e.to_string())),
+        Ok(r) => serde_json::to_string(&r.localized()).unwrap_or_else(|e| err(&e.to_string())),
         Err(e) => err(&e.to_string()),
     }
 }
@@ -462,7 +462,7 @@ pub fn line_state() -> String {
         "curve": s.curve,
         "down": down,
         "up": up,
-        "report": s.report,
+        "report": s.report.as_ref().map(|r| r.localized()),
         "error": s.error,
     })
     .to_string()

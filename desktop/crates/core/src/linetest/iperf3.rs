@@ -62,6 +62,18 @@ impl fmt::Display for Error {
 impl std::error::Error for Error {}
 
 impl Error {
+    /// This error as an argument of a translatable template: the refusal sentence is a UI string
+    /// (a nested fragment, see `verdict`); OS and protocol detail passes through as it came.
+    pub fn localized_arg(&self) -> String {
+        match self {
+            Error::AccessDenied => super::verdict::nested_arg(
+                "The server refused the test: it is busy running another test, or it restricts who may connect.",
+            ),
+            Error::Cancelled => super::verdict::nested_arg("Cancelled."),
+            other => other.to_string(),
+        }
+    }
+
     /// Whether the server itself turned the test away (busy / access denied / error state).
     pub fn is_server_refusal(&self) -> bool {
         matches!(self, Error::AccessDenied | Error::ServerError(_))
