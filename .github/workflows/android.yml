@@ -127,8 +127,18 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # A real iperf3 server on the runner: the emulator reaches the host at 10.0.2.2, so the Line
+      # screen runs a full test end to end (the speed is the emulator's, not a cable's).
+      - name: iperf3 server for the Line test
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y iperf3
+          iperf3 -s -D --logfile "$RUNNER_TEMP/iperf3-server.log"
+
       - name: Install, launch and visit every screen (API ${{ matrix.api }})
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          LINE_SERVER: 10.0.2.2:5201
+          LINE_WAIT: '150'
         with:
           api-level: ${{ matrix.api }}
           arch: x86_64
