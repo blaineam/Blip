@@ -479,17 +479,35 @@ fn udp_handshake(addr: SocketAddr) -> Res<(UdpSocket, Option<u64>)> {
     let granted = sys::udp_buffers(&sock, UDP_BUF);
     sock.connect(addr)
         .map_err(|e| io_err("Couldn't connect the UDP socket", e))?;
-    sock.set_read_timeout(Some(Duration::from_secs(5))).ok();
-    sock.send(&[0x39, 0x38, 0x37, 0x36])
-        .map_err(|e| io_err("Couldn't reach the server's UDP port", e))?;
-    let mut reply = [0u8; 4];
-    match sock.recv(&mut reply) {
-        Ok(4) if reply == [0x36, 0x37, 0x38, 0x39] => Ok((sock, granted)),
-        Ok(_) => Err(Error::Protocol("Unexpected reply to the UDP handshake.".into())),
-        Err(_) => Err(Error::Protocol(
-            "The server's UDP port didn't answer (a firewall may block UDP 5201).".into(),
-        )),
+    // The handshake and its reply are single datagrams: on a lossy or reordering link either can be
+    // lost, delayed or overtaken by a stray datagram (late data from an earlier test). Ignore
+    // anything that isn't the 4-byte reply, and ask again if nothing answers within two seconds.
+    sock.set_read_timeout(Some(Duration::from_millis(250))).ok();
+    let mut reply = [0u8; 2048];
+    for attempt in 0..3 {
+        sock.send(&[0x39, 0x38, 0x37, 0x36])
+            .map_err(|e| io_err("Couldn't reach the server's UDP port", e))?;
+        let began = Instant::now();
+        while began.elapsed() < Duration::from_secs(2) {
+            match sock.recv(&mut reply) {
+                Ok(4) if reply[..4] == [0x36, 0x37, 0x38, 0x39] => return Ok((sock, granted)),
+                Ok(_) => continue,
+                Err(e) if matches!(e.kind(), io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut) => {}
+                Err(e) => {
+                    // An ICMP "port unreachable" surfaces as a refused connection: nothing is listening.
+                    if attempt == 2 || e.kind() == io::ErrorKind::ConnectionRefused {
+                        return Err(Error::Protocol(
+                            "The server's UDP port didn't answer (a firewall may block UDP 5201).".into(),
+                        ));
+                    }
+                    break;
+                }
+            }
+        }
     }
+    Err(Error::Protocol(
+        "The server's UDP port didn't answer (a firewall may block UDP 5201).".into(),
+    ))
 }
 
 fn mbps(bytes: u64, secs: f64) -> f64 {
