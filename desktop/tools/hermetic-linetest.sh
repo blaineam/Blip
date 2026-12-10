@@ -47,16 +47,20 @@ scenario() { # name netem target expect codes clean iface_speed
     sleep 2
 }
 
-# 1. A clean virtual link at 1G: Qualified, nothing lost, link speed as the veth negotiates it.
-scenario "clean link, 1G" "" 1g pass "" "tcp.,udp.,latency.,stability.,link."
+# 1. A clean virtual link, link media reported as the veth's 10G: Qualified at 1G and at 10G
+#    (veth moves well over the 8.46 Gbit/s floor), nothing lost, nothing flagged.
+scenario "clean link, 1G target" "" 1g pass "" "tcp.,udp.,latency.,stability.,link.,throughput."
+scenario "clean link, 10G target" "" 10g pass "" "tcp.,udp.,latency.,stability.,link.,throughput."
 # 2. Negotiated below target: the link finding fails even though the traffic is clean.
 scenario "negotiated 1G for a 10G target" "" 10g fail "link.speed" "tcp.retransmits,udp.loss" 1000
-# 3. Packet loss: retransmits, UDP loss and a throughput shortfall must all show, and fail the line.
-scenario "2% loss" "loss 2%" 1g fail "tcp.retransmits.down,udp.loss.down,throughput.down" ""
-# 4. Rate-limited far below the target.
-scenario "rate limited to 200 Mbit/s" "rate 200mbit limit 2000" 1g fail "throughput.down,throughput.up" ""
-# 5. Heavy delay jitter: UDP jitter shows.
-scenario "40 ms +- 30 ms jitter" "delay 40ms 30ms" 1g fail "udp.jitter.down" ""
+# 3. Packet loss: retransmits and UDP loss show in both directions and fail the line (the veth is
+#    so fast that throughput stays above the 1G floor even at 2% loss, so no throughput finding).
+scenario "2% loss" "loss 2%" 1g fail "tcp.retransmits.down,tcp.retransmits.up,udp.loss.down,udp.loss.up" ""
+# 4. Rate limited far below the target with no loss: the line is clean, so the shortfall is read as
+#    the host/server's (the verdict can't tell a policer from a slow host), never as a bad cable.
+scenario "rate limited to 200 Mbit/s" "rate 200mbit limit 20000" 1g hostLimited "throughput.down,throughput.up" "tcp.retransmits,udp.loss,link."
+# 5. Heavy delay jitter: UDP jitter and latency warn, drops fail the line, throughput collapses.
+scenario "40 ms +- 30 ms jitter" "delay 40ms 30ms" 1g fail "udp.loss.down,udp.jitter.down,latency.p99,throughput.down" ""
 
 echo
 [ $fails -eq 0 ] && echo "hermetic line-test gate: all scenarios passed" || { echo "hermetic line-test gate: $fails scenario(s) failed"; exit 1; }
