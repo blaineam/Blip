@@ -31,8 +31,11 @@ jobs:
       - name: Tools (iperf3, iproute2, netem)
         run: |
           sudo DEBIAN_FRONTEND=noninteractive apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y iperf3 iproute2 "linux-modules-extra-$(uname -r)" || true
-          sudo modprobe sch_netem
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y iperf3 iproute2 jq
+          sudo modprobe sch_netem || {
+            sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "linux-modules-extra-$(uname -r)"
+            sudo modprobe sch_netem
+          }
           iperf3 --version | head -1
 
       - name: Rust toolchain
@@ -48,5 +51,6 @@ jobs:
 
       - name: Shaped virtual links (netns + netem)
         run: |
-          BIN=$(ls -t target/debug/deps/hermetic_linetest-* | grep -v '\.d$' | head -1)
-          sudo BIN="$PWD/$BIN" bash tools/hermetic-linetest.sh
+          BIN=$(cargo test -p blip-core --test hermetic_linetest --no-run --message-format=json | jq -r 'select(.executable != null) | .executable' | tail -1)
+          echo "test binary: $BIN"
+          sudo BIN="$BIN" bash tools/hermetic-linetest.sh
