@@ -117,7 +117,8 @@ final class LineQualityShotTests: XCTestCase {
         m.finish(meas)
         let v = try XCTUnwrap(m.verdict)
         XCTAssertEqual(v.overall, .pass)
-        XCTAssertEqual(v.title, "Qualified for 10G")
+        // The headline is localized: run with -testLanguage de and it reads in German.
+        XCTAssertEqual(v.title, String(localized: "Qualified for \("10G")"))
         XCTAssertFalse(v.findings.contains { $0.severity != .pass && $0.category != .info }, "\(v.findings)")
         try png(LineTestWindowView(model: m), width: 640, name: "mac-window-qualified", dark: false, locale: "en")
     }
