@@ -109,6 +109,8 @@ expect() {
 
 step "install and launch"
 "$adb" install -r "$apk" >/dev/null
+# A device used before (a remembered iperf3 server, say) would change what the first run shows.
+"$adb" shell pm clear "$pkg" >/dev/null || true
 # The checks below read English. A language chosen for the app earlier would survive the
 # reinstall; per-app languages exist from Android 13, so older devices must be set to English.
 "$adb" shell cmd locale set-app-locales "$pkg" --locales en-US >/dev/null 2>&1 || true
