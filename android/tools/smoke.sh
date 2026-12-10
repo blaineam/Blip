@@ -152,7 +152,15 @@ expect "iperf3 server" 10
 shot 8b-line-setup
 if [ -n "${LINE_SERVER:-}" ]; then
     tap "iperf3 server \(host or host:port\)"
-    "$adb" shell input text "$LINE_SERVER"
+    sleep 2
+    # Typing into a slow emulator can drop keys: check what landed, and retype if it is short.
+    for _ in 1 2 3; do
+        "$adb" shell input text "$LINE_SERVER"
+        sleep 2
+        dump | grep -qF "text=\"$LINE_SERVER\"" && break
+        "$adb" shell input keyevent KEYCODE_MOVE_END
+        for _ in $(seq 1 30); do "$adb" shell input keyevent KEYCODE_DEL; done
+    done
     "$adb" shell input keyevent KEYCODE_ESCAPE
     sleep 1
     tap "Use this server"
