@@ -44,9 +44,21 @@ step() {
     echo "== $1"
 }
 
+# A crash or ANR of Blip itself. The emulator's own processes (its Bluetooth stack aborts now and
+# then on API 35) are not the app's: a Java crash is matched by its "Process:" line, a native
+# one by the process name at the end of the "Fatal signal" line.
+app_crashed() {
+    local log
+    log=$("$adb" logcat -d)
+    printf '%s\n' "$log" | grep -A3 "FATAL EXCEPTION" | grep -qE "Process: $pkg" && return 0
+    printf '%s\n' "$log" | grep -E "Fatal signal" | grep -qE "\((com\.blainemiller\.blip|ainemiller\.blip|blip)\)" && return 0
+    printf '%s\n' "$log" | grep -qE "ANR in $pkg" && return 0
+    return 1
+}
+
 alive() {
     "$adb" shell pidof "$pkg" >/dev/null || fail "Blip is not running ($1)"
-    if "$adb" logcat -d | grep -E "FATAL EXCEPTION|Fatal signal|ANR in $pkg" >/dev/null; then
+    if app_crashed; then
         fail "crash or ANR in the log ($1)"
     fi
 }
