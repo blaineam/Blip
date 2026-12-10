@@ -14,7 +14,7 @@ import XCTest
 // when no server is named: it is never part of the gate.
 @MainActor
 final class LineQualityLiveEngineTests: XCTestCase {
-    private var server: Process?
+    nonisolated(unsafe) private var server: Process?
 
     override func tearDown() {
         server?.terminate()

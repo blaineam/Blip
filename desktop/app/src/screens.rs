@@ -145,6 +145,7 @@ fn render_line_test_states() {
         udp_down: None,
         udp_up: None,
         notes: vec![],
+        note_tpls: vec![],
     };
     let verdict = evaluate(&m);
     let report = Report {
