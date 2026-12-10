@@ -11,7 +11,7 @@ resolver = "2"
 members = ["crates/core", "crates/platform", "crates/android", "app"]
 
 [workspace.package]
-version = "2.1.0"
+version = "2.1.4"
 edition = "2021"
 license = "MIT"
 publish = false
