@@ -61,7 +61,7 @@
   "blip-is-built-exclusively.784fc9": "Blip は Apple Silicon（M1・M2・M3・M4 以降）専用に作られています。ARM64 固有の最適化と、GPU や温度の監視のための Apple Silicon の IOKit インターフェースを利用しています。",
   "blip-is-free-no.661bdc": "Blip は無料です — 広告なし、トラッキングなし、サブスクリプションなし。あなたの Mac に居場所を得られたなら、次の開発を支援していただけると嬉しいです。",
   "blip-isn-t-just.888234": "BlipはもうMacだけのものではありません",
-  "blip-runs-on-mac.7cbad0": "BlipはMac、iPhone、iPad、Windowsで動作し、Linux版とAndroid版はベータです。Androidベータ版はGoogle Playで誰でも参加でき、GitHubでAPKも配布しています。どれも無料のオープンソースです。",
+  "blip-runs-on-mac.7cbad0": "BlipはMac、iPhone、iPad、Windowsで動作し、Linux版とAndroid版はベータです。AndroidはGoogle Playのクローズドベータで、Apps By Blaine Testersグループの参加者向けです。GitHubのAPKも引き続き使えます。どれも無料のオープンソースです。",
   "blip-stats-on-the.4bae9a": "App StoreのBlip Stats",
   "built-by-blaine-miller.9d6375": "<a href=\"https://github.com/blaineam\">Blaine Miller</a> が制作 &middot; MIT ライセンスの<a href=\"https://github.com/blaineam/blip\">オープンソース</a>",
   "cached-files.ac243c": "キャッシュファイル",
@@ -190,10 +190,10 @@
   "write.71c53f": "<span class=\"dp-st-result-dot\" style=\"background:var(--accent-blue)\"></span>書き込み",
   "write.761fa7": "<span style=\"color:var(--accent-blue)\">&#8593;</span> 書き込み",
   "writing.969b46": "書き込み中…",
-  "yes-as-a-beta.104ff5": "はい、ベータ版があります。<a href=\"https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1\">Blip for Android</a>（Android 10以降）は、GitHubから無料で入手できるAPKです。このAPKはGoogle Playから入手するものではないため、ブラウザやファイルアプリからのインストールを許可するよう求められます。実機ではまだ試していないので、不具合があれば<a href=\"https://github.com/blaineam/blip/issues/new\">issueを登録</a>してください。",
-  "how-do-i-join.3a3bdc": "Google PlayのAndroidベータ版に参加するには？",
-  "the-google-play-beta.669344": "Google Playのベータ版には誰でも参加できます。<br>1. スマートフォンのGoogle Playで使っているGoogleアカウントで、<a href=\"https://groups.google.com/g/appsbyblaine-testers\">Apps By Blaine Testersグループに参加</a>します。<br>2. 同じアカウントで<a href=\"https://play.google.com/apps/testing/com.blainemiller.blip\">Google Playのテストに登録</a>します。ページでテスターになるボタンを押してください。「アプリを利用できません」と表示された場合は、同じアカウントを使っているか確認するか、しばらくしてからもう一度お試しください。<br>3. Google PlayからBlipをインストールし、少なくとも14日間は登録したままにしてください。Blipを一般公開するには、テスターがそうすることをGoogleが求めています。<br>Google Playを使わない場合は、引き続きGitHubからAPKを入手できます。",
-  "join-the-google-play.c1b304": "Google Playベータ版に参加",
+  "yes-as-a-beta.104ff5": "はい、クローズドベータがあります。Apps By Blaine Testersグループに参加すればGoogle Playからインストールできます（手順は次の質問にあります）。グループ不要の方法として、<a href=\"https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1\">GitHub</a>から無料のAPK（Android 10以降）も入手できます。このAPKはGoogle Playから入手するものではないため、ブラウザやファイルアプリからのインストールを許可するよう求められます。実機ではまだ試していないので、不具合があれば<a href=\"https://github.com/blaineam/blip/issues/new\">issueを登録</a>してください。",
+  "how-do-i-join.3a3bdc": "Google PlayのAndroidクローズドベータに参加するには？",
+  "the-google-play-beta.669344": "Google PlayのAndroidベータ版はクローズドで、Apps By Blaine Testersグループのメンバーだけがインストールできます。<br>1. スマートフォンのGoogle Playで使っているGoogleアカウントで、<a href=\"https://groups.google.com/g/appsbyblaine-testers\">Apps By Blaine Testersグループに参加</a>します。<br>2. 同じアカウントで<a href=\"https://play.google.com/apps/testing/com.blainemiller.blip\">Google Playのテストに登録</a>します。ページでテスターになるボタンを押してください。「アプリを利用できません」と表示された場合は、同じアカウントを使っているか確認するか、しばらくしてからもう一度お試しください。<br>3. Google PlayからBlipをインストールし、少なくとも14日間は登録したままにしてください。Blipを一般公開するには、テスターがそうすることをGoogleが求めています。<br>Google Playを使わない場合も、GitHubのAPKを引き続き使えます。グループへの参加は不要です。",
+  "join-the-google-play.c1b304": "Androidのクローズドベータに参加",
   "yes-blip-for-windows.343b33": "あります。Windows 10 / 11（x64・ARM64）向けの <a href=\"https://github.com/blaineam/blip/releases/tag/windows-v2.1.0\">Blip for Windows</a> は GitHub から無料でダウンロードでき、管理者権限は不要です。コード署名していないため、Windows SmartScreen が表示されたら「詳細情報」→「実行」を選んでください。",
   "yes-as-a-beta.3f722d": "あります。ただしベータ版です。<a href=\"https://github.com/blaineam/blip/releases/tag/linux-v2.1.0-beta.2\">Linux版Blip</a>（x64・arm64・armv7）は GitHub から無料でダウンロードでき、root 権限は不要です。実際の Linux デスクトップではまだ試していないため、うまく動かないところがあれば <a href=\"https://github.com/blaineam/blip/issues/new?template=linux-beta.yml\">Issue を作成</a>してお知らせください。",
   "yes-blip-is-on.991f87": "はい。Blip はフランスを含む EU 全域の App Store で配信しています。直接ダウンロード版と Homebrew の cask はどこでも使えます。",
@@ -201,5 +201,7 @@
   "yes-brew-install-cask.730725": "はい。<code>brew install --cask blaineam/tap/blip</code> で直接ダウンロード版の Mac アプリがインストールされます。App Store 版をお使いの場合は、<code>brew install --cask blaineam/tap/blip-helper</code> で無料の Blip Helper をインストールできます。",
   "yes-on-every-platform.f595c8": "はい、すべてのプラットフォームで。Mac・iPhone・iPad 向けの App Store 版、直接ダウンロード版、Homebrew cask はどれも無料で、解除が必要なものは何もありません。",
   "your-devices-vitals-at.cb380c": "デバイスの状態を、ひと目で。",
-  "zero-kb.75be7e": "0 KB"
+  "zero-kb.75be7e": "0 KB",
+  "android-is-a-closed.c10b01": "Androidはクローズドベータです",
+  "join-the-apps-by.c10b02": "Google PlayからAndroidにBlipをインストールするには：<br>1. スマートフォンのGoogle Playで使っているGoogleアカウントで、<a href=\"https://groups.google.com/g/appsbyblaine-testers\">Apps By Blaine Testersグループに参加</a>します。<br>2. 同じアカウントで<a href=\"https://play.google.com/apps/testing/com.blainemiller.blip\">Google Playのテストに登録</a>します。<br>3. Google PlayからBlipをインストールします。<br>クローズドテストではGoogleが求めているため、14日間は登録したままにしてください。Google Playを使わない場合は、<a href=\"https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1\">GitHubのAPK</a>も引き続き使えます。"
 }

@@ -4,7 +4,7 @@
 //   node tools/play.mjs check                      read-only: can this account see the app?
 //   node tools/play.mjs listings [--commit]        the store text in play/listings/<language>/
 //   node tools/play.mjs images [--commit]          the icon, feature graphics and phone screenshots
-//   node tools/play.mjs bundle <file.aab> [--commit]   upload to internal testing, as a draft
+//   node tools/play.mjs bundle <file.aab> [--commit]   upload to the closed-testing track, as a draft
 //
 // PLAY_SERVICE_ACCOUNT_JSON holds the service account's key (JSON). Every change is made inside
 // one Play "edit". Without --commit the edit is validated and thrown away. Nothing here can
@@ -14,7 +14,9 @@ import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const PACKAGE = 'com.blainemiller.blip';
-const TRACK = 'internal';
+// Closed testing, Play's default "Alpha" track. Its testers are the Google group set in Play Console
+// (android/PLAY_CLOSED_TESTING.md); production and internal testing are never touched.
+const TRACK = 'alpha';
 const API = 'https://androidpublisher.googleapis.com/androidpublisher/v3';
 const UPLOAD = 'https://androidpublisher.googleapis.com/upload/androidpublisher/v3';
 const FIELDS = [['title', 'title.txt', 30], ['shortDescription', 'short_description.txt', 80], ['fullDescription', 'full_description.txt', 4000]];

@@ -61,7 +61,7 @@
   "blip-is-built-exclusively.784fc9": "Blip is built exclusively for Apple Silicon (M1, M2, M3, M4 and newer). It uses ARM64-specific optimizations and Apple Silicon IOKit interfaces for GPU and thermal monitoring.",
   "blip-is-free-no.661bdc": "Blip is free — no ads, no tracking, no subscription. If it earns a place on your Mac, you can help fund what comes next.",
   "blip-isn-t-just.888234": "Blip isn’t just for Mac anymore",
-  "blip-runs-on-mac.7cbad0": "Blip runs on Mac, iPhone, iPad and Windows, with Linux and Android in beta. The Android beta is open to anyone on Google Play, and is also an APK from GitHub. All are free and open source.",
+  "blip-runs-on-mac.7cbad0": "Blip runs on Mac, iPhone, iPad and Windows, with Linux and Android in beta. Android is a closed beta on Google Play, for people in the Apps By Blaine Testers group, and the APK on GitHub still works. All are free and open source.",
   "blip-stats-on-the.4bae9a": "Blip Stats on the App Store",
   "built-by-blaine-miller.9d6375": "Built by <a href=\"https://github.com/blaineam\">Blaine Miller</a> &middot; <a href=\"https://github.com/blaineam/blip\">Open Source</a> under MIT License",
   "cached-files.ac243c": "Cached Files",
@@ -190,10 +190,10 @@
   "write.71c53f": "<span class=\"dp-st-result-dot\" style=\"background:var(--accent-blue)\"></span>Write",
   "write.761fa7": "<span style=\"color:var(--accent-blue)\">&#8593;</span> Write",
   "writing.969b46": "Writing…",
-  "yes-as-a-beta.104ff5": "Yes, as a beta. <a href=\"https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1\">Blip for Android</a> (Android 10 or newer) is a free APK from GitHub. The APK doesn’t come from Google Play, so Android asks you to allow installs from your browser or file app. It hasn’t been tried on a physical device yet, so please <a href=\"https://github.com/blaineam/blip/issues/new\">open an issue</a> for anything that doesn’t work.",
-  "how-do-i-join.3a3bdc": "How do I join the Android beta on Google Play?",
-  "the-google-play-beta.669344": "The Google Play beta is open to anyone. <br>1. <a href=\"https://groups.google.com/g/appsbyblaine-testers\">Join the Apps By Blaine Testers group</a> with the Google Account your phone uses for Google Play. <br>2. <a href=\"https://play.google.com/apps/testing/com.blainemiller.blip\">Opt in on Google Play</a> with the same account. Choose “Become a tester”. If it says the app isn’t available, check that you’re using the same account, or try again later. <br>3. Install Blip from Google Play, and please stay opted in for at least 14 days: Google requires a test group to do that before Blip can be released to everyone. <br>Rather skip Google Play? You can still get the APK from GitHub.",
-  "join-the-google-play.c1b304": "Join the Google Play beta",
+  "yes-as-a-beta.104ff5": "Yes, as a closed beta. You can install it from Google Play once you join the Apps By Blaine Testers group (the steps are in the next question), or take the free APK from <a href=\"https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1\">GitHub</a> (Android 10 or newer), which needs no group. The APK doesn’t come from Google Play, so Android asks you to allow installs from your browser or file app. It hasn’t been tried on a physical device yet, so please <a href=\"https://github.com/blaineam/blip/issues/new\">open an issue</a> for anything that doesn’t work.",
+  "how-do-i-join.3a3bdc": "How do I join the Android closed beta on Google Play?",
+  "the-google-play-beta.669344": "The Android beta on Google Play is closed: only people in the Apps By Blaine Testers group can install it. <br>1. <a href=\"https://groups.google.com/g/appsbyblaine-testers\">Join the Apps By Blaine Testers group</a> with the Google Account your phone uses for Google Play. <br>2. <a href=\"https://play.google.com/apps/testing/com.blainemiller.blip\">Opt in on Google Play</a> with the same account. Choose “Become a tester”. If it says the app isn’t available, check that you’re using the same account, or try again later. <br>3. Install Blip from Google Play, and please stay opted in for at least 14 days: Google requires a test group to do that before Blip can be released to everyone. <br>Rather skip Google Play? The APK on GitHub still works, and needs no group.",
+  "join-the-google-play.c1b304": "Join the Android closed beta",
   "yes-blip-for-windows.343b33": "Yes. <a href=\"https://github.com/blaineam/blip/releases/tag/windows-v2.1.0\">Blip for Windows</a> 10 and 11 (x64 and ARM64) is a free download from GitHub and needs no administrator rights. It isn’t code-signed, so if Windows SmartScreen asks, choose More info, then Run anyway.",
   "yes-as-a-beta.3f722d": "Yes, as a beta. <a href=\"https://github.com/blaineam/blip/releases/tag/linux-v2.1.0-beta.2\">Blip for Linux</a> (x64, arm64 and armv7) is a free download from GitHub that needs no root. It hasn’t been tried on real Linux desktops yet, so please <a href=\"https://github.com/blaineam/blip/issues/new?template=linux-beta.yml\">open an issue</a> for anything that doesn’t work.",
   "yes-blip-is-on.991f87": "Yes. Blip is on the App Store everywhere in the European Union, France included, and the direct download and Homebrew cask work everywhere.",
@@ -201,5 +201,7 @@
   "yes-brew-install-cask.730725": "Yes: <code>brew install --cask blaineam/tap/blip</code> installs the direct-download Mac app. Using the App Store version? <code>brew install --cask blaineam/tap/blip-helper</code> installs the free Blip Helper.",
   "yes-on-every-platform.f595c8": "Yes, on every platform. The App Store app for Mac, iPhone and iPad, the direct download and the Homebrew cask are all free, with nothing to unlock.",
   "your-devices-vitals-at.cb380c": "Your devices' vitals, at a glance.",
-  "zero-kb.75be7e": "Zero KB"
+  "zero-kb.75be7e": "Zero KB",
+  "android-is-a-closed.c10b01": "Android is a closed beta",
+  "join-the-apps-by.c10b02": "To install Blip on Android from Google Play: <br>1. <a href=\"https://groups.google.com/g/appsbyblaine-testers\">Join the Apps By Blaine Testers group</a> with the Google Account your phone uses for Google Play. <br>2. <a href=\"https://play.google.com/apps/testing/com.blainemiller.blip\">Opt in on Google Play</a> with the same account. <br>3. Install Blip from Google Play. <br>Please stay opted in for 14 days, which Google requires of a closed test. Rather skip Google Play? <a href=\"https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1\">The APK on GitHub</a> still works."
 }

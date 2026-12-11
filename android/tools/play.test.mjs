@@ -54,13 +54,13 @@ test('listings are only validated unless committing', async () => {
   assert.ok(g.names().at(-1).startsWith('DELETE'));
 });
 
-test('a bundle goes to internal testing as a draft, never to production', async () => {
+test('a bundle goes to closed testing as a draft, never to production or internal', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'aab-'));
   await writeFile(join(dir, 'a.aab'), 'bytes');
   const g = google();
   await run({ command: 'bundle', aab: join(dir, 'a.aab'), commit: true, account, request: g.request, log: quiet });
   const track = g.calls.find((c) => c.call.includes('/tracks/'));
-  assert.ok(track.call.endsWith('/tracks/internal'));
+  assert.ok(track.call.endsWith('/tracks/alpha'));
   assert.deepEqual(JSON.parse(track.body).releases, [{ status: 'draft', versionCodes: ['2010061'] }]);
   assert.ok(g.names().at(-1).endsWith(':commit'));
   assert.ok(!g.names().some((c) => c.includes('production')));

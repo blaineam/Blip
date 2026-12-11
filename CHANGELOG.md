@@ -1,5 +1,13 @@
 # Changelog
 
+## Android is a closed beta on Google Play — 2026-12-10
+
+Docs and site only. Nothing was deployed, tagged or released.
+
+- **Site (`docs/`):** a callout on the marketing page ("Android is a closed beta") with the three steps: join the Apps By Blaine Testers Google group, opt in on the Play testing link with the same Google Account, install from Play. It says to stay opted in for 14 days and that the APK on GitHub still works. The "open to anyone" wording is gone from the cross-platform lede, the Android FAQ answer and the join answer on both the home page and the FAQ page, and the join link reads "Join the Android closed beta". All in the nine languages (`Scripts/check-site-i18n.mjs` passes). Group and opt-in URLs are the ones the FAQ already carried.
+- **Release docs:** the README's Android section and the `Play` workflow notes say bundles go to the closed-testing track with testers limited to that group. New `android/PLAY_CLOSED_TESTING.md` has the click-by-click Play Console steps (owner, once).
+- **`android/tools/play.mjs`:** `bundle` now writes its draft to the closed-testing track (`alpha`) instead of internal testing, with the test updated. It still cannot release to production.
+
 ## Cable Speed Test: every string in all nine languages, gated in CI — 2026-12-10
 
 The feature now reads in English plus the 8 shipped languages on the Mac, iPhone, Windows, Linux and Android, down to the runner notes, the OS and protocol errors, the share card and the permission prompt.

@@ -131,13 +131,13 @@ A native Android app (Android 10 or newer; arm64, 32-bit ARM and x86_64) modelle
 
 > **It's a beta, so please [open an issue](https://github.com/blaineam/blip/issues/new) for anything you run into.** It passes its tests on Android emulators but hasn't been tried on a physical device yet. Reports that it works on your phone help too.
 
-### Join the Google Play beta
+### Join the Android closed beta
 
-The Google Play beta is open to anyone:
+Android is a closed beta on Google Play, for people in the Apps By Blaine Testers Google group. The [APK on GitHub](https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1) still works for anyone.
 
 1. [Join the Apps By Blaine Testers group](https://groups.google.com/g/appsbyblaine-testers) with the Google Account your phone uses for Google Play.
 2. [Opt in on Google Play](https://play.google.com/apps/testing/com.blainemiller.blip) with the same account. Choose **Become a tester**. If it says the app isn't available, check that you're using the same account, or try again later.
-3. Install Blip from Google Play, and please stay opted in for at least 14 days. Google requires a test group to do that before Blip can be released to everyone.
+3. Install Blip from Google Play, and please stay opted in for at least 14 days. Google requires a closed test to run that long before Blip can be released to everyone.
 
 On Google Play, Blip is listed as **Blip System Monitor**, and its public speed test opens in your browser.
 
@@ -148,7 +148,7 @@ The **Play** workflow runs only when started by hand and uses the `PLAY_SERVICE_
 - `gh workflow run play.yml -f action=check`
 - `gh workflow run play.yml -f action=listings` (add `-f commit=true` to apply `android/play/listings/`)
 - `gh workflow run play.yml -f action=images` (add `-f commit=true` to replace each language’s icon, feature graphic and phone screenshots with those in `android/play/`)
-- `gh workflow run play.yml -f action=bundle -f run_id=<Android run>` (internal testing, as a draft)
+- `gh workflow run play.yml -f action=bundle -f run_id=<Android run>` (closed testing, as a draft; only the Apps By Blaine Testers Google group can install it, set up once by hand: [`android/PLAY_CLOSED_TESTING.md`](android/PLAY_CLOSED_TESTING.md))
 
 ### Signed builds (maintainer)
 
