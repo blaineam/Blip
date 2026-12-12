@@ -54,7 +54,7 @@ final class MobileDiskBench: ObservableObject {
             let file = dir.appendingPathComponent(".blip-diskbench-\(UUID().uuidString).bin")
             defer { try? FileManager.default.removeItem(at: file) }
             do {
-                let write = try Self.sequentialWrite(to: file) { mbps in
+                let write = try Self.sequentialWrite(to: file, limit: Self.byteLimit(external: scoped)) { mbps in
                     Task { @MainActor in self?.liveMBps = mbps }
                 }
                 if Task.isCancelled { return }
@@ -111,14 +111,25 @@ final class MobileDiskBench: ObservableObject {
     }
     #endif
 
-    // 512 MB in 8 MB chunks — enough to escape burst caches on real media without
+    // Up to 512 MB (external) in 8 MB chunks — enough to escape burst caches on real media without
     // chewing minutes on a slow thumb drive; budget-capped at ~20 s per direction.
     nonisolated private static let chunk = 8 << 20
     // Variables only so tests can shrink the file / force the budget path; production never writes them.
     nonisolated(unsafe) static var maxBytes = 512 << 20
     nonisolated(unsafe) static var budget = 20.0
 
-    nonisolated private static func sequentialWrite(to url: URL, live: @escaping @Sendable (Double) -> Void) throws -> Double {
+    // Internal-storage runs write to the phone's own NAND, which iOS flags as excessive disk
+    // writes (Hopps: 630 MB attributed to one path). 128 MB is still past the burst cache;
+    // external volumes keep the full size since the drive is what's being measured.
+    // Variable only so a UI test can hold a run open; production never writes it.
+    nonisolated(unsafe) static var internalMaxBytes = 128 << 20
+
+    /// How many bytes a run may write.
+    nonisolated static func byteLimit(external: Bool) -> Int {
+        external ? maxBytes : min(maxBytes, internalMaxBytes)
+    }
+
+    nonisolated private static func sequentialWrite(to url: URL, limit: Int, live: @escaping @Sendable (Double) -> Void) throws -> Double {
         FileManager.default.createFile(atPath: url.path, contents: nil)
         let handle = try FileHandle(forWritingTo: url)
         defer { try? handle.close() }
@@ -126,7 +137,7 @@ final class MobileDiskBench: ObservableObject {
         let data = Data(repeating: 0xB1, count: chunk)   // incompressible enough for NAND; fixed pattern is fine for throughput
         let start = CFAbsoluteTimeGetCurrent()
         var written = 0
-        while written < maxBytes {
+        while written < limit {
             if Task.isCancelled { break }
             let elapsed = CFAbsoluteTimeGetCurrent() - start
             if elapsed > budget { break }

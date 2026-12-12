@@ -13,6 +13,7 @@ final class MobileSettingsAndDiskTests: XCTestCase {
     private var scratch: URL!
     private var oldMaxBytes = MobileDiskBench.maxBytes
     private var oldBudget = MobileDiskBench.budget
+    private var oldInternalMaxBytes = MobileDiskBench.internalMaxBytes
 
     override func setUp() async throws {
         scratch = FileManager.default.temporaryDirectory.appendingPathComponent("blip-set-\(UUID().uuidString)")
@@ -23,12 +24,14 @@ final class MobileSettingsAndDiskTests: XCTestCase {
         GeoIPDatabase.shared.remove()       // drops any reader a previous test left loaded
         oldMaxBytes = MobileDiskBench.maxBytes
         oldBudget = MobileDiskBench.budget
+        oldInternalMaxBytes = MobileDiskBench.internalMaxBytes
         MobileDiskBench.maxBytes = 16 << 20       // two 8 MB chunks: fast, still real I/O
     }
 
     override func tearDown() async throws {
         MobileDiskBench.maxBytes = oldMaxBytes
         MobileDiskBench.budget = oldBudget
+        MobileDiskBench.internalMaxBytes = oldInternalMaxBytes
         GeoIPDatabase.shared.cancelDownload()
         GeoIPDatabase.shared.remove()
         GeoIPDatabase.fileURLOverride = nil
@@ -128,6 +131,17 @@ final class MobileSettingsAndDiskTests: XCTestCase {
                        "the half-made test file is removed on failure too")
     }
 
+    /// Hopps disk-write diagnostic: every internal-storage run wrote 512 MB to the phone's
+    /// NAND (630 MB attributed to this path). Internal runs must stay small; external
+    /// volumes keep the full size since that is the medium being measured.
+    func testInternalRunWritesFarLessThanExternalToSpareTheDeviceNAND() {
+        MobileDiskBench.maxBytes = 512 << 20
+        XCTAssertLessThanOrEqual(MobileDiskBench.byteLimit(external: false), 128 << 20)
+        XCTAssertEqual(MobileDiskBench.byteLimit(external: true), 512 << 20)
+        MobileDiskBench.maxBytes = 16 << 20
+        XCTAssertEqual(MobileDiskBench.byteLimit(external: false), 16 << 20, "never above the test override")
+    }
+
     func testShrunkenDiskRunStillMeasuresBothDirections() async throws {
         let bench = MobileDiskBench()
         bench.runExternal(at: scratch)
@@ -151,6 +165,7 @@ final class MobileSettingsAndDiskTests: XCTestCase {
 
     func testDiskSectionRunningShowsProgressAndCancelButton() {
         MobileDiskBench.maxBytes = 512 << 20
+        MobileDiskBench.internalMaxBytes = 512 << 20   // hold the run open long enough to inspect and cancel it
         let bench = MobileDiskBench()
         let h = host(List { MobileDiskBenchSection(bench: bench) })
         XCTAssertTrue(h.activate("storage.disk.runInternal"))
