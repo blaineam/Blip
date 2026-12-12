@@ -66,4 +66,6 @@ features = [
     "Networking_Connectivity",
     "ApplicationModel",
     "Win32_Storage_Packaging_Appx",
+    "Services_Store",
+    "Foundation_Collections",
 ]

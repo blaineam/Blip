@@ -146,6 +146,48 @@ export default {
       tags: ['ui'],
     },
 
+    // ── Blip Pro (optional paid unlock): the gates, grandfathering, license keys and the Suite
+    //    plug-in point. Fast and focused so a change to the paid/free split can be re-run on its own;
+    //    the full `unit` / `mobile` suites run these tests too. Runs in the QA VM only.
+    'pro-unit': {
+      type: 'xcodebuild-test',
+      vm: true,
+      platform: 'macos',
+      project: 'Blip.xcodeproj',
+      scheme: 'Blip',
+      destination: 'platform=macOS',
+      xcodegen: true,
+      extraArgs: ['-only-testing:BlipTests/BlipProTests', '-only-testing:BlipTests/SettingIntentTests', '-only-testing:BlipTests/TracerouteIntentTests'],
+      description: 'Blip Pro: feature table, grandfathering, BLP1 license keys, provider union, Shortcuts gates (macOS)',
+      tags: ['pro'],
+    },
+    // The paywall and the locked controls as a free user sees them (-BlipUITestFree 1), Mac then iPhone.
+    'pro-ui-macos': {
+      type: 'xcodebuild-test',
+      platform: 'macos',
+      project: 'Blip.xcodeproj',
+      scheme: 'BlipUITests',
+      destination: 'platform=macOS',
+      xcodegen: true,
+      derivedDataPath: DD('pro-ui-macos'),
+      extraArgs: ['CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', '-only-testing:BlipUITests/BlipProUITests'],
+      description: 'Blip Pro paywall + locked controls on the Mac (XCUITest, free-app mode)',
+      tags: ['pro', 'ui'],
+    },
+    'pro-ui-ios': {
+      type: 'xcodebuild-test',
+      platform: 'ios',
+      project: 'Blip.xcodeproj',
+      scheme: 'BlipMobileUITests',
+      destination: 'platform=iOS Simulator,name=Blip UI iPhone 17 Pro,OS=27.0',
+      shutdownSimulator: true,
+      xcodegen: true,
+      derivedDataPath: DD('pro-ui-ios'),
+      extraArgs: ['-only-testing:BlipMobileUITests/BlipProUITests'],
+      description: 'Blip Pro paywall + locked snapshot export on iPhone (XCUITest, free-app mode)',
+      tags: ['pro', 'ui'],
+    },
+
     // ── The Mac App Store target itself (sandboxed entitlements, APPSTORE) must still compile;
     //    `appstore-unit` covers its logic, this catches target-only breakage before an upload.
     appstore: {

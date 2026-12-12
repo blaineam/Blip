@@ -100,6 +100,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     func applicationDidFinishLaunching(_ notification: Notification) {
         wireBench()
         Self.shared = self
+        // Blip Pro: the Cable Speed Test model refuses to start while locked, whoever asks.
+        lineTestModel.isAllowed = { ProCache.allows(.cableSpeedTest) }
 
         // Unit tests host this app: skip the menu-bar UI, monitors, and timers
         // entirely so tests stay deterministic and fast. Tests install their
@@ -128,6 +130,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         // full-screen capture shows the authentic menu-bar app. No real
         // monitoring, no helper.
         if BlipScreenshotMode.isActive {
+            // Marketing captures show the full app, not the free one: seed the entitlement
+            // cache before anything reads it (the capture build has its own container).
+            ProCache.write(.store)
             monitor.loadDemoData()
             setupStatusItem()
             setupPopover()
@@ -163,24 +168,134 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         // instance and the one on the disk detail panel read the same counters.
         RatingManager(gates: .utility).recordLaunch()
 
-        // Resume persisted interval speed/disk tests so they keep running across restarts
-        // without needing to open a detail panel first. (Starts the timers only — no
-        // immediate run on launch.)
-        let defaults = UserDefaults.standard
-        // Interval auto-run only applies to a self-hosted server (never the public widget).
-        if defaults.string(forKey: "speedTestServerKind") == "selfhosted" {
-            netSpeedTester.server = .openSpeedTest(baseURL: defaults.string(forKey: "speedTestOpenSpeedTestURL") ?? "")
-            if defaults.bool(forKey: "netSpeedAutoRun") {
-                netSpeedTester.resumeAutoRun(every: defaults.object(forKey: "netSpeedInterval") as? Int ?? 15)
+        // Blip Pro: once the entitlement is known (not on a stale cache), release what is now
+        // locked, resume the interval tests when scheduled tests are allowed, and tell anyone
+        // still using a Pro feature once. There is no grandfathering.
+        ProStore.shared.start()
+        Task { @MainActor in
+            await ProStore.shared.refresh()
+            self.applyEntitlementAtLaunch()
+        }
+        installProSheetObserver()
+        // Losing Pro while running (a refund, a restore that finds nothing) releases Keep Awake and stops the timers.
+        proSourceObserver = ProStore.shared.$source
+            .dropFirst()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                MainActor.assumeIsolated { self?.enforceEntitlement() }
+            }
+    }
+
+    /// A locked control anywhere posts `ProAccess.showSheetNotification`; this opens Settings on the Pro tab.
+    private func installProSheetObserver() {
+        guard proSheetObserver == nil else { return }
+        proSheetObserver = NotificationCenter.default.addObserver(forName: ProAccess.showSheetNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                SettingsView.pendingTab = SettingsView.proTab
+                self?.openSettings()
+                NotificationCenter.default.post(name: SettingsView.selectProTabNotification, object: nil)
             }
         }
-        if defaults.bool(forKey: "diskSpeedAutoRun") {
-            diskSpeedTester.resumeAutoRun(every: defaults.object(forKey: "diskSpeedInterval") as? Int ?? 5)
+    }
+
+    private var proSourceObserver: AnyCancellable?
+    private var migrationWindow: NSWindow?
+
+    /// Stops what the entitlement no longer covers: Keep Awake, and interval tests.
+    private func enforceEntitlement() {
+        KeepAwake.shared.enforceEntitlement()
+        if !ProCache.allows(.scheduledTests) {
+            netSpeedTester.autoRun = false
+            diskSpeedTester.autoRun = false
+        }
+    }
+
+    /// Runs once per launch after `ProStore.refresh()`.
+    private func applyEntitlementAtLaunch() {
+        // Keep Awake running without the entitlement is released. The helper's lid-closed
+        // recovery (setupKeepAwake) is unaffected.
+        KeepAwake.shared.enforceEntitlement()
+
+        // Resume persisted interval speed/disk tests so they keep running across restarts without
+        // needing to open a detail panel first (timers only, no immediate run). Scheduled tests are
+        // Blip Pro, so nothing resumes while locked.
+        if ProCache.allows(.scheduledTests) {
+            let defaults = UserDefaults.standard
+            // Interval auto-run only applies to a self-hosted server (never the public widget).
+            if defaults.string(forKey: "speedTestServerKind") == "selfhosted" {
+                netSpeedTester.server = .openSpeedTest(baseURL: defaults.string(forKey: "speedTestOpenSpeedTestURL") ?? "")
+                if defaults.bool(forKey: "netSpeedAutoRun") {
+                    netSpeedTester.resumeAutoRun(every: defaults.object(forKey: "netSpeedInterval") as? Int ?? 15)
+                }
+            }
+            if defaults.bool(forKey: "diskSpeedAutoRun") {
+                diskSpeedTester.resumeAutoRun(every: defaults.object(forKey: "diskSpeedInterval") as? Int ?? 5)
+            }
         }
 
         // If the optional traceroute-map database is installed and auto-update is on,
-        // quietly check (throttled to once a day) for a newer monthly DB-IP release.
-        GeoIPDatabase.shared.runAutoUpdateCheck()
+        // quietly check (throttled to once a day) for a newer monthly DB-IP release. The
+        // location database belongs to traceroute, which is Blip Pro.
+        if ProCache.allows(.traceroute) {
+            GeoIPDatabase.shared.runAutoUpdateCheck()
+        }
+
+        presentMigrationIfNeeded()
+    }
+
+    // MARK: - Pro migration (someone is using a feature that is now Pro)
+
+    private func presentMigrationIfNeeded() {
+        let migration = ProMigrationMac()
+        guard let features = migration.promptFeatures(isPro: ProStore.shared.isPro,
+                                                      keepAwakeActive: KeepAwake.shared.isActive) else { return }
+        showMigrationWindow(features: features)
+    }
+
+    private func showMigrationWindow(features: [ProFeature]) {
+        if let existing = migrationWindow {
+            existing.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+        let view = ProMigrationView(
+            features: features,
+            onUnlock: { [weak self] in
+                // Leaves the "handled" flag unset: the sheet returns next launch until they choose.
+                self?.migrationWindow?.close()
+                if ProBuild.isFreeOnlyBuild {
+                    NSWorkspace.shared.open(ProBuild.appStoreURL)
+                } else {
+                    NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
+                }
+            },
+            onTurnOff: { [weak self] in
+                self?.turnOffProFeatures(features)
+                self?.migrationWindow?.close()
+            }
+        )
+        let window = NSWindow(contentViewController: NSHostingController(rootView: view))
+        window.title = String(localized: "Blip Pro", comment: "Title of the window that lists features that are now part of Blip Pro")
+        window.identifier = NSUserInterfaceItemIdentifier("blip-pro-migration")
+        window.styleMask = [.titled, .closable]
+        window.center()
+        window.isReleasedWhenClosed = false
+        window.delegate = self
+        migrationWindow = window
+        window.makeKeyAndOrderFront(nil)
+        showDockIconForWindows()
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    /// "Turn Off Pro Features": the preferences change in `ProMigrationMac`; the live objects follow.
+    private func turnOffProFeatures(_ features: [ProFeature]) {
+        ProMigrationMac().turnOff(features)
+        if features.contains(.scheduledTests) {
+            netSpeedTester.autoRun = false
+            diskSpeedTester.autoRun = false
+        }
+        if features.contains(.externalDisks) { diskSpeedTester.useBootVolume() }
+        if features.contains(.keepAwake) { KeepAwake.shared.stop() }
     }
 
     /// Installs the real monitor/testers behind the App Intents seams so
@@ -226,6 +341,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         setupPopover()
         setupDetailPanel()
         installSettingsMenuOverride()
+        installProSheetObserver()
 
         let hosting = NSHostingController(rootView: AnyView(
             makePopoverView(onHoverSection: nil)
@@ -246,6 +362,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     /// Traceroute session seam: the in-process runner (or helper), or the canned UI-test route.
     private func traceStart(_ host: String) async {
+        // Traceroute is Blip Pro (the monitor refuses too; this covers the UI-test stub).
+        guard ProCache.allows(.traceroute) else { return }
         #if DEBUG
         if UITestMode.isActive { UITestTraceStub.shared.start(host: host); return }
         #endif
@@ -675,6 +793,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         openSettings()
     }
 
+    private var proSheetObserver: NSObjectProtocol?
+
     private func openSettings() {
         closeAll()
 
@@ -711,6 +831,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     // MARK: - Traceroute Window
 
     func openTracerouteWindow() {
+        // Traceroute is Blip Pro: a locked request opens the Pro tab instead.
+        guard ProCache.allows(.traceroute) else {
+            NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
+            return
+        }
         closeAll()
         // Same reuse rule as the settings window: a closed window is still a
         // live NSWindow, so reuse it instead of building a replacement.
@@ -746,6 +871,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     // MARK: - Cable Speed Test Window
 
     func openLineTestWindow() {
+        // The Cable Speed Test is Blip Pro: a locked request opens the Pro tab instead.
+        guard ProCache.allows(.cableSpeedTest) else {
+            NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
+            return
+        }
         closeAll()
         if let existing = lineTestWindow {
             existing.makeKeyAndOrderFront(nil)
@@ -779,7 +909,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     }
 
     private func updateActivationPolicyForOpenWindows() {
-        let anyVisible = [settingsWindow, tracerouteWindow, lineTestWindow].contains { $0?.isVisible == true }
+        let anyVisible = [settingsWindow, tracerouteWindow, lineTestWindow, migrationWindow].contains { $0?.isVisible == true }
         NSApp.setActivationPolicy(anyVisible ? .regular : .accessory)
     }
 

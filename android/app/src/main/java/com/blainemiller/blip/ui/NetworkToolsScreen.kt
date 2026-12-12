@@ -33,6 +33,9 @@ import androidx.compose.ui.unit.dp
 import com.blainemiller.blip.core.GeoStatus
 import com.blainemiller.blip.core.Native
 import com.blainemiller.blip.core.TraceState
+import com.blainemiller.blip.pro.Feature
+import com.blainemiller.blip.pro.ProLocked
+import com.blainemiller.blip.pro.allowsPro
 import com.blainemiller.blip.stats.Fmt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -54,6 +57,8 @@ fun NetworkToolsScreen(
     var mode by remember { mutableIntStateOf(0) }
     var host by remember { mutableStateOf(defaultHost) }
     var error by remember { mutableStateOf<String?>(null) }
+    // Traceroute (start, hops, hop locations) is Pro; ping stays free.
+    val traceAllowed = allowsPro(Feature.Traceroute)
     SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
         listOf(t("Ping"), t("Traceroute")).forEachIndexed { i, label ->
             SegmentedButton(selected = mode == i, onClick = { mode = i }, shape = SegmentedButtonDefaults.itemShape(i, 2)) { Text(label) }
@@ -72,6 +77,11 @@ fun NetworkToolsScreen(
     }
     if (mode == 0) {
         PingPanel(host)
+    } else if (!traceAllowed) {
+        ProLocked(
+            t("Traceroute"),
+            t("Live traceroute with loss and latency for every hop, and a city and country for each one. Traceroute is part of Blip Pro; ping stays free."),
+        )
     } else {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (trace.running) {

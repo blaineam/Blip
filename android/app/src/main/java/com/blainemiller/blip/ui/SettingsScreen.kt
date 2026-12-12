@@ -24,6 +24,10 @@ import androidx.compose.ui.unit.dp
 import com.blainemiller.blip.BuildConfig
 import com.blainemiller.blip.Store
 import com.blainemiller.blip.core.GeoStatus
+import com.blainemiller.blip.pro.Feature
+import com.blainemiller.blip.pro.Pro
+import com.blainemiller.blip.pro.ProBadge
+import com.blainemiller.blip.pro.allowsPro
 
 @Composable
 fun SettingsScreen(store: Store, geo: GeoStatus, downloadGeo: () -> Unit, removeGeo: () -> Unit) = DetailColumn {
@@ -31,6 +35,11 @@ fun SettingsScreen(store: Store, geo: GeoStatus, downloadGeo: () -> Unit, remove
     var isPublic by remember { mutableStateOf(store.speedServerPublic) }
     var url by remember { mutableStateOf(store.selfHostedUrl) }
     var pingTarget by remember { mutableStateOf(store.pingTarget) }
+
+    val geoAllowed = allowsPro(Feature.Traceroute)
+
+    SectionTitle(t("Blip Pro"))
+    TextButton(onClick = Pro::showSheet, modifier = Modifier.padding(0.dp)) { Text(t("What Blip Pro adds")) }
 
     SectionTitle(t("Speed test server"))
     // The whole row picks the server, label included.
@@ -81,7 +90,11 @@ fun SettingsScreen(store: Store, geo: GeoStatus, downloadGeo: () -> Unit, remove
         if (geo.state == "ready") {
             TextButton(onClick = removeGeo) { Text(t("Remove")) }
         } else if (geo.state != "downloading") {
-            TextButton(onClick = downloadGeo) { Text(t("Download")) }
+            // The offline location database is Pro (traceroute); one already installed stays.
+            TextButton(onClick = { if (geoAllowed) downloadGeo() else Pro.showSheet() }) {
+                Text(t("Download"))
+                if (!geoAllowed) ProBadge(Modifier.padding(start = 6.dp))
+            }
         }
     }
 

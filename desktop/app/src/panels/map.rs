@@ -45,6 +45,10 @@ struct View {
 }
 
 pub fn show(ui: &mut egui::Ui, c: &mut Ctx, hops: &[HopStats]) {
+    if !c.app.pro.allows(blip_core::entitlement::Feature::Traceroute) {
+        crate::pro_ui::locked_block(ui, blip_core::entitlement::Feature::Traceroute);
+        return;
+    }
     let geo = &c.app.geo;
     if !geo.is_ready() {
         ui.label(

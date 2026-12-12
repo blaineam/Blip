@@ -4,6 +4,7 @@
   "a-mac-with-apple.8d5a83": "macOS 14 Sonoma 以降を搭載した Apple シリコンの Mac、または iOS 17 以降の iPhone か iPad。",
   "back-to-the-overview.e274c2": "概要に戻る",
   "blip-is-built-exclusively.784fc9": "Blip は Apple Silicon（M1・M2・M3・M4 以降）専用に作られています。ARM64 固有の最適化と、GPU や温度の監視のための Apple Silicon の IOKit インターフェースを利用しています。",
+  "blip-pro-is-an.5d1a65": "Blip Pro は任意の買い切りです。App Store、Google Play、Microsoft Store ではアプリ内課金、Windows と Linux のダウンロード版および直接インストールした APK ではライセンスキーで利用できます。無制限・スケジュール実行の速度テスト、ケーブル速度テスト、トレースルートとホップマップ、スリープ防止、ドライブの健全性、外付けディスク、モノクロ・カスタムカラー、履歴と書き出し、すべてのショートカットアクションと CLI コマンド、プロセスの終了が加わります。Mac の直接ダウンロード版と Homebrew cask には Pro はありません。既存ユーザーへの無償アップグレードはありません。Pro になった機能を使っている場合は、アンロックするか、オフにするかを Blip が一度だけ確認します。Blip は、1人が余暇に維持している24を超えるアプリのひとつで、いただいた支援は新機能と、新しいデバイスや OS アップデートのたびに必要になる修正に使われます。無料版は、どちらを選んでも無料のままです。",
   "built-by-blaine-miller.9d6375": "<a href=\"https://github.com/blaineam\">Blaine Miller</a> が制作 &middot; MIT ライセンスの<a href=\"https://github.com/blaineam/blip\">オープンソース</a>",
   "can-i-customize-what.f3b410": "メニューバーに表示する項目はカスタマイズできますか？",
   "can-i-install-it.9ac23d": "Homebrew でインストールできますか？",
@@ -34,6 +35,7 @@
   "typically-around-42-mb.7ba8b7": "実メモリ使用量はおおむね 42 MB 程度です。Blip はポップオーバーのフッターに自身のメモリ使用量を表示するので、いつでも確認できます。バイナリ自体は約 2 MB です。",
   "using-blip.4ae213": "Blip の使い方",
   "what-do-i-need.c6c81a": "動作環境は？",
+  "what-does-blip-pro.7ed07e": "Blip Proで何が加わりますか?",
   "why-do-some-mac.0e11f5": "Mac の一部の項目に Blip Helper が必要なのはなぜですか？",
   "yes-as-a-beta.104ff5": "はい、クローズドベータがあります。Apps By Blaine Testersグループに参加すればGoogle Playからインストールできます（手順は次の質問にあります）。グループ不要の方法として、<a href=\"https://github.com/blaineam/blip/releases/tag/android-v2.1.0-beta.1\">GitHub</a>から無料のAPK（Android 10以降）も入手できます。このAPKはGoogle Playから入手するものではないため、ブラウザやファイルアプリからのインストールを許可するよう求められます。実機ではまだ試していないので、不具合があれば<a href=\"https://github.com/blaineam/blip/issues/new\">issueを登録</a>してください。",
   "how-do-i-join.3a3bdc": "Google PlayのAndroidクローズドベータに参加するには？",
@@ -42,9 +44,9 @@
   "yes-as-a-beta.3f722d": "あります。ただしベータ版です。<a href=\"https://github.com/blaineam/blip/releases/tag/linux-v2.1.0-beta.2\">Linux版Blip</a>（x64・arm64・armv7）は GitHub から無料でダウンロードでき、root 権限は不要です。実際の Linux デスクトップではまだ試していないため、うまく動かないところがあれば <a href=\"https://github.com/blaineam/blip/issues/new?template=linux-beta.yml\">Issue を作成</a>してお知らせください。",
   "yes-blip-is-on.991f87": "はい。Blip はフランスを含む EU 全域の App Store で配信しています。直接ダウンロード版と Homebrew の cask はどこでも使えます。",
   "yes-blip-is-open.45f52c": "はい。Blip はオープンソースで、Mac 版のリリースはすべて Apple の公証を受けています。解析もクラッシュレポーターもサーバーもなく、すべてがあなたのデバイスの中で動きます。",
-  "yes-blip-stats-2.q77002": "はい。Blip Stats 2.0はMac・iPhone・iPad共通の無料Appです。iOS版はライブなデバイス統計と詳細表示、Blip Bench（Neural Engine対応）、ネットワークとディスクの速度テスト、オフラインのホップ地図つきPing＆トレースルート、ホーム画面ウィジェットとショートカットを備えます。",
-  "yes-brew-install-cask.730725": "はい。<code>brew install --cask blaineam/tap/blip</code> で直接ダウンロード版の Mac アプリがインストールされます。App Store 版をお使いの場合は、<code>brew install --cask blaineam/tap/blip-helper</code> で無料の Blip Helper をインストールできます。",
-  "yes-on-every-platform.f595c8": "はい、すべてのプラットフォームで。Mac・iPhone・iPad 向けの App Store 版、直接ダウンロード版、Homebrew cask はどれも無料で、解除が必要なものは何もありません。",
+  "yes-blip-stats-2.5dd718": "はい。Blip Stats 2.0はMac・iPhone・iPad共通のAppで、無料で使え、オプションで Blip Pro をアンロックできます。iOS版はライブなデバイス統計と詳細表示、Blip Bench（Neural Engine対応）、ネットワークとディスクの速度テスト（1日2回まで無料）、Ping、ホーム画面ウィジェットを備えます。オフラインのホップ地図つきトレースルート、スケジュールテスト、ショートカットは Blip Pro です。",
+  "yes-brew-install-cask.489576": "はい。<code>brew install --cask blaineam/tap/blip</code> で Mac アプリの無料版がインストールされます（Pro やライセンスキーはなく、Pro は App Store 版にあります）。App Store 版をお使いの場合は、<code>brew install --cask blaineam/tap/blip-helper</code> で無料の Blip Helper をインストールできます。",
   "yes-open-settings-from.0f7be7": "はい。ポップオーバーの歯車から設定を開き、表示する項目を選べます。CPU、メモリ、ディスク、GPU、ネットワークのドットを、ラベルの有無、横並びか縦積みのレイアウト、好きな色で。",
+  "the-basic-monitor-is.69ed4f": "基本のモニタは無料です。CPU、メモリ、GPU、ネットワーク、内蔵ディスク、バッテリー、温度、上位プロセスの各パネル、Blip Bench、ウィジェット、1日2回のインターネット速度テストが、広告もトラッキングもなしで使えます。Blip Pro は残りの機能を解放する任意の買い切りです。Mac の直接ダウンロード版と Homebrew cask は無料版のみで、Pro は App Store 版にあります。Blip はオープンソースなので、チェックなしでビルドすることも誰でもでき、私たちはそれを止めようとはしません。",
   "your-devices-vitals-at.cb380c": "デバイスの状態を、ひと目で。"
 }

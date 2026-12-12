@@ -48,13 +48,37 @@ enum AppIntentsEnvironment {
     static var metricSource: (any MetricSource)?
 
     /// Mounted-volume inventory for the VolumeEntity query.
-    static var volumesProvider: @MainActor () -> [VolumeInfo] = { DiskMonitor.readVolumes() }
+    /// Free shows the internal/boot volume only; external volumes are Blip Pro.
+    static let liveVolumesProvider: @MainActor () -> [VolumeInfo] = {
+        let all = DiskMonitor.readVolumes()
+        return ProCache.allows(.externalDisks, defaults: AppIntentsEnvironment.defaults) ? all : all.filter { $0.mountPoint == "/" }
+    }
+    static var volumesProvider: @MainActor () -> [VolumeInfo] = AppIntentsEnvironment.liveVolumesProvider
 
     /// Keep Awake controller (tests swap in one with mock backends).
     static var keepAwake: KeepAwake = .shared
 
     /// Defaults store for Get/Set Setting (tests use a scratch suite).
     static var defaults: UserDefaults = .standard
+
+    /// Blip Pro gate for every Shortcuts action: `.automation` (the whole Shortcuts surface is
+    /// Pro) plus, when given, the feature the action drives. Reads the cached entitlement from the
+    /// intents' defaults store, so tests seed it with `ProCache.write(.store, defaults:)`.
+    static func requirePro(_ feature: ProFeature? = nil) throws {
+        guard ProCache.allows(.automation, defaults: defaults) else { throw BlipIntentError.proRequired }
+        if let feature, !ProCache.allows(feature, defaults: defaults) { throw BlipIntentError.proRequired }
+    }
+
+    /// The free daily speed tests (2 per kind). `consume: true` spends one now (the disk test, whose
+    /// runner does not pass through `DiskSpeedTester.start()`); `false` only checks, because the
+    /// shared network tester spends the run itself when it starts. Pro is unmetered.
+    static func requireSpeedAllowance(_ kind: SpeedAllowance.Kind, consume: Bool) throws {
+        let isPro = ProCache.allows(.speedTests, defaults: defaults)
+        let ok = consume
+            ? SpeedAllowance.consume(kind, isPro: isPro, defaults: defaults)
+            : SpeedAllowance.canRun(kind, isPro: isPro, defaults: defaults)
+        guard ok else { throw BlipIntentError.speedAllowanceSpent }
+    }
 
     /// Traceroute session control; installed by AppDelegate.
     static var tracerouteControl: TracerouteControl?

@@ -12,6 +12,7 @@ pub mod pdh;
 pub mod power;
 pub mod process;
 pub mod storage;
+pub mod store;
 pub mod system;
 
 use std::time::Instant;

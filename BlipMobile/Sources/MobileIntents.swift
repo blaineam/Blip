@@ -16,6 +16,11 @@ enum MobileIntentsEnvironment {
     static var snapshotProvider: (@MainActor () async -> String) = { "" }
     /// Switches the visible tab (for openAppWhenRun intents).
     static var tabSwitcher: (@MainActor (String) -> Void) = { _ in }
+
+    /// Every Shortcuts action is Blip Pro (docs/PRO.md `automation`). Throws before any work.
+    static func requirePro() throws {
+        guard MobilePro.allows(.automation) else { throw MobileProRequiredError.required }
+    }
 }
 
 enum MobileIntentError: Error, CustomLocalizedStringResourceConvertible {
@@ -52,6 +57,7 @@ struct RunBenchmarkIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<Double> & ProvidesDialog {
+        try MobileIntentsEnvironment.requirePro()
         MobileIntentsEnvironment.tabSwitcher("bench")
         guard let result = await MobileIntentsEnvironment.benchRunner(profile.profile) else {
             throw MobileIntentError.failed("The benchmark was cancelled or produced no result.")
@@ -79,6 +85,7 @@ struct RunSpeedTestIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        try MobileIntentsEnvironment.requirePro()
         MobileIntentsEnvironment.tabSwitcher("speed")
         MobileIntentsEnvironment.speedStarter()
         return .result(dialog: "Speed test started in Blip.")
@@ -94,6 +101,7 @@ struct GetDeviceSnapshotIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
+        try MobileIntentsEnvironment.requirePro()
         let md = await MobileIntentsEnvironment.snapshotProvider()
         guard !md.isEmpty else { throw MobileIntentError.failed("Couldn't capture a snapshot.") }
         return .result(value: md)

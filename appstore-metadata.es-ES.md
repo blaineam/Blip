@@ -13,81 +13,81 @@ Estadísticas y rendimiento
 ## description
 Blip es un monitor de sistema ultraligero que vive en tu barra de menús. Un clic muestra todo lo que ocurre dentro de tu Mac: carga de CPU, presión de memoria, actividad del disco, velocidad de red y mucho más. Sin desorden, sin suscripciones, sin excesos.
 
-Por qué gusta tanto Blip:
-
-Blip hace visible todo lo que hace tu Mac sin estorbar. Se actualiza cada dos segundos, usa unos 42 MB de memoria y ocupa apenas 2 MB en disco. La mayoría de monitores superan los 200 MB y añaden funciones que nunca usarás.
-
 Lo que incluye:
 
-CPU: barra de uso total en la barra de menús. Haz clic para ver el uso por núcleo, el reparto usuario/sistema/inactivo, las medias de carga y el número de núcleos P y E.
-Memoria: porcentaje de uso de un vistazo. Profundiza en RAM total, desglose activa/reservada/comprimida/apps, swap y presión de memoria.
-Red: conectividad en directo en la barra de menús. Toca para ver velocidades de subida y bajada, ancho de banda desde el arranque, interfaces con sus IP, detección de VPN (Tailscale, WireGuard), IP pública que se revela con un toque y gráfico del historial.
-Disco: todos los volúmenes montados con espacio usado y libre, velocidades de lectura y escritura en tiempo real, datos transferidos desde el arranque y gráfico de E/S en directo.*
-GPU: uso de la GPU de Apple Silicon, nombre del renderizador, número de núcleos y gráfico histórico. Indicador opcional en la barra de menús.*
-Batería: carga, salud, ciclos, temperatura, tiempo restante, estado de carga, fuente de alimentación y condición.*
-Ventiladores y temperatura: RPM por ventilador con rangos mín./máx., más temperaturas de CPU y GPU leídas directamente del SMC. Indica «Mac sin ventilador» en el MacBook Air.*
-Procesos: los 5 que más CPU y memoria consumen, con iconos y mediciones por deltas que coinciden con Monitor de Actividad.*
-Sistema: modelo de Mac, versión de macOS, tiempo activo, estado térmico y la propia huella de memoria de Blip, para que compruebes que sigue siendo mínima.
+CPU: barra de uso total en la barra de menús. Haz clic para ver el uso por núcleo, las medias de carga y los núcleos P y E.
+Memoria: porcentaje de uso de un vistazo. Profundiza en RAM total, desglose, swap y presión de memoria.
+Red: conectividad en directo en la barra de menús. Toca para ver velocidades de subida y bajada, interfaces con sus IP, detección de VPN (Tailscale, WireGuard), IP pública que se revela con un toque.
+Disco: tu disco interno con espacio usado y libre, velocidades de lectura y escritura en tiempo real, datos transferidos desde el arranque y gráfico de E/S. Discos externos y salud de la unidad (Pro, compra dentro de la app).*
+GPU: uso de la GPU de Apple Silicon, nombre del renderizador y número de núcleos.*
+Batería: carga, salud, ciclos, temperatura, tiempo restante y estado de carga.*
+Ventiladores y temperatura: RPM por ventilador con rangos mín./máx., más temperaturas de CPU y GPU.*
+Procesos: los 5 que más CPU y memoria consumen, con iconos. Finalizar procesos (Pro, compra dentro de la app).*
+Sistema: modelo de Mac, versión de macOS, tiempo activo, estado térmico y la memoria de Blip.
 Las métricas marcadas con * requieren acceso a nivel de hardware. Instala la app gratuita Blip Helper para desbloquearlas, en github.com/blaineam/blip.
 
 Prueba y automatiza:
 
-Tests de velocidad integrados: analiza cualquier unidad montada con escritura y lectura secuencial sin caché más IOPS de lectura aleatoria, y mide el rendimiento de red con el servidor público de OpenSpeedTest o el tuyo. Ejecuta un traceroute (MTR) en directo con pérdida y latencia por salto, mapeado salto a salto.
-Compatible con Shortcuts: Get System Metric expone 37 métricas en directo como números encadenables. Lanza tests de velocidad, inicia o detén un traceroute, abre el mapa y consulta o cambia los ajustes de Blip desde la app Shortcuts.
+Tests de velocidad integrados: mide el rendimiento de red con el servidor público de OpenSpeedTest o el tuyo y analiza tu unidad interna. 2 ejecuciones al día son gratis; tests ilimitados y programados (Pro, compra dentro de la app). Traceroute (MTR) en directo con pérdida y latencia por salto, con el mapa del traceroute, salto a salto (Pro, compra dentro de la app). Prueba de velocidad del cable para Ethernet (Pro, compra dentro de la app).
+Mantener activo (Pro, compra dentro de la app): evita que el Mac se suspenda, incluso con la tapa cerrada.
+Compatible con Shortcuts (Pro, compra dentro de la app): Get System Metric expone 37 métricas en directo como números encadenables. Lanza tests de velocidad, inicia o detén un traceroute, abre el mapa y cambia ajustes.
 
 Diseñado para no estorbar:
 
-Dos diseños de barra de menús, horizontal o apilado. Pasa el cursor por cualquier fila para ver un subpanel en directo. Colores personalizables: por categoría, monocromo o los tuyos, más interruptores de etiquetas, coloreado opcional en niveles altos y arranque al iniciar sesión.
-
-Bien hecho:
-
-Escrito en Swift con concurrencia estricta y cero dependencias externas. Nativo para Apple Silicon y notarizado por Apple.
+Dos diseños de barra de menús, horizontal o apilado. Colores: por categoría, monocromo o los tuyos (Pro, compra dentro de la app), más interruptores de etiquetas y arranque al iniciar sesión. Historial guardado y exportación (Pro, compra dentro de la app).
 
 Blip Bench:
 
-Mide lo que tu máquina puede hacer realmente. Blip Bench puntúa CPU (un núcleo y todos), ancho de banda y latencia de memoria, GPU y rendimiento del Neural Engine en unidades de referencia fijas: una sola escala para cada Mac, iPhone y iPad con Blip. El perfil completo añade una fase sostenida que muestra cuánto rendimiento se llevan los límites térmicos, con datos de ventiladores y temperatura en vivo.
+Blip Bench puntúa CPU (un núcleo y todos), ancho de banda y latencia de memoria, GPU y rendimiento del Neural Engine en unidades de referencia fijas.
 
-Ahora en iPhone y iPad:
+Ahora también en iPhone y iPad: una app para Mac, iPhone y iPad con tarjetas en vivo, Blip Bench, tests de velocidad, ping y widgets. Traceroute con mapa GeoIP, Shortcuts e instantáneas (Pro, compra dentro de la app).
 
-Blip Stats 2.0 es una sola app gratuita en tu Mac, iPhone y iPad. La app de iOS trae tarjetas de dispositivo en vivo con detalles, Blip Bench, tests de velocidad de doble curva con latencia en reposo y bajo carga y notas por actividad, ping y traceroute con mapa GeoIP sin conexión, tests de disco, widgets, Shortcuts e instantáneas de un archivo.
+Blip Pro (compra opcional dentro de la app):
+Una compra única y opcional desbloquea: tests de velocidad ilimitados y programados, prueba de velocidad del cable, traceroute con mapa, Mantener activo, salud de las unidades, discos externos, colores monocromos y propios, historial y exportación, todas las acciones de Shortcuts y finalizar procesos. Siempre gratis: la barra de menús y los paneles de CPU, memoria, GPU, red, disco interno, batería, temperaturas, sistema y procesos, diseños, colores por categoría, widgets, Blip Bench y 2 tests de velocidad al día.
+
+Blip Pro es totalmente opcional. Blip es una de las más de 24 apps que mantiene una sola persona en su tiempo libre, y no dan lo suficiente para vivir. Tu apoyo financia nuevas funciones y las correcciones que exige cada dispositivo nuevo y cada actualización de software. Si Blip te resulta útil, se agradece, y la app gratuita sigue siendo gratuita en cualquier caso.
 
 ## keywords
 monitor sistema,uso cpu,memoria ram,barra menús,actividad,gpu,batería,temperatura,rendimiento,mac
 
 ## promotional_text
-Ahora también en iPhone y iPad. Datos en vivo, Blip Bench con Neural Engine, tests con nota, traceroute con mapa de saltos — una app gratis para Mac e iOS.
+Ahora también en iPhone y iPad. Blip Bench, tests con nota: una app para Mac e iOS. Extras como el traceroute: Blip Pro opcional (compra dentro de la app).
 
 ## whats_new
 2.0.14 — Prueba tus tendidos de cable.
 
-* La nueva prueba de velocidad del cable califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
+* La nueva prueba de velocidad del cable (Pro, compra dentro de la app) califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
 
 ## description_ios
-Blip lleva a tu iPhone y iPad estadísticas fiables del dispositivo, un benchmark de verdad y herramientas de red completas — con la misma filosofía ultraligera de Blip para Mac, gratis y en una sola app.
+Blip lleva a tu iPhone y iPad estadísticas fiables del dispositivo, un benchmark de verdad y herramientas de red completas — con la misma filosofía ultraligera de Blip para Mac, de uso gratuito y en una sola app, con desbloqueo Pro opcional.
 
 Resumen — tarjetas en tiempo real de CPU, memoria, almacenamiento, batería, estado térmico y red. Toca cualquier tarjeta para ver todos los detalles: desglose de memoria, promedios de carga, número de núcleos, tiempo activo desde el arranque, IP locales que se copian con un toque, IP pública que solo se muestra al tocarla y detección de VPN y de red móvil. Solo verás sugerencias cuando haya algo que de verdad merezca atención.
 
 Blip Bench — rendimiento de CPU, memoria, GPU y Neural Engine en las unidades de referencia fijas de Blip, comparables entre todos los dispositivos que usan Blip. El perfil completo añade una fase sostenida que mide la limitación térmica, y los resultados aparecen tramo a tramo.
 
-Velocidad — mide tu conexión con el servicio público OpenSpeedTest o con tu propio servidor autoalojado. La descarga y la subida se dibujan como curvas independientes, la latencia se mide en reposo y bajo carga (bufferbloat), y cada resultado se califica por actividad: navegación, streaming HD y 4K, videollamadas, juego en la nube y subidas grandes.
+Velocidad — mide tu conexión con el servicio público OpenSpeedTest o con tu propio servidor autoalojado; 2 tests al día son gratis, los ilimitados y programados son Pro (compra dentro de la app). La descarga y la subida se dibujan como curvas independientes, la latencia se mide en reposo y bajo carga (bufferbloat), y cada resultado se califica por actividad: navegación, streaming HD y 4K, videollamadas, juego en la nube y subidas grandes. La prueba de velocidad del cable para Ethernet es Pro (compra dentro de la app).
 
-Red — ping y traceroute con latencia por salto, detección de saltos sin respuesta y un mapa GeoIP de la ruta que funciona sin conexión. La base de datos de ubicaciones se descarga una sola vez y las consultas nunca salen de tu dispositivo.
+Red — ping con latencia por salto y detección de saltos sin respuesta. El traceroute en directo y el mapa GeoIP de la ruta sin conexión son Pro (compra dentro de la app); la base de datos de ubicaciones se descarga una sola vez y las consultas nunca salen de tu dispositivo.
 
-Almacenamiento — pruebas de velocidad secuencial en el almacenamiento interno o en cualquier volumen accesible desde Archivos, con la caché desactivada y forzando la escritura en disco.
+Almacenamiento — pruebas de velocidad secuencial en el almacenamiento interno, con la caché desactivada y forzando la escritura. Otros volúmenes de Archivos y la salud de la unidad son Pro (compra dentro de la app).
 
-Widgets — puntuación del benchmark, almacenamiento y última prueba de velocidad en la pantalla de inicio, cada uno con la antigüedad del dato. Atajos — ejecuta benchmarks y pruebas de velocidad o guarda una instantánea completa de las estadísticas desde Automatizaciones.
+Widgets — puntuación del benchmark, almacenamiento y última prueba de velocidad en la pantalla de inicio, cada uno con la antigüedad del dato. Atajos — ejecuta benchmarks y pruebas de velocidad o guarda una instantánea completa de las estadísticas desde Automatizaciones (Pro, compra dentro de la app). Historial y exportación (Pro, compra dentro de la app).
+
+Blip Pro (compra opcional dentro de la app):
+Una compra única y opcional desbloquea: tests de velocidad ilimitados y programados, prueba de velocidad del cable, traceroute y mapa, volúmenes externos y salud de la unidad, historial y exportación, y todas las acciones de Atajos. Siempre gratis: todas las tarjetas y pantallas de detalle, ping, Blip Bench, widgets, pruebas del almacenamiento interno y 2 tests de velocidad al día.
+Blip Pro es totalmente opcional. Blip es una de las más de 24 apps que mantiene una sola persona en su tiempo libre, y no dan lo suficiente para vivir. Tu apoyo financia nuevas funciones y las correcciones que exige cada dispositivo nuevo y cada actualización de software. Si Blip te resulta útil, se agradece, y la app gratuita sigue siendo gratuita en cualquier caso.
 
 Sin cuentas, sin anuncios, sin seguimiento. Todo lo que muestra Blip es lo que iOS pone abiertamente a disposición de las apps que respetan las reglas.
 
 ## whats_new_ios
 2.0.14 — Prueba tus tendidos de cable.
 
-* La nueva prueba de velocidad del cable en la pestaña Velocidad califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
+* La nueva prueba de velocidad del cable (Pro, compra dentro de la app) en la pestaña Velocidad califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
 
 ## whats_new_macos
 2.0.14 — Prueba tus tendidos de cable.
 
-* La nueva prueba de velocidad del cable en Ajustes califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
+* La nueva prueba de velocidad del cable (Pro, compra dentro de la app) en Ajustes califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

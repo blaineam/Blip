@@ -69,6 +69,7 @@ struct RunTracerouteIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        try AppIntentsEnvironment.requirePro(.traceroute)
         guard let control = AppIntentsEnvironment.tracerouteControl else { throw BlipIntentError.appNotReady }
 
         let defaults = AppIntentsEnvironment.defaults
@@ -104,6 +105,7 @@ struct StopTracerouteIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        try AppIntentsEnvironment.requirePro(.traceroute)
         guard let control = AppIntentsEnvironment.tracerouteControl else { throw BlipIntentError.appNotReady }
         await control.stop()
         return .result(dialog: "Traceroute stopped.")
@@ -130,6 +132,7 @@ struct OpenTracerouteWindowIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult {
+        try AppIntentsEnvironment.requirePro(.traceroute)
         guard let open = AppIntentsEnvironment.openTracerouteWindow else { throw BlipIntentError.appNotReady }
         var target: String?
         if let h = host?.trimmingCharacters(in: .whitespaces), !h.isEmpty {

@@ -24,8 +24,13 @@ fn processes(ui: &mut egui::Ui, c: &mut Ctx, by_memory: bool) {
         } else {
             format!("{:.1}%", p.cpu)
         };
-        if let RowAction::Kill(pid, name) = process_row(ui, c.icons, p, &value, c.width) {
-            c.actions.push(Action::Kill(pid, name));
+        let can_end = c.app.pro.allows(blip_core::entitlement::Feature::ProcessControl);
+        match process_row(ui, c.icons, p, &value, c.width, can_end) {
+            RowAction::Kill(pid, name) => c.actions.push(Action::Kill(pid, name)),
+            RowAction::Locked => c
+                .actions
+                .push(Action::Locked(blip_core::entitlement::Feature::ProcessControl)),
+            RowAction::None => {}
         }
     }
 }
@@ -352,7 +357,8 @@ pub fn thermal(ui: &mut egui::Ui, c: &mut Ctx) {
         widgets::kv(ui, &t("GPU"), &fmt::temperature(g));
         any = true;
     }
-    for d in &s.disk.drives {
+    // Drive temperatures come from the drive health log (Blip Pro).
+    for d in s.disk.drives.iter().filter(|_| c.app.pro.allows(blip_core::entitlement::Feature::DriveHealth)) {
         if let Some(tc) = d.temperature_c {
             widgets::kv(ui, &d.name, &fmt::temperature(tc as f64));
             any = true;
@@ -489,6 +495,11 @@ pub fn awake(ui: &mut egui::Ui, c: &mut Ctx) {
         };
         ui.label(RichText::new(txt).font(FontId::monospace(13.0)).color(col));
     });
+    // Keep Awake is Blip Pro: nothing starts, and a session that was running has been released.
+    if !c.app.pro.allows(blip_core::entitlement::Feature::KeepAwake) {
+        crate::pro_ui::locked_block(ui, blip_core::entitlement::Feature::KeepAwake);
+        return;
+    }
     ui.label(
         RichText::new(t(
             "Stops this PC from going to sleep, for a while or until you turn it off.",

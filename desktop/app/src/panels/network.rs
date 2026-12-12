@@ -291,9 +291,14 @@ fn speed_test(ui: &mut egui::Ui, c: &mut Ctx) {
         );
     } else {
         let can_run = kind == SpeedServerKind::Public || self_hosted_base.is_some();
-        if widgets::play_button(ui, &t("Run Test"), theme::BLUE, can_run).clicked() {
+        if !c.app.can_run_speed(blip_core::entitlement::SpeedKind::Internet) {
+            // Two free runs a day: say so plainly and offer the unlock.
+            crate::pro_ui::speed_limit_row(ui);
+        } else if widgets::play_button(ui, &t("Run Test"), theme::BLUE, can_run).clicked() {
             if kind == SpeedServerKind::Public && public_test_in_browser() {
-                blip_platform::open("https://openspeedtest.com/?run");
+                if c.app.consume_speed(blip_core::entitlement::SpeedKind::Internet) {
+                    blip_platform::open("https://openspeedtest.com/?run");
+                }
             } else {
                 c.app.start_speed_test();
             }
@@ -377,7 +382,13 @@ fn speed_test(ui: &mut egui::Ui, c: &mut Ctx) {
     if kind == SpeedServerKind::SelfHosted {
         ui.horizontal(|ui| {
             let mut auto = c.settings.net_speed_auto_run;
-            if ui.checkbox(&mut auto, t("Test automatically")).changed() {
+            if crate::pro_ui::feature_checkbox(
+                ui,
+                c.app,
+                blip_core::entitlement::Feature::ScheduledTests,
+                &mut auto,
+                t("Test automatically"),
+            ) {
                 c.app.update_settings(|s| s.net_speed_auto_run = auto);
             }
             if auto {
@@ -427,6 +438,10 @@ fn traceroute(ui: &mut egui::Ui, c: &mut Ctx) {
     if !open {
         return;
     }
+    if !c.app.pro.allows(blip_core::entitlement::Feature::Traceroute) {
+        crate::pro_ui::locked_block(ui, blip_core::entitlement::Feature::Traceroute);
+        return;
+    }
     let snap = c.app.trace.snapshot();
     let target = if c.settings.traceroute_target.is_empty() {
         c.settings.ping_target.clone()
@@ -449,7 +464,7 @@ fn traceroute(ui: &mut egui::Ui, c: &mut Ctx) {
                     c.app.trace.stop();
                 }
             } else if ui.button(t("Start")).clicked() {
-                let _ = c.app.trace.start(&target, c.app.repaint_fn());
+                c.app.start_trace(&target);
             }
         });
     });

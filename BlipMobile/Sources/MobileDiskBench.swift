@@ -30,6 +30,18 @@ final class MobileDiskBench: ObservableObject {
 
     func cancel() { task?.cancel(); phase = .idle; liveMBps = 0 }
 
+    /// Set when a manual run was refused because today's 2 free disk speed tests are spent.
+    @Published private(set) var freeRunsSpent = false
+
+    /// The Storage screen's button: counts the run against the free daily allowance (Blip Pro
+    /// lifts it) and does not start when spent. `runInternal()` itself is ungated.
+    func runInternalCounted() {
+        guard !isRunning else { return }
+        guard MobilePro.consumeSpeedRun(.disk) else { freeRunsSpent = true; return }
+        freeRunsSpent = false
+        runInternal()
+    }
+
     func runInternal() {
         #if DEBUG
         if UITestMode.isActive { startUITestRun(name: "Internal storage"); return }
@@ -223,14 +235,31 @@ struct MobileDiskBenchSection: View {
                     Label(why, systemImage: "exclamationmark.triangle")
                         .font(.footnote).foregroundStyle(.orange)
                 }
-                Button { bench.runInternal() } label: {
+                Button { bench.runInternalCounted() } label: {
                     Label("Test Internal Storage", systemImage: "internaldrive")
                 }
                 .accessibilityIdentifier("storage.disk.runInternal")
-                Button { showPicker = true } label: {
-                    Label("Test External Volume…", systemImage: "externaldrive")
+                if bench.freeRunsSpent && !MobilePro.allows(.speedTests) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(MobilePro.spentMessage(.disk))
+                            .font(.footnote)
+                            .accessibilityIdentifier("storage.disk.spent")
+                        Button("Unlock Blip Pro") { MobilePro.showSheet() }
+                            .buttonStyle(.borderedProminent)
+                            .accessibilityIdentifier("storage.disk.spent.unlock")
+                    }
                 }
-                .accessibilityIdentifier("storage.disk.pickFolder")
+                if MobilePro.allows(.externalDisks) {
+                    Button { showPicker = true } label: {
+                        Label("Test External Volume…", systemImage: "externaldrive")
+                    }
+                    .accessibilityIdentifier("storage.disk.pickFolder")
+                } else {
+                    Button { MobilePro.showSheet() } label: {
+                        HStack { Label("Test External Volume…", systemImage: "externaldrive"); Spacer(); ProBadge() }
+                    }
+                    .accessibilityIdentifier("storage.disk.pickFolder.locked")
+                }
             }
         } header: {
             Text("Disk Speed")
@@ -238,7 +267,7 @@ struct MobileDiskBenchSection: View {
             Text("Sequential write-then-read of a large temporary file with caching disabled, flush included. External volumes: pick any folder in Files — a USB-C drive, an SMB share — and the test runs there. The test file is removed afterward.")
         }
         .fileImporter(isPresented: $showPicker, allowedContentTypes: [.folder]) { result in
-            if case .success(let url) = result { bench.runExternal(at: url) }
+            if case .success(let url) = result, MobilePro.allows(.externalDisks) { bench.runExternal(at: url) }
         }
     }
 }

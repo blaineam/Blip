@@ -52,7 +52,7 @@
   "network.53ebc5": "网络",
   "no-telemetry-no-tracking.dc76f0": "没有遥测，没有跟踪，没有分析，也没有服务器。路由追踪的位置来自你设备上的可选数据库，Blip 发起的连接都是你自己启动的。",
   "now-on-iphone-ipad.h2a933": "现已登陆 iPhone 和 iPad",
-  "one-free-app-across.s8b174": "一款免费 App，通用于 Mac、iPhone 和 iPad。可深入查看的实时卡片、支持神经网络引擎的 Blip Bench、带分级的速度测试、附离线跃点地图的 Ping 和路由跟踪、磁盘速度测试、小组件与快捷指令。",
+  "one-app-across-mac.ce6ca1": "通用于 Mac、iPhone 和 iPad 的免费 App。可深入查看的实时设备卡片、含神经网络引擎评分的 Blip Bench、分级速度测试、Ping、磁盘速度测试和小组件。附离线跳点地图的路由追踪和快捷指令属于可选的 Blip Pro。",
   "open-traceroute-map.58a1f3": "<span class=\"sc-chip-dot\"></span>打开 Traceroute 地图",
   "optimization-advisor.7e11ca": "优化建议",
   "optional-download-blip-helper.57ce2c": "可选：<a href=\"https://github.com/blaineam/blip/releases/latest/download/BlipHelper.dmg\" style=\"color:var(--accent-cyan)\">下载 Blip Helper</a>，即可在使用 App Store 版本时获取风扇转速、温度、GPU 使用率、磁盘 I/O、电池健康度、进程监控，以及保持唤醒的合盖模式和鼠标晃动。",

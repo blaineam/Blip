@@ -9,6 +9,7 @@ struct LineTestSection: View {
     var onOpenWindow: () -> Void
 
     @AppStorage("netLineTestExpanded") private var expanded = false
+    @ObservedObject private var pro = ProStore.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -17,6 +18,7 @@ struct LineTestSection: View {
                     Image(systemName: "cable.connector").font(.system(size: 10)).foregroundStyle(.teal)
                     Text("Cable Speed Test").font(.system(size: 11, weight: .medium))
                         .accessibilityIdentifier("detail.network.line.toggle")
+                    if !pro.allows(.cableSpeedTest) { ProBadge() }
                     Spacer()
                     if let v = model.verdict, !expanded {
                         Image(systemName: v.overall.icon).font(.system(size: 9)).foregroundStyle(v.overall.tint)
@@ -28,7 +30,13 @@ struct LineTestSection: View {
             }
             .buttonStyle(.plain)
 
-            if expanded { content }
+            if expanded {
+                if pro.allows(.cableSpeedTest) {
+                    content
+                } else {
+                    ProLockedRow(text: "The Cable Speed Test is part of Blip Pro.")
+                }
+            }
         }
     }
 
@@ -120,8 +128,25 @@ struct LineTestSection: View {
 /// The full Cable Speed Test window (opened from the panel section), sharing its model.
 struct LineTestWindowView: View {
     @ObservedObject var model: LineQualityModel
+    @ObservedObject private var pro = ProStore.shared
 
     var body: some View {
+        if pro.allows(.cableSpeedTest) {
+            unlocked
+        } else {
+            VStack(spacing: 12) {
+                ProBadge()
+                Text("The Cable Speed Test is part of Blip Pro.").font(.headline)
+                Button("See Blip Pro") {
+                    NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
+                }
+                .accessibilityIdentifier("ProLockedRow")
+            }
+            .frame(minWidth: 460, minHeight: 520)
+        }
+    }
+
+    private var unlocked: some View {
         GeometryReader { geo in
             ScrollView {
                 LineQualityView(model: model)

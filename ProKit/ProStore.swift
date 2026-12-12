@@ -1,0 +1,170 @@
+//
+//  ProStore.swift
+//  Blip
+//
+//  The observable side of Blip Pro. Providers answer "does this device hold Pro, and
+//  why"; the store merges them, caches the answer so Blip starts unlocked offline, and
+//  drives purchase and restore.
+//
+//  App Store builds (Mac + iPhone/iPad, one universal-purchase product) use StoreKit 2.
+//  The direct Mac download and Homebrew cask are the free app: no purchase, no key.
+//  Apple builds never accept license keys (guideline 3.1.1). A Miller Suite provider registers with
+//  `register(_:)`; no gate changes.
+//
+
+import Foundation
+import SwiftUI
+#if APPSTORE || os(iOS)
+import StoreKit
+#endif
+
+#if APPSTORE || os(iOS)
+/// StoreKit facts, behind a protocol so tests can drive the store.
+protocol ProStoreFacts: Sendable {
+    func hasVerifiedPurchase() async -> Bool
+    func displayPrice() async -> String?
+    func purchase() async throws -> Bool
+    func sync() async
+}
+
+struct StoreKitFacts: ProStoreFacts {
+    func hasVerifiedPurchase() async -> Bool {
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let tx) = result, tx.productID == ProAccess.productID, tx.revocationDate == nil { return true }
+        }
+        return false
+    }
+    func displayPrice() async -> String? {
+        try? await Product.products(for: [ProAccess.productID]).first?.displayPrice
+    }
+    func purchase() async throws -> Bool {
+        guard let product = try await Product.products(for: [ProAccess.productID]).first else { return false }
+        if case .success(.verified(let tx)) = try await product.purchase() {
+            await tx.finish()
+            return true
+        }
+        return false
+    }
+    func sync() async { try? await AppStore.sync() }
+}
+
+struct StorePurchaseProvider: ProProvider {
+    let facts: ProStoreFacts
+    func grant() async -> ProSource? { await facts.hasVerifiedPurchase() ? .store : nil }
+}
+
+#endif
+
+/// UserDefaults is documented thread-safe but not yet marked Sendable.
+struct DefaultsBox: @unchecked Sendable { let value: UserDefaults; init(_ v: UserDefaults) { value = v } }
+
+@MainActor
+final class ProStore: ObservableObject {
+    static let shared = ProStore()
+
+    @Published private(set) var source: ProSource?
+    @Published private(set) var price: String?
+    @Published private(set) var isWorking = false
+    @Published var message: String?
+
+    var isPro: Bool { source != nil }
+    func allows(_ feature: ProFeature) -> Bool {
+        #if DEBUG
+        if ProHermetic.isUnlocked { return true }
+        #endif
+        return ProEntitlement.allows(feature, source: source)
+    }
+
+    /// True where the App Store can sell it.
+    let canBuyInApp: Bool
+    /// The Mac direct build: free features only, Pro lives in the App Store version.
+    var isFreeOnlyBuild: Bool { ProBuild.isFreeOnlyBuild }
+
+    private var providers: [ProProvider]
+    private let defaults: UserDefaults
+    #if APPSTORE || os(iOS)
+    private let facts: ProStoreFacts?
+    #endif
+    private var updates: Task<Void, Never>?
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        self.source = ProCache.source(defaults)
+        #if APPSTORE || os(iOS)
+        let facts = StoreKitFacts()
+        self.facts = facts
+        self.canBuyInApp = true
+        self.providers = [StorePurchaseProvider(facts: facts)]
+        #else
+        self.canBuyInApp = false
+        // The Mac direct download and Homebrew cask are the free app: no purchase, no key.
+        self.providers = []
+        #endif
+    }
+
+    #if APPSTORE || os(iOS)
+    /// Tests: a store with fake StoreKit facts.
+    init(defaults: UserDefaults, facts: ProStoreFacts) {
+        self.defaults = defaults
+        self.facts = facts
+        self.canBuyInApp = true
+        self.source = ProCache.source(defaults)
+        self.providers = [StorePurchaseProvider(facts: facts)]
+    }
+    #endif
+
+    /// Tests and the future Suite entitlement.
+    func register(_ provider: ProProvider) { providers.append(provider) }
+
+    func start() {
+        #if APPSTORE || os(iOS)
+        if updates == nil {
+            updates = Task { [weak self] in
+                for await result in Transaction.updates {
+                    if case .verified(let tx) = result { await tx.finish() }
+                    await self?.refresh()
+                }
+            }
+        }
+        #endif
+        Task { await refresh() }
+    }
+
+    func refresh() async {
+        #if DEBUG
+        // The hermetic UI-test modes have no App Store and seeded preferences: they run either
+        // fully unlocked or as the plain free app (-BlipUITestFree 1), never by the providers.
+        if UITestMode.isActive { set(ProHermetic.isUnlocked ? .store : nil); return }
+        #endif
+        var grants: [ProSource?] = []
+        for p in providers { grants.append(await p.grant()) }
+        set(ProEntitlement.merge(grants))
+        #if APPSTORE || os(iOS)
+        if price == nil { price = await facts?.displayPrice() }
+        #endif
+    }
+
+    func buy() async {
+        #if APPSTORE || os(iOS)
+        guard let facts else { return }
+        isWorking = true
+        defer { isWorking = false }
+        do { if try await facts.purchase() { await refresh() } } catch { message = error.localizedDescription }
+        #endif
+    }
+
+    func restore() async {
+        isWorking = true
+        defer { isWorking = false }
+        #if APPSTORE || os(iOS)
+        await facts?.sync()
+        #endif
+        await refresh()
+        if !isPro { message = String(localized: "No earlier purchase was found for this Apple Account.") }
+    }
+
+    private func set(_ value: ProSource?) {
+        source = value
+        ProCache.write(value, defaults: defaults)
+    }
+}

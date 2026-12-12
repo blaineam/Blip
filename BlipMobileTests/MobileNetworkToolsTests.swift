@@ -19,6 +19,7 @@ final class MobileNetworkToolsTests: XCTestCase {
     private let oldInterval = ICMPBackend.pingIntervalNanoseconds
 
     override func setUp() async throws {
+        ProTestEnv.unlock(self)
         defaults = DefaultsGuard(standard: standardKeys)
         for k in standardKeys { UserDefaults.standard.removeObject(forKey: k) }
         scratch = FileManager.default.temporaryDirectory.appendingPathComponent("blip-net-\(UUID().uuidString)")

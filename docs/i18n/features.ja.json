@@ -52,7 +52,7 @@
   "network.53ebc5": "ネットワーク",
   "no-telemetry-no-tracking.dc76f0": "テレメトリも追跡も分析もなく、サーバーもありません。トレースルートの位置情報はあなたの端末上の任意のデータベースから取得し、Blip が行う通信はあなたが始めたものだけです。",
   "now-on-iphone-ipad.h2a933": "iPhoneとiPadにも登場",
-  "one-free-app-across.s8b174": "Mac・iPhone・iPad共通の無料App。詳細まで掘り下げられるライブカード、Neural Engine対応のBlip Bench、評価つきスピードテスト、オフラインのホップ地図つきPing＆トレースルート、ディスク速度テスト、ウィジェット、ショートカット。",
+  "one-app-across-mac.ce6ca1": "Mac・iPhone・iPad共通の、無料で使えるApp。詳細まで掘り下げられるライブカード、Neural Engine対応のBlip Bench、評価つきスピードテスト、Ping、ディスク速度テスト、ウィジェット。オフラインのホップ地図つきトレースルートとショートカットは、任意の Blip Pro です。",
   "open-traceroute-map.58a1f3": "<span class=\"sc-chip-dot\"></span>Traceroute Map を開く",
   "optimization-advisor.7e11ca": "最適化アドバイザー",
   "optional-download-blip-helper.57ce2c": "オプション: App Store 版をお使いの場合、ファン回転数、温度、GPU 使用率、ディスク I/O、バッテリー状態、プロセス監視、スリープ防止の蓋を閉じたままのモードとマウスの動作を利用するには <a href=\"https://github.com/blaineam/blip/releases/latest/download/BlipHelper.dmg\" style=\"color:var(--accent-cyan)\">Blip Helper をダウンロード</a> してください。",

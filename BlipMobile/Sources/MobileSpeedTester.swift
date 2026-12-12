@@ -72,6 +72,20 @@ final class MobileSpeedTester: ObservableObject {
 
     func toggle(interface: String) { isRunning ? cancel() : start(interface: interface) }
 
+    /// Set when a manual run was refused because today's free speed tests (2 a day, Blip Pro
+    /// lifts the limit) are spent. The Speed tab shows the message and an Unlock button.
+    @Published private(set) var freeRunsSpent = false
+
+    /// The Speed tab's run button: counts the run against the free daily allowance first and
+    /// does not start when it is spent. `start(interface:)` itself is ungated (Shortcuts, which
+    /// are Pro already, and tests use it).
+    func toggleCounted(interface: String) {
+        if isRunning { cancel(); return }
+        guard MobilePro.consumeSpeedRun(.internet) else { freeRunsSpent = true; return }
+        freeRunsSpent = false
+        start(interface: interface)
+    }
+
     func cancel() {
         task?.cancel()
         loadedProbeTask?.cancel(); loadedProbeTask = nil

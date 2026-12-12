@@ -7,12 +7,15 @@ final class MetricIntentTests: XCTestCase {
     private var source: MockMetricSource!
 
     override func setUp() async throws {
+        // These test the intents themselves; the Pro gate has its own tests (BlipProTests).
+        AppIntentsEnvironment.defaults = Fixtures.proDefaults("metric-intents")
         source = MockMetricSource()
         source.snapshot = Fixtures.snapshot()
         AppIntentsEnvironment.metricSource = source
     }
 
     override func tearDown() async throws {
+        AppIntentsEnvironment.defaults = .standard
         AppIntentsEnvironment.metricSource = nil
     }
 

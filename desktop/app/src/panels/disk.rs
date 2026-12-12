@@ -24,7 +24,21 @@ pub fn show(ui: &mut egui::Ui, c: &mut Ctx) {
         }
     });
 
-    for v in &s.disk.volumes {
+    // Free is the system volume only; the others (external drives, extra disks) are Blip Pro.
+    let externals_ok = c.app.pro.allows(blip_core::entitlement::Feature::ExternalDisks);
+    let sys_mount = s.disk.system_volume().map(|v| v.mount.clone());
+    let hidden = s
+        .disk
+        .volumes
+        .iter()
+        .filter(|v| !externals_ok && Some(&v.mount) != sys_mount.as_ref())
+        .count();
+    for v in s
+        .disk
+        .volumes
+        .iter()
+        .filter(|v| externals_ok || Some(&v.mount) == sys_mount.as_ref())
+    {
         ui.horizontal(|ui| {
             theme::icon(ui, Icon::Disk, 11.0, color);
             let name = if v.name.is_empty() || v.name == v.mount {
@@ -35,10 +49,12 @@ pub fn show(ui: &mut egui::Ui, c: &mut Ctx) {
             ui.add(egui::Label::new(RichText::new(name).size(11.5)).truncate());
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 let tip = tf("Run a speed test on %@", &[&v.mount]);
-                if !dstate.running && theme::icon_button(ui, Icon::Speed, 11.0, secondary(ui), &tip).clicked()
+                if !dstate.running
+                    && c.app.can_run_speed(blip_core::entitlement::SpeedKind::Disk)
+                    && theme::icon_button(ui, Icon::Speed, 11.0, secondary(ui), &tip).clicked()
                 {
                     let dir = crate::state::folder_on_volume(&v.mount);
-                    c.app.disk.start(c.settings.disk_speed_size, dir, v.mount.clone());
+                    c.app.start_disk_test(c.settings.disk_speed_size, dir, v.mount.clone());
                 }
                 ui.label(
                     RichText::new(tf("%@ free", &[&fmt::disk_bytes(v.free)]))
@@ -61,6 +77,9 @@ pub fn show(ui: &mut egui::Ui, c: &mut Ctx) {
         ui.add_space(2.0);
     }
 
+    if hidden > 0 {
+        crate::pro_ui::locked_block(ui, blip_core::entitlement::Feature::ExternalDisks);
+    }
     divider(ui);
     stat_pair(
         ui,
@@ -119,7 +138,11 @@ pub fn show(ui: &mut egui::Ui, c: &mut Ctx) {
         fmt::chart_speed,
     );
 
-    if !s.disk.drives.is_empty() {
+    if !s.disk.drives.is_empty() && !c.app.pro.allows(blip_core::entitlement::Feature::DriveHealth) {
+        divider(ui);
+        section_label(ui, &t("Drive Health"));
+        crate::pro_ui::locked_block(ui, blip_core::entitlement::Feature::DriveHealth);
+    } else if !s.disk.drives.is_empty() {
         divider(ui);
         section_label(ui, &t("Drive Health"));
         for d in &s.disk.drives {
@@ -209,7 +232,7 @@ pub fn show(ui: &mut egui::Ui, c: &mut Ctx) {
             }
         }
     });
-    let (target_dir, target_label) = crate::state::disk_target(c.settings, c.snap);
+    let (target_dir, target_label) = crate::state::disk_target(c.settings, c.snap, externals_ok);
     ui.horizontal(|ui| {
         theme::icon(ui, Icon::Folder, 11.0, secondary(ui));
         ui.add(egui::Label::new(RichText::new(&target_label).size(11.0)).truncate());
@@ -231,10 +254,11 @@ pub fn show(ui: &mut egui::Ui, c: &mut Ctx) {
             });
         });
         widgets::progress(ui, c.width, dstate.progress, color);
+    } else if !c.app.can_run_speed(blip_core::entitlement::SpeedKind::Disk) {
+        crate::pro_ui::speed_limit_row(ui);
     } else if widgets::play_button(ui, &t("Run Test"), theme::BLUE, true).clicked() {
         c.app
-            .disk
-            .start(c.settings.disk_speed_size, target_dir, target_label);
+            .start_disk_test(c.settings.disk_speed_size, target_dir, target_label);
     }
     if let Some(e) = &dstate.last_error {
         ui.label(RichText::new(e).size(10.5).color(theme::RED));
@@ -290,7 +314,13 @@ pub fn show(ui: &mut egui::Ui, c: &mut Ctx) {
     }
     ui.horizontal(|ui| {
         let mut auto = c.settings.disk_speed_auto_run;
-        if ui.checkbox(&mut auto, t("Test automatically")).changed() {
+        if crate::pro_ui::feature_checkbox(
+            ui,
+            c.app,
+            blip_core::entitlement::Feature::ScheduledTests,
+            &mut auto,
+            t("Test automatically"),
+        ) {
             c.app.update_settings(|s| s.disk_speed_auto_run = auto);
         }
         if auto {

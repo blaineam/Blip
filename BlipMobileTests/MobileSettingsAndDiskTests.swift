@@ -16,6 +16,7 @@ final class MobileSettingsAndDiskTests: XCTestCase {
     private var oldInternalMaxBytes = MobileDiskBench.internalMaxBytes
 
     override func setUp() async throws {
+        ProTestEnv.unlock(self)
         scratch = FileManager.default.temporaryDirectory.appendingPathComponent("blip-set-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         GeoIPDatabase.fileURLOverride = scratch.appendingPathComponent("dbip-city.mmdb")

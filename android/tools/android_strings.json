@@ -1468,5 +1468,255 @@
     "ko": "전이중",
     "pt-BR": "full duplex",
     "zh-Hans": "全双工"
+  },
+  "Blip Pro": {
+    "de": "Blip Pro",
+    "es": "Blip Pro",
+    "fr": "Blip Pro",
+    "it": "Blip Pro",
+    "ja": "Blip Pro",
+    "ko": "Blip Pro",
+    "pt-BR": "Blip Pro",
+    "zh-Hans": "Blip Pro"
+  },
+  "What Blip Pro adds": {
+    "de": "Was Blip Pro bietet",
+    "es": "Qué añade Blip Pro",
+    "fr": "Ce qu’apporte Blip Pro",
+    "it": "Cosa aggiunge Blip Pro",
+    "ja": "Blip Proでできること",
+    "ko": "Blip Pro로 할 수 있는 것",
+    "pt-BR": "O que o Blip Pro adiciona",
+    "zh-Hans": "Blip Pro 的功能"
+  },
+  "A full device snapshot file to share or save": {
+    "de": "Eine vollständige Geräte-Snapshot-Datei zum Teilen oder Speichern",
+    "es": "Un archivo de instantánea completa del dispositivo para compartir o guardar",
+    "fr": "Un fichier d’instantané complet de l’appareil à partager ou enregistrer",
+    "it": "Un file di istantanea completa del dispositivo da condividere o salvare",
+    "ja": "共有や保存ができる、デバイス全体のスナップショットファイル",
+    "ko": "공유하거나 저장할 수 있는 전체 기기 스냅숏 파일",
+    "pt-BR": "Um arquivo de instantâneo completo do aparelho para compartilhar ou salvar",
+    "zh-Hans": "可分享或保存的完整设备快照文件"
+  },
+  "Pro": {
+    "de": "Pro",
+    "es": "Pro",
+    "fr": "Pro",
+    "it": "Pro",
+    "ja": "Pro",
+    "ko": "Pro",
+    "pt-BR": "Pro",
+    "zh-Hans": "Pro"
+  },
+  "License key": {
+    "de": "Lizenzschlüssel",
+    "es": "Clave de licencia",
+    "fr": "Clé de licence",
+    "it": "Chiave di licenza",
+    "ja": "ライセンスキー",
+    "ko": "라이선스 키",
+    "pt-BR": "Chave de licença",
+    "zh-Hans": "许可证密钥"
+  },
+  "Paste your license key": {
+    "de": "Lizenzschlüssel einfügen",
+    "es": "Pega tu clave de licencia",
+    "fr": "Collez votre clé de licence",
+    "it": "Incolla la chiave di licenza",
+    "ja": "ライセンスキーを貼り付け",
+    "ko": "라이선스 키 붙여넣기",
+    "pt-BR": "Cole sua chave de licença",
+    "zh-Hans": "粘贴你的许可证密钥"
+  },
+  "Activate": {
+    "de": "Aktivieren",
+    "es": "Activar",
+    "fr": "Activer",
+    "it": "Attiva",
+    "ja": "有効にする",
+    "ko": "활성화",
+    "pt-BR": "Ativar",
+    "zh-Hans": "激活"
+  },
+  "That license key isn't valid for Blip.": {
+    "de": "Dieser Lizenzschlüssel ist für Blip nicht gültig.",
+    "es": "Esa clave de licencia no es válida para Blip.",
+    "fr": "Cette clé de licence n’est pas valide pour Blip.",
+    "it": "Questa chiave di licenza non è valida per Blip.",
+    "ja": "このライセンスキーはBlipでは無効です。",
+    "ko": "이 라이선스 키는 Blip에서 유효하지 않습니다.",
+    "pt-BR": "Essa chave de licença não é válida para o Blip.",
+    "zh-Hans": "该许可证密钥对 Blip 无效。"
+  },
+  "That license key has expired.": {
+    "de": "Dieser Lizenzschlüssel ist abgelaufen.",
+    "es": "Esa clave de licencia ha caducado.",
+    "fr": "Cette clé de licence a expiré.",
+    "it": "Questa chiave di licenza è scaduta.",
+    "ja": "このライセンスキーは有効期限が切れています。",
+    "ko": "이 라이선스 키는 만료되었습니다.",
+    "pt-BR": "Essa chave de licença expirou.",
+    "zh-Hans": "该许可证密钥已过期。"
+  },
+  "License key accepted. Thank you!": {
+    "de": "Lizenzschlüssel akzeptiert. Danke!",
+    "es": "Clave de licencia aceptada. ¡Gracias!",
+    "fr": "Clé de licence acceptée. Merci !",
+    "it": "Chiave di licenza accettata. Grazie!",
+    "ja": "ライセンスキーが承認されました。ありがとうございます！",
+    "ko": "라이선스 키가 확인되었습니다. 감사합니다!",
+    "pt-BR": "Chave de licença aceita. Obrigado!",
+    "zh-Hans": "许可证密钥已接受。谢谢！"
+  },
+  "You have Blip Pro.": {
+    "de": "Sie haben Blip Pro.",
+    "es": "Tienes Blip Pro.",
+    "fr": "Vous avez Blip Pro.",
+    "it": "Hai Blip Pro.",
+    "ja": "Blip Proをご利用中です。",
+    "ko": "Blip Pro를 사용 중입니다.",
+    "pt-BR": "Você tem o Blip Pro.",
+    "zh-Hans": "你已拥有 Blip Pro。"
+  },
+  "Unlocked by your purchase.": {
+    "de": "Durch Ihren Kauf freigeschaltet.",
+    "es": "Desbloqueado con tu compra.",
+    "fr": "Débloqué par votre achat.",
+    "it": "Sbloccato dal tuo acquisto.",
+    "ja": "購入により有効になっています。",
+    "ko": "구매로 잠금 해제되었습니다.",
+    "pt-BR": "Desbloqueado pela sua compra.",
+    "zh-Hans": "已通过你的购买解锁。"
+  },
+  "Unlocked by your license key.": {
+    "de": "Durch Ihren Lizenzschlüssel freigeschaltet.",
+    "es": "Desbloqueado con tu clave de licencia.",
+    "fr": "Débloqué par votre clé de licence.",
+    "it": "Sbloccato dalla tua chiave di licenza.",
+    "ja": "ライセンスキーにより有効になっています。",
+    "ko": "라이선스 키로 잠금 해제되었습니다.",
+    "pt-BR": "Desbloqueado pela sua chave de licença.",
+    "zh-Hans": "已通过你的许可证密钥解锁。"
+  },
+  "Unlocked by Miller Suite.": {
+    "de": "Durch Miller Suite freigeschaltet.",
+    "es": "Desbloqueado con Miller Suite.",
+    "fr": "Débloqué par Miller Suite.",
+    "it": "Sbloccato da Miller Suite.",
+    "ja": "Miller Suiteにより有効になっています。",
+    "ko": "Miller Suite로 잠금 해제되었습니다.",
+    "pt-BR": "Desbloqueado pelo Miller Suite.",
+    "zh-Hans": "已通过 Miller Suite 解锁。"
+  },
+  "Blip Pro is completely optional. Blip is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the free app stays free either way.": {
+    "de": "Blip Pro ist völlig optional. Blip ist eine von mehr als 24 Apps, die eine einzelne Person in ihrer Freizeit pflegt, und sie werfen nicht genug ab, um davon zu leben. Ihre Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordert. Wenn Sie Blip nützlich finden, freue ich mich darüber, und die kostenlose App bleibt in jedem Fall kostenlos.",
+    "es": "Blip Pro es totalmente opcional. Blip es una de las más de 24 apps que mantiene una sola persona en su tiempo libre, y no generan lo suficiente para vivir de ellas. Tu apoyo financia nuevas funciones y las correcciones que exige cada nuevo dispositivo y cada actualización de software. Si Blip te resulta útil, se agradece, y la app gratuita seguirá siendo gratuita de todos modos.",
+    "fr": "Blip Pro est entièrement facultatif. Blip fait partie de plus de 24 apps entretenues par une seule personne sur son temps libre, et elles ne rapportent pas assez pour en vivre. Votre soutien finance de nouvelles fonctions et les correctifs que réclament chaque nouvel appareil et chaque mise à jour logicielle. Si Blip vous est utile, c’est très apprécié, et l’app gratuite reste gratuite dans tous les cas.",
+    "it": "Blip Pro è del tutto facoltativo. Blip è una delle oltre 24 app mantenute da una sola persona nel tempo libero, e non rendono abbastanza per viverci. Il tuo supporto finanzia nuove funzioni e le correzioni che ogni nuovo dispositivo e aggiornamento software richiede. Se trovi Blip utile, è molto apprezzato, e l’app gratuita resta gratuita in ogni caso.",
+    "ja": "Blip Proは完全に任意です。Blipは、1人が余暇に開発・保守している24以上のアプリのひとつで、それだけでは生活できるほどの収益はありません。いただいたご支援は、新機能や、新しい端末やソフトウェアアップデートのたびに必要になる修正の費用に充てられます。Blipを役に立つと感じていただけたなら、とてもありがたいです。無料版はこれからも無料のままです。",
+    "ko": "Blip Pro는 전적으로 선택 사항입니다. Blip은 한 사람이 여가 시간에 관리하는 24개 이상의 앱 중 하나이며, 생계를 꾸릴 만큼의 수익은 되지 않습니다. 여러분의 후원은 새로운 기능과, 새 기기와 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. Blip이 유용하다면 감사한 마음으로 받겠습니다. 무료 앱은 어느 쪽이든 계속 무료입니다.",
+    "pt-BR": "O Blip Pro é totalmente opcional. O Blip é um dos mais de 24 apps mantidos por uma única pessoa no tempo livre, e eles não rendem o suficiente para viver. Seu apoio financia novos recursos e as correções que cada novo aparelho e cada atualização de software exigem. Se você acha o Blip útil, isso é muito apreciado, e o app gratuito continua gratuito de qualquer forma.",
+    "zh-Hans": "Blip Pro 完全是可选的。Blip 是一个人利用业余时间维护的 24 多款应用之一，这些应用的收入不足以维持生计。你的支持将用于开发新功能，以及适配每一款新设备和每一次软件更新所需的修复。如果你觉得 Blip 有用，我会非常感谢；无论如何，免费应用都会继续免费。"
+  },
+  "Unlock Blip Pro": {
+    "de": "Blip Pro freischalten",
+    "es": "Desbloquear Blip Pro",
+    "fr": "Débloquer Blip Pro",
+    "it": "Sblocca Blip Pro",
+    "ja": "Blip Proをアンロック",
+    "ko": "Blip Pro 잠금 해제",
+    "pt-BR": "Desbloquear o Blip Pro",
+    "zh-Hans": "解锁 Blip Pro"
+  },
+  "You have used today's 2 free speed tests. Blip Pro removes the limit.": {
+    "de": "Du hast die 2 kostenlosen Speedtests von heute verbraucht. Blip Pro hebt das Limit auf.",
+    "es": "Has usado las 2 pruebas de velocidad gratuitas de hoy. Blip Pro elimina el límite.",
+    "fr": "Vous avez utilisé vos 2 tests de débit gratuits du jour. Blip Pro supprime la limite.",
+    "it": "Hai usato i 2 test di velocità gratuiti di oggi. Blip Pro elimina il limite.",
+    "ja": "今日の無料スピードテスト2回を使い切りました。Blip Proなら制限はありません。",
+    "ko": "오늘의 무료 속도 테스트 2회를 모두 사용했습니다. Blip Pro는 횟수 제한이 없습니다.",
+    "pt-BR": "Você usou os 2 testes de velocidade gratuitos de hoje. O Blip Pro remove o limite.",
+    "zh-Hans": "您今天的 2 次免费测速已用完。Blip Pro 不限次数。"
+  },
+  "Qualify a wired link against any iperf3 server and share the result card. The Cable Speed Test is part of Blip Pro.": {
+    "de": "Prüfe eine Kabelverbindung gegen einen beliebigen iperf3-Server und teile die Ergebniskarte. Der Kabel-Speedtest gehört zu Blip Pro.",
+    "es": "Comprueba un enlace por cable contra cualquier servidor iperf3 y comparte la tarjeta del resultado. La prueba de velocidad de cable forma parte de Blip Pro.",
+    "fr": "Qualifiez une liaison filaire avec n’importe quel serveur iperf3 et partagez la carte du résultat. Le test de débit câble fait partie de Blip Pro.",
+    "it": "Verifica un collegamento cablato con qualsiasi server iperf3 e condividi la scheda del risultato. Il test di velocità via cavo fa parte di Blip Pro.",
+    "ja": "有線接続を任意のiperf3サーバーで検証し、結果カードを共有できます。ケーブル速度テストはBlip Proの機能です。",
+    "ko": "아무 iperf3 서버로 유선 연결을 점검하고 결과 카드를 공유하세요. 케이블 속도 테스트는 Blip Pro 기능입니다.",
+    "pt-BR": "Qualifique um link cabeado em qualquer servidor iperf3 e compartilhe o cartão do resultado. O Teste de Velocidade de Cabo faz parte do Blip Pro.",
+    "zh-Hans": "用任意 iperf3 服务器检测有线链路，并分享结果卡片。线缆速度测试属于 Blip Pro。"
+  },
+  "Live traceroute with loss and latency for every hop, and a city and country for each one. Traceroute is part of Blip Pro; ping stays free.": {
+    "de": "Live-Traceroute mit Verlust und Latenz für jeden Hop sowie Stadt und Land dazu. Traceroute gehört zu Blip Pro; Ping bleibt kostenlos.",
+    "es": "Traceroute en vivo con pérdida y latencia de cada salto, y la ciudad y el país de cada uno. Traceroute forma parte de Blip Pro; el ping sigue siendo gratuito.",
+    "fr": "Traceroute en direct avec perte et latence pour chaque saut, et la ville et le pays de chacun. Traceroute fait partie de Blip Pro ; le ping reste gratuit.",
+    "it": "Traceroute in tempo reale con perdita e latenza per ogni hop, più città e paese di ciascuno. Traceroute fa parte di Blip Pro; il ping resta gratuito.",
+    "ja": "各ホップの損失率とレイテンシ、都市と国をライブで表示するトレースルート。トレースルートはBlip Proの機能で、pingは無料のままです。",
+    "ko": "각 홉의 손실과 지연 시간, 도시와 국가를 실시간으로 보여 주는 트레이스라우트. 트레이스라우트는 Blip Pro 기능이며 핑은 계속 무료입니다.",
+    "pt-BR": "Traceroute ao vivo com perda e latência de cada salto, e a cidade e o país de cada um. O Traceroute faz parte do Blip Pro; o ping continua grátis.",
+    "zh-Hans": "实时路由追踪，显示每一跳的丢包与延迟，以及各自的城市和国家。路由追踪属于 Blip Pro；Ping 仍然免费。"
+  },
+  "More than 2 speed tests a day (internet and disk are counted separately)": {
+    "de": "Mehr als 2 Speedtests pro Tag (Internet und Speicher werden getrennt gezählt)",
+    "es": "Más de 2 pruebas de velocidad al día (internet y disco se cuentan por separado)",
+    "fr": "Plus de 2 tests de débit par jour (internet et disque comptés séparément)",
+    "it": "Più di 2 test di velocità al giorno (internet e disco contati separatamente)",
+    "ja": "1日2回を超えるスピードテスト（インターネットとディスクは別々に集計）",
+    "ko": "하루 2회를 넘는 속도 테스트 (인터넷과 디스크는 따로 집계)",
+    "pt-BR": "Mais de 2 testes de velocidade por dia (internet e disco são contados separadamente)",
+    "zh-Hans": "每天超过 2 次测速（网络与磁盘分别计数）"
+  },
+  "The Cable Speed Test and its share card": {
+    "de": "Der Kabel-Speedtest und seine Teilen-Karte",
+    "es": "La prueba de velocidad de cable y su tarjeta para compartir",
+    "fr": "Le test de débit câble et sa carte de partage",
+    "it": "Il test di velocità via cavo e la sua scheda da condividere",
+    "ja": "ケーブル速度テストと共有カード",
+    "ko": "케이블 속도 테스트와 공유 카드",
+    "pt-BR": "O Teste de Velocidade de Cabo e seu cartão de compartilhamento",
+    "zh-Hans": "线缆速度测试及其分享卡片"
+  },
+  "Traceroute, with city and country for every hop from an offline location database": {
+    "de": "Traceroute, mit Stadt und Land für jeden Hop aus einer Offline-Standortdatenbank",
+    "es": "Traceroute, con la ciudad y el país de cada salto desde una base de datos de ubicaciones sin conexión",
+    "fr": "Traceroute, avec la ville et le pays de chaque saut grâce à une base de localisation hors ligne",
+    "it": "Traceroute, con città e paese di ogni hop da un database di posizioni offline",
+    "ja": "トレースルート。各ホップの都市と国をオフライン位置データベースから表示",
+    "ko": "트레이스라우트와 오프라인 위치 데이터베이스 기반의 홉별 도시·국가 표시",
+    "pt-BR": "Traceroute, com cidade e país de cada salto a partir de um banco de dados de localização offline",
+    "zh-Hans": "路由追踪，并通过离线位置数据库显示每一跳的城市和国家"
+  },
+  "Disk speed tests on SD cards and USB drives": {
+    "de": "Speicher-Speedtests auf SD-Karten und USB-Laufwerken",
+    "es": "Pruebas de velocidad de disco en tarjetas SD y unidades USB",
+    "fr": "Tests de vitesse de disque sur cartes SD et lecteurs USB",
+    "it": "Test di velocità del disco su schede SD e unità USB",
+    "ja": "SDカードやUSBドライブでのディスク速度テスト",
+    "ko": "SD 카드와 USB 드라이브의 디스크 속도 테스트",
+    "pt-BR": "Testes de velocidade de disco em cartões SD e unidades USB",
+    "zh-Hans": "对 SD 卡和 USB 驱动器进行磁盘测速"
+  },
+  "Launcher shortcuts that run a benchmark or a speed test, or share a snapshot": {
+    "de": "Launcher-Verknüpfungen, die einen Benchmark oder Speedtest starten oder einen Snapshot teilen",
+    "es": "Accesos directos del lanzador que ejecutan un benchmark o una prueba de velocidad, o comparten una instantánea",
+    "fr": "Raccourcis du lanceur qui lancent un benchmark ou un test de débit, ou partagent un instantané",
+    "it": "Scorciatoie del launcher che avviano un benchmark o un test di velocità, o condividono uno snapshot",
+    "ja": "ベンチマークやスピードテストの実行、スナップショットの共有を行うランチャーのショートカット",
+    "ko": "벤치마크나 속도 테스트를 실행하거나 스냅샷을 공유하는 런처 바로가기",
+    "pt-BR": "Atalhos do launcher que executam um benchmark ou um teste de velocidade, ou compartilham um snapshot",
+    "zh-Hans": "可运行基准测试或测速、或分享快照的启动器快捷方式"
+  },
+  "Free: the basic monitor, Blip Bench, the widgets, ping and 2 speed tests a day (internet and disk each). Everything else is Blip Pro.": {
+    "de": "Kostenlos: der Basis-Monitor, Blip Bench, die Widgets, Ping und 2 Speedtests pro Tag (je Internet und Speicher). Alles andere ist Blip Pro.",
+    "es": "Gratis: el monitor básico, Blip Bench, los widgets, el ping y 2 pruebas de velocidad al día (internet y disco cada uno). Todo lo demás es Blip Pro.",
+    "fr": "Gratuit : le moniteur de base, Blip Bench, les widgets, le ping et 2 tests de débit par jour (internet et disque chacun). Tout le reste, c’est Blip Pro.",
+    "it": "Gratis: il monitor di base, Blip Bench, i widget, il ping e 2 test di velocità al giorno (internet e disco ciascuno). Tutto il resto è Blip Pro.",
+    "ja": "無料：基本モニター、Blip Bench、ウィジェット、ping、1日2回のスピードテスト（インターネットとディスクそれぞれ）。それ以外はBlip Proです。",
+    "ko": "무료: 기본 모니터, Blip Bench, 위젯, 핑, 하루 2회 속도 테스트(인터넷과 디스크 각각). 나머지는 모두 Blip Pro입니다.",
+    "pt-BR": "Grátis: o monitor básico, o Blip Bench, os widgets, o ping e 2 testes de velocidade por dia (internet e disco, cada um). Todo o resto é Blip Pro.",
+    "zh-Hans": "免费：基础监测、Blip Bench、小组件、Ping，以及每天 2 次测速（网络与磁盘各 2 次）。其余均为 Blip Pro。"
   }
 }

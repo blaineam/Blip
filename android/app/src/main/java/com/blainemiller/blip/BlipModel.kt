@@ -18,6 +18,8 @@ import com.blainemiller.blip.line.LineServer
 import com.blainemiller.blip.line.LinkFacts
 import com.blainemiller.blip.line.LinkProbe
 import com.blainemiller.blip.line.lineInput
+import com.blainemiller.blip.pro.Feature
+import com.blainemiller.blip.pro.Pro
 import com.blainemiller.blip.stats.DemoName
 import com.blainemiller.blip.stats.DeviceSnapshot
 import com.blainemiller.blip.stats.DeviceStats
@@ -209,6 +211,7 @@ class BlipModel(app: Application) : AndroidViewModel(app) {
 
     /** Returns an error message for a bad server address; otherwise the run starts. */
     fun startLine(server: String, options: LineOptions): String? {
+        if (!Pro.allows(Feature.CableSpeedTest)) { Pro.showSheet(); return null }
         val parsed = LineServer.parse(server) ?: return L.t("Enter the iperf3 server as host or host:port.")
         if (_line.value.running || lineStarting) return null
         store.lineServer = parsed.text
@@ -251,10 +254,14 @@ class BlipModel(app: Application) : AndroidViewModel(app) {
     }
     fun cancelDisk() = Native.diskCancel()
 
-    fun startTrace(host: String): String? = Native.traceStart(host).also { wake.trySend(Unit) }
+    fun startTrace(host: String): String? {
+        if (!Pro.allows(Feature.Traceroute)) { Pro.showSheet(); return null }
+        return Native.traceStart(host).also { wake.trySend(Unit) }
+    }
     fun stopTrace() = Native.traceStop()
 
     fun downloadGeo() {
+        if (!Pro.allows(Feature.Traceroute)) { Pro.showSheet(); return }
         Native.geoDownload()
         wake.trySend(Unit)
     }

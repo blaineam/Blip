@@ -52,7 +52,7 @@
   "network.53ebc5": "Réseau",
   "no-telemetry-no-tracking.dc76f0": "Pas de télémétrie, pas de pistage, pas d’analyse et pas de serveurs. Les lieux du traceroute viennent d’une base de données facultative sur votre propre appareil, et Blip n’établit que les connexions que vous lancez.",
   "now-on-iphone-ipad.h2a933": "Désormais sur iPhone et iPad",
-  "one-free-app-across.s8b174": "Une seule app gratuite pour Mac, iPhone et iPad. Cartes en direct avec détails, Blip Bench avec score Neural Engine, tests de vitesse notés, ping et traceroute avec carte des sauts hors ligne, tests de disque, widgets et Raccourcis.",
+  "one-app-across-mac.ce6ca1": "Une app pour Mac, iPhone et iPad, gratuite à l’usage. Cartes d’appareil en direct avec détails, Blip Bench avec score Neural Engine, tests de débit notés, ping, tests de disque et widgets. Le traceroute avec carte des sauts hors ligne et Raccourcis sont proposés avec Blip Pro, facultatif.",
   "open-traceroute-map.58a1f3": "<span class=\"sc-chip-dot\"></span>Ouvrir la carte Traceroute",
   "optimization-advisor.7e11ca": "Conseiller d'optimisation",
   "optional-download-blip-helper.57ce2c": "Facultatif : <a href=\"https://github.com/blaineam/blip/releases/latest/download/BlipHelper.dmg\" style=\"color:var(--accent-cyan)\">téléchargez Blip Helper</a> pour la vitesse des ventilateurs, les températures, l'utilisation du GPU, les E/S disque, la santé de la batterie, la surveillance des processus ainsi que le mode écran rabattu et le mouvement de souris de Garder éveillé avec la version App Store.",

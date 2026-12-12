@@ -1,5 +1,6 @@
 //! "Share a snapshot of all stats as one file" — the Markdown export the Mac and iPhone produce.
 
+use crate::entitlement::{Entitlement, Feature, Locked};
 use crate::fmt;
 use crate::model::Snapshot;
 use crate::speedtest::NetSpeedResult;
@@ -162,4 +163,18 @@ pub fn markdown(
         fmt::uptime(s.system.uptime_secs)
     ));
     out
+}
+
+/// The snapshot saved as a file, with the saved speed-test history: Blip Pro's history export.
+/// (`markdown` itself stays free for `blip-cli snapshot --md`, which only prints.)
+pub fn markdown_file(
+    ent: &Entitlement,
+    s: &Snapshot,
+    speeds: &[NetSpeedResult],
+    bench: Option<&crate::bench::BenchResult>,
+) -> Result<String, Locked> {
+    if !ent.allows(Feature::HistoryExport) {
+        return Err(Locked(Feature::HistoryExport));
+    }
+    Ok(markdown(s, speeds, bench))
 }

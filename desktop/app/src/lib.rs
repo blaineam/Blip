@@ -20,6 +20,7 @@ pub mod install;
 mod linecard;
 mod panels;
 mod popover;
+mod pro_ui;
 mod publictest;
 mod report;
 #[cfg(test)]

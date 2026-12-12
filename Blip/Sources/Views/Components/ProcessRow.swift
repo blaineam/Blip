@@ -19,6 +19,7 @@ struct ProcessRow: View {
     @State private var hovering = false
     @State private var killing = false
     @State private var errorMessage: String?
+    @ObservedObject private var pro = ProStore.shared
 
     private var confirming: Bool { armedPID.wrappedValue == process.id }
 
@@ -82,7 +83,19 @@ struct ProcessRow: View {
 
     @ViewBuilder
     private var killControl: some View {
-        if killing {
+        if !pro.allows(.processControl) {
+            // Ending a process is Blip Pro: the control opens the Pro tab instead.
+            Button {
+                NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
+            } label: {
+                Image(systemName: "lock")
+                    .font(.system(size: 10))
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+            .help("Ending processes is part of Blip Pro")
+            .accessibilityIdentifier("ProLockedRow")
+        } else if killing {
             ProgressView()
                 .controlSize(.mini)
                 .scaleEffect(0.6)

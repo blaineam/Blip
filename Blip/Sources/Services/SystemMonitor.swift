@@ -67,6 +67,9 @@ final class SystemMonitor: ObservableObject {
     private let cpuMonitor = CPUMonitor()
     private let memoryMonitor = MemoryMonitor()
     private let diskMonitor = DiskMonitor()
+    /// Blip Pro: what the free app may start or show (traceroute, ending processes, external
+    /// volumes, drive health). Tests inject their own gate.
+    var gate: ProGate = .live
     private let gpuMonitor = GPUMonitor()
     private let networkMonitor = NetworkMonitor()
     private let batteryMonitor = BatteryMonitor()
@@ -119,6 +122,10 @@ final class SystemMonitor: ObservableObject {
     /// Terminate a process. In sandboxed builds this routes through the helper;
     /// in the unsandboxed direct build we can signal user-owned processes directly.
     func killProcess(pid: pid_t, force: Bool) async -> (ok: Bool, message: String) {
+        // Ending a process from the list is Blip Pro.
+        guard gate.allows(.processControl) else {
+            return (false, String(localized: "Ending processes is part of Blip Pro."))
+        }
         #if APPSTORE
         guard helperClient.isHelperInstalled else {
             return (false, "Helper not installed")
@@ -143,6 +150,8 @@ final class SystemMonitor: ObservableObject {
 
     /// Start a continuous traceroute session against `host`.
     func startTraceroute(host: String) async {
+        // Traceroute is Blip Pro: a locked session never starts, whoever asks (panel, window, Shortcut).
+        guard gate.allows(.traceroute) else { return }
         #if APPSTORE
         await helperClient.startTraceroute(host: host)
         #else
@@ -244,6 +253,7 @@ final class SystemMonitor: ObservableObject {
             Self.mergeHelper(h, fans: &fans, gpu: &gpu, disk: &disk, network: &network, battery: &battery,
                              topByCPU: &topByCPU, topByMemory: &topByMemory)
         }
+        Self.applyFreeLimits(to: &disk, allows: gate.allows)
 
         // System info (uptime, thermal, self-usage)
         let sysInfo = readSystemInfo()
@@ -274,6 +284,19 @@ final class SystemMonitor: ObservableObject {
         diskWriteHistory.append(Double(disk.writeBytesPerSec))
         netDownHistory.append(Double(network.downloadSpeed))
         netUpHistory.append(Double(network.uploadSpeed))
+    }
+
+    /// The free app shows the internal (boot) volume only and no drive-health data; both are
+    /// Blip Pro. Applied after the helper merge so the App Store build is limited the same way,
+    /// and before recommendations so a hidden S.M.A.R.T. warning is not nagged about either.
+    static func applyFreeLimits(to disk: inout DiskStats, allows: (ProFeature) -> Bool) {
+        if !allows(.externalDisks) {
+            disk.volumes = disk.volumes.filter { $0.mountPoint == "/" }
+        }
+        if !allows(.driveHealth) {
+            disk.drives = []
+            disk.smartStatus = ""
+        }
     }
 
     /// Fills the gaps the in-process monitors left (sandboxed: they return empty/zero) from the

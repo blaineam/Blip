@@ -18,6 +18,17 @@ struct DiskDetailPanel: View {
     // Auto-run persisted here so the switch reflects state after dismiss/reopen.
     @AppStorage("diskSpeedAutoRun") private var diskAutoRunPref = false
     @AppStorage("diskSpeedInterval") private var diskIntervalPref = 5
+    @ObservedObject private var pro = ProStore.shared
+
+    /// The free app shows the internal (boot) volume only; external volumes are Blip Pro.
+    private var visibleVolumes: [VolumeInfo] {
+        pro.allows(.externalDisks) ? stats.volumes : stats.volumes.filter { $0.mountPoint == "/" }
+    }
+
+    /// 2 free disk speed tests a day; read on every render (a run starting republishes the tester).
+    private var allowanceSpent: Bool {
+        !pro.allows(.speedTests) && !speedTester.gate.canRun(.disk)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -100,7 +111,7 @@ struct DiskDetailPanel: View {
             }
 
             // Volumes
-            ForEach(stats.volumes) { volume in
+            ForEach(visibleVolumes) { volume in
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
                         Image(systemName: volume.mountPoint == "/" ? "internaldrive.fill" : "externaldrive")
@@ -148,13 +159,19 @@ struct DiskDetailPanel: View {
                 }
                 .padding(.vertical, 2)
 
-                if volume.id != stats.volumes.last?.id {
+                if volume.id != visibleVolumes.last?.id {
                     Divider()
                 }
             }
+            if !pro.allows(.externalDisks) {
+                ProLockedRow(text: "External disks are part of Blip Pro.")
+            }
 
-            // Drive health (S.M.A.R.T.)
-            if !stats.drives.isEmpty {
+            // Drive health (S.M.A.R.T.) is Blip Pro
+            if !pro.allows(.driveHealth) {
+                Divider()
+                ProLockedRow(text: "Drive health is part of Blip Pro.")
+            } else if !stats.drives.isEmpty {
                 Divider()
                 ForEach(stats.drives) { drive in
                     driveHealthSection(drive)
@@ -422,9 +439,15 @@ struct DiskDetailPanel: View {
                     .disabled(speedTester.isRunning)
                     .help("Back to boot volume")
                 }
-                Button("Change…") { speedTester.chooseLocation() }
-                    .controlSize(.mini)
-                    .disabled(speedTester.isRunning)
+                Button("Change…") {
+                    if pro.allows(.externalDisks) {
+                        speedTester.chooseLocation()
+                    } else {
+                        NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
+                    }
+                }
+                .controlSize(.mini)
+                .disabled(speedTester.isRunning)
             }
 
             if let err = speedTester.lastError {
@@ -459,8 +482,13 @@ struct DiskDetailPanel: View {
                     }
                     .controlSize(.small)
                     .buttonStyle(.borderedProminent)
+                    .disabled(allowanceSpent)
                     .accessibilityIdentifier("detail.disk.speed.run")
                 }
+            }
+
+            if allowanceSpent {
+                ProLockedRow(text: "You have used today's 2 free speed tests.")
             }
 
             if speedTester.isRunning {
@@ -498,9 +526,13 @@ struct DiskDetailPanel: View {
                 speedHistoryChart
             }
 
-            // Auto-run
-            BlipToggle(title: "Auto-run on interval", isOn: $diskAutoRunPref) { v in speedTester.autoRun = v }
-            if diskAutoRunPref {
+            // Auto-run (Blip Pro)
+            if !pro.allows(.scheduledTests) {
+                ProLockedRow(text: "Scheduled tests are part of Blip Pro.")
+            } else {
+                BlipToggle(title: "Auto-run on interval", isOn: $diskAutoRunPref) { v in speedTester.autoRun = v }
+            }
+            if diskAutoRunPref, pro.allows(.scheduledTests) {
                 Picker("", selection: $diskIntervalPref) {
                     ForEach([1, 5, 15, 30, 60], id: \.self) { m in
                         Text("every \(m) min").tag(m)
@@ -520,7 +552,7 @@ struct DiskDetailPanel: View {
         }
         .onAppear {
             speedTester.targetHealthRemaining = testedDriveHealth
-            if speedTester.autoRun != diskAutoRunPref { speedTester.autoRun = diskAutoRunPref }
+            if pro.allows(.scheduledTests), speedTester.autoRun != diskAutoRunPref { speedTester.autoRun = diskAutoRunPref }
             if speedTester.intervalMinutes != diskIntervalPref { speedTester.intervalMinutes = diskIntervalPref }
         }
         .onChange(of: speedTester.locationLabel) { _, _ in speedTester.targetHealthRemaining = testedDriveHealth }

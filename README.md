@@ -18,7 +18,7 @@ Existing system monitors are either bloated, expensive, or missing key features.
 - **Pretty** — clean layout, smooth charts, hover detail panels
 - **Focused** — system metrics only, no weather or clock widgets
 - **Localized** — English plus German, Spanish, French, Italian, Japanese, Korean, Brazilian Portuguese, and Simplified Chinese, on Mac, iPhone, iPad and in the Home Screen widgets
-- **Free** — open source under MIT, notarized releases on GitHub
+- **Free to use** — open source under MIT, notarized releases on GitHub. The basic monitor is free: every panel, Blip Bench, widgets and 2 internet speed tests a day. Everything beyond that is an optional one-time [Blip Pro](#-blip-pro-optional) unlock, and the free version never nags
 
 ## ✨ Features
 
@@ -26,13 +26,13 @@ Existing system monitors are either bloated, expensive, or missing key features.
 |----------|----------|-------------|
 | **CPU** | Usage bar + percentage | Per-core bars, user/system/idle split, load averages (1m/5m/15m), P-core and E-core counts, top processes with accurate delta-based CPU and app icons |
 | **Memory** | Usage bar + percentage | Total memory, active/wired/compressed/app breakdown, swap usage, memory pressure (factors in swap), top processes with accurate `phys_footprint` memory and app icons |
-| **Disk** | Usage bar + percentage | All mounted volumes with space used/free, real-time read/write speeds, total data read/written since boot, I/O history chart with Y-axis labels, **S.M.A.R.T. drive health** — SSD life remaining, available spare, drive temperature, lifetime bytes written/read, power-on hours, power cycles, unsafe shutdowns (NVMe health log, internal + NVMe enclosures), **disk speed test** — uncached sequential write/read + random IOPS benchmark with optional interval testing, runnable on any volume in one click via its gauge button |
-| **Network** | Connectivity dot | Upload/download speeds, accurate session totals up/down (64-bit, wrap-corrected), WAN and router ping latency (configurable target), bandwidth history chart with Y-axis labels, all active interfaces (Wi-Fi + Ethernet), IPv4/IPv6, LAN IP, router IP, MAC address, WAN IP reveal, VPN detection (Tailscale, WireGuard), click-to-copy addresses, **live Traceroute / MTR** with per-hop loss & latency, **multi-gig speed test** (download/upload throughput against Cloudflare or a self-hosted OpenSpeedTest LAN server) with optional interval testing, **Cable Speed Test** — the local sibling of the speed test, beside it in the Network panel (Mac) and the Speed tab (iPhone/iPad): press Go against any `iperf3 -s` to qualify an Ethernet run at 1/2.5/5/10 Gbit/s, with live download/upload gauges and a throughput graph, then a result with big figures against the target, latency/jitter/loss, link speed and duplex, and a pass / marginal / host-limited / fail verdict that separates cable problems from host limits (including a phone's USB 2.0 port); share it as an image card with no addresses on it. On iPhone/iPad with a USB-C Ethernet adapter the test is bound to the wired interface |
-| **Processes** | — | Top processes by CPU and memory with app icons; **kill a process** right from the list (user-owned processes; routed through the helper when sandboxed) |
+| **Disk** | Usage bar + percentage | Internal disk space used/free, real-time read/write speeds, total data read/written since boot, I/O history chart with Y-axis labels, **external disks** *(Blip Pro)*, **S.M.A.R.T. drive health** *(Blip Pro)* — SSD life remaining, available spare, drive temperature, lifetime bytes written/read, power-on hours, power cycles, unsafe shutdowns (NVMe health log, internal + NVMe enclosures), **disk speed test** — uncached sequential write/read + random IOPS benchmark free for 2 runs a day (the internet and disk tests each count their own); unlimited runs and optional interval testing *(Blip Pro)*; on any volume *(Blip Pro)*, in one click via its gauge button |
+| **Network** | Connectivity dot | Upload/download speeds, accurate session totals up/down (64-bit, wrap-corrected), WAN and router ping latency (configurable target), bandwidth history chart with Y-axis labels, all active interfaces (Wi-Fi + Ethernet), IPv4/IPv6, LAN IP, router IP, MAC address, WAN IP reveal, VPN detection (Tailscale, WireGuard), click-to-copy addresses, **live Traceroute / MTR** with per-hop loss & latency and the geolocated hop map *(Blip Pro)*, **multi-gig speed test** (download/upload throughput against Cloudflare or a self-hosted OpenSpeedTest LAN server), 2 runs a day free, unlimited runs and optional interval testing *(Blip Pro)*, **Cable Speed Test** *(Blip Pro)* — the local sibling of the speed test, beside it in the Network panel (Mac) and the Speed tab (iPhone/iPad): press Go against any `iperf3 -s` to qualify an Ethernet run at 1/2.5/5/10 Gbit/s, with live download/upload gauges and a throughput graph, then a result with big figures against the target, latency/jitter/loss, link speed and duplex, and a pass / marginal / host-limited / fail verdict that separates cable problems from host limits (including a phone's USB 2.0 port); share it as an image card with no addresses on it. On iPhone/iPad with a USB-C Ethernet adapter the test is bound to the wired interface |
+| **Processes** | — | Top processes by CPU and memory with app icons; **kill a process** *(Blip Pro)* right from the list (user-owned processes; routed through the helper when sandboxed) |
 | **GPU** | Usage bar + percentage *(optional, off by default)* | Apple Silicon GPU utilization, renderer name, GPU core count, historical usage chart |
 | **Battery** | — | Charge %, health %, cycle count, temperature, time remaining, charging status |
 | **Fans** | — | RPM per fan with min/max range bars, CPU and GPU temperatures |
-| **Keep Awake** | Cup icon while on | Stop the Mac sleeping for 30 min – 4 h or until turned off; keep the display on or let it sleep; **stay awake with the lid closed** (one admin prompt per launch, auto-restored when Keep Awake ends, Blip quits, or at 10% battery); **jiggle the mouse when idle** so apps don't mark you away |
+| **Keep Awake** *(Blip Pro)* | Cup icon while on | Stop the Mac sleeping for 30 min – 4 h or until turned off; keep the display on or let it sleep; **stay awake with the lid closed** (one admin prompt per launch, auto-restored when Keep Awake ends, Blip quits, or at 10% battery); **jiggle the mouse when idle** so apps don't mark you away |
 | **System** | — | Mac model, macOS version, uptime, thermal state, Blip's own memory usage |
 
 Plus:
@@ -40,9 +40,10 @@ Plus:
 - **Live detail panels** — hover any row in the popover to reveal a detailed sub-panel that updates in real-time (like iStats Menus), or switch to **inline details** to expand them inside the menu on click
 - **Pin it open** — keep the menu up while you work, drag it off into its own floating window, or pin any detail panel into a live window of its own
 - **Two layouts** — horizontal (default, wide side-by-side) or stacked (compact vertical bars)
-- **Customizable** — category colors, monochrome, or custom color picker; separate measurement and value label toggles; optional utilization colorization
+- **Customizable** — category colors free; monochrome or a custom color picker *(Blip Pro)*; separate measurement and value label toggles; optional utilization colorization
+- **Saved history and export** *(Blip Pro)*
 - **Launch at login** — one toggle in settings
-- **Shortcuts support (App Intents)** — automate Blip from the Shortcuts app: **Get System Metric** (37 metrics, chainable numeric results, optional 2-minute average/min/max for charted metrics), **Run Drive Speed Test** on any mounted volume, **Run Network Speed Test** (public or self-hosted OpenSpeedTest), **Run/Stop Traceroute** with an MTR summary, **Open Traceroute Map**, **Keep Mac Awake** / **Let Mac Sleep**, and **Get/Set Setting** over a curated, validated settings catalog
+- **Shortcuts support (App Intents)** *(every action is Blip Pro)* — automate Blip from the Shortcuts app: **Get System Metric** (37 metrics, chainable numeric results, optional 2-minute average/min/max for charted metrics), **Run Drive Speed Test** on any mounted volume, **Run Network Speed Test** (public or self-hosted OpenSpeedTest), **Run/Stop Traceroute** with an MTR summary, **Open Traceroute Map**, **Keep Mac Awake** / **Let Mac Sleep**, and **Get/Set Setting** over a curated, validated settings catalog
 
 ## 📱 Blip for iOS / iPadOS
 
@@ -50,12 +51,12 @@ Blip 2.0 brings a native companion app (`BlipMobile/`) to iPhone and iPad — th
 
 - **Overview** — CPU, memory, storage, battery, thermal, network and device cards, each opening a full detail screen; tap-to-copy on reference values, tap-to-reveal WAN IP, VPN + radio (5G/LTE) awareness, boot-derived uptime, human device names, and honest suggestions when a real signal fires (storage nearly full, throttling, Low Data Mode…)
 - **Blip Bench** — the same fixed-reference-unit benchmark as the Mac (scores are comparable across every device running Blip), with an animated running view and sustained-phase throttle measurement
-- **Speed** — public OpenSpeedTest service or your own server, live curve, capped history, share cards
-- **Network** — ping and traceroute over sandbox-legal ICMP datagram sockets, with offline GeoIP hop annotations (same DB-IP database as the Mac)
-- **Storage** — disk speed tests on internal storage or any Files-accessible external volume
+- **Speed** — public OpenSpeedTest service or your own server, live curve, capped history, share cards; 2 runs a day free, unlimited and scheduled runs and the Cable Speed Test *(Blip Pro)*
+- **Network** — ping free; traceroute and the offline GeoIP hop map *(Blip Pro)*, over sandbox-legal ICMP datagram sockets (same DB-IP database as the Mac)
+- **Storage** — disk speed tests on internal storage; any Files-accessible external volume and drive health *(Blip Pro)*
 - **Widgets** — bench score, storage, last speed test; every fact stamped with its age
-- **Shortcuts** — Run Benchmark, Run Speed Test, Get Device Snapshot (Markdown)
-- **Snapshot export** — one file with everything Blip knows, ready for the share sheet
+- **Shortcuts** *(Blip Pro)* — Run Benchmark, Run Speed Test, Get Device Snapshot (Markdown)
+- **History and snapshot export** *(Blip Pro)* — one file with everything Blip knows, ready for the share sheet
 
 Same repo, same `xcodegen` project: build the `BlipMobile` scheme. Ships on the App Store as **Blip Stats** for iOS.
 
@@ -75,6 +76,7 @@ Blip runs on **Windows 10 and 11 (x64 and ARM64) without administrator rights**:
 - **Keep Awake:** timed or until turned off, optionally keeping the display on. "Stay awake with the lid closed" sets the lid action for the session and restores it afterwards, even after a crash. There's also an idle mouse jiggle.
 - **`blip-cli`:** the Windows counterpart of the Mac's Shortcuts actions. It covers `metric <id>` (the same 37 ids), `snapshot`, `ping`, `trace`, `speedtest`, `disktest`, `bench`, `awake`, and `get`/`set` for settings.
 - **Localized** in the same nine languages as the Mac.
+- **Blip Pro on Windows:** traceroute and the hop map, unlimited and scheduled speed tests, the Cable Speed Test, Keep Awake, drive health, external disks, monochrome and custom colours, history and export, every `blip-cli` command and ending processes are [Blip Pro](#-blip-pro-optional) (a Microsoft Store add-on, or a license key for the direct download). The basic monitor, Blip Bench and 2 speed tests a day are free.
 
 **What Windows keeps behind admin rights or drivers:** fan RPM and CPU die temperature need a kernel driver, so Blip shows ACPI thermal zones, GPU and drive temperatures, and clock throttling instead. SATA drives report temperature and the SMART pass/fail prediction; their full attribute tables need admin. Windows has no OS-shipped ML model, so the benchmark's Neural leg drops out.
 
@@ -95,6 +97,7 @@ The same Rust app runs on **Linux without root**: x64, arm64 and armv7, one buil
 - **GPU:** AMD (busy %, VRAM, GTT), Intel (busy from RC6 residency), Raspberry Pi 4/5 V3D per-queue load, and NVIDIA through NVML. Blip Bench's GPU leg runs the same 1024³ matrix multiply as Windows, on Vulkan or GLES compute.
 - **Network:** Wi-Fi name, signal and bitrate plus metered networks from NetworkManager. Ping and traceroute/MTR use unprivileged ICMP ping sockets, the same way `tracepath` does.
 - **Keep Awake:** a systemd-logind inhibitor (sleep, plus the lid switch if you ask), which logind drops automatically if Blip quits or crashes. The desktop's idle timer is held through the XDG portal. The idle mouse jiggle works on X11 sessions.
+- **Blip Pro on Linux:** the same split as Windows; the direct download unlocks with a license key (see [Blip Pro](#-blip-pro-optional)).
 - **Installs per user:** extract the tarball and run `./install.sh`, which writes only to `~/.local`. It adds the app-menu entry and icons, and Settings can turn on launch at login (XDG autostart).
 
 **Limits:** Wayland doesn't let apps place their own windows, so Blip prefers XWayland where a display exists. The public OpenSpeedTest test opens in your browser; self-hosted servers are measured and graphed in Blip.
@@ -120,8 +123,9 @@ cargo test --workspace
 A native Android app (Android 10 or newer; arm64, 32-bit ARM and x86_64) modelled on Blip for iPhone. It needs no runtime permissions, and shares its benchmark, network tests and offline map data code with the Windows and Linux apps. The source is in `android/` (Kotlin and Jetpack Compose) and `desktop/crates/android` (the Rust core).
 
 - **Overview and detail screens:** CPU clock against maximum per core cluster, memory and zram, storage, network and Wi-Fi signal, battery health and current, thermal status and headroom, and device details. Suggestions appear only when Android reports a real signal.
-- **Tools:** Blip Bench, speed tests (OpenSpeedTest public or self-hosted), a disk speed test, ping, and traceroute with offline hop locations.
-- **Cable Speed Test (Line Test):** a Line tab that qualifies an Ethernet run at 1, 2.5, 5 or 10 Gbit/s against your own iperf3 server: one big Start once a server is set, recent servers, live download/upload gauges and graph, then a verdict with latency, jitter and loss tiles and readable reasons, plus a share-sheet card (PNG, no addresses) and a plain-text report. With a USB Ethernet adapter the test is bound to the wired interface even while Wi-Fi is on, and an adapter or port limited to USB 2.0 (about 480 Mbit/s) reads as a host limit, never a bad cable. Android hides the negotiated link speed from most apps, so when it can't be read the verdict says so and leans on throughput, retransmits and loss.
+- **Tools:** Blip Bench, speed tests (OpenSpeedTest public or self-hosted), a disk speed test, ping, and traceroute with offline hop locations *(Blip Pro)*.
+- **Cable Speed Test (Line Test)** *(Blip Pro)*: a Line tab that qualifies an Ethernet run at 1, 2.5, 5 or 10 Gbit/s against your own iperf3 server: one big Start once a server is set, recent servers, live download/upload gauges and graph, then a verdict with latency, jitter and loss tiles and readable reasons, plus a share-sheet card (PNG, no addresses) and a plain-text report. With a USB Ethernet adapter the test is bound to the wired interface even while Wi-Fi is on, and an adapter or port limited to USB 2.0 (about 480 Mbit/s) reads as a host limit, never a bad cable. Android hides the negotiated link speed from most apps, so when it can't be read the verdict says so and leans on throughput, retransmits and loss.
+- **Blip Pro on Android:** traceroute and the hop map, the Cable Speed Test, unlimited and scheduled speed tests, drive health, external disks, history and export are [Blip Pro](#-blip-pro-optional) (the Google Play build is the free features only; the direct APK takes a license key). The basic monitor, Blip Bench and 2 speed tests a day are free.
 - **Android extras:** home-screen widgets for the bench score, storage and last speed test, launcher shortcuts, and a Markdown snapshot you can share.
 - **Localized** in the same nine languages as the Mac.
 
@@ -168,13 +172,15 @@ tools/smoke.sh path/to/app.apk shots         # on a running emulator or device
 
 ### Mac App Store
 
-Blip is available free on the Mac App Store as **Blip Stats** — the same app as the direct download and Homebrew builds.
+Blip is a free download on the Mac App Store as **Blip Stats**, with the optional [Blip Pro](#-blip-pro-optional) in-app purchase. This is the only Mac build that can unlock Pro: the direct download and Homebrew builds are the free version.
 
 [![Download on the Mac App Store](docs/assets/badges/download-on-the-mac-app-store.svg)](https://apps.apple.com/us/app/blip-stats/id6762329495)
 
-The App Store build is sandboxed, so some advanced features (fan speeds, temperatures, GPU utilization, disk I/O, top processes) need the free [Blip Helper](https://github.com/blaineam/blip/releases/latest/download/BlipHelper.dmg) companion app. The direct download and Homebrew builds read them on their own.
+The App Store build is sandboxed, so some advanced features (fan speeds, temperatures, GPU utilization, disk I/O, top processes) need the free [Blip Helper](https://github.com/blaineam/blip/releases/latest/download/BlipHelper.dmg) companion app. The direct download and Homebrew builds read them on their own, and have the free features only.
 
 ### Homebrew (Recommended for Direct Download)
+
+The cask installs the free version: the basic monitor, with no Pro and no license key. For Blip Pro, use the App Store version.
 
 ```bash
 brew install --cask blaineam/tap/blip
@@ -183,7 +189,7 @@ brew install --cask blaineam/tap/blip-helper   # only for the App Store build
 
 ### Download DMG
 
-Grab the latest notarized [**Blip.dmg**](https://github.com/blaineam/blip/releases/latest/download/Blip.dmg) (or [**BlipHelper.dmg**](https://github.com/blaineam/blip/releases/latest/download/BlipHelper.dmg) for the companion helper). Open it, drag to Applications, done.
+Grab the latest notarized [**Blip.dmg**](https://github.com/blaineam/blip/releases/latest/download/Blip.dmg) (or [**BlipHelper.dmg**](https://github.com/blaineam/blip/releases/latest/download/BlipHelper.dmg) for the companion helper). Open it, drag to Applications, done. Like the cask, it is the free version (no Pro, no key).
 
 ### Build from Source
 
@@ -245,9 +251,48 @@ chmod +x Scripts/build-dmg.sh
 ./Scripts/build-dmg.sh --skip-notarize  # unsigned local build
 ```
 
+## 💎 Blip Pro (optional)
+
+Blip is free and MIT-licensed. The free app is the basic monitor. **Blip Pro** is one optional, one-time purchase that unlocks everything else. It funds new features and the fixes each new device and OS release needs, and it is never required to look at your system. The full split lives in [docs/PRO.md](docs/PRO.md).
+
+**Free:**
+
+- the menu bar (tray, popover) and the panels for CPU, memory, GPU, network throughput and ping, internal disk usage and I/O, battery, thermals, system info and the top-processes list
+- layouts and category colours, widgets, Blip Bench
+- the internet speed test and disk speed test, up to **2 runs a day** each
+
+**Blip Pro unlocks:**
+
+- unlimited speed tests, and scheduled (interval) speed and disk tests
+- the Cable Speed Test
+- live traceroute/MTR and the geolocated hop map with its offline location database
+- Keep Awake
+- drive health (SMART / NVMe) and external disks
+- monochrome and custom menu-bar colours
+- saved history and export
+- every Shortcuts action, and every `blip-cli` command on desktop
+- ending a process from the list
+
+**No grandfathering.** People who had Blip before Pro get no free unlock. If you are using something that is now Pro, Blip tells you once and offers two buttons: unlock Pro, or turn those features off in one click.
+
+**Honest by design.** Blip is open source, so anyone can build it with the checks removed, and we do not try to stop that: no obfuscation, no server round-trips, no anti-tamper. The checks are the supported way to pay for the official build. What the purchase buys is the official, signed, updated build and the maintainer's time.
+
+**How you get it.**
+
+| Build | Pro |
+|---|---|
+| Mac App Store, iPhone, iPad | One in-app purchase, universal across all three |
+| **Mac direct download and Homebrew cask** | **Free features only.** No Pro, no key. Pro is in the App Store version |
+| Windows, Microsoft Store | Store add-on |
+| Windows and Linux direct downloads | Offline license key `BLP1.<claims>.<signature>`, verified on your device with no account and no phone-home |
+| Android, Google Play | Free features only (no Play Billing, no purchase in the app) |
+| Android, direct APK | License key |
+
+The Miller Suite subscription can unlock it too.
+
 ## ❤️ Support future development
 
-Blip is free — no ads, no tracking, no subscription. If it earns a place on your Mac, you can help fund what comes next.
+Blip is free to use — no ads, no tracking, no subscription. Blip Pro is optional and the free app stays free either way. If it earns a place on your Mac, you can help fund what comes next.
 
 [**Sponsor on GitHub**](https://github.com/sponsors/blaineam) · [**Buy me a coffee on Ko-fi**](https://ko-fi.com/wemiller)
 
@@ -378,7 +423,7 @@ When two displays run at different pixel densities (a Retina MacBook next to a s
 <details>
 <summary><strong>Is Blip really free?</strong></summary>
 <br>
-Yes. The direct download, the Homebrew cask and the Mac App Store build are all free and identical — there is no paid tier and nothing to unlock. If you'd like to support development, use the links in the Support future development section above.
+The basic monitor is free: every panel, Blip Bench, widgets and 2 internet speed tests a day, with no ads and no tracking. The Mac direct download and the Homebrew cask are the free version only. [Blip Pro](#-blip-pro-optional) is an optional one-time purchase that unlocks the rest (unlimited and scheduled speed tests, the Cable Speed Test, traceroute and the hop map, Keep Awake, drive health, external disks, monochrome and custom colours, history and export, Shortcuts and CLI actions, ending processes). On the Mac it is in the App Store version; Windows and Linux direct downloads and the sideloaded Android APK use a license key. Nothing core is behind it, and because the source is open, anyone can build without the check. If you'd like to support development, use the links in the Support future development section above.
 </details>
 
 ## 🤝 Contributors

@@ -9,6 +9,8 @@ import SwiftUI
 @MainActor
 final class MobileDetailScreenTests: XCTestCase {
 
+    override func setUp() async throws { ProTestEnv.unlock(self) }
+
     private func stats(_ s: DeviceSnapshot = .fixture(), wan: String? = nil, samples: Int = 4) -> DeviceStats {
         let st = DeviceStats()
         for _ in 0..<samples { st.publishForTesting(s, wanIP: wan) }

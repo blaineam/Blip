@@ -7,8 +7,15 @@ import XCTest
 
 final class BenchIntentTests: XCTestCase {
 
+    override func setUp() async throws {
+        try await super.setUp()
+        // These test the intent itself; the Pro gate has its own tests (BlipProTests).
+        await MainActor.run { AppIntentsEnvironment.defaults = Fixtures.proDefaults("bench-intents") }
+    }
+
     override func tearDown() async throws {
         await MainActor.run {
+            AppIntentsEnvironment.defaults = .standard
             AppIntentsEnvironment.benchRunner = { profile in
                 await BenchEngine.runOnce(profile: profile, thermal: NullThermalSource())
             }

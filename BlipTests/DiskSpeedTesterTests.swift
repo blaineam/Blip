@@ -30,7 +30,7 @@ final class DiskSpeedTesterTests: XCTestCase {
     }
 
     func testStartsIdleOnTheBootVolume() {
-        let t = DiskSpeedTester()
+        let t = DiskSpeedTester(gate: .unlocked)
         XCTAssertFalse(t.isRunning)
         XCTAssertEqual(t.phase, .idle)
         XCTAssertEqual(t.progress, 0)
@@ -42,7 +42,7 @@ final class DiskSpeedTesterTests: XCTestCase {
     }
 
     func testRecordKeepsTheNewestTenAndCountsNoBenchmark() {
-        let t = DiskSpeedTester()
+        let t = DiskSpeedTester(gate: .unlocked)
         for n in 1...12 { t.record(result(Double(n))) }
         XCTAssertEqual(t.history.count, 10)
         XCTAssertEqual(t.history.first?.writeMBps, 3, "the two oldest fell off")
@@ -52,7 +52,7 @@ final class DiskSpeedTesterTests: XCTestCase {
     }
 
     func testStartMarksTheRunSynchronouslyAndCancelUnwindsIt() {
-        let t = DiskSpeedTester()
+        let t = DiskSpeedTester(gate: .unlocked)
         t.size = .small
         t.start()
         XCTAssertTrue(t.isRunning, "callers checking right after start() must see it running")
@@ -66,7 +66,7 @@ final class DiskSpeedTesterTests: XCTestCase {
     }
 
     func testToggleStartsThenCancels() {
-        let t = DiskSpeedTester()
+        let t = DiskSpeedTester(gate: .unlocked)
         t.size = .small
         t.toggle()
         XCTAssertTrue(t.isRunning)
@@ -76,7 +76,7 @@ final class DiskSpeedTesterTests: XCTestCase {
 
     #if !APPSTORE
     func testPointingAtAFolderRemembersItAcrossInstances() {
-        let t = DiskSpeedTester()
+        let t = DiskSpeedTester(gate: .unlocked)
         t.size = .small
         t.runOn(mountPoint: dir.path, label: "Scratch drive")
         XCTAssertEqual(t.locationLabel, "Scratch drive")
@@ -84,7 +84,7 @@ final class DiskSpeedTesterTests: XCTestCase {
         XCTAssertTrue(t.isRunning, "choosing a volume starts the test")
         t.cancel()
 
-        let relaunched = DiskSpeedTester()
+        let relaunched = DiskSpeedTester(gate: .unlocked)
         XCTAssertEqual(relaunched.locationLabel, dir.lastPathComponent, "the bookmark restores the folder name")
 
         relaunched.useBootVolume()
@@ -93,7 +93,7 @@ final class DiskSpeedTesterTests: XCTestCase {
     }
 
     func testAMissingFolderReportsWhichDriveCouldNotBeTargeted() {
-        let t = DiskSpeedTester()
+        let t = DiskSpeedTester(gate: .unlocked)
         t.runOn(mountPoint: dir.appendingPathComponent("gone").path, label: "Ghost")
         XCTAssertEqual(t.lastError, "Couldn't target Ghost")
         XCTAssertFalse(t.isRunning)
@@ -101,7 +101,7 @@ final class DiskSpeedTesterTests: XCTestCase {
     }
 
     func testRunOnIsIgnoredWhileARunIsInFlight() {
-        let t = DiskSpeedTester()
+        let t = DiskSpeedTester(gate: .unlocked)
         t.size = .small
         t.start()
         t.runOn(mountPoint: dir.path, label: "Other")
@@ -111,7 +111,7 @@ final class DiskSpeedTesterTests: XCTestCase {
     #endif
 
     func testResumeAutoRunArmsTheScheduleWithoutRunningImmediately() {
-        let t = DiskSpeedTester()
+        let t = DiskSpeedTester(gate: .unlocked)
         t.resumeAutoRun(every: 0)                       // clamped to a minute
         XCTAssertEqual(t.intervalMinutes, 1)
         XCTAssertTrue(t.autoRun)
@@ -123,7 +123,7 @@ final class DiskSpeedTesterTests: XCTestCase {
     }
 
     func testAutoRunDoesNotStartOnAWornDrive() {
-        let t = DiskSpeedTester()
+        let t = DiskSpeedTester(gate: .unlocked)
         t.targetHealthRemaining = 20
         t.autoRun = true
         XCTAssertFalse(t.isRunning)

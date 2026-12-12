@@ -14,6 +14,7 @@ struct StatusItemView: View {
     @AppStorage("menuBarLayout") private var menuBarLayout: String = "horizontal"
     @AppStorage("colorizeUtilization") private var colorizeUtilization = true
     @ObservedObject private var keepAwake = KeepAwake.shared
+    @ObservedObject private var pro = ProStore.shared
     @AppStorage(KeepAwake.Keys.menuBarIndicator) private var showKeepAwakeIndicator = true
 
     var body: some View {
@@ -126,7 +127,7 @@ struct StatusItemView: View {
     /// A Mac that won't sleep should say so where the user looks.
     @ViewBuilder
     private var keepAwakeIndicator: some View {
-        if keepAwake.isActive && showKeepAwakeIndicator {
+        if keepAwake.isActive && showKeepAwakeIndicator && pro.allows(.keepAwake) {
             Image(systemName: "cup.and.saucer.fill")
                 .font(.system(size: 9))
                 .foregroundStyle(resolvedColor(.orange))
@@ -166,11 +167,14 @@ struct StatusItemView: View {
     }
 
     private func resolvedColor(_ fallback: Color) -> Color {
-        if colorOverride == "MENU_BAR" {
+        // Monochrome and custom colours are Blip Pro; a saved value falls back to category
+        // colours while locked.
+        let override = pro.allows(.customColors) ? colorOverride : ""
+        if override == "MENU_BAR" {
             return .primary
         }
-        guard !colorOverride.isEmpty else { return fallback }
-        return Color(hex: colorOverride) ?? fallback
+        guard !override.isEmpty else { return fallback }
+        return Color(hex: override) ?? fallback
     }
 }
 

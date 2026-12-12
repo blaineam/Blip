@@ -367,3 +367,77 @@ final class SettingsTests: XCTestCase {
                       "version: \(version.displayText)")
     }
 }
+
+// MARK: - Blip Pro (free build: -BlipUITestFree 1; every other test runs unlocked)
+//
+// Owner policy 2026-12-10: free is the basic monitor; everything else is Pro, with no
+// grandfathering. The UI-test host is the direct (free-only) build: its Pro tab points at the
+// App Store version and never offers a purchase or a license key.
+
+final class BlipProUITests: XCTestCase {
+    func testFreeDirectBuildProTabSendsPeopleToTheAppStore() {
+        let app = launchBlip(["-BlipUITestFree", "1", "-UITestSettingsTab", "pro"])
+        let settings = app.openSettings()
+        wait(settings.el("ProTitle"))
+        waitText(settings.el("ProSupportNote"), contains: "completely optional")
+        XCTAssertTrue(settings.el("ProAppStoreLink").waitForExistence(timeout: 10), "the free-only build links to the App Store")
+        XCTAssertFalse(settings.el("ProBuyButton").exists, "no purchase in the direct build")
+        XCTAssertFalse(settings.el("ProLicenseField").exists, "no license key anywhere")
+        XCTAssertFalse(settings.el("ProUnlocked").exists)
+    }
+
+    func testFreeAppLocksKeepAwakeAndTheSwitchOpensThePurchaseTab() {
+        let app = launchBlip(["-BlipUITestFree", "1"])
+        wait(app.el("popover.row.awake"))
+        XCTAssertTrue(app.el("ProBadge").waitForExistence(timeout: 10), "the Awake row carries a Pro badge")
+        XCTAssertFalse(app.el("popover.row.awake.value").exists, "no timer text while locked")
+        app.el("popover.row.awake.switch").click()
+        XCTAssertTrue(app.settingsWindow.waitForExistence(timeout: 10), "a locked switch opens Settings on the Pro tab")
+        wait(app.settingsWindow.el("ProTitle"))
+    }
+
+    func testFreeAppLocksTracerouteAndTheCableSpeedTestInTheNetworkPanel() {
+        let app = launchBlip(["-BlipUITestFree", "1"])
+        let panel = app.expand("network")
+        wait(panel.el("detail.network.trace.toggle")).click()
+        XCTAssertTrue(panel.el("ProLockedRow").waitForExistence(timeout: 10))
+        XCTAssertFalse(panel.el("detail.network.trace.start").exists, "no way to start a trace")
+        wait(panel.el("detail.network.line.toggle")).click()
+        XCTAssertFalse(panel.el("detail.network.line.run").exists, "no way to start the cable test")
+        XCTAssertTrue(panel.el("ProLockedRow").exists)
+    }
+
+    func testFreeAppStillRunsTheFirstSpeedTests() {
+        let app = launchBlip(["-BlipUITestFree", "1"])
+        let panel = app.expand("network")
+        wait(panel.el("detail.network.speed.toggle")).click()
+        wait(panel.el("detail.network.speed.run")).click()
+        wait(panel.text("930 Mbps"), 15)
+    }
+
+    func testFreeAppShowsTheLockOnTheLocationDatabase() {
+        let app = launchBlip(["-BlipUITestFree", "1"])
+        let settings = app.openSettings()
+        XCTAssertTrue(settings.el("settings.pro.open").waitForExistence(timeout: 10))
+        XCTAssertFalse(settings.el("settings.geoip.download").exists)
+    }
+
+    func testUnlockedAppShowsTheLockedFeaturesWithoutBadges() {
+        let app = launchBlip()
+        wait(app.el("popover.row.awake.value"))
+        XCTAssertFalse(app.el("ProBadge").exists, "unlocked mode shows no Pro badge on the Awake row")
+        let panel = app.expand("network")
+        wait(panel.el("detail.network.trace.toggle")).click()
+        wait(panel.el("detail.network.trace.start"))
+        wait(panel.el("detail.network.line.toggle")).click()
+        wait(panel.el("detail.network.line.run"))
+        XCTAssertFalse(panel.el("ProLockedRow").exists)
+    }
+
+    func testUnlockedAppKeepsTheLocationDatabaseControls() {
+        let app = launchBlip(["-UITestGeoIP", "ready"])
+        let settings = app.openSettings()
+        XCTAssertTrue(settings.el("settings.geoip.status").waitForExistence(timeout: 10))
+        XCTAssertFalse(settings.el("settings.pro.open").exists)
+    }
+}

@@ -66,6 +66,11 @@ tasks.withType<Test>().configureEach {
     }
 }
 
+// No Google Play Billing anywhere. The Play bundle (`-PblipStore=play`) is the free features only:
+// no purchase, no licence key, no payment link. Paid features live in the direct build (F-Droid-style
+// repo / GitHub), which unlocks with a licence key.
+val playStore = providers.gradleProperty("blipStore").orNull == "play"
+
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
@@ -95,6 +100,8 @@ android {
         buildConfigField("boolean", "SUPPORT_LINKS", (providers.gradleProperty("blipStore").orNull != "play").toString())
         // OpenSpeedTest's public page carries ads and Google's tags. The Play build never loads it
         // out of sight inside the app: it opens in the user's browser instead.
+        // Blip Pro: the Play bundle is free-only; the direct build unlocks with a licence key.
+        buildConfigField("boolean", "FREE_ONLY", playStore.toString())
         buildConfigField("boolean", "PUBLIC_SPEED_IN_APP", (providers.gradleProperty("blipStore").orNull != "play").toString())
     }
 

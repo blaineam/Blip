@@ -2628,5 +2628,515 @@
     "ko": "호스트로 가는 경로가 없습니다",
     "pt-BR": "Sem rota para o host",
     "zh-Hans": "没有到主机的路由"
+  },
+  "Blip Pro": {
+    "de": "Blip Pro",
+    "es": "Blip Pro",
+    "fr": "Blip Pro",
+    "it": "Blip Pro",
+    "ja": "Blip Pro",
+    "ko": "Blip Pro",
+    "pt-BR": "Blip Pro",
+    "zh-Hans": "Blip Pro"
+  },
+  "What Blip Pro adds": {
+    "de": "Was Blip Pro bietet",
+    "es": "Qué añade Blip Pro",
+    "fr": "Ce qu’apporte Blip Pro",
+    "it": "Cosa aggiunge Blip Pro",
+    "ja": "Blip Proでできること",
+    "ko": "Blip Pro로 할 수 있는 것",
+    "pt-BR": "O que o Blip Pro adiciona",
+    "zh-Hans": "Blip Pro 的功能"
+  },
+  "A full device snapshot file to share or save": {
+    "de": "Eine vollständige Geräte-Snapshot-Datei zum Teilen oder Speichern",
+    "es": "Un archivo de instantánea completa del dispositivo para compartir o guardar",
+    "fr": "Un fichier d’instantané complet de l’appareil à partager ou enregistrer",
+    "it": "Un file di istantanea completa del dispositivo da condividere o salvare",
+    "ja": "共有や保存ができる、デバイス全体のスナップショットファイル",
+    "ko": "공유하거나 저장할 수 있는 전체 기기 스냅숏 파일",
+    "pt-BR": "Um arquivo de instantâneo completo do aparelho para compartilhar ou salvar",
+    "zh-Hans": "可分享或保存的完整设备快照文件"
+  },
+  "Pro": {
+    "de": "Pro",
+    "es": "Pro",
+    "fr": "Pro",
+    "it": "Pro",
+    "ja": "Pro",
+    "ko": "Pro",
+    "pt-BR": "Pro",
+    "zh-Hans": "Pro"
+  },
+  "Buy for %@": {
+    "de": "Für %@ kaufen",
+    "es": "Comprar por %@",
+    "fr": "Acheter pour %@",
+    "it": "Acquista a %@",
+    "ja": "%@で購入",
+    "ko": "%@에 구매",
+    "pt-BR": "Comprar por %@",
+    "zh-Hans": "以 %@ 购买"
+  },
+  "Price loading…": {
+    "de": "Preis wird geladen …",
+    "es": "Cargando precio…",
+    "fr": "Chargement du prix…",
+    "it": "Caricamento del prezzo…",
+    "ja": "価格を読み込み中…",
+    "ko": "가격 불러오는 중…",
+    "pt-BR": "Carregando preço…",
+    "zh-Hans": "正在加载价格…"
+  },
+  "Restore purchase": {
+    "de": "Kauf wiederherstellen",
+    "es": "Restaurar compra",
+    "fr": "Restaurer l’achat",
+    "it": "Ripristina acquisto",
+    "ja": "購入を復元",
+    "ko": "구매 복원",
+    "pt-BR": "Restaurar compra",
+    "zh-Hans": "恢复购买"
+  },
+  "Nothing to restore.": {
+    "de": "Nichts wiederherzustellen.",
+    "es": "No hay nada que restaurar.",
+    "fr": "Rien à restaurer.",
+    "it": "Niente da ripristinare.",
+    "ja": "復元できるものはありません。",
+    "ko": "복원할 항목이 없습니다.",
+    "pt-BR": "Nada para restaurar.",
+    "zh-Hans": "没有可恢复的内容。"
+  },
+  "License key": {
+    "de": "Lizenzschlüssel",
+    "es": "Clave de licencia",
+    "fr": "Clé de licence",
+    "it": "Chiave di licenza",
+    "ja": "ライセンスキー",
+    "ko": "라이선스 키",
+    "pt-BR": "Chave de licença",
+    "zh-Hans": "许可证密钥"
+  },
+  "Paste your license key": {
+    "de": "Lizenzschlüssel einfügen",
+    "es": "Pega tu clave de licencia",
+    "fr": "Collez votre clé de licence",
+    "it": "Incolla la chiave di licenza",
+    "ja": "ライセンスキーを貼り付け",
+    "ko": "라이선스 키 붙여넣기",
+    "pt-BR": "Cole sua chave de licença",
+    "zh-Hans": "粘贴你的许可证密钥"
+  },
+  "Activate": {
+    "de": "Aktivieren",
+    "es": "Activar",
+    "fr": "Activer",
+    "it": "Attiva",
+    "ja": "有効にする",
+    "ko": "활성화",
+    "pt-BR": "Ativar",
+    "zh-Hans": "激活"
+  },
+  "That license key isn't valid for Blip.": {
+    "de": "Dieser Lizenzschlüssel ist für Blip nicht gültig.",
+    "es": "Esa clave de licencia no es válida para Blip.",
+    "fr": "Cette clé de licence n’est pas valide pour Blip.",
+    "it": "Questa chiave di licenza non è valida per Blip.",
+    "ja": "このライセンスキーはBlipでは無効です。",
+    "ko": "이 라이선스 키는 Blip에서 유효하지 않습니다.",
+    "pt-BR": "Essa chave de licença não é válida para o Blip.",
+    "zh-Hans": "该许可证密钥对 Blip 无效。"
+  },
+  "That license key has expired.": {
+    "de": "Dieser Lizenzschlüssel ist abgelaufen.",
+    "es": "Esa clave de licencia ha caducado.",
+    "fr": "Cette clé de licence a expiré.",
+    "it": "Questa chiave di licenza è scaduta.",
+    "ja": "このライセンスキーは有効期限が切れています。",
+    "ko": "이 라이선스 키는 만료되었습니다.",
+    "pt-BR": "Essa chave de licença expirou.",
+    "zh-Hans": "该许可证密钥已过期。"
+  },
+  "License key accepted. Thank you!": {
+    "de": "Lizenzschlüssel akzeptiert. Danke!",
+    "es": "Clave de licencia aceptada. ¡Gracias!",
+    "fr": "Clé de licence acceptée. Merci !",
+    "it": "Chiave di licenza accettata. Grazie!",
+    "ja": "ライセンスキーが承認されました。ありがとうございます！",
+    "ko": "라이선스 키가 확인되었습니다. 감사합니다!",
+    "pt-BR": "Chave de licença aceita. Obrigado!",
+    "zh-Hans": "许可证密钥已接受。谢谢！"
+  },
+  "You have Blip Pro.": {
+    "de": "Sie haben Blip Pro.",
+    "es": "Tienes Blip Pro.",
+    "fr": "Vous avez Blip Pro.",
+    "it": "Hai Blip Pro.",
+    "ja": "Blip Proをご利用中です。",
+    "ko": "Blip Pro를 사용 중입니다.",
+    "pt-BR": "Você tem o Blip Pro.",
+    "zh-Hans": "你已拥有 Blip Pro。"
+  },
+  "Unlocked by your purchase.": {
+    "de": "Durch Ihren Kauf freigeschaltet.",
+    "es": "Desbloqueado con tu compra.",
+    "fr": "Débloqué par votre achat.",
+    "it": "Sbloccato dal tuo acquisto.",
+    "ja": "購入により有効になっています。",
+    "ko": "구매로 잠금 해제되었습니다.",
+    "pt-BR": "Desbloqueado pela sua compra.",
+    "zh-Hans": "已通过你的购买解锁。"
+  },
+  "Unlocked by your license key.": {
+    "de": "Durch Ihren Lizenzschlüssel freigeschaltet.",
+    "es": "Desbloqueado con tu clave de licencia.",
+    "fr": "Débloqué par votre clé de licence.",
+    "it": "Sbloccato dalla tua chiave di licenza.",
+    "ja": "ライセンスキーにより有効になっています。",
+    "ko": "라이선스 키로 잠금 해제되었습니다.",
+    "pt-BR": "Desbloqueado pela sua chave de licença.",
+    "zh-Hans": "已通过你的许可证密钥解锁。"
+  },
+  "Unlocked by Miller Suite.": {
+    "de": "Durch Miller Suite freigeschaltet.",
+    "es": "Desbloqueado con Miller Suite.",
+    "fr": "Débloqué par Miller Suite.",
+    "it": "Sbloccato da Miller Suite.",
+    "ja": "Miller Suiteにより有効になっています。",
+    "ko": "Miller Suite로 잠금 해제되었습니다.",
+    "pt-BR": "Desbloqueado pelo Miller Suite.",
+    "zh-Hans": "已通过 Miller Suite 解锁。"
+  },
+  "Blip Pro is completely optional. Blip is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the free app stays free either way.": {
+    "de": "Blip Pro ist völlig optional. Blip ist eine von mehr als 24 Apps, die eine einzelne Person in ihrer Freizeit pflegt, und sie werfen nicht genug ab, um davon zu leben. Ihre Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordert. Wenn Sie Blip nützlich finden, freue ich mich darüber, und die kostenlose App bleibt in jedem Fall kostenlos.",
+    "es": "Blip Pro es totalmente opcional. Blip es una de las más de 24 apps que mantiene una sola persona en su tiempo libre, y no generan lo suficiente para vivir de ellas. Tu apoyo financia nuevas funciones y las correcciones que exige cada nuevo dispositivo y cada actualización de software. Si Blip te resulta útil, se agradece, y la app gratuita seguirá siendo gratuita de todos modos.",
+    "fr": "Blip Pro est entièrement facultatif. Blip fait partie de plus de 24 apps entretenues par une seule personne sur son temps libre, et elles ne rapportent pas assez pour en vivre. Votre soutien finance de nouvelles fonctions et les correctifs que réclament chaque nouvel appareil et chaque mise à jour logicielle. Si Blip vous est utile, c’est très apprécié, et l’app gratuite reste gratuite dans tous les cas.",
+    "it": "Blip Pro è del tutto facoltativo. Blip è una delle oltre 24 app mantenute da una sola persona nel tempo libero, e non rendono abbastanza per viverci. Il tuo supporto finanzia nuove funzioni e le correzioni che ogni nuovo dispositivo e aggiornamento software richiede. Se trovi Blip utile, è molto apprezzato, e l’app gratuita resta gratuita in ogni caso.",
+    "ja": "Blip Proは完全に任意です。Blipは、1人が余暇に開発・保守している24以上のアプリのひとつで、それだけでは生活できるほどの収益はありません。いただいたご支援は、新機能や、新しい端末やソフトウェアアップデートのたびに必要になる修正の費用に充てられます。Blipを役に立つと感じていただけたなら、とてもありがたいです。無料版はこれからも無料のままです。",
+    "ko": "Blip Pro는 전적으로 선택 사항입니다. Blip은 한 사람이 여가 시간에 관리하는 24개 이상의 앱 중 하나이며, 생계를 꾸릴 만큼의 수익은 되지 않습니다. 여러분의 후원은 새로운 기능과, 새 기기와 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. Blip이 유용하다면 감사한 마음으로 받겠습니다. 무료 앱은 어느 쪽이든 계속 무료입니다.",
+    "pt-BR": "O Blip Pro é totalmente opcional. O Blip é um dos mais de 24 apps mantidos por uma única pessoa no tempo livre, e eles não rendem o suficiente para viver. Seu apoio financia novos recursos e as correções que cada novo aparelho e cada atualização de software exigem. Se você acha o Blip útil, isso é muito apreciado, e o app gratuito continua gratuito de qualquer forma.",
+    "zh-Hans": "Blip Pro 完全是可选的。Blip 是一个人利用业余时间维护的 24 多款应用之一，这些应用的收入不足以维持生计。你的支持将用于开发新功能，以及适配每一款新设备和每一次软件更新所需的修复。如果你觉得 Blip 有用，我会非常感谢；无论如何，免费应用都会继续免费。"
+  },
+  "Traceroute map": {
+    "de": "Traceroute-Karte",
+    "es": "Mapa de traceroute",
+    "fr": "Carte du traceroute",
+    "it": "Mappa del traceroute",
+    "ja": "トレースルートマップ",
+    "ko": "트레이스루트 지도",
+    "pt-BR": "Mapa do traceroute",
+    "zh-Hans": "路由追踪地图"
+  },
+  "Scheduled tests": {
+    "de": "Geplante Tests",
+    "es": "Pruebas programadas",
+    "fr": "Tests planifiés",
+    "it": "Test pianificati",
+    "ja": "スケジュールテスト",
+    "ko": "예약 테스트",
+    "pt-BR": "Testes agendados",
+    "zh-Hans": "定时测试"
+  },
+  "History export": {
+    "de": "Verlauf exportieren",
+    "es": "Exportar historial",
+    "fr": "Export de l’historique",
+    "it": "Esporta cronologia",
+    "ja": "履歴のエクスポート",
+    "ko": "기록 내보내기",
+    "pt-BR": "Exportar histórico",
+    "zh-Hans": "导出历史记录"
+  },
+  "Custom colors": {
+    "de": "Eigene Farben",
+    "es": "Colores personalizados",
+    "fr": "Couleurs personnalisées",
+    "it": "Colori personalizzati",
+    "ja": "カスタムカラー",
+    "ko": "사용자 지정 색상",
+    "pt-BR": "Cores personalizadas",
+    "zh-Hans": "自定义颜色"
+  },
+  "Automation": {
+    "de": "Automatisierung",
+    "es": "Automatización",
+    "fr": "Automatisation",
+    "it": "Automazione",
+    "ja": "オートメーション",
+    "ko": "자동화",
+    "pt-BR": "Automação",
+    "zh-Hans": "自动化"
+  },
+  "Speed tests and disk tests that run on their own, on an interval": {
+    "de": "Geschwindigkeits- und Festplattentests, die in einem festen Intervall von selbst laufen",
+    "es": "Pruebas de velocidad y de disco que se ejecutan solas a intervalos",
+    "fr": "Tests de débit et de disque qui se lancent seuls à intervalle régulier",
+    "it": "Test di velocità e del disco che partono da soli a intervalli regolari",
+    "ja": "速度テストとディスクテストを一定間隔で自動実行",
+    "ko": "속도 테스트와 디스크 테스트를 일정 간격으로 자동 실행",
+    "pt-BR": "Testes de velocidade e de disco que rodam sozinhos, em intervalos",
+    "zh-Hans": "按设定的时间间隔自动运行网速测试和磁盘测试"
+  },
+  "%@ is part of Blip Pro.": {
+    "de": "%@ gehört zu Blip Pro.",
+    "es": "%@ forma parte de Blip Pro.",
+    "fr": "%@ fait partie de Blip Pro.",
+    "it": "%@ fa parte di Blip Pro.",
+    "ja": "%@ は Blip Pro の機能です。",
+    "ko": "%@ 은(는) Blip Pro에 포함된 기능입니다.",
+    "pt-BR": "%@ faz parte do Blip Pro.",
+    "zh-Hans": "%@ 属于 Blip Pro。"
+  },
+  "Open Blip › Settings › Blip Pro to unlock it.": {
+    "de": "Öffne Blip › Einstellungen › Blip Pro, um es freizuschalten.",
+    "es": "Abre Blip › Ajustes › Blip Pro para desbloquearlo.",
+    "fr": "Ouvrez Blip › Réglages › Blip Pro pour le débloquer.",
+    "it": "Apri Blip › Impostazioni › Blip Pro per sbloccarlo.",
+    "ja": "Blip › 設定 › Blip Pro を開いて有効にしてください。",
+    "ko": "Blip › 설정 › Blip Pro에서 잠금을 해제하세요.",
+    "pt-BR": "Abra Blip › Ajustes › Blip Pro para desbloquear.",
+    "zh-Hans": "请打开 Blip › 设置 › Blip Pro 来解锁。"
+  },
+  "Buy Blip Pro": {
+    "de": "Blip Pro kaufen",
+    "es": "Comprar Blip Pro",
+    "fr": "Acheter Blip Pro",
+    "it": "Acquista Blip Pro",
+    "ja": "Blip Pro を購入",
+    "ko": "Blip Pro 구매",
+    "pt-BR": "Comprar o Blip Pro",
+    "zh-Hans": "购买 Blip Pro"
+  },
+  "Remove license key": {
+    "de": "Lizenzschlüssel entfernen",
+    "es": "Quitar la clave de licencia",
+    "fr": "Retirer la clé de licence",
+    "it": "Rimuovi la chiave di licenza",
+    "ja": "ライセンスキーを削除",
+    "ko": "라이선스 키 제거",
+    "pt-BR": "Remover a chave de licença",
+    "zh-Hans": "移除许可证密钥"
+  },
+  "The Microsoft Store isn't available right now.": {
+    "de": "Der Microsoft Store ist gerade nicht verfügbar.",
+    "es": "Microsoft Store no está disponible en este momento.",
+    "fr": "Le Microsoft Store n’est pas disponible pour le moment.",
+    "it": "Il Microsoft Store non è al momento disponibile.",
+    "ja": "Microsoft Store は現在利用できません。",
+    "ko": "지금은 Microsoft Store를 사용할 수 없습니다.",
+    "pt-BR": "A Microsoft Store não está disponível no momento.",
+    "zh-Hans": "Microsoft Store 目前不可用。"
+  },
+  "Pay once. Blip Pro unlocks everything below.": {
+    "de": "Einmal bezahlen. Blip Pro schaltet alles unten frei.",
+    "es": "Pago único. Blip Pro desbloquea todo lo de abajo.",
+    "fr": "Un seul paiement. Blip Pro débloque tout ce qui suit.",
+    "it": "Un solo pagamento. Blip Pro sblocca tutto qui sotto.",
+    "ja": "お支払いは1回だけ。Blip Pro で以下がすべて使えます。",
+    "ko": "한 번만 결제하세요. Blip Pro로 아래 기능이 모두 열립니다.",
+    "pt-BR": "Pague uma vez. O Blip Pro libera tudo abaixo.",
+    "zh-Hans": "一次付费，解锁下方全部功能。"
+  },
+  "Unlimited speed tests": {
+    "de": "Unbegrenzte Geschwindigkeitstests",
+    "es": "Pruebas de velocidad ilimitadas",
+    "fr": "Tests de débit illimités",
+    "it": "Test di velocità illimitati",
+    "ja": "速度テストの回数無制限",
+    "ko": "속도 테스트 무제한",
+    "pt-BR": "Testes de velocidade ilimitados",
+    "zh-Hans": "不限次数的速度测试"
+  },
+  "More than 2 speed tests a day (the internet and disk speed tests are counted separately)": {
+    "de": "Mehr als 2 Geschwindigkeitstests am Tag (Internet- und Festplattentest werden getrennt gezählt)",
+    "es": "Más de 2 pruebas de velocidad al día (las de internet y las de disco se cuentan por separado)",
+    "fr": "Plus de 2 tests de débit par jour (internet et disque sont comptés séparément)",
+    "it": "Più di 2 test di velocità al giorno (internet e disco sono conteggiati separatamente)",
+    "ja": "1日2回を超える速度テスト（インターネットとディスクは別々に数えます）",
+    "ko": "하루 2회를 넘는 속도 테스트(인터넷과 디스크 테스트는 따로 집계)",
+    "pt-BR": "Mais de 2 testes de velocidade por dia (internet e disco são contados separadamente)",
+    "zh-Hans": "每天超过 2 次的速度测试（网络和磁盘测试分别计数）"
+  },
+  "Qualify an Ethernet run against an iperf3 server, with a result you can share": {
+    "de": "Eine Ethernet-Strecke gegen einen iperf3-Server prüfen, mit einem teilbaren Ergebnis",
+    "es": "Valida un tramo de Ethernet contra un servidor iperf3, con un resultado que puedes compartir",
+    "fr": "Qualifier une liaison Ethernet face à un serveur iperf3, avec un résultat à partager",
+    "it": "Qualifica un collegamento Ethernet con un server iperf3, con un risultato da condividere",
+    "ja": "iperf3 サーバーでイーサネット回線を検証し、結果を共有できます",
+    "ko": "iperf3 서버로 이더넷 구간을 검증하고 결과를 공유합니다",
+    "pt-BR": "Qualifique um trecho de Ethernet com um servidor iperf3, com um resultado que você pode compartilhar",
+    "zh-Hans": "用 iperf3 服务器检验以太网线路，并可分享结果"
+  },
+  "Traceroute and map": {
+    "de": "Traceroute und Karte",
+    "es": "Traceroute y mapa",
+    "fr": "Traceroute et carte",
+    "it": "Traceroute e mappa",
+    "ja": "トレースルートとマップ",
+    "ko": "트레이스루트와 지도",
+    "pt-BR": "Traceroute e mapa",
+    "zh-Hans": "路由追踪和地图"
+  },
+  "Live traceroute, the hop map and its offline location database": {
+    "de": "Live-Traceroute, die Karte der Hops und ihre Offline-Standortdatenbank",
+    "es": "Traceroute en vivo, el mapa de saltos y su base de datos de ubicaciones sin conexión",
+    "fr": "Traceroute en direct, la carte des sauts et sa base de localisation hors ligne",
+    "it": "Traceroute dal vivo, la mappa dei salti e il suo database di posizioni offline",
+    "ja": "ライブのトレースルート、ホップのマップ、オフラインの位置情報データベース",
+    "ko": "실시간 트레이스루트, 홉 지도, 오프라인 위치 데이터베이스",
+    "pt-BR": "Traceroute ao vivo, o mapa dos saltos e o banco de dados de localização offline",
+    "zh-Hans": "实时路由追踪、跳点地图及其离线位置数据库"
+  },
+  "Keep this PC awake for a while or until you turn it off, even with the lid closed": {
+    "de": "Den PC eine Zeit lang oder bis zum Ausschalten wach halten, sogar bei geschlossenem Deckel",
+    "es": "Mantén este PC activo un rato o hasta que lo desactives, incluso con la tapa cerrada",
+    "fr": "Garder ce PC éveillé un moment ou jusqu’à ce que vous l’arrêtiez, même capot fermé",
+    "it": "Tieni questo PC attivo per un po’ o finché non lo disattivi, anche a coperchio chiuso",
+    "ja": "しばらくの間、または解除するまでPCを起こしたままにします（蓋を閉じていても）",
+    "ko": "잠시 동안 또는 끌 때까지 PC를 깨어 있게 합니다(덮개를 닫아도 가능)",
+    "pt-BR": "Mantenha este PC ativo por um tempo ou até você desativar, mesmo com a tampa fechada",
+    "zh-Hans": "让此电脑保持唤醒一段时间或直到你关闭，合上盖子也可以"
+  },
+  "Drive health": {
+    "de": "Laufwerkszustand",
+    "es": "Salud de la unidad",
+    "fr": "État du disque",
+    "it": "Stato dell’unità",
+    "ja": "ドライブの健全性",
+    "ko": "드라이브 상태",
+    "pt-BR": "Saúde da unidade",
+    "zh-Hans": "驱动器健康度"
+  },
+  "S.M.A.R.T. and NVMe health: life remaining, spare, wear and temperature": {
+    "de": "S.M.A.R.T. und NVMe-Zustand: Restlebensdauer, Reserve, Verschleiß und Temperatur",
+    "es": "Estado S.M.A.R.T. y NVMe: vida restante, reserva, desgaste y temperatura",
+    "fr": "État S.M.A.R.T. et NVMe : durée de vie restante, réserve, usure et température",
+    "it": "Stato S.M.A.R.T. e NVMe: vita residua, riserva, usura e temperatura",
+    "ja": "S.M.A.R.T. と NVMe の状態：残り寿命、予備領域、消耗、温度",
+    "ko": "S.M.A.R.T. 및 NVMe 상태: 남은 수명, 여유 공간, 마모, 온도",
+    "pt-BR": "Saúde S.M.A.R.T. e NVMe: vida restante, reserva, desgaste e temperatura",
+    "zh-Hans": "S.M.A.R.T. 和 NVMe 健康信息：剩余寿命、备用空间、磨损和温度"
+  },
+  "External disks": {
+    "de": "Externe Laufwerke",
+    "es": "Discos externos",
+    "fr": "Disques externes",
+    "it": "Dischi esterni",
+    "ja": "外付けディスク",
+    "ko": "외장 디스크",
+    "pt-BR": "Discos externos",
+    "zh-Hans": "外接磁盘"
+  },
+  "List external drives, see their activity and test them (free is the system drive)": {
+    "de": "Externe Laufwerke auflisten, ihre Aktivität sehen und sie testen (kostenlos: das Systemlaufwerk)",
+    "es": "Lista las unidades externas, ve su actividad y pruébalas (gratis: la unidad del sistema)",
+    "fr": "Lister les disques externes, voir leur activité et les tester (gratuit : le disque système)",
+    "it": "Elenca i dischi esterni, vedi la loro attività e provali (gratis: il disco di sistema)",
+    "ja": "外付けドライブを一覧表示し、動作状況を確認してテストできます（無料はシステムドライブのみ）",
+    "ko": "외장 드라이브를 나열하고 활동을 확인하고 테스트합니다(무료는 시스템 드라이브)",
+    "pt-BR": "Liste as unidades externas, veja a atividade delas e teste-as (grátis: a unidade do sistema)",
+    "zh-Hans": "列出外接驱动器、查看其活动并进行测试（免费版仅限系统盘）"
+  },
+  "Monochrome and custom colors": {
+    "de": "Monochrom und eigene Farben",
+    "es": "Monocromo y colores personalizados",
+    "fr": "Monochrome et couleurs personnalisées",
+    "it": "Monocromatico e colori personalizzati",
+    "ja": "モノクロとカスタムカラー",
+    "ko": "단색 및 사용자 지정 색상",
+    "pt-BR": "Monocromático e cores personalizadas",
+    "zh-Hans": "单色和自定义颜色"
+  },
+  "Monochrome or your own color for the tray and panels (free is category colors)": {
+    "de": "Monochrom oder eine eigene Farbe für die Taskleiste und die Bereiche (kostenlos: Kategoriefarben)",
+    "es": "Monocromo o tu propio color para la bandeja y los paneles (gratis: colores por categoría)",
+    "fr": "Monochrome ou votre propre couleur pour la zone de notification et les panneaux (gratuit : couleurs par catégorie)",
+    "it": "Monocromatico o un colore a tua scelta per la barra e i pannelli (gratis: colori per categoria)",
+    "ja": "トレイとパネルをモノクロまたは好きな色に（無料はカテゴリ別の色）",
+    "ko": "트레이와 패널을 단색 또는 원하는 색으로(무료는 카테고리 색상)",
+    "pt-BR": "Monocromático ou uma cor sua para a bandeja e os painéis (grátis: cores por categoria)",
+    "zh-Hans": "托盘和面板可用单色或自选颜色（免费版为分类颜色）"
+  },
+  "Ending processes": {
+    "de": "Prozesse beenden",
+    "es": "Finalizar procesos",
+    "fr": "Fermer des processus",
+    "it": "Chiudere i processi",
+    "ja": "プロセスの終了",
+    "ko": "프로세스 종료",
+    "pt-BR": "Encerrar processos",
+    "zh-Hans": "结束进程"
+  },
+  "End a process from the top-processes list": {
+    "de": "Einen Prozess aus der Liste der aktivsten Prozesse beenden",
+    "es": "Finaliza un proceso desde la lista de procesos principales",
+    "fr": "Fermer un processus depuis la liste des processus principaux",
+    "it": "Chiudi un processo dalla lista dei processi principali",
+    "ja": "上位プロセスの一覧からプロセスを終了します",
+    "ko": "상위 프로세스 목록에서 프로세스를 종료합니다",
+    "pt-BR": "Encerre um processo a partir da lista de processos principais",
+    "zh-Hans": "从进程列表中结束某个进程"
+  },
+  "Every blip-cli command, for scripts and schedules": {
+    "de": "Jeder blip-cli-Befehl, für Skripte und Zeitpläne",
+    "es": "Todos los comandos de blip-cli, para scripts y programaciones",
+    "fr": "Toutes les commandes blip-cli, pour les scripts et les planifications",
+    "it": "Tutti i comandi di blip-cli, per script e pianificazioni",
+    "ja": "すべての blip-cli コマンド（スクリプトやスケジュール用）",
+    "ko": "모든 blip-cli 명령(스크립트와 예약 작업용)",
+    "pt-BR": "Todos os comandos do blip-cli, para scripts e agendamentos",
+    "zh-Hans": "所有 blip-cli 命令，用于脚本和计划任务"
+  },
+  "You have used today's %lld free speed tests.": {
+    "de": "Du hast heute deine %lld kostenlosen Geschwindigkeitstests verbraucht.",
+    "es": "Hoy has usado tus %lld pruebas de velocidad gratuitas.",
+    "fr": "Vous avez utilisé vos %lld tests de débit gratuits du jour.",
+    "it": "Hai usato i %lld test di velocità gratuiti di oggi.",
+    "ja": "今日の無料の速度テスト（%lld回）を使い切りました。",
+    "ko": "오늘의 무료 속도 테스트 %lld회를 모두 사용했습니다.",
+    "pt-BR": "Você usou os %lld testes de velocidade gratuitos de hoje.",
+    "zh-Hans": "你今天的 %lld 次免费速度测试已用完。"
+  },
+  "Some of what you use is now part of Blip Pro": {
+    "de": "Einiges von dem, was du nutzt, gehört jetzt zu Blip Pro",
+    "es": "Parte de lo que usas ahora forma parte de Blip Pro",
+    "fr": "Une partie de ce que vous utilisez fait maintenant partie de Blip Pro",
+    "it": "Parte di ciò che usi ora fa parte di Blip Pro",
+    "ja": "ご利用中の機能の一部が Blip Pro に含まれるようになりました",
+    "ko": "사용 중인 기능 일부가 이제 Blip Pro에 포함됩니다",
+    "pt-BR": "Parte do que você usa agora faz parte do Blip Pro",
+    "zh-Hans": "你正在使用的部分功能现已归入 Blip Pro"
+  },
+  "Blip is free for the basics. These features now need Blip Pro:": {
+    "de": "Blip ist für die Grundfunktionen kostenlos. Diese Funktionen brauchen jetzt Blip Pro:",
+    "es": "Blip es gratis para lo básico. Estas funciones ahora requieren Blip Pro:",
+    "fr": "Blip est gratuit pour l’essentiel. Ces fonctions nécessitent désormais Blip Pro :",
+    "it": "Blip è gratuito per le funzioni di base. Queste funzioni ora richiedono Blip Pro:",
+    "ja": "基本機能は無料です。次の機能には Blip Pro が必要になりました：",
+    "ko": "기본 기능은 무료입니다. 다음 기능은 이제 Blip Pro가 필요합니다:",
+    "pt-BR": "O Blip é grátis no básico. Estes recursos agora exigem o Blip Pro:",
+    "zh-Hans": "基础功能免费。以下功能现在需要 Blip Pro："
+  },
+  "Turn Off Pro Features": {
+    "de": "Pro-Funktionen ausschalten",
+    "es": "Desactivar funciones Pro",
+    "fr": "Désactiver les fonctions Pro",
+    "it": "Disattiva le funzioni Pro",
+    "ja": "Pro 機能をオフにする",
+    "ko": "Pro 기능 끄기",
+    "pt-BR": "Desativar recursos Pro",
+    "zh-Hans": "关闭 Pro 功能"
+  },
+  "Free: every monitor, the top-processes list, Blip Bench and two speed tests a day.": {
+    "de": "Kostenlos: alle Monitore, die Prozessliste, Blip Bench und zwei Geschwindigkeitstests pro Tag.",
+    "es": "Gratis: todos los monitores, la lista de procesos, Blip Bench y dos pruebas de velocidad al día.",
+    "fr": "Gratuit : tous les moniteurs, la liste des processus, Blip Bench et deux tests de débit par jour.",
+    "it": "Gratis: tutti i monitor, l’elenco dei processi, Blip Bench e due test di velocità al giorno.",
+    "ja": "無料：すべてのモニター、プロセス一覧、Blip Bench、1日2回の速度テスト。",
+    "ko": "무료: 모든 모니터, 프로세스 목록, Blip Bench, 하루 두 번의 속도 테스트.",
+    "pt-BR": "Grátis: todos os monitores, a lista de processos, Blip Bench e dois testes de velocidade por dia.",
+    "zh-Hans": "免费：所有监测项、进程列表、Blip Bench，以及每天两次速度测试。"
   }
 }

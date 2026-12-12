@@ -20,11 +20,18 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.blainemiller.blip.core.DiskState
+import com.blainemiller.blip.pro.Feature
+import com.blainemiller.blip.pro.Pro
+import com.blainemiller.blip.pro.ProBadge
+import com.blainemiller.blip.pro.SpeedKind
+import com.blainemiller.blip.pro.SpeedLimitNotice
+import com.blainemiller.blip.pro.allowsPro
 import com.blainemiller.blip.stats.DeviceSnapshot
 import com.blainemiller.blip.stats.Fmt
 import java.util.Locale
@@ -91,10 +98,21 @@ fun StorageDetail(
     Caption(t("Writes and reads a test file with the cache bypassed, then deletes it."))
     var size by remember { mutableIntStateOf(512) }
     var target by remember { mutableIntStateOf(0) }
+    // Free: the internal storage only. SD cards and USB drives (targets after the first) are
+    // Pro (externalDisks); a locked chip shows the badge and opens the Pro sheet.
+    val externalAllowed = allowsPro(Feature.ExternalDisks)
+    val pro = allowsPro(Feature.SpeedTests)
+    var spent by remember { mutableStateOf(!Pro.allowance.canStart(SpeedKind.Disk)) }
     if (targets.size > 1) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             targets.forEachIndexed { i, (_, label) ->
-                FilterChip(selected = target == i, onClick = { target = i }, label = { Text(label) })
+                val locked = i > 0 && !externalAllowed
+                FilterChip(
+                    selected = target == i && !locked,
+                    onClick = { if (locked) Pro.showSheet() else target = i },
+                    label = { Text(label) },
+                    trailingIcon = if (locked) ({ ProBadge() }) else null,
+                )
             }
         }
     }
@@ -115,9 +133,16 @@ fun StorageDetail(
         )
         LinearProgressIndicator(progress = { disk.progress.toFloat() }, modifier = Modifier.fillMaxWidth())
         TextButton(onClick = cancel) { Text(t("Cancel")) }
+    } else if (spent && !pro) {
+        SpeedLimitNotice()
     } else {
-        val (dir, label) = targets.getOrElse(target) { targets.first() }
-        Button(onClick = { start(dir, size, label) }) { Text(t("Run Test")) }
+        val chosen = if (target > 0 && !externalAllowed) 0 else target
+        val (dir, label) = targets.getOrElse(chosen) { targets.first() }
+        Button(onClick = {
+            // Free: SpeedAllowance.FREE_PER_DAY disk runs a day; Pro (speedTests) is unlimited.
+            if (Pro.allowance.consume(SpeedKind.Disk)) start(dir, size, label)
+            spent = !Pro.allowance.canStart(SpeedKind.Disk)
+        }) { Text(t("Run Test")) }
     }
     disk.error?.let { Text(it, color = Tint.Red, style = MaterialTheme.typography.bodySmall) }
     disk.last?.let { r ->

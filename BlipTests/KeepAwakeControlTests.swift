@@ -17,6 +17,7 @@ final class KeepAwakeControlTests: XCTestCase {
         assertions = MockPowerAssertions()
         extras = MockExtras()
         let k = KeepAwake()
+        k.gate = .unlocked   // these test Keep Awake itself; the Pro gate is in BlipProTests
         k.defaults = defaults
         k.assertions = assertions
         k.extrasBackend = extras

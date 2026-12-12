@@ -67,6 +67,44 @@ the server reset the control connection); latency uses ICMP (`blip_platform::pin
 to 5201 make the server drop its queued connections. UI strings fall back to English until
 `tools/desktop_strings.json` gets translations for the new keys (gen_strings.py needs all 8 languages).
 
+## Blip Pro (optional paid unlock)
+Spec: `docs/PRO.md` (owner policy 2026-12-10: free = the basic monitor, everything else is Pro, **no grandfathering**).
+`crates/core/src/entitlement/`: `features.rs` (the one feature table, 11 ids, `paid` flips a feature free;
+`CLI_COMMANDS`), `license.rs` (offline `BLP1.<claims>.<sig>` Ed25519 keys, strict base64url, the signature
+covers the `BLP1.` prefix so `ESL1` can't be replayed; key kept in `<data dir>/license.key`), `mod.rs`
+(`Provider` trait, `Entitlement` = union of providers + cached answer, `LicenseProvider`, `StoreProvider`,
+`apply_locks`, the CLI gate), `allowance.rs` (`SpeedAllowance`: 2 internet + 2 disk speed tests per local
+calendar day, Pro unlimited; pure, the caller passes `YYYY-MM-DD`; stored in `<data dir>/speed-allowance.json`,
+which honours `BLIP_DATA_DIR`), `migration.rs` (pure: `features_in_use`, `should_prompt`, `turn_off`).
+Add the Miller Suite later as one more `Provider` in `Entitlement::standard`; no gate changes.
+
+Gates (feature -> where; each is checked at the entry point and again in the `Shared` model method):
+- `speedTests`: `state.rs` `start_speed_test` / `start_disk_test` / `consume_speed`; the Run buttons in
+  `panels/network.rs` and `panels/disk.rs` become the "You have used today's 2 free speed tests." message plus
+  an Unlock button (`pro_ui::speed_limit_row`). `blip-cli speedtest|disktest` are Pro.
+- `scheduledTests`: `apply_locks` (auto-run off), `pro_ui::feature_checkbox` in both panels and Settings.
+- `cableSpeedTest`: the Line quality block in `panels/network.rs` + `Shared::start_line_test`.
+- `traceroute`: the Traceroute block in `panels/network.rs`, `Shared::start_trace`, `panels/map.rs`, Settings
+  › Traceroute Map, GeoIP refresh (`apply_locks`).
+- `keepAwake`: `panels/system.rs::awake`, `Shared::start_awake`, `housekeeping` releases a session without Pro.
+- `driveHealth`: the Drive Health section of `panels/disk.rs` and the drive temperatures in the thermal panel.
+- `externalDisks`: `panels/disk.rs` lists the system volume only; `state::disk_target` ignores a test folder on
+  another volume (`state::external_mounts`).
+- `customColors`: Settings › Colors (Monochrome and Custom locked), `apply_locks` clears the colour.
+- `historyExport`: `export::markdown_file` (the popover's Share a snapshot).
+- `automation`: every `blip-cli` command except help / `--version` / `license` / `--demo` prints the Pro text
+  and exits 2 (`Entitlement::cli_gate`).
+- `processControl`: the End button in `widgets::process_row` and `Shared::kill_process`.
+Migration: on the first sample (and, in a Store build, after the Store answered) `Shared::check_migration`
+asks `migration::features_in_use`; if not Pro and something is in use, `app.rs` shows ONE window
+(`pro_ui::migration_ui`) with Turn Off Pro Features (`migration::turn_off`, sets `migrationHandled` in
+`settings.json`, never shown again) and Unlock Blip Pro (opens Settings › Blip Pro; flag stays unset, so it
+returns next launch).
+The Store add-on `blip_pro` is `crates/platform/src/win/store.rs` (Windows.Services.Store, run on a worker
+thread, answer cached in settings as `storeOwned` so Blip starts offline; non-Store builds never call it).
+UI: `app/src/pro_ui.rs` (Settings section, the small "Blip Pro" badge, locked blocks, migration window).
+Strings are in `tools/desktop_strings.json`; the support note has a test that all nine locales carry it.
+
 ## Coverage
 `sh tools/coverage.sh` (cargo-llvm-cov); the `coverage` jobs in `windows.yml` and `linux.yml`
 hold each system's floor in `BLIP_COVERAGE_FLOOR`. Android: `android/tools/coverage.py`.

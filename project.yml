@@ -38,6 +38,7 @@ targets:
     sources:
       - path: Blip/Sources
       - path: Shared
+      - path: ProKit
       - path: Blip/Resources/Assets.xcassets
       - path: Blip/Resources/Blip.icon
       - path: Blip/Resources/Localizable.xcstrings
@@ -139,6 +140,7 @@ targets:
     sources:
       - path: Blip/Sources
       - path: Shared
+      - path: ProKit
       - path: Blip/Resources/Assets.xcassets
       - path: Blip/Resources/Blip.icon
       - path: Blip/Resources/Localizable.xcstrings
@@ -209,6 +211,7 @@ targets:
       - path: Shared/Net
       - path: Shared/UI
       - path: Shared/UITestMode.swift
+      - path: ProKit
       - path: Shared/ConnectionGrades.swift
       # GeoIP: the Mac app's Foundation-only MMDB reader + DB-IP downloader, shared verbatim.
       - path: Blip/Sources/Services/MMDB.swift

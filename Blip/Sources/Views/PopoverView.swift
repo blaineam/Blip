@@ -11,6 +11,7 @@ struct PopoverView: View {
     @AppStorage(DetailPanelStyle.key) private var detailStyle: DetailPanelStyle = .beside
     /// Inline mode: the one section whose details are expanded under its row.
     @State private var expanded: PopoverSection?
+    @ObservedObject private var pro = ProStore.shared
     #if APPSTORE
     private var helperConnected: Bool { monitor.helperClient.isConnected }
     #endif
@@ -139,11 +140,26 @@ struct PopoverView: View {
                     Spacer()
                     // iOS-parity: one click hands you a Markdown snapshot of everything
                     // Blip knows right now (same file the iOS toolbar button produces).
-                    MacShareButton(makeItems: {
-                        [MacSnapshotExport.file(monitor.snapshot, speedHistory: speedHistory)]
-                    }, help: String(localized: "Share a snapshot of all stats as one file"))
-                    .frame(width: 16, height: 14)
-                    .accessibilityIdentifier("popover.share")
+                    if pro.allows(.historyExport) {
+                        MacShareButton(makeItems: {
+                            [MacSnapshotExport.file(monitor.snapshot, speedHistory: speedHistory)]
+                        }, help: String(localized: "Share a snapshot of all stats as one file"))
+                        .frame(width: 16, height: 14)
+                        .accessibilityIdentifier("popover.share")
+                    } else {
+                        // The snapshot file is Blip Pro (the single-result cards in the panels stay free).
+                        Button {
+                            NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
+                        } label: {
+                            Image(systemName: "square.and.arrow.up")
+                                .font(.system(size: 10, weight: .medium))
+                                .foregroundStyle(.secondary)
+                        }
+                        .buttonStyle(.plain)
+                        .frame(width: 16, height: 14)
+                        .help("Share a snapshot of all stats: part of Blip Pro")
+                        .accessibilityIdentifier("popover.share")
+                    }
 
                     if onTogglePin != nil {
                         Button {

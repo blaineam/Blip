@@ -33,6 +33,7 @@ struct SpeedScreen: View {
                         }
                     }
                     runButton
+                    spentNotice
                     cableTestEntry
                     if let r = tester.lastResult, !tester.isRunning {
                         resultCard(r, isLatest: true)
@@ -52,7 +53,33 @@ struct SpeedScreen: View {
     }
 
     /// Entry to the cable speed test: same card language as the speed results.
+    @ViewBuilder
     private var cableTestEntry: some View {
+        if MobilePro.allows(.cableSpeedTest) { cableTestLink } else { cableTestLocked }
+    }
+
+    private var cableTestLocked: some View {
+        Button { MobilePro.showSheet() } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "cable.connector").font(.title2).foregroundStyle(.secondary)
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 6) {
+                        Text("Cable speed test").font(.headline).foregroundStyle(.primary)
+                        ProBadge()
+                    }
+                    Text("Part of Blip Pro").font(.caption).foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "lock.fill").font(.footnote).foregroundStyle(.tertiary)
+            }
+            .padding(12)
+            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("speed.lineQuality.locked")
+    }
+
+    private var cableTestLink: some View {
         NavigationLink {
             LineQualityScreen(model: lineModel)
         } label: {
@@ -175,7 +202,7 @@ struct SpeedScreen: View {
 
     private var runButton: some View {
         Button {
-            tester.toggle(interface: stats.snapshot.interfaceType)
+            tester.toggleCounted(interface: stats.snapshot.interfaceType)
         } label: {
             Text(tester.isRunning ? "Cancel" : "Run Speed Test")
                 .frame(maxWidth: .infinity)
@@ -183,6 +210,24 @@ struct SpeedScreen: View {
         .buttonStyle(.borderedProminent)
         .tint(tester.isRunning ? .red : .teal)
         .accessibilityIdentifier("speed.run")
+    }
+
+    /// Shown instead of starting when today's 2 free speed tests are spent.
+    @ViewBuilder
+    private var spentNotice: some View {
+        if tester.freeRunsSpent && !tester.isRunning && !MobilePro.allows(.speedTests) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(MobilePro.spentMessage(.internet))
+                    .font(.footnote)
+                    .accessibilityIdentifier("speed.spent")
+                Button("Unlock Blip Pro") { MobilePro.showSheet() }
+                    .buttonStyle(.borderedProminent)
+                    .accessibilityIdentifier("speed.spent.unlock")
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
+        }
     }
 
     // MARK: - Results + history
@@ -222,16 +267,24 @@ struct SpeedScreen: View {
                     Text("\(r.source) · \(r.interface)").lineLimit(1)
                 }
                 .font(.caption).foregroundStyle(.secondary)
-                ShareLink(
-                    item: SharePayload(image: ShareCard.render(SpeedShareCardView(result: r)) ?? UIImage(),
-                                       text: ShareCard.speedText(r)),
-                    preview: SharePreview(String(format: "%.0f Mbps", r.downMbps),
-                                          image: Image(uiImage: ShareCard.render(SpeedShareCardView(result: r)) ?? UIImage()))
-                ) {
-                    Image(systemName: "square.and.arrow.up").font(.callout)
+                if MobilePro.allows(.historyExport) {
+                    ShareLink(
+                        item: SharePayload(image: ShareCard.render(SpeedShareCardView(result: r)) ?? UIImage(),
+                                           text: ShareCard.speedText(r)),
+                        preview: SharePreview(String(format: "%.0f Mbps", r.downMbps),
+                                              image: Image(uiImage: ShareCard.render(SpeedShareCardView(result: r)) ?? UIImage()))
+                    ) {
+                        Image(systemName: "square.and.arrow.up").font(.callout)
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityIdentifier("\(idPrefix).share")
+                } else {
+                    Button { MobilePro.showSheet() } label: {
+                        Image(systemName: "square.and.arrow.up").font(.callout)
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityIdentifier("\(idPrefix).share.locked")
                 }
-                .buttonStyle(.borderless)
-                .accessibilityIdentifier("\(idPrefix).share")
             }
             if let ping = r.pingMs {
                 HStack(spacing: 14) {

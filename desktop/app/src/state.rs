@@ -7,6 +7,7 @@ use std::time::{Duration, Instant};
 
 use blip_core::bench::{BenchEngine, ThermalSource};
 use blip_core::disktest::DiskTester;
+use blip_core::entitlement::{migration, Entitlement, Feature, SpeedAllowance, SpeedKind};
 use blip_core::geoip::GeoDb;
 use blip_core::history::History;
 use blip_core::model::Snapshot;
@@ -71,6 +72,15 @@ pub struct Shared {
     pub awake: Mutex<KeepAwake>,
     pub awake_session: Mutex<Option<AwakeSession>>,
     pub wan_ip: Mutex<Option<String>>,
+    /// Blip Pro: the union of the license key, the Store add-on and (later) the Miller Suite.
+    pub pro: Entitlement,
+    pub store_info: Mutex<StoreInfo>,
+    /// The free daily speed-test counters (docs/PRO.md).
+    allowance: Mutex<SpeedAllowance>,
+    /// 'Some of what you use is now part of Blip Pro' (docs/PRO.md): see `check_migration`.
+    migration: Mutex<MigrationState>,
+    /// The Microsoft Store has answered at least once this run (so a Store owner is not asked).
+    store_checked: std::sync::atomic::AtomicBool,
     repaint: Mutex<Option<Arc<dyn Fn() + Send + Sync>>>,
     last_auto_net: Mutex<Option<Instant>>,
     last_auto_disk: Mutex<Option<Instant>>,
@@ -78,9 +88,37 @@ pub struct Shared {
 
 pub type App = Arc<Shared>;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StoreTask {
+    /// At start-up: refresh the cached answer and the price.
+    Check,
+    Buy,
+    Restore,
+}
+
+/// The one-time 'Some of what you use is now part of Blip Pro' window.
+#[derive(Default)]
+struct MigrationState {
+    checked: bool,
+    /// What is in use; `None` = nothing to ask (or already answered).
+    pending: Option<Vec<Feature>>,
+    /// 'Unlock Blip Pro' was pressed this session: stop showing the window until the next launch.
+    dismissed: bool,
+}
+
+/// What the Store last told Settings' Blip Pro section.
+#[derive(Default, Clone)]
+pub struct StoreInfo {
+    /// The Store's own formatted price; never hardcoded.
+    pub price: Option<String>,
+    pub busy: bool,
+    pub message: Option<String>,
+}
+
 impl Shared {
     pub fn new() -> App {
         let settings = Settings::load();
+        let pro = Entitlement::standard(&settings);
         apply_language(&settings.language);
         let thermal = Arc::new(ThermalBox::default());
         let (model, os) = {
@@ -124,6 +162,11 @@ impl Shared {
             awake: Mutex::new(KeepAwake::new()),
             awake_session: Mutex::new(None),
             wan_ip: Mutex::new(None),
+            pro,
+            store_info: Mutex::new(StoreInfo::default()),
+            allowance: Mutex::new(SpeedAllowance::load()),
+            migration: Mutex::new(MigrationState::default()),
+            store_checked: std::sync::atomic::AtomicBool::new(false),
             repaint: Mutex::new(None),
             last_auto_net: Mutex::new(None),
             last_auto_disk: Mutex::new(None),
@@ -147,8 +190,63 @@ impl Shared {
         self.repaint.lock().unwrap().clone()
     }
 
+    /// The settings the app acts on: Pro-gated values are switched off while locked.
     pub fn settings(&self) -> Settings {
+        let mut s = self.settings_raw();
+        self.pro.apply_locks(&mut s);
+        s
+    }
+
+    /// The stored settings, untouched by Pro locks (the Settings window edits these).
+    pub fn settings_raw(&self) -> Settings {
         self.settings.read().unwrap().clone()
+    }
+
+    /// Asks the Microsoft Store about the `blip_pro` add-on on a worker thread. Does nothing
+    /// outside a Store package; offline, the answer cached in settings stays in force.
+    pub fn store_task(self: &App, task: StoreTask) {
+        if !blip_platform::is_packaged() {
+            return;
+        }
+        {
+            let mut i = self.store_info.lock().unwrap();
+            if i.busy {
+                return;
+            }
+            i.busy = true;
+            i.message = None;
+        }
+        let me = self.clone();
+        std::thread::Builder::new()
+            .name("blip-store".into())
+            .spawn(move || {
+                let owned = match task {
+                    StoreTask::Buy => blip_platform::store::purchase(),
+                    _ => blip_platform::store::owned(),
+                };
+                let price = (task == StoreTask::Check).then(blip_platform::store::price);
+                let mut message = None;
+                match owned {
+                    Ok(owned) => {
+                        me.pro.set_store_owned(owned);
+                        me.update_settings(|s| s.pro.store_owned = owned);
+                        if !owned && task == StoreTask::Restore {
+                            message = Some("Nothing to restore.".to_string());
+                        }
+                    }
+                    Err(e) => message = (task != StoreTask::Check).then_some(e),
+                }
+                me.store_checked.store(true, std::sync::atomic::Ordering::Relaxed);
+                let mut i = me.store_info.lock().unwrap();
+                if let Some(Ok(p)) = price {
+                    i.price = Some(p).filter(|p| !p.is_empty());
+                }
+                i.message = message;
+                i.busy = false;
+                drop(i);
+                me.repaint();
+            })
+            .expect("spawn store check");
     }
 
     /// Applies a settings change and persists it.
@@ -230,12 +328,15 @@ impl Shared {
                 && snap.battery.present
                 && !snap.battery.plugged_in
                 && snap.battery.level <= 10.0;
-            if expired || low_battery {
+            // Keep Awake is Pro: a session that outlives the entitlement is released.
+            let locked = !self.pro.allows(Feature::KeepAwake);
+            if expired || low_battery || locked {
                 self.awake.lock().unwrap().release();
                 *session = None;
             }
         }
         drop(session);
+        self.check_migration(&snap);
 
         if settings.net_speed_auto_run
             && settings.speed_test_server_kind == SpeedServerKind::SelfHosted
@@ -259,7 +360,7 @@ impl Shared {
                 .filter_map(|d| d.life_remaining())
                 .any(|l| l < 30);
             if !worn {
-                let (dir, label) = disk_target(settings, &snap);
+                let (dir, label) = disk_target(settings, &snap, self.pro.allows(Feature::ExternalDisks));
                 self.disk.start(settings.disk_speed_size, dir, label);
             }
         }
@@ -268,12 +369,17 @@ impl Shared {
         }
     }
 
-    pub fn start_awake(&self, minutes: u32, options: AwakeOptions) {
+    /// Starts Keep Awake. False (nothing started) without Blip Pro.
+    pub fn start_awake(&self, minutes: u32, options: AwakeOptions) -> bool {
+        if !self.pro.allows(Feature::KeepAwake) {
+            return false;
+        }
         let mut a = self.awake.lock().unwrap();
         a.engage(options);
         let until =
             (minutes > 0).then(|| std::time::SystemTime::now() + Duration::from_secs(minutes as u64 * 60));
         *self.awake_session.lock().unwrap() = Some(AwakeSession { options, until });
+        true
     }
 
     pub fn stop_awake(&self) {
@@ -285,7 +391,34 @@ impl Shared {
         *self.awake_session.lock().unwrap()
     }
 
-    pub fn start_speed_test(&self) {
+    /// Today's date in the person's local calendar (the free allowance resets at local midnight).
+    pub fn local_day() -> String {
+        chrono::Local::now().format("%Y-%m-%d").to_string()
+    }
+
+    /// True while a free run is left today (or with Pro).
+    pub fn can_run_speed(&self, kind: SpeedKind) -> bool {
+        self.allowance
+            .lock()
+            .unwrap()
+            .can_run(kind, &Self::local_day(), self.pro.allows(Feature::SpeedTests))
+    }
+
+    /// Counts one run when it starts; false (and nothing counted) when today's free runs are spent.
+    pub fn consume_speed(&self, kind: SpeedKind) -> bool {
+        let mut a = self.allowance.lock().unwrap();
+        let ok = a.consume(kind, &Self::local_day(), self.pro.allows(Feature::SpeedTests));
+        if ok {
+            a.save();
+        }
+        ok
+    }
+
+    /// Starts the internet speed test from the panel. False when today's free runs are spent.
+    pub fn start_speed_test(&self) -> bool {
+        if !self.consume_speed(SpeedKind::Internet) {
+            return false;
+        }
         let s = self.settings();
         match s.speed_test_server_kind {
             SpeedServerKind::SelfHosted => {
@@ -295,6 +428,80 @@ impl Shared {
             }
             SpeedServerKind::Public => crate::publictest::start(self.speed.clone()),
         }
+        true
+    }
+
+    /// Starts a disk speed test (manual runs are counted against the free daily allowance).
+    pub fn start_disk_test(&self, size_mb: u32, dir: std::path::PathBuf, label: String) -> bool {
+        if !self.consume_speed(SpeedKind::Disk) {
+            return false;
+        }
+        self.disk.start(size_mb, dir, label);
+        true
+    }
+
+    /// Starts a live traceroute. False without Blip Pro.
+    pub fn start_trace(&self, target: &str) -> bool {
+        if !self.pro.allows(Feature::Traceroute) {
+            return false;
+        }
+        let _ = self.trace.start(target, self.repaint_fn());
+        true
+    }
+
+    /// Starts the Cable Speed Test (iperf3 line test). False without Blip Pro.
+    pub fn start_line_test(&self, cfg: blip_core::linetest::Config) -> bool {
+        if !self.pro.allows(Feature::CableSpeedTest) {
+            return false;
+        }
+        self.line.start(cfg);
+        true
+    }
+
+    /// Ends a process. Pro (`processControl`); `Err` carries the text to show.
+    pub fn kill_process(&self, pid: u32) -> Result<(), String> {
+        if !self.pro.allows(Feature::ProcessControl) {
+            return Err(blip_core::tf("%@ is part of Blip Pro.", &[&Feature::ProcessControl.name()]));
+        }
+        blip_platform::kill_process(pid)
+    }
+
+    /// The first time the first sample is in (and, in a Store build, the Store has answered):
+    /// if there is no Pro but something Pro is configured, remember what, once.
+    fn check_migration(&self, snap: &Snapshot) {
+        let mut m = self.migration.lock().unwrap();
+        if m.checked {
+            return;
+        }
+        if blip_platform::is_packaged() && !self.store_checked.load(std::sync::atomic::Ordering::Relaxed) {
+            return;
+        }
+        m.checked = true;
+        let raw = self.settings_raw();
+        let in_use = migration::features_in_use(&raw, &external_mounts(snap));
+        if migration::should_prompt(self.pro.is_pro(), &in_use, raw.pro.migration_handled) {
+            m.pending = Some(in_use);
+        }
+    }
+
+    /// What the migration window lists, while it should be on screen.
+    pub fn migration_pending(&self) -> Option<Vec<Feature>> {
+        let m = self.migration.lock().unwrap();
+        if m.dismissed || self.pro.is_pro() {
+            return None;
+        }
+        m.pending.clone()
+    }
+
+    /// 'Turn Off Pro Features': switches exactly the listed ones off and never asks again.
+    pub fn migration_turn_off(&self) {
+        let features = self.migration.lock().unwrap().pending.take().unwrap_or_default();
+        self.update_settings(|s| migration::turn_off(s, &features));
+    }
+
+    /// 'Unlock Blip Pro': hide the window for this run; it returns next launch if still unanswered.
+    pub fn migration_unlock(&self) {
+        self.migration.lock().unwrap().dismissed = true;
     }
 }
 
@@ -324,9 +531,23 @@ fn due(last: &Mutex<Option<Instant>>, minutes: u32) -> bool {
     }
 }
 
-/// Where the disk test writes: the chosen folder, or the system drive's temp folder.
-pub fn disk_target(settings: &Settings, snap: &Snapshot) -> (std::path::PathBuf, String) {
-    if !settings.disk_speed_target.is_empty() {
+/// Mount points of every volume except the system one (docs/PRO.md: external disks are Pro).
+pub fn external_mounts(snap: &Snapshot) -> Vec<String> {
+    let sys = snap.disk.system_volume().map(|v| v.mount.clone());
+    snap.disk
+        .volumes
+        .iter()
+        .filter(|v| Some(&v.mount) != sys.as_ref())
+        .map(|v| v.mount.clone())
+        .collect()
+}
+
+/// Where the disk test writes: the chosen folder, or the system drive's temp folder. Without
+/// `external_ok` (Blip Pro) a folder on an external volume is ignored.
+pub fn disk_target(settings: &Settings, snap: &Snapshot, external_ok: bool) -> (std::path::PathBuf, String) {
+    if !settings.disk_speed_target.is_empty()
+        && (external_ok || !migration::is_on_external(&settings.disk_speed_target, &external_mounts(snap)))
+    {
         let p = std::path::PathBuf::from(&settings.disk_speed_target);
         return (p.clone(), p.display().to_string());
     }
@@ -351,4 +572,45 @@ pub fn folder_on_volume(mount: &str) -> std::path::PathBuf {
     let p = std::path::Path::new(mount).join(".blip-speedtest");
     let _ = std::fs::create_dir_all(&p);
     p
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use blip_core::model::Volume;
+
+    fn snap() -> Snapshot {
+        let mut s = Snapshot::default();
+        let vol = |m: &str, sys: bool| Volume {
+            mount: m.into(),
+            is_system: sys,
+            ..Default::default()
+        };
+        s.disk.volumes = vec![vol("D:\\", false), vol("C:\\", true), vol("E:\\", false)];
+        s
+    }
+
+    #[test]
+    fn external_mounts_are_every_volume_but_the_system_one() {
+        assert_eq!(external_mounts(&snap()), ["D:\\", "E:\\"]);
+        assert!(external_mounts(&Snapshot::default()).is_empty());
+    }
+
+    #[test]
+    fn disk_target_ignores_an_external_folder_without_pro() {
+        let s = Settings {
+            disk_speed_target: "E:\\bench".into(),
+            ..Settings::default()
+        };
+        let (dir, label) = disk_target(&s, &snap(), false);
+        assert_eq!((dir, label.as_str()), (std::env::temp_dir(), "C:\\"));
+        let (dir, label) = disk_target(&s, &snap(), true);
+        assert_eq!((dir, label.as_str()), (std::path::PathBuf::from("E:\\bench"), "E:\\bench"));
+        // A folder on the system drive is free.
+        let own = Settings {
+            disk_speed_target: "C:\\tests".into(),
+            ..Settings::default()
+        };
+        assert_eq!(disk_target(&own, &snap(), false).1, "C:\\tests");
+    }
 }

@@ -35,11 +35,19 @@ struct OverviewScreen: View {
             .navigationTitle("Blip")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    ShareLink(item: SnapshotExport.file(for: stats.snapshot, speedHistory: nil),
-                              preview: SharePreview("Blip Snapshot", image: Image(systemName: "doc.text"))) {
-                        Image(systemName: "square.and.arrow.up.on.square")
+                    // Snapshot export is part of Blip Pro; locked, the button opens the Pro sheet.
+                    if MobilePro.allows(.historyExport) {
+                        ShareLink(item: SnapshotExport.file(for: stats.snapshot, speedHistory: nil),
+                                  preview: SharePreview("Blip Snapshot", image: Image(systemName: "doc.text"))) {
+                            Image(systemName: "square.and.arrow.up.on.square")
+                        }
+                        .accessibilityIdentifier("overview.share")
+                    } else {
+                        Button { MobilePro.showSheet() } label: {
+                            Image(systemName: "square.and.arrow.up.on.square")
+                        }
+                        .accessibilityIdentifier("overview.share.locked")
                     }
-                    .accessibilityIdentifier("overview.share")
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink { SettingsScreen() } label: {

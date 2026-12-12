@@ -40,7 +40,7 @@ mod imp {
         s.as_raw_fd()
     }
 
-    #[cfg(any(target_os = "linux", target_os = "android"))]
+    #[cfg(target_os = "linux")]
     pub fn tcp_retrans(fd: i32) -> Option<u64> {
         // The head of the kernel's `struct tcp_info` (include/uapi/linux/tcp.h): eight one-byte
         // fields, then 32-bit counters up to `tcpi_total_retrans`. libc has no `tcp_info` for
@@ -66,6 +66,30 @@ mod imp {
             )
         };
         (rc == 0 && len as usize >= 8 + 4 * (TOTAL_RETRANS + 1)).then_some(info.words[TOTAL_RETRANS] as u64)
+    }
+
+    /// The `libc` crate has no `tcp_info` for Android, so read the kernel's (stable) struct by
+    /// offset: 8 one-byte fields, then 23 u32s before `tcpi_total_retrans`.
+    #[cfg(target_os = "android")]
+    pub fn tcp_retrans(fd: i32) -> Option<u64> {
+        const TOTAL_RETRANS_OFFSET: usize = 8 + 23 * 4;
+        let mut buf = [0u8; 256];
+        let mut len = buf.len() as libc::socklen_t;
+        // SAFETY: `buf` is writable for `len` bytes; the kernel writes at most that many.
+        let rc = unsafe {
+            libc::getsockopt(
+                fd,
+                libc::IPPROTO_TCP,
+                libc::TCP_INFO,
+                buf.as_mut_ptr() as *mut libc::c_void,
+                &mut len,
+            )
+        };
+        if rc != 0 || (len as usize) < TOTAL_RETRANS_OFFSET + 4 {
+            return None;
+        }
+        let b: [u8; 4] = buf[TOTAL_RETRANS_OFFSET..TOTAL_RETRANS_OFFSET + 4].try_into().ok()?;
+        Some(u32::from_ne_bytes(b) as u64)
     }
 
     #[cfg(not(any(target_os = "linux", target_os = "android")))]

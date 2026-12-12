@@ -29,6 +29,7 @@ struct KeepMacAwakeIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        try AppIntentsEnvironment.requirePro(.keepAwake)
         let keepAwake = AppIntentsEnvironment.keepAwake
         keepAwake.start(duration)
         if let endsAt = keepAwake.endsAt {
@@ -47,6 +48,7 @@ struct LetMacSleepIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        try AppIntentsEnvironment.requirePro(.keepAwake)
         AppIntentsEnvironment.keepAwake.stop()
         return .result(dialog: "Your Mac can sleep normally again.")
     }

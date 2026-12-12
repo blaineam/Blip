@@ -1,0 +1,495 @@
+use super::license::{verify_with, LicenseError, PUBLIC_KEYS};
+use super::*;
+use ed25519_dalek::{Signer, SigningKey};
+
+fn b64(bytes: &[u8]) -> String {
+    const A: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+    let mut out = String::new();
+    for c in bytes.chunks(3) {
+        let n = (c[0] as u32) << 16 | (*c.get(1).unwrap_or(&0) as u32) << 8 | *c.get(2).unwrap_or(&0) as u32;
+        for i in 0..=c.len() {
+            out.push(A[((n >> (18 - 6 * i)) & 63) as usize] as char);
+        }
+    }
+    out
+}
+
+fn key() -> SigningKey {
+    SigningKey::from_bytes(&[7u8; 32])
+}
+
+fn pubkey() -> String {
+    b64(key().verifying_key().as_bytes())
+}
+
+fn mint_with(prefix: &str, claims: &str) -> String {
+    let payload = b64(claims.as_bytes());
+    let signed = format!("{prefix}.{payload}");
+    let sig = key().sign(signed.as_bytes());
+    format!("{signed}.{}", b64(&sig.to_bytes()))
+}
+
+fn mint(claims: &str) -> String {
+    mint_with("BLP1", claims)
+}
+
+const NOW: u64 = 1_800_000_000;
+const GOOD: &str = r#"{"v":1,"id":"k1","p":"blip","f":"pro","iat":1700000000}"#;
+
+fn check(token: &str) -> Result<license::Claims, LicenseError> {
+    verify_with(token, &[&pubkey()], NOW)
+}
+
+#[test]
+fn b64_roundtrip_and_strictness() {
+    for n in 0..40usize {
+        let data: Vec<u8> = (0..n as u8).map(|i| i.wrapping_mul(37)).collect();
+        assert_eq!(license::b64url_decode(&b64(&data)).unwrap(), data);
+    }
+    assert!(license::b64url_decode("AA==").is_none(), "padding refused");
+    assert!(
+        license::b64url_decode("A+/A").is_none(),
+        "standard alphabet refused"
+    );
+    assert!(
+        license::b64url_decode("AB").is_none(),
+        "non-canonical trailing bits refused"
+    );
+    assert!(license::b64url_decode("A").is_none());
+}
+
+#[test]
+fn embedded_issuer_key_is_32_bytes() {
+    assert_eq!(PUBLIC_KEYS[0], "SigdiZ4tG9fr8ChOcbqfGXfmQS3iuk92VtxJw0GGdJ4");
+    assert_eq!(license::b64url_decode(PUBLIC_KEYS[0]).unwrap().len(), 32);
+}
+
+#[test]
+fn a_good_key_verifies() {
+    let c = check(&mint(GOOD)).unwrap();
+    assert_eq!((c.id.as_str(), c.f.as_str()), ("k1", "pro"));
+    let all = r#"{"v":1,"id":"k2","p":"blip","f":"all","iat":1,"exp":2000000000,"h":"j***@example.com"}"#;
+    assert_eq!(check(&mint(all)).unwrap().h.as_deref(), Some("j***@example.com"));
+    // Surrounding whitespace from a paste is fine.
+    assert!(check(&format!("  {}\n", mint(GOOD))).is_ok());
+}
+
+#[test]
+fn refuses_tampered_expired_wrong_product_and_esl1() {
+    let good = mint(GOOD);
+    // Tampered claims (re-encoded payload, old signature).
+    let parts: Vec<&str> = good.split('.').collect();
+    let forged = format!("BLP1.{}.{}", b64(GOOD.replace("pro", "all").as_bytes()), parts[2]);
+    assert_eq!(check(&forged), Err(LicenseError::BadSignature));
+    // Tampered signature.
+    let mut sig = license::b64url_decode(parts[2]).unwrap();
+    sig[0] ^= 1;
+    assert_eq!(
+        check(&format!("BLP1.{}.{}", parts[1], b64(&sig))),
+        Err(LicenseError::BadSignature)
+    );
+    // Signed by somebody else.
+    assert_eq!(
+        verify_with(&good, PUBLIC_KEYS, NOW),
+        Err(LicenseError::BadSignature)
+    );
+    // Expired.
+    let expired = mint(r#"{"v":1,"id":"k","p":"blip","f":"pro","iat":1,"exp":1799999999}"#);
+    assert_eq!(check(&expired), Err(LicenseError::Expired));
+    // Another product, correctly signed.
+    let other = mint(r#"{"v":1,"id":"k","p":"enterspace","f":"pro","iat":1}"#);
+    assert_eq!(check(&other), Err(LicenseError::WrongProduct));
+    // Unknown tier.
+    assert!(check(&mint(r#"{"v":1,"id":"k","p":"blip","f":"lite","iat":1}"#)).is_err());
+    // An ESL1 token (even with blip claims) never verifies as BLP1: wrong prefix, and the
+    // signature covers the prefix, so swapping the prefix breaks it too.
+    let esl = mint_with("ESL1", GOOD);
+    assert_eq!(check(&esl), Err(LicenseError::WrongProduct));
+    let swapped = esl.replacen("ESL1", "BLP1", 1);
+    assert_eq!(check(&swapped), Err(LicenseError::BadSignature));
+    // Garbage.
+    for bad in [
+        "",
+        "BLP1",
+        "BLP1.a.b",
+        "BLP1.a.b.c",
+        "nonsense",
+        "BLP1..",
+        "BLP1.e30.AAAA",
+    ] {
+        assert!(check(bad).is_err(), "{bad}");
+    }
+    // Wrong version and empty id.
+    assert!(check(&mint(r#"{"v":2,"id":"k","p":"blip","f":"pro","iat":1}"#)).is_err());
+    assert!(check(&mint(r#"{"v":1,"id":"","p":"blip","f":"pro","iat":1}"#)).is_err());
+}
+
+#[test]
+fn license_provider_grants_and_follows_the_token() {
+    let p = LicenseProvider::with_keys(Some(mint(GOOD)), vec![pubkey()]);
+    assert_eq!(p.grant(), Some(Source::License));
+    p.set_token(Some("junk".into()));
+    assert_eq!(p.grant(), None);
+    p.set_token(None);
+    assert_eq!(p.grant(), None);
+}
+
+#[test]
+fn feature_table_is_complete_and_consistent() {
+    let ids: Vec<&str> = FEATURES.iter().map(|i| i.id).collect();
+    assert_eq!(
+        ids,
+        [
+            "speedTests",
+            "scheduledTests",
+            "cableSpeedTest",
+            "traceroute",
+            "keepAwake",
+            "driveHealth",
+            "externalDisks",
+            "customColors",
+            "historyExport",
+            "automation",
+            "processControl"
+        ]
+    );
+    for i in FEATURES {
+        assert_eq!(i.feature.info().id, i.id);
+        assert_eq!(Feature::from_id(i.id), Some(i.feature));
+        assert!(i.paid, "{} is Pro per docs/PRO.md", i.id);
+        assert!(!i.name.is_empty() && !i.blurb.is_empty());
+    }
+    assert_eq!(Feature::from_id("ping"), None);
+    assert_eq!(Feature::from_id("tracerouteMap"), None, "the old id is gone");
+}
+
+#[test]
+fn nothing_is_granted_without_a_provider() {
+    let e = Entitlement::none();
+    assert_eq!(e.source(), Source::None);
+    for i in FEATURES {
+        assert!(!e.allows(i.feature));
+    }
+}
+
+#[test]
+fn there_is_no_grandfathering() {
+    // An old settings file (with the first version's keys) loads, keeps nothing of them and grants nothing.
+    let s: Settings = serde_json::from_str(
+        r#"{"showCPU":false,"installedBuild":"2.2.0","grandfathered":true,"storeOwned":false}"#,
+    )
+    .unwrap();
+    assert_eq!(s.pro, ProState::default());
+    let json = serde_json::to_value(&s).unwrap();
+    assert!(json.get("installedBuild").is_none() && json.get("grandfathered").is_none());
+    assert_eq!(json["migrationHandled"], false);
+    let back: Settings = serde_json::from_value(json).unwrap();
+    assert_eq!(back.pro, s.pro);
+}
+
+#[test]
+fn settings_keys_for_the_cli_do_not_touch_pro_state() {
+    let mut s = Settings::default();
+    assert!(s.set("storeOwned", "true").is_err());
+    assert!(s.set("migrationHandled", "true").is_err());
+}
+
+struct Suite(bool);
+impl Provider for Suite {
+    fn grant(&self) -> Option<Source> {
+        self.0.then_some(Source::Suite)
+    }
+}
+
+#[test]
+fn providers_union_and_refresh() {
+    let store = Arc::new(StoreProvider::new(false));
+    let license = Arc::new(LicenseProvider::with_keys(None, vec![pubkey()]));
+    let e = Entitlement::new(vec![
+        Box::new(license.clone()),
+        Box::new(store.clone()),
+        Box::new(Suite(false)),
+    ]);
+    assert!(!e.allows(Feature::Automation));
+    store.set_owned(true);
+    assert!(!e.allows(Feature::Automation), "cached until refresh");
+    e.refresh();
+    assert_eq!(e.source(), Source::Store);
+    store.set_owned(false);
+    license.set_token(Some(mint(GOOD)));
+    e.refresh();
+    assert_eq!(e.source(), Source::License);
+    // A Suite-style provider added later grants without any gate changing.
+    let e = Entitlement::new(vec![
+        Box::new(Suite(true)),
+    ]);
+    assert_eq!(e.source(), Source::Suite);
+    for i in FEATURES {
+        assert!(e.allows(i.feature));
+    }
+    // First registered provider wins the label when several grant.
+    let e = Entitlement::new(vec![Box::new(StoreProvider::new(true)), Box::new(Suite(true))]);
+    assert_eq!(e.source(), Source::Store);
+}
+
+#[test]
+fn locks_turn_gated_settings_off_and_leave_free_ones() {
+    let s = Settings {
+        accent_color_override: "#112233".into(),
+        disk_speed_auto_run: true,
+        net_speed_auto_run: true,
+        trace_map_shown: true,
+        show_gpu: true,
+        ..Settings::default()
+    };
+    let mut locked = s.clone();
+    Entitlement::none().apply_locks(&mut locked);
+    assert_eq!(locked.accent_color_override, "", "custom colour falls back to category");
+    assert!(!locked.disk_speed_auto_run && !locked.net_speed_auto_run);
+    assert!(!locked.geoip_auto_update && !locked.trace_map_shown);
+    assert!(locked.show_gpu);
+    // Monochrome is Pro too; only category colours are free.
+    let mut m = s.clone();
+    m.accent_color_override = "monochrome".into();
+    Entitlement::none().apply_locks(&mut m);
+    assert_eq!(m.accent_color_override, "");
+    let pro = Entitlement::new(vec![Box::new(Suite(true))]);
+    let mut open = s.clone();
+    pro.apply_locks(&mut open);
+    assert_eq!(open, s);
+}
+
+#[test]
+fn history_export_is_gated() {
+    let snap = crate::model::Snapshot::default();
+    let none = Entitlement::none();
+    assert_eq!(
+        none.export_snapshot_markdown(&snap, &[], None),
+        Err(Locked(Feature::HistoryExport))
+    );
+    let pro = Entitlement::new(vec![Box::new(Suite(true))]);
+    assert!(pro
+        .export_snapshot_markdown(&snap, &[], None)
+        .unwrap()
+        .contains("# Blip snapshot"));
+    // The printing export the CLI uses stays free.
+    assert!(crate::export::markdown(&snap, &[], None).contains("# Blip snapshot"));
+}
+
+#[test]
+fn cli_gate_locks_every_command_except_help_version_license_demo() {
+    let none = Entitlement::none();
+    assert_eq!(
+        CLI_COMMANDS,
+        [
+            "metric", "metrics", "snapshot", "ping", "trace", "speedtest", "line-test", "disktest",
+            "bench", "awake", "get", "set", "settings", "open", "install-info"
+        ]
+    );
+    for cmd in CLI_COMMANDS {
+        let msg = none.cli_gate(cmd).unwrap_or_else(|| panic!("{cmd} is Pro"));
+        assert!(msg.contains("Automation"), "{msg}");
+        assert!(msg.contains(&format!("blip-cli {cmd}")), "{msg}");
+        assert!(msg.contains("completely optional"), "{msg}");
+    }
+    for cmd in ["help", "version", "license", "--demo", "", "frobnicate"] {
+        assert!(none.cli_gate(cmd).is_none(), "{cmd} is not gated");
+    }
+    let pro = Entitlement::new(vec![Box::new(Suite(true))]);
+    for cmd in CLI_COMMANDS {
+        assert!(pro.cli_gate(cmd).is_none(), "{cmd} unlocked with Pro");
+    }
+}
+
+#[test]
+fn pro_decides_every_feature_through_one_function() {
+    let none = Entitlement::none();
+    let pro = Entitlement::new(vec![Box::new(Suite(true))]);
+    for i in FEATURES {
+        assert!(!none.allows(i.feature), "{}", i.id);
+        assert!(pro.allows(i.feature), "{}", i.id);
+    }
+}
+
+#[test]
+fn speed_allowance_two_a_day_per_kind() {
+    let mut a = SpeedAllowance::default();
+    let (d1, d2) = ("2026-12-10", "2026-12-11");
+    for k in [SpeedKind::Internet, SpeedKind::Disk] {
+        assert_eq!(a.used(k, d1), 0);
+        assert_eq!(a.remaining(k, d1, false), Some(2));
+        assert!(a.can_run(k, d1, false));
+    }
+    assert!(a.consume(SpeedKind::Internet, d1, false));
+    assert_eq!(a.remaining(SpeedKind::Internet, d1, false), Some(1));
+    assert!(a.consume(SpeedKind::Internet, d1, false));
+    assert!(!a.can_run(SpeedKind::Internet, d1, false));
+    assert!(!a.consume(SpeedKind::Internet, d1, false));
+    assert_eq!(a.used(SpeedKind::Internet, d1), 2);
+    assert_eq!(a.remaining(SpeedKind::Internet, d1, false), Some(0));
+    // Disk is counted on its own.
+    assert_eq!(a.used(SpeedKind::Disk, d1), 0);
+    assert!(a.consume(SpeedKind::Disk, d1, false));
+    assert_eq!(a.used(SpeedKind::Disk, d1), 1);
+    // A new calendar day starts again; the old day's count is gone.
+    assert_eq!(a.used(SpeedKind::Internet, d2), 0);
+    assert!(a.can_run(SpeedKind::Internet, d2, false));
+    assert!(a.consume(SpeedKind::Internet, d2, false));
+    assert_eq!(a.used(SpeedKind::Internet, d2), 1);
+    assert_eq!(a.used(SpeedKind::Internet, d1), 0);
+    // Pro: unlimited, nothing is recorded.
+    let mut p = SpeedAllowance::default();
+    for _ in 0..10 {
+        assert!(p.consume(SpeedKind::Internet, d1, true));
+    }
+    assert_eq!(p.used(SpeedKind::Internet, d1), 0);
+    assert_eq!(p.remaining(SpeedKind::Internet, d1, true), None);
+    assert!(p.can_run(SpeedKind::Disk, d1, true));
+    // A spent free day still blocks without Pro and not with it.
+    let mut spent = SpeedAllowance::default();
+    spent.consume(SpeedKind::Internet, d1, false);
+    spent.consume(SpeedKind::Internet, d1, false);
+    assert!(spent.can_run(SpeedKind::Internet, d1, true));
+    assert!(!spent.can_run(SpeedKind::Internet, d1, false));
+}
+
+#[test]
+fn speed_allowance_round_trips_through_json() {
+    let mut a = SpeedAllowance::default();
+    a.consume(SpeedKind::Internet, "2026-12-10", false);
+    let back: SpeedAllowance = serde_json::from_str(&serde_json::to_string(&a).unwrap()).unwrap();
+    assert_eq!(back, a);
+    let empty: SpeedAllowance = serde_json::from_str("{}").unwrap();
+    assert_eq!(empty, SpeedAllowance::default());
+    assert!(limit_message().contains('2'));
+}
+
+#[test]
+fn migration_detects_what_is_in_use_and_turns_exactly_those_off() {
+    use super::migration::*;
+    let ext = vec!["E:\\".to_string(), "/media/usb".to_string()];
+    assert!(features_in_use(&Settings::default(), &ext).is_empty());
+
+    let s = Settings {
+        net_speed_auto_run: true,
+        accent_color_override: "monochrome".into(),
+        disk_speed_target: "E:\\tests".into(),
+        keep_awake_lid_closed: true,
+        ..Settings::default()
+    };
+    assert_eq!(
+        features_in_use(&s, &ext),
+        [
+            Feature::ScheduledTests,
+            Feature::KeepAwake,
+            Feature::ExternalDisks,
+            Feature::CustomColors
+        ]
+    );
+    // A folder on the system drive is free.
+    let free = Settings {
+        disk_speed_target: "C:\\Users\\me\\tests".into(),
+        ..Settings::default()
+    };
+    assert!(features_in_use(&free, &ext).is_empty());
+    assert!(is_on_external("/media/usb/x", &ext) && is_on_external("e:/", &ext));
+    assert!(!is_on_external("/media/usbstick", &ext), "a prefix is not a mount");
+    let more = Settings {
+        accent_color_override: "#112233".into(),
+        keep_awake_minutes: 30,
+        trace_map_shown: true,
+        disk_speed_auto_run: true,
+        ..Settings::default()
+    };
+    let used = features_in_use(&more, &[]);
+    for f in [Feature::CustomColors, Feature::KeepAwake, Feature::Traceroute, Feature::ScheduledTests] {
+        assert!(used.contains(&f), "{f:?}");
+    }
+
+    assert!(should_prompt(false, &[Feature::KeepAwake], false));
+    assert!(!should_prompt(true, &[Feature::KeepAwake], false), "Pro: never");
+    assert!(!should_prompt(false, &[], false), "nothing in use");
+    assert!(!should_prompt(false, &[Feature::KeepAwake], true), "already handled");
+
+    // Turn off: exactly the listed features, then the handled flag.
+    let mut t = s.clone();
+    turn_off(&mut t, &[Feature::ScheduledTests, Feature::CustomColors]);
+    assert!(!t.net_speed_auto_run && t.accent_color_override.is_empty());
+    assert!(t.keep_awake_lid_closed && t.disk_speed_target == "E:\\tests", "others untouched");
+    assert!(t.pro.migration_handled);
+    let mut all = s.clone();
+    turn_off(&mut all, &features_in_use(&s, &ext));
+    assert!(features_in_use(&all, &ext).is_empty());
+    assert!(all.pro.migration_handled);
+    assert!(!should_prompt(false, &features_in_use(&all, &ext), all.pro.migration_handled));
+    // Nothing else about the settings changed.
+    let mut expect = s.clone();
+    expect.net_speed_auto_run = false;
+    expect.accent_color_override.clear();
+    expect.disk_speed_target.clear();
+    expect.keep_awake_lid_closed = false;
+    expect.pro.migration_handled = true;
+    assert_eq!(all, expect);
+}
+
+#[test]
+fn support_note_is_translated_into_all_nine_locales() {
+    let (_, row) = crate::strings::TABLE
+        .iter()
+        .find(|(k, _)| *k == SUPPORT_NOTE)
+        .expect("support note is in the string table");
+    assert_eq!(crate::strings::LANGS.len(), 8);
+    for (lang, text) in crate::strings::LANGS.iter().zip(row.iter()) {
+        assert!(text.len() > 40, "{lang}");
+        assert_ne!(*text, SUPPORT_NOTE, "{lang} is untranslated");
+    }
+    // English is the key itself, and matches docs/PRO.md.
+    assert!(SUPPORT_NOTE.starts_with("Blip Pro is completely optional."));
+    // Every locale resolves through the lookup path the UI uses.
+    for tag in ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans"] {
+        let col = crate::i18n::column_for(tag).unwrap();
+        assert_ne!(row[col], SUPPORT_NOTE, "{tag}");
+    }
+}
+
+#[test]
+fn every_pro_string_has_all_locales() {
+    let mut keys: Vec<&str> = vec![
+        SUPPORT_NOTE,
+        "Blip Pro",
+        "Pro",
+        "What Blip Pro adds",
+        "You have used today's %lld free speed tests.",
+        "Unlock Blip Pro",
+        "Some of what you use is now part of Blip Pro",
+        "Blip is free for the basics. These features now need Blip Pro:",
+        "Turn Off Pro Features",
+        "Free: every monitor, the top-processes list, Blip Bench and two speed tests a day.",
+    ];
+    for i in FEATURES {
+        keys.push(i.name);
+        keys.push(i.blurb);
+    }
+    for s in [
+        Source::Store,
+        Source::License,
+        Source::Suite,
+    ] {
+        keys.push(s.label());
+    }
+    for e in [
+        LicenseError::Malformed,
+        LicenseError::WrongProduct,
+        LicenseError::BadSignature,
+        LicenseError::Expired,
+    ] {
+        keys.push(e.message());
+    }
+    for k in keys {
+        let (_, row) = crate::strings::TABLE
+            .iter()
+            .find(|(t, _)| *t == k)
+            .unwrap_or_else(|| panic!("{k:?} missing from the string table"));
+        assert!(row.iter().all(|s| !s.is_empty()), "{k:?}");
+    }
+}

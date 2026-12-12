@@ -9,6 +9,8 @@ final class TracerouteIntentTests: XCTestCase {
     override func setUp() async throws {
         defaults = Fixtures.scratchDefaults("traceroute")
         AppIntentsEnvironment.defaults = defaults
+        // These tests exercise the intents themselves; the Pro gate has its own tests (BlipProTests).
+        ProCache.write(.store, defaults: defaults)
     }
 
     override func tearDown() async throws {
