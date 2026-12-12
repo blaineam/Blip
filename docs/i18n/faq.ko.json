@@ -4,7 +4,7 @@
   "a-mac-with-apple.8d5a83": "macOS 14 Sonoma 이상을 사용하는 Apple 실리콘 Mac, 또는 iOS 17 이상의 iPhone이나 iPad.",
   "back-to-the-overview.e274c2": "개요로 돌아가기",
   "blip-is-built-exclusively.784fc9": "Blip은 Apple Silicon(M1, M2, M3, M4 및 이후 모델) 전용으로 제작되었습니다. ARM64 전용 최적화와 Apple Silicon IOKit 인터페이스를 활용해 GPU와 발열을 모니터링합니다.",
-  "blip-pro-is-an.5d1a65": "Blip Pro는 선택형 일회성 구매입니다. App Store, Google Play, Microsoft Store에서는 앱 내 구입으로, Windows·Linux 다운로드와 직접 설치한 Android APK에서는 라이선스 키로 이용합니다. 무제한·예약 속도 테스트, 케이블 속도 테스트, 트레이스라우트와 홉 지도, 깨어 있기, 드라이브 상태, 외장 디스크, 단색·사용자 지정 색상, 기록과 내보내기, 모든 단축어 동작과 CLI 명령, 프로세스 종료가 추가됩니다. Mac 직접 다운로드와 Homebrew cask에는 Pro가 없습니다. 기존 사용자를 위한 무료 업그레이드는 없습니다. 이제 Pro가 된 기능을 쓰고 있다면 Blip이 한 번만 잠금 해제할지 끌지 묻습니다. Blip은 한 사람이 여가 시간에 관리하는 24개 이상의 앱 중 하나이며, 보내 주시는 후원은 새로운 기능과, 새 기기와 OS 업데이트마다 필요한 수정에 쓰입니다. 무료 앱은 어느 쪽이든 계속 무료입니다.",
+  "blip-pro-is-an.5d1a65": "Blip Pro는 선택형 일회성 구매입니다. App Store와 Microsoft Store에서는 앱 내 구입으로, Windows·Linux 다운로드와 직접 설치한 Android APK에서는 라이선스 키로 이용합니다. 무제한·예약 속도 테스트, 케이블 속도 테스트, 트레이스라우트와 홉 지도, 깨어 있기, 드라이브 상태, 외장 디스크, 단색·사용자 지정 색상, 기록과 내보내기, 모든 단축어 동작과 CLI 명령, 프로세스 종료가 추가됩니다. Mac 직접 다운로드와 Homebrew cask에는 Pro가 없습니다. 기존 사용자를 위한 무료 업그레이드는 없습니다. 이제 Pro가 된 기능을 쓰고 있다면 Blip이 한 번만 잠금 해제할지 끌지 묻습니다. Blip은 한 사람이 여가 시간에 관리하는 24개 이상의 앱 중 하나이며, 보내 주시는 후원은 새로운 기능과, 새 기기와 OS 업데이트마다 필요한 수정에 쓰입니다. 무료 앱은 어느 쪽이든 계속 무료입니다.",
   "built-by-blaine-miller.9d6375": "<a href=\"https://github.com/blaineam\">Blaine Miller</a> 제작 &middot; MIT 라이선스 기반 <a href=\"https://github.com/blaineam/blip\">오픈 소스</a>",
   "can-i-customize-what.f3b410": "메뉴 막대에 표시되는 항목을 직접 설정할 수 있나요?",
   "can-i-install-it.9ac23d": "Homebrew로 설치할 수 있나요?",

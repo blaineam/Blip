@@ -4,7 +4,7 @@
   "a-mac-with-apple.8d5a83": "macOS 14 Sonoma 以降を搭載した Apple シリコンの Mac、または iOS 17 以降の iPhone か iPad。",
   "back-to-the-overview.e274c2": "概要に戻る",
   "blip-is-built-exclusively.784fc9": "Blip は Apple Silicon（M1・M2・M3・M4 以降）専用に作られています。ARM64 固有の最適化と、GPU や温度の監視のための Apple Silicon の IOKit インターフェースを利用しています。",
-  "blip-pro-is-an.5d1a65": "Blip Pro は任意の買い切りです。App Store、Google Play、Microsoft Store ではアプリ内課金、Windows と Linux のダウンロード版および直接インストールした APK ではライセンスキーで利用できます。無制限・スケジュール実行の速度テスト、ケーブル速度テスト、トレースルートとホップマップ、スリープ防止、ドライブの健全性、外付けディスク、モノクロ・カスタムカラー、履歴と書き出し、すべてのショートカットアクションと CLI コマンド、プロセスの終了が加わります。Mac の直接ダウンロード版と Homebrew cask には Pro はありません。既存ユーザーへの無償アップグレードはありません。Pro になった機能を使っている場合は、アンロックするか、オフにするかを Blip が一度だけ確認します。Blip は、1人が余暇に維持している24を超えるアプリのひとつで、いただいた支援は新機能と、新しいデバイスや OS アップデートのたびに必要になる修正に使われます。無料版は、どちらを選んでも無料のままです。",
+  "blip-pro-is-an.5d1a65": "Blip Pro は任意の買い切りです。App Store と Microsoft Store ではアプリ内課金、Windows と Linux のダウンロード版および直接インストールした APK ではライセンスキーで利用できます。無制限・スケジュール実行の速度テスト、ケーブル速度テスト、トレースルートとホップマップ、スリープ防止、ドライブの健全性、外付けディスク、モノクロ・カスタムカラー、履歴と書き出し、すべてのショートカットアクションと CLI コマンド、プロセスの終了が加わります。Mac の直接ダウンロード版と Homebrew cask には Pro はありません。既存ユーザーへの無償アップグレードはありません。Pro になった機能を使っている場合は、アンロックするか、オフにするかを Blip が一度だけ確認します。Blip は、1人が余暇に維持している24を超えるアプリのひとつで、いただいた支援は新機能と、新しいデバイスや OS アップデートのたびに必要になる修正に使われます。無料版は、どちらを選んでも無料のままです。",
   "built-by-blaine-miller.9d6375": "<a href=\"https://github.com/blaineam\">Blaine Miller</a> が制作 &middot; MIT ライセンスの<a href=\"https://github.com/blaineam/blip\">オープンソース</a>",
   "can-i-customize-what.f3b410": "メニューバーに表示する項目はカスタマイズできますか？",
   "can-i-install-it.9ac23d": "Homebrew でインストールできますか？",
