@@ -175,6 +175,21 @@ export default {
       description: 'Blip Pro paywall + locked controls on the Mac (XCUITest, free-app mode)',
       tags: ['pro', 'ui'],
     },
+    // Captures the purchase screen (App Store variant) as an xcresult attachment: the in-app
+    // purchase's App Store Connect review screenshot. Guest-only.
+    'pro-shot-macos': {
+      type: 'xcodebuild-test',
+      vm: true,
+      platform: 'macos',
+      project: 'Blip.xcodeproj',
+      scheme: 'BlipUITests',
+      destination: 'platform=macOS',
+      xcodegen: true,
+      derivedDataPath: DD('pro-shot-macos'),
+      extraArgs: ['CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', 'SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG APPSTORE', '-only-testing:BlipUITests/BlipProShotTests'],
+      description: 'Blip Pro purchase screen screenshot (App Store variant) for the IAP review',
+      tags: ['pro', 'ui'],
+    },
     'pro-ui-ios': {
       type: 'xcodebuild-test',
       platform: 'ios',

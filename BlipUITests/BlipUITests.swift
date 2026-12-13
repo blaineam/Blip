@@ -374,6 +374,29 @@ final class SettingsTests: XCTestCase {
 // grandfathering. The UI-test host is the direct (free-only) build: its Pro tab points at the
 // App Store version and never offers a purchase or a license key.
 
+/// Captures the purchase screen for App Store Connect's in-app purchase review screenshot. Only
+/// meaningful in the App Store variant (`soren run Blip pro-shot-macos` compiles the UI-test host with
+/// APPSTORE); skipped everywhere else so it never fails the normal suites.
+final class BlipProShotTests: XCTestCase {
+    func testCapturePurchaseScreen() throws {
+        let app = launchBlip(["-BlipUITestFree", "1", "-UITestSettingsTab", "pro"])
+        let settings = app.openSettings()
+        try XCTSkipUnless(settings.el("ProBuyButton").waitForExistence(timeout: 15), "not the App Store variant")
+        wait(settings.el("ProSupportNote"))
+        // The Buy button sits below the feature list: scroll until it is on screen.
+        let buy = settings.el("ProBuyButton")
+        var tries = 0
+        while !buy.isHittable && tries < 8 {
+            settings.scrollViews.firstMatch.scroll(byDeltaX: 0, deltaY: -300)
+            tries += 1
+        }
+        let shot = XCTAttachment(screenshot: settings.screenshot())
+        shot.name = "pro-purchase-screen"
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+}
+
 final class BlipProUITests: XCTestCase {
     func testFreeDirectBuildProTabSendsPeopleToTheAppStore() {
         let app = launchBlip(["-BlipUITestFree", "1", "-UITestSettingsTab", "pro"])
