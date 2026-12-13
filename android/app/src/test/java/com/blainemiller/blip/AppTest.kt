@@ -104,7 +104,8 @@ class AppTest {
             compose.onNodeWithText("Bench").performClick()
             waitFor("Run Benchmark")
             compose.onNodeWithText("Speed").performClick()
-            waitFor("Run Test")
+            // The Play build opens the public test in the browser instead of running it in the app.
+            waitFor(if (BuildConfig.PUBLIC_SPEED_IN_APP) "Run Test" else "Open in browser")
             compose.onAllNodesWithText("Network").onLast().performClick()
             waitFor("Traceroute")
             compose.onNodeWithText("Overview").performClick()

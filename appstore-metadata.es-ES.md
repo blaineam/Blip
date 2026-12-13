@@ -54,8 +54,9 @@ monitor sistema,uso cpu,memoria ram,barra menús,actividad,gpu,batería,temperat
 Ahora también en iPhone y iPad. Blip Bench, tests con nota: una app para Mac e iOS. Extras como el traceroute: Blip Pro opcional (compra dentro de la app).
 
 ## whats_new
-2.0.14 — Prueba tus tendidos de cable.
+2.1.0 — Blip Pro, totalmente opcional.
 
+* Blip Pro es una compra integrada única y totalmente opcional que desbloquea las funciones de pago, cada una marcada como Pro. El monitor básico, Blip Bench y 2 pruebas de velocidad al día siguen siendo gratis.
 * La nueva prueba de velocidad del cable (Pro, compra dentro de la app) califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
 
 ## description_ios
@@ -80,13 +81,15 @@ Blip Pro es totalmente opcional. Blip es una de las más de 24 apps que mantiene
 Sin cuentas, sin anuncios, sin seguimiento. Todo lo que muestra Blip es lo que iOS pone abiertamente a disposición de las apps que respetan las reglas.
 
 ## whats_new_ios
-2.0.14 — Prueba tus tendidos de cable.
+2.1.0 — Blip Pro, totalmente opcional.
 
+* Blip Pro es una compra integrada única y totalmente opcional que desbloquea las funciones de pago, cada una marcada como Pro. El monitor básico, Blip Bench y 2 pruebas de velocidad al día siguen siendo gratis.
 * La nueva prueba de velocidad del cable (Pro, compra dentro de la app) en la pestaña Velocidad califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
 
 ## whats_new_macos
-2.0.14 — Prueba tus tendidos de cable.
+2.1.0 — Blip Pro, totalmente opcional.
 
+* Blip Pro es una compra integrada única y totalmente opcional que desbloquea las funciones de pago, cada una marcada como Pro. El monitor básico, Blip Bench y 2 pruebas de velocidad al día siguen siendo gratis.
 * La nueva prueba de velocidad del cable (Pro, compra dentro de la app) en Ajustes califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
 
 ## marketing_url

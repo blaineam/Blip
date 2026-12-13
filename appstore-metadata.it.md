@@ -54,8 +54,9 @@ monitor sistema,cpu,ram,memoria,batteria,ventole,gpu,barra menu,temperatura,moni
 Ora anche su iPhone e iPad. Blip Bench, speed test con voto: un'app per Mac e iOS. Extra come il traceroute: Blip Pro facoltativo (acquisto in-app).
 
 ## whats_new
-2.0.14 — Metti alla prova i tuoi cablaggi.
+2.1.0 — Blip Pro, del tutto facoltativo.
 
+* Blip Pro è un acquisto in-app una tantum, del tutto facoltativo, che sblocca le funzioni a pagamento, ciascuna contrassegnata come Pro. Il monitor di base, Blip Bench e 2 speed test al giorno restano gratuiti.
 * Il nuovo test di velocità del cavo (Pro, acquisto in-app) qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
 
 ## description_ios
@@ -80,13 +81,15 @@ Blip Pro è del tutto facoltativo. Blip è una delle oltre 24 app mantenute da u
 Nessun account, nessuna pubblicità, nessun tracciamento. Tutto ciò che Blip mostra è ciò che iOS mette apertamente a disposizione delle app che rispettano le regole.
 
 ## whats_new_ios
-2.0.14 — Metti alla prova i tuoi cablaggi.
+2.1.0 — Blip Pro, del tutto facoltativo.
 
+* Blip Pro è un acquisto in-app una tantum, del tutto facoltativo, che sblocca le funzioni a pagamento, ciascuna contrassegnata come Pro. Il monitor di base, Blip Bench e 2 speed test al giorno restano gratuiti.
 * Il nuovo test di velocità del cavo (Pro, acquisto in-app) nella scheda Velocità qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
 
 ## whats_new_macos
-2.0.14 — Metti alla prova i tuoi cablaggi.
+2.1.0 — Blip Pro, del tutto facoltativo.
 
+* Blip Pro è un acquisto in-app una tantum, del tutto facoltativo, che sblocca le funzioni a pagamento, ciascuna contrassegnata come Pro. Il monitor di base, Blip Bench e 2 speed test al giorno restano gratuiti.
 * Il nuovo test di velocità del cavo (Pro, acquisto in-app) in Impostazioni qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
 
 ## marketing_url

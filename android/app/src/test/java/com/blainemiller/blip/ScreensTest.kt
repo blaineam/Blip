@@ -245,7 +245,7 @@ class ScreensTest {
 
     @Test
     fun speedShowsAStartError() {
-        show { SpeedScreen(SpeedState(), true, "", { "bad address" }, {}, {}) }
+        show { SpeedScreen(SpeedState(), true, "", { "bad address" }, {}, {}, publicInApp = true) }
         compose.onNodeWithText("Run Test").assertIsEnabled()
         press("Run Test")
         see("bad address")

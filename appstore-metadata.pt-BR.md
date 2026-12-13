@@ -54,8 +54,9 @@ monitor de sistema,cpu,uso de memória,barra de menus,gpu,bateria,ventoinha,temp
 Agora também no iPhone e iPad. Blip Bench, testes com nota: um app para Mac e iOS. Extras como o traceroute: Blip Pro opcional (compra no app).
 
 ## whats_new
-2.0.14 — Teste seus trechos de cabo.
+2.1.0 — Blip Pro, totalmente opcional.
 
+* O Blip Pro é uma compra no app única e totalmente opcional que libera os recursos pagos, cada um marcado como Pro. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam grátis.
 * O novo teste de velocidade do cabo (Pro, compra no app) qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
 
 ## description_ios
@@ -80,13 +81,15 @@ O Blip Pro é totalmente opcional. O Blip é um dos mais de 24 apps mantidos por
 Sem contas, sem anúncios, sem rastreamento. Tudo o que o Blip mostra é o que o iOS disponibiliza abertamente para apps que seguem as regras.
 
 ## whats_new_ios
-2.0.14 — Teste seus trechos de cabo.
+2.1.0 — Blip Pro, totalmente opcional.
 
+* O Blip Pro é uma compra no app única e totalmente opcional que libera os recursos pagos, cada um marcado como Pro. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam grátis.
 * O novo teste de velocidade do cabo (Pro, compra no app) na aba Velocidade qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
 
 ## whats_new_macos
-2.0.14 — Teste seus trechos de cabo.
+2.1.0 — Blip Pro, totalmente opcional.
 
+* O Blip Pro é uma compra no app única e totalmente opcional que libera os recursos pagos, cada um marcado como Pro. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam grátis.
 * O novo teste de velocidade do cabo (Pro, compra no app) em Ajustes qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
 
 ## marketing_url

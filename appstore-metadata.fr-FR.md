@@ -54,8 +54,9 @@ moniteur système,cpu,processeur,mémoire,barre des menus,gpu,batterie,ventilate
 Désormais sur iPhone et iPad. Blip Bench, tests notés : une app Mac et iOS. Extras comme le traceroute : Blip Pro facultatif (achat intégré).
 
 ## whats_new
-2.0.14 — Testez vos liaisons filaires.
+2.1.0 — Blip Pro, entièrement facultatif.
 
+* Blip Pro est un achat intégré unique, entièrement facultatif, qui débloque les fonctions payantes, chacune signalée « Pro ». Le moniteur de base, Blip Bench et 2 tests de débit par jour restent gratuits.
 * Le nouveau test de débit du câble (Pro, achat intégré) qualifie une liaison Ethernet à 1, 2,5, 5 ou 10 Gbit/s face à n’importe quel serveur iperf3 : débit dans les deux sens, retransmissions, perte et gigue UDP, latence et débit de liaison négocié, avec un verdict qui distingue un mauvais câble d’un serveur occupé.
 
 ## description_ios
@@ -80,13 +81,15 @@ Blip Pro est entièrement facultatif. Blip fait partie de plus de 24 apps entret
 Aucun compte, aucune publicité, aucun pistage. Tout ce que Blip affiche, iOS le met ouvertement à la disposition des apps qui respectent les règles.
 
 ## whats_new_ios
-2.0.14 — Testez vos liaisons filaires.
+2.1.0 — Blip Pro, entièrement facultatif.
 
+* Blip Pro est un achat intégré unique, entièrement facultatif, qui débloque les fonctions payantes, chacune signalée « Pro ». Le moniteur de base, Blip Bench et 2 tests de débit par jour restent gratuits.
 * Le nouveau test de débit du câble (Pro, achat intégré) dans l’onglet Débit qualifie une liaison Ethernet à 1, 2,5, 5 ou 10 Gbit/s face à n’importe quel serveur iperf3 : débit dans les deux sens, retransmissions, perte et gigue UDP, latence et débit de liaison négocié, avec un verdict qui distingue un mauvais câble d’un serveur occupé.
 
 ## whats_new_macos
-2.0.14 — Testez vos liaisons filaires.
+2.1.0 — Blip Pro, entièrement facultatif.
 
+* Blip Pro est un achat intégré unique, entièrement facultatif, qui débloque les fonctions payantes, chacune signalée « Pro ». Le moniteur de base, Blip Bench et 2 tests de débit par jour restent gratuits.
 * Le nouveau test de débit du câble (Pro, achat intégré) dans Réglages qualifie une liaison Ethernet à 1, 2,5, 5 ou 10 Gbit/s face à n’importe quel serveur iperf3 : débit dans les deux sens, retransmissions, perte et gigue UDP, latence et débit de liaison négocié, avec un verdict qui distingue un mauvais câble d’un serveur occupé.
 
 ## marketing_url
