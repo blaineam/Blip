@@ -190,6 +190,20 @@ export default {
       description: 'Blip Pro purchase screen screenshot (App Store variant) for the IAP review',
       tags: ['pro', 'ui'],
     },
+    // Renders the purchase screen off-screen (2880x1800) to /tmp/blip-iap-review.png in the guest; the
+    // display price comes from /tmp/blip-shot-price there (never a file in the repo). Guest-only.
+    'pro-shot-render': {
+      type: 'xcodebuild-test',
+      vm: true,
+      platform: 'macos',
+      project: 'Blip.xcodeproj',
+      scheme: 'Blip',
+      destination: 'platform=macOS',
+      xcodegen: true,
+      extraArgs: ['SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG APPSTORE', '-only-testing:BlipTests/ProShotRenderTests'],
+      description: 'Off-screen render of the Blip Pro purchase screen for the IAP review screenshot (App Store variant)',
+      tags: ['pro'],
+    },
     'pro-ui-ios': {
       type: 'xcodebuild-test',
       platform: 'ios',

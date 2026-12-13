@@ -113,6 +113,12 @@ final class ProStore: ObservableObject {
     }
     #endif
 
+    #if DEBUG
+    /// Screenshot rendering only (BlipTests/ProShotRenderTests): StoreKit cannot load the product
+    /// in the QA guest, so the display price is supplied at run time and never kept in a file.
+    func setDisplayPriceForScreenshot(_ value: String?) { price = value }
+    #endif
+
     /// Tests and the future Suite entitlement.
     func register(_ provider: ProProvider) { providers.append(provider) }
 
