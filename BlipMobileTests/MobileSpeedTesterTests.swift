@@ -213,4 +213,18 @@ final class LockedBox<T>: @unchecked Sendable {
     init(_ v: T) { _value = v }
     var value: T { lock.lock(); defer { lock.unlock() }; return _value }
     func mutate(_ f: (inout T) -> Void) { lock.lock(); f(&_value); lock.unlock() }
+
+    // MARK: - Server address rules (ATS no longer allows arbitrary loads)
+
+    func testServerAddressDefaultsAndRefusals() throws {
+        func url(_ t: String) -> String? { try? MobileSpeedTester.resolveServerURL(t).get().absoluteString }
+        XCTAssertEqual(url("192.168.1.20:5201"), "http://192.168.1.20:5201")
+        XCTAssertEqual(url("nas.local/"), "http://nas.local")
+        XCTAssertEqual(url("nas"), "http://nas")
+        XCTAssertEqual(url("speed.example.com"), "https://speed.example.com")
+        XCTAssertEqual(url("https://speed.example.com/"), "https://speed.example.com")
+        XCTAssertEqual(url("http://127.0.0.1:8080"), "http://127.0.0.1:8080")
+        XCTAssertNil(url("http://speed.example.com"), "plain HTTP to a public name must be refused")
+        XCTAssertNil(url("http://"))
+    }
 }

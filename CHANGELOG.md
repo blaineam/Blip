@@ -1,5 +1,10 @@
 # Changelog
 
+## iOS App Transport Security tightened — 2026-12-13
+
+- **Security (iOS):** the app no longer sets `NSAllowsArbitraryLoads`. Plain HTTP is allowed only on the local network (IP addresses, `.local` and single-label names) through `NSAllowsLocalNetworking`; everything else must be HTTPS. For the self-hosted speed test server, a bare address now gets `http://` when it is local and `https://` otherwise, and an explicit `http://` to a public hostname is refused with a clear message. Test: `testServerAddressDefaultsAndRefusals`.
+- **Repo:** removed the stale `Casks/blip.rb` (1.8.0, `sha256 :no_check`). The published cask lives in `blaineam/homebrew-tap` and pins the real SHA-256 for every release (checked against v2.0.14).
+
 ## Android is a closed beta on Google Play — 2026-12-10
 
 Docs and site only. Nothing was deployed, tagged or released.
