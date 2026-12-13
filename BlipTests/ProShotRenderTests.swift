@@ -10,36 +10,53 @@ import SwiftUI
 /// `soren run Blip pro-shot-render`.
 @MainActor
 final class ProShotRenderTests: XCTestCase {
+    private struct Variant { let name: String; let w: CGFloat; let h: CGFloat; let dark: Bool; let content: CGFloat }
+    private let variants = [
+        Variant(name: "mac-light", w: 1440, h: 900, dark: false, content: 900),
+        Variant(name: "mac-dark", w: 1440, h: 900, dark: true, content: 900),
+        Variant(name: "phone-light", w: 390, h: 844, dark: false, content: 390),
+        Variant(name: "phone-dark", w: 390, h: 844, dark: true, content: 390),
+        Variant(name: "settings-light", w: 640, h: 760, dark: false, content: 640),
+    ]
+
     func testRenderPurchaseScreen() throws {
         let raw = try XCTUnwrap(try? String(contentsOfFile: "/tmp/blip-shot-price", encoding: .utf8), "no price file")
         let price = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         try XCTSkipIf(price.isEmpty, "no price supplied")
         ProStore.shared.setDisplayPriceForScreenshot(price)
-        let view = ZStack {
-            Color(nsColor: .windowBackgroundColor)
-            ProSheet().frame(width: 600, height: 700)
+        try FileManager.default.createDirectory(atPath: "/tmp/blip-shots", withIntermediateDirectories: true)
+        for v in variants {
+            let png = try render(v)
+            try png.write(to: URL(fileURLWithPath: "/tmp/blip-shots/\(v.name).png"))
         }
-        .frame(width: 1440, height: 900)
-        .environment(\.colorScheme, .light)
+        // The App Store Connect review screenshot: the Mac window at 2880 x 1800.
+        try FileManager.default.copyItem(atPath: "/tmp/blip-shots/mac-light.png", toPath: "/tmp/blip-iap-review.png")
+    }
+
+    private func render(_ v: Variant) throws -> Data {
         // ImageRenderer skips AppKit-backed views such as ScrollView, so host the view in an
         // off-screen window and draw it into a 2x bitmap.
+        let view = ProSheet()
+            .frame(width: v.content, height: v.h)
+            .frame(width: v.w, height: v.h)
+            .background(Color(nsColor: .windowBackgroundColor))
+            .environment(\.colorScheme, v.dark ? .dark : .light)
         let host = NSHostingView(rootView: view)
-        host.frame = NSRect(x: 0, y: 0, width: 1440, height: 900)
+        host.frame = NSRect(x: 0, y: 0, width: v.w, height: v.h)
         let window = NSWindow(contentRect: host.frame, styleMask: [.borderless], backing: .buffered, defer: false)
-        window.appearance = NSAppearance(named: .aqua)
+        window.appearance = NSAppearance(named: v.dark ? .darkAqua : .aqua)
         window.contentView = host
         host.layoutSubtreeIfNeeded()
         RunLoop.main.run(until: Date().addingTimeInterval(1.0))
         host.layoutSubtreeIfNeeded()
+        let px = Int(v.w * 2), py = Int(v.h * 2)
         let rep = try XCTUnwrap(NSBitmapImageRep(
-            bitmapDataPlanes: nil, pixelsWide: 2880, pixelsHigh: 1800, bitsPerSample: 8, samplesPerPixel: 4,
+            bitmapDataPlanes: nil, pixelsWide: px, pixelsHigh: py, bitsPerSample: 8, samplesPerPixel: 4,
             hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0))
         rep.size = host.bounds.size
         host.cacheDisplay(in: host.bounds, to: rep)
-        XCTAssertEqual(rep.pixelsWide, 2880)
-        XCTAssertEqual(rep.pixelsHigh, 1800)
-        let png = try XCTUnwrap(rep.representation(using: .png, properties: [:]))
-        try png.write(to: URL(fileURLWithPath: "/tmp/blip-iap-review.png"))
+        XCTAssertEqual(rep.pixelsWide, px)
+        return try XCTUnwrap(rep.representation(using: .png, properties: [:]))
     }
 }
 #endif
