@@ -38,15 +38,15 @@ jobs:
     env:
       RUSTFLAGS: -D warnings
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6
         with:
           distribution: temurin
           java-version: '17'
 
       # Also validates the checked-in Gradle wrapper jar.
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb  # v6
 
       - name: Rust toolchain, NDK and cargo-ndk
         run: |
@@ -100,7 +100,7 @@ jobs:
         working-directory: android
         run: tools/check-page-size.sh app/build/outputs/bundle/release/app-release.aab
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         with:
           name: Blip-android-test-apk
           path: android/app/build/outputs/apk/release/app-release.apk
@@ -114,9 +114,9 @@ jobs:
       matrix:
         api: [29, 35]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8
         with:
           name: Blip-android-test-apk
           path: apk
@@ -135,7 +135,7 @@ jobs:
           iperf3 -s -D --logfile "$RUNNER_TEMP/iperf3-server.log"
 
       - name: Install, launch and visit every screen (API ${{ matrix.api }})
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d  # v2
         env:
           LINE_SERVER: 10.0.2.2:5201
           LINE_WAIT: '150'
@@ -151,7 +151,7 @@ jobs:
           ram-size: 4096M
           script: android/tools/smoke.sh apk/app-release.apk shots
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         if: always()
         with:
           name: Blip-android-smoke-api${{ matrix.api }}
@@ -164,7 +164,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/android-v')
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
       # Without the secrets a manual run just notes it; a tag asked for a release, so it fails.
       - name: Is the signing key set up?
@@ -200,13 +200,13 @@ jobs:
               echo "VERSION_FLAGS=-PblipVersionName=2.1.0-dev.${GITHUB_SHA::7}" >> "$GITHUB_ENV" ;;
           esac
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880  # v6
         if: steps.key.outputs.ready == 'true'
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb  # v6
         if: steps.key.outputs.ready == 'true'
         with:
           cache-read-only: true
@@ -267,7 +267,7 @@ jobs:
           cp "$apk" "dist/Blip-$VERSION_NAME-android.apk"
           (cd dist && sha256sum ./*.apk | sed 's#\./##' > SHA256SUMS.txt && cat SHA256SUMS.txt)
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         if: steps.key.outputs.ready == 'true'
         with:
           name: Blip-android-signed-apk
@@ -275,14 +275,14 @@ jobs:
           retention-days: 30
 
       # For Google Play only, so it stays out of the GitHub release files.
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         if: steps.key.outputs.ready == 'true'
         with:
           name: Blip-android-play-bundle
           path: play/
           retention-days: 30
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         if: startsWith(github.ref, 'refs/tags/android-v') && steps.key.outputs.ready == 'true'
         with:
           name: android-release-files
@@ -296,9 +296,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
-      - uses: actions/download-artifact@v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8
         with:
           name: android-release-files
           path: dist
