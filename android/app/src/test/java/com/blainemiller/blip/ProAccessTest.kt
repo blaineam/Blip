@@ -5,9 +5,6 @@ import com.blainemiller.blip.pro.Entitlement
 import com.blainemiller.blip.pro.EntitlementProvider
 import com.blainemiller.blip.pro.Feature
 import com.blainemiller.blip.pro.FreeFeatures
-import com.blainemiller.blip.pro.License
-import com.blainemiller.blip.pro.LicenseProvider
-import com.blainemiller.blip.pro.LicenseStore
 import com.blainemiller.blip.pro.MemoryAllowanceStore
 import com.blainemiller.blip.pro.ProCopy
 import com.blainemiller.blip.pro.Source
@@ -185,108 +182,7 @@ class ProAccessTest {
         assertTrue(pro.canStart(SpeedKind.Internet))
     }
 
-    // --- licence keys -------------------------------------------------------------------------
-
-    private fun b64(bytes: ByteArray) = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes)
-
     private fun newKey(): KeyPair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair()
-
-    /** The 32 raw bytes of an Ed25519 public key (the tail of its X.509 encoding), as base64url. */
-    private fun publicOf(key: KeyPair) = b64(key.public.encoded.takeLast(32).toByteArray())
-
-    private fun sign(key: KeyPair, text: String): String =
-        b64(Signature.getInstance("Ed25519").run { initSign(key.private); update(text.toByteArray()); sign() })
-
-    private fun claims(p: String = "blip", f: String = "pro", v: Int = 1, exp: Long? = null, extra: String = "") =
-        """{"v":$v,"id":"k1","p":"$p","f":"$f","iat":1700000000${exp?.let { ",\"exp\":$it" } ?: ""}$extra}"""
-
-    private fun mint(key: KeyPair, json: String = claims(), prefix: String = License.PREFIX): String {
-        val signed = "$prefix.${b64(json.toByteArray())}"
-        return "$signed.${sign(key, signed)}"
-    }
-
-    private val now = 1_750_000_000L
-
-    @Test
-    fun embeddedKeyIsAnEd25519PublicKey() {
-        assertEquals(32, Base64.getUrlDecoder().decode(License.PUBLIC_KEY).size)
-        assertEquals("SigdiZ4tG9fr8ChOcbqfGXfmQS3iuk92VtxJw0GGdJ4", License.PUBLIC_KEY)
-    }
-
-    @Test
-    fun aGoodKeyVerifies() {
-        val key = newKey()
-        val result = License.verify(mint(key, claims(f = "all", exp = now + 10, extra = ",\"h\":\"j***@example.com\"")), now, publicOf(key))
-        val valid = result as License.Result.Valid
-        assertEquals("k1", valid.claims.id)
-        assertEquals("all", valid.claims.feature)
-        assertEquals("j***@example.com", valid.claims.holder)
-        assertEquals(now + 10, valid.claims.expires)
-        assertTrue(License.verify(mint(key), now, publicOf(key)) is License.Result.Valid)
-        assertTrue(License.verify("  " + mint(key) + "\n", now, publicOf(key)) is License.Result.Valid)
-    }
-
-    @Test
-    fun refusals() {
-        val key = newKey()
-        val pub = publicOf(key)
-        val good = mint(key)
-        val (prefix, payload, sig) = good.split('.')
-
-        // Tampered payload with the old signature.
-        val forged = "$prefix.${b64(claims(f = "all", exp = null, extra = ",\"x\":1").toByteArray())}.$sig"
-        assertEquals(License.Result.BadSignature, License.verify(forged, now, pub))
-        // Tampered signature.
-        val flipped = sig.replaceRange(0, 1, if (sig[0] == 'A') "B" else "A")
-        assertEquals(License.Result.BadSignature, License.verify("$prefix.$payload.$flipped", now, pub))
-        // Signed by someone else.
-        assertEquals(License.Result.BadSignature, License.verify(good, now, publicOf(newKey())))
-        assertEquals(License.Result.BadSignature, License.verify(good, now)) // the embedded key
-        // Expired: at the instant itself, and after.
-        val expiring = mint(key, claims(exp = now))
-        assertEquals(License.Result.Expired, License.verify(expiring, now, pub))
-        assertEquals(License.Result.Expired, License.verify(expiring, now + 1, pub))
-        assertTrue(License.verify(expiring, now - 1, pub) is License.Result.Valid)
-        // Another product, correctly signed, and a feature that isn't Pro.
-        assertEquals(License.Result.WrongProduct, License.verify(mint(key, claims(p = "esl")), now, pub))
-        assertEquals(License.Result.WrongProduct, License.verify(mint(key, claims(f = "free")), now, pub))
-        // An ESL1 token, validly signed over its own prefix, is not a Blip key.
-        assertEquals(License.Result.WrongProduct, License.verify(mint(key, claims(), prefix = "ESL1"), now, pub))
-        // ... and neither is a BLP1 token's body relabelled ESL1, or an ESL1 body relabelled BLP1:
-        // the signature covers the prefix.
-        assertEquals(License.Result.WrongProduct, License.verify("ESL1.$payload.$sig", now, pub))
-        val esl = mint(key, claims(), prefix = "ESL1").split('.')
-        assertEquals(License.Result.BadSignature, License.verify("BLP1.${esl[1]}.${esl[2]}", now, pub))
-        // Garbage.
-        for (junk in listOf("", "BLP1", "BLP1.a", "BLP1.a.b.c", "BLP1.***.***", "BLP1.$payload.", "not a key")) {
-            assertNotEquals(junk, License.Result.Valid::class, License.verify(junk, now, pub)::class)
-        }
-        assertEquals(License.Result.Malformed, License.verify("BLP1.a", now, pub))
-        assertEquals(License.Result.Malformed, License.verify(mint(key, claims(v = 2)), now, pub))
-        assertEquals(License.Result.Malformed, License.verify(mint(key, "not json"), now, pub))
-    }
-
-    private class MemoryStore(override var key: String? = null) : LicenseStore
-
-    @Test
-    fun licenseProviderKeepsOnlyGoodKeys() = runBlocking {
-        val key = newKey()
-        var clock = now
-        val store = MemoryStore()
-        val provider = LicenseProvider(store, { clock }, publicOf(key))
-        assertNull(provider.grant())
-        assertEquals(License.Result.Malformed, provider.activate("nope"))
-        assertEquals(License.Result.WrongProduct, provider.activate(mint(key, claims(p = "esl"))))
-        assertNull(store.key)
-        assertNull(provider.grant())
-
-        assertTrue(provider.activate(mint(key, claims(exp = now + 100))) is License.Result.Valid)
-        assertEquals(Source.License, provider.grant())
-        assertEquals(Source.License, provider.cachedGrant())
-        // It lapses by itself.
-        clock = now + 100
-        assertNull(provider.grant())
-    }
 
     // --- Ed25519 ------------------------------------------------------------------------------
 

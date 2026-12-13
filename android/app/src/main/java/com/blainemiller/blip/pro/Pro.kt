@@ -1,7 +1,6 @@
 package com.blainemiller.blip.pro
 
 import android.content.Context
-import android.content.SharedPreferences
 import com.blainemiller.blip.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,7 +14,7 @@ import kotlinx.coroutines.launch
  * sheet is showing. [init] runs once from `BlipApplication`.
  *
  * Providers, in priority order:
- *  1. The [LicenseProvider] (direct build). The Play build is free-only: no providers at all, and
+ *  1. [Licensing] (direct build: the shared licensing service). The Play build is free-only: no providers at all, and
  *     no Google Play Billing anywhere.
  *  2. Later: a Miller Suite provider. Add it to [providersFor]; no gate changes.
  *
@@ -40,7 +39,7 @@ object Pro {
 
     /** The licence-key path, or null in the free-only Play build. */
     @Volatile
-    var license: LicenseProvider? = null
+    var license: Licensing? = null
         private set
 
     /** The free daily speed-test allowance. Counters live in the `blip.pro` preferences. */
@@ -56,18 +55,19 @@ object Pro {
     fun init(context: Context) {
         val app = context.applicationContext
         val prefs = app.getSharedPreferences("blip.pro", Context.MODE_PRIVATE)
-        val licence = if (BuildConfig.FREE_ONLY) null else LicenseProvider(PrefsLicenseStore(prefs))
+        val licence = if (BuildConfig.FREE_ONLY) null else createLicensing(prefs)
         install(
             Entitlement(listOfNotNull(licence)), licence,
             SpeedAllowance(PrefsAllowanceStore(prefs), { allows(Feature.SpeedTests) }),
         )
         refresh()
+        licence?.let { l -> scope.launch { l.sync(); current.refresh() } }
     }
 
     /** Sets what [entitlement] is. [init] uses it; tests call it with fakes. */
     fun install(
         entitlement: Entitlement,
-        license: LicenseProvider? = null,
+        license: Licensing? = null,
         allowance: SpeedAllowance? = null,
     ) {
         current = entitlement
@@ -89,11 +89,4 @@ object Pro {
     fun hideSheet() {
         _sheet.value = false
     }
-}
-
-/** The licence key, kept in the app's own preferences. */
-class PrefsLicenseStore(private val prefs: SharedPreferences) : LicenseStore {
-    override var key: String?
-        get() = prefs.getString("license", null)
-        set(value) = prefs.edit().putString("license", value).apply()
 }

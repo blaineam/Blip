@@ -12,6 +12,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -21,14 +22,17 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.blainemiller.blip.ui.Caption
 import com.blainemiller.blip.ui.SectionTitle
 import com.blainemiller.blip.ui.t
+import kotlinx.coroutines.launch
 
 /** Copy that must not drift from docs/PRO.md (a test compares the two). */
 object ProCopy {
@@ -45,6 +49,8 @@ object ProCopy {
 
     const val SUPPORT_NOTE_TAG = "proSupportNote"
     const val SHEET_TAG = "proSheet"
+    const val BUY_TAG = "proBuy"
+    const val CLAIM_TAG = "proClaim"
 }
 
 /** True when [feature] is unlocked; recomposes when a purchase, restore or key changes that. */
@@ -75,6 +81,9 @@ fun ProHost() {
     if (!open) return
     val source by Pro.entitlement.source.collectAsState()
     var message by remember { mutableStateOf<String?>(null) }
+    var canClaim by remember { mutableStateOf(Pro.license?.canClaim == true) }
+    val scope = rememberCoroutineScope()
+    val uri = LocalUriHandler.current
 
     ModalBottomSheet(onDismissRequest = Pro::hideSheet, modifier = Modifier.testTag(ProCopy.SHEET_TAG)) {
         ProSheetContent(
@@ -83,10 +92,35 @@ fun ProHost() {
             message = message,
             onActivate = { key ->
                 message = when (Pro.license?.activate(key)) {
-                    is License.Result.Valid -> t("License key accepted. Thank you!").also { Pro.refresh() }
-                    License.Result.Expired -> t("That license key has expired.")
+                    Activation.Accepted -> t("License key accepted. Thank you!").also { Pro.refresh() }
+                    Activation.Expired -> t("That license key has expired.")
+                    Activation.Revoked -> t("That license key has been revoked.")
                     null -> null
-                    else -> t("That license key isn't valid for Blip.")
+                    Activation.Invalid -> t("That license key isn't valid for Blip.")
+                }
+            },
+            canClaim = canClaim,
+            onBuy = {
+                scope.launch {
+                    when (val step = Pro.license?.startPurchase()) {
+                        is PurchaseStep.Open -> {
+                            canClaim = true
+                            message = t("When you've paid, come back and press I've paid.")
+                            uri.openUri(step.url)
+                        }
+                        is PurchaseStep.Failed -> message = t(step.message)
+                        null -> Unit
+                    }
+                }
+            },
+            onClaim = {
+                scope.launch {
+                    when (val step = Pro.license?.claimPurchase()) {
+                        ClaimStep.Accepted -> { message = t("License key accepted. Thank you!"); Pro.refresh() }
+                        ClaimStep.Pending -> message = t("The payment isn't confirmed yet. Try again in a moment.")
+                        is ClaimStep.Failed -> message = t(step.message)
+                        null -> Unit
+                    }
                 }
             },
             onDone = Pro::hideSheet,
@@ -102,6 +136,9 @@ fun ProSheetContent(
     message: String?,
     onActivate: (String) -> Unit,
     onDone: () -> Unit,
+    canClaim: Boolean = false,
+    onBuy: () -> Unit = {},
+    onClaim: () -> Unit = {},
 ) {
     var key by remember { mutableStateOf("") }
     Column(
@@ -125,6 +162,10 @@ fun ProSheetContent(
 
         // The Play build is the free features only: no key field, no price, no link to buy.
         if (source == null && !freeOnly) {
+            Button(onClick = onBuy, modifier = Modifier.fillMaxWidth().testTag(ProCopy.BUY_TAG)) { Text(t("Buy Blip Pro")) }
+            if (canClaim) {
+                OutlinedButton(onClick = onClaim, modifier = Modifier.fillMaxWidth().testTag(ProCopy.CLAIM_TAG)) { Text(t("I've paid")) }
+            }
             OutlinedTextField(
                 value = key,
                 onValueChange = { key = it },

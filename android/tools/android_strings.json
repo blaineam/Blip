@@ -1718,5 +1718,75 @@
     "ko": "무료: 기본 모니터, Blip Bench, 위젯, 핑, 하루 2회 속도 테스트(인터넷과 디스크 각각). 나머지는 모두 Blip Pro입니다.",
     "pt-BR": "Grátis: o monitor básico, o Blip Bench, os widgets, o ping e 2 testes de velocidade por dia (internet e disco, cada um). Todo o resto é Blip Pro.",
     "zh-Hans": "免费：基础监测、Blip Bench、小组件、Ping，以及每天 2 次测速（网络与磁盘各 2 次）。其余均为 Blip Pro。"
+  },
+  "I've paid": {
+    "de": "Ich habe bezahlt",
+    "es": "Ya pagué",
+    "fr": "J'ai payé",
+    "it": "Ho pagato",
+    "ja": "支払いました",
+    "ko": "결제했어요",
+    "pt-BR": "Já paguei",
+    "zh-Hans": "我已付款"
+  },
+  "When you've paid, come back and press I've paid.": {
+    "de": "Komm nach der Zahlung zurück und tippe auf „Ich habe bezahlt“.",
+    "es": "Cuando hayas pagado, vuelve y pulsa «Ya pagué».",
+    "fr": "Une fois le paiement effectué, revenez et appuyez sur « J'ai payé ».",
+    "it": "Dopo il pagamento torna qui e premi «Ho pagato».",
+    "ja": "お支払い後にここへ戻り、「支払いました」を押してください。",
+    "ko": "결제한 뒤 돌아와서 ‘결제했어요’를 누르세요.",
+    "pt-BR": "Depois de pagar, volte e toque em “Já paguei”.",
+    "zh-Hans": "付款后请回到这里，点按“我已付款”。"
+  },
+  "The payment isn't confirmed yet. Try again in a moment.": {
+    "de": "Die Zahlung ist noch nicht bestätigt. Versuche es gleich noch einmal.",
+    "es": "El pago aún no está confirmado. Inténtalo de nuevo en un momento.",
+    "fr": "Le paiement n'est pas encore confirmé. Réessayez dans un instant.",
+    "it": "Il pagamento non è ancora confermato. Riprova tra un momento.",
+    "ja": "お支払いはまだ確認できていません。しばらくしてからもう一度お試しください。",
+    "ko": "결제가 아직 확인되지 않았어요. 잠시 후 다시 시도하세요.",
+    "pt-BR": "O pagamento ainda não foi confirmado. Tente de novo daqui a pouco.",
+    "zh-Hans": "付款尚未确认，请稍后再试。"
+  },
+  "Start the purchase first.": {
+    "de": "Starte zuerst den Kauf.",
+    "es": "Primero inicia la compra.",
+    "fr": "Commencez d'abord l'achat.",
+    "it": "Avvia prima l'acquisto.",
+    "ja": "先に購入を開始してください。",
+    "ko": "먼저 구매를 시작하세요.",
+    "pt-BR": "Comece a compra primeiro.",
+    "zh-Hans": "请先开始购买。"
+  },
+  "Couldn't start the purchase. Try again in a moment.": {
+    "de": "Der Kauf konnte nicht gestartet werden. Versuche es gleich noch einmal.",
+    "es": "No se pudo iniciar la compra. Inténtalo de nuevo en un momento.",
+    "fr": "Impossible de lancer l'achat. Réessayez dans un instant.",
+    "it": "Impossibile avviare l'acquisto. Riprova tra un momento.",
+    "ja": "購入を開始できませんでした。しばらくしてからもう一度お試しください。",
+    "ko": "구매를 시작할 수 없어요. 잠시 후 다시 시도하세요.",
+    "pt-BR": "Não foi possível iniciar a compra. Tente de novo daqui a pouco.",
+    "zh-Hans": "无法开始购买，请稍后再试。"
+  },
+  "That license key has been revoked.": {
+    "de": "Dieser Lizenzschlüssel wurde widerrufen.",
+    "es": "Esa clave de licencia fue revocada.",
+    "fr": "Cette clé de licence a été révoquée.",
+    "it": "Quella chiave di licenza è stata revocata.",
+    "ja": "そのライセンスキーは取り消されました。",
+    "ko": "해당 라이선스 키는 취소되었어요.",
+    "pt-BR": "Essa chave de licença foi revogada.",
+    "zh-Hans": "该许可证密钥已被撤销。"
+  },
+  "Buy Blip Pro": {
+    "de": "Blip Pro kaufen",
+    "es": "Comprar Blip Pro",
+    "fr": "Acheter Blip Pro",
+    "it": "Acquista Blip Pro",
+    "ja": "Blip Pro を購入",
+    "ko": "Blip Pro 구매",
+    "pt-BR": "Comprar o Blip Pro",
+    "zh-Hans": "购买 Blip Pro"
   }
 }

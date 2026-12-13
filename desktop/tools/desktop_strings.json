@@ -3178,5 +3178,25 @@
     "ko": "먼저 구매를 시작하세요.",
     "pt-BR": "Comece a compra primeiro.",
     "zh-Hans": "请先开始购买。"
+  },
+  "Couldn't start the purchase. Try again in a moment.": {
+    "de": "Der Kauf konnte nicht gestartet werden. Versuche es gleich noch einmal.",
+    "es": "No se pudo iniciar la compra. Inténtalo de nuevo en un momento.",
+    "fr": "Impossible de lancer l'achat. Réessayez dans un instant.",
+    "it": "Impossibile avviare l'acquisto. Riprova tra un momento.",
+    "ja": "購入を開始できませんでした。しばらくしてからもう一度お試しください。",
+    "ko": "구매를 시작할 수 없어요. 잠시 후 다시 시도하세요.",
+    "pt-BR": "Não foi possível iniciar a compra. Tente de novo daqui a pouco.",
+    "zh-Hans": "无法开始购买，请稍后再试。"
+  },
+  "That license key has been revoked.": {
+    "de": "Dieser Lizenzschlüssel wurde widerrufen.",
+    "es": "Esa clave de licencia fue revocada.",
+    "fr": "Cette clé de licence a été révoquée.",
+    "it": "Quella chiave di licenza è stata revocata.",
+    "ja": "そのライセンスキーは取り消されました。",
+    "ko": "해당 라이선스 키는 취소되었어요.",
+    "pt-BR": "Essa chave de licença foi revogada.",
+    "zh-Hans": "该许可证密钥已被撤销。"
   }
 }

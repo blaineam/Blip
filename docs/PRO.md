@@ -64,9 +64,11 @@ Entitlement  = the union of providers; allows(feature) is true when any provider
 
 Adding the Miller Suite is one more `Provider`, no gate changes. There is no grandfather provider.
 
-### License keys (open-source desktop and sideload, never the Mac direct build)
+### Licences (Windows and Linux direct, sideloaded Android; never the Mac direct build or Google Play)
 
-`BLP1.<base64url JSON claims>.<base64url Ed25519 signature>`, verified offline against embedded public keys; format and issuer key as Enter Space Light's `ESL1`. Claims `v,id,p("blip"),f(pro|all),iat,exp?,h?`. Wrong product, tampered, expired and `ESL1` tokens are refused.
+Bought once on the shared licensing service's checkout page (Stripe; the price is shown there, never in the app or this repository): the app starts the checkout (`POST /v1/checkout`, product `blip`, plan `pro`), opens it in the browser, and after payment claims the session (`POST /v1/claim`). The service issues `BLP1.<base64url JSON claims>.<base64url Ed25519 signature>`. Claims `v,id,p,f[],a,iat,exp,h`: `p` is the client app (`blip-desktop` for Windows and Linux, `blip-android` for the APK, each accepting only its own), `f` contains `pro` or `all`, `a` is the account (never a device). Verified offline against the public keys **pinned in `endpoints.json`** (a copy of the Licensing repo's `clients/endpoints.json`: `active` is `test` until the live cutover, `LICENSING_ENV=test|live` overrides; each environment has its own signing key). The first design's single issuer key (`SigdiZ4t…`) was never released and is gone; keys it signed are refused.
+
+Licences are short (the service mints 14 days). The app refreshes one within 7 days of expiry (`POST /v1/licence/refresh`, the licence as bearer) and fetches the **signed revocation list** (`BLPR1.…`, newest `iat` wins, an older or forged list is ignored). A missed refresh never locks anyone out: an expired licence keeps unlocking for a **7-day offline grace**. No failure of the service removes a stored licence. Wrong app, tampered, expired-past-grace, revoked and `ESL1` tokens are refused.
 
 ## Using a feature that is now Pro
 

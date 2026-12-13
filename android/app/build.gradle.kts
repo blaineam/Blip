@@ -86,6 +86,10 @@ android {
     }
 
     sourceSets.getByName("main").jniLibs.directories.add(rustLibs.absolutePath)
+    // The licensing client (licence verification, purchase, refresh) exists only in the direct build.
+    // The Play build compiles src/play instead, a stub with no unlock path and no Google Play Billing.
+    sourceSets.getByName("main").kotlin.directories.add(if (playStore) "src/play/java" else "src/direct/java")
+    sourceSets.getByName("test").kotlin.directories.add(if (playStore) "src/testPlay/java" else "src/testDirect/java")
 
     defaultConfig {
         applicationId = "com.blainemiller.blip"
