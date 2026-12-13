@@ -95,6 +95,7 @@ targets:
     sources:
       - path: Blip/Sources
       - path: Shared
+      - path: ProKit
       - path: Blip/Resources/Assets.xcassets
       - path: Blip/Resources/Blip.icon
       - path: Blip/Resources/Localizable.xcstrings

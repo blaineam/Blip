@@ -164,6 +164,7 @@ export default {
     // The paywall and the locked controls as a free user sees them (-BlipUITestFree 1), Mac then iPhone.
     'pro-ui-macos': {
       type: 'xcodebuild-test',
+      vm: true, // guest-only: XCUITest drives the real mouse and keyboard, never run it on the owner's Mac
       platform: 'macos',
       project: 'Blip.xcodeproj',
       scheme: 'BlipUITests',

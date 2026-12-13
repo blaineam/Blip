@@ -17,7 +17,6 @@ struct LineTestSection: View {
                 HStack(spacing: 4) {
                     Image(systemName: "cable.connector").font(.system(size: 10)).foregroundStyle(.teal)
                     Text("Cable Speed Test").font(.system(size: 11, weight: .medium))
-                        .accessibilityIdentifier("detail.network.line.toggle")
                     if !pro.allows(.cableSpeedTest) { ProBadge() }
                     Spacer()
                     if let v = model.verdict, !expanded {
@@ -29,6 +28,9 @@ struct LineTestSection: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            // UI-test handle on the row itself: with the Pro badge beside the title (free app) an
+            // identifier on the Text alone is not exposed.
+            .accessibilityIdentifier("detail.network.line.toggle")
 
             if expanded {
                 if pro.allows(.cableSpeedTest) {
