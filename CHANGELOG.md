@@ -1,5 +1,9 @@
 # Changelog
 
+## Android: backups turned off — 2026-12-13
+
+- **Security (Android):** `android:allowBackup` is now `false`, so Auto Backup and `adb backup` no longer copy the app's settings, saved server addresses and speed-test history off the device. Trade-off: that data does not carry over to a new phone through Google backup; it starts fresh.
+
 ## iOS App Transport Security tightened — 2026-12-13
 
 - **Security (iOS):** the app no longer sets `NSAllowsArbitraryLoads`. Plain HTTP is allowed only on the local network (IP addresses, `.local` and single-label names) through `NSAllowsLocalNetworking`; everything else must be HTTPS. For the self-hosted speed test server, a bare address now gets `http://` when it is local and `https://` otherwise, and an explicit `http://` to a public hostname is refused with a clear message. Test: `testServerAddressDefaultsAndRefusals`.
