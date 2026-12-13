@@ -92,6 +92,9 @@ impl BlipApp {
         } else {
             app.start_sampler();
             app.store_task(crate::state::StoreTask::Check);
+            if !blip_platform::is_packaged() {
+                app.license_sync();
+            }
         }
 
         // Tray events arrive on the UI thread's message loop; forward them and wake egui (the

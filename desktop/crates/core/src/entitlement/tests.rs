@@ -1,4 +1,4 @@
-use super::license::{verify_with, LicenseError, PUBLIC_KEYS};
+use super::license::{verify_with, LicenseError, GRACE_SECS};
 use super::*;
 use ed25519_dalek::{Signer, SigningKey};
 
@@ -34,10 +34,10 @@ fn mint(claims: &str) -> String {
 }
 
 const NOW: u64 = 1_800_000_000;
-const GOOD: &str = r#"{"v":1,"id":"k1","p":"blip","f":"pro","iat":1700000000}"#;
+const GOOD: &str = r#"{"v":1,"id":"lic_1","p":"blip-desktop","f":["pro"],"a":"acct_1","iat":1700000000,"exp":1801000000}"#;
 
-fn check(token: &str) -> Result<license::Claims, LicenseError> {
-    verify_with(token, &[&pubkey()], NOW)
+fn check(token: &str) -> Result<license::Verified, LicenseError> {
+    verify_with(token, &[&pubkey()], NOW, &[])
 }
 
 #[test]
@@ -59,17 +59,43 @@ fn b64_roundtrip_and_strictness() {
 }
 
 #[test]
-fn embedded_issuer_key_is_32_bytes() {
-    assert_eq!(PUBLIC_KEYS[0], "SigdiZ4tG9fr8ChOcbqfGXfmQS3iuk92VtxJw0GGdJ4");
-    assert_eq!(license::b64url_decode(PUBLIC_KEYS[0]).unwrap().len(), 32);
+fn pinned_endpoints_are_valid_and_start_on_test() {
+    use super::endpoints::{parse, active};
+    let raw = include_str!("endpoints.json");
+    let test = parse(raw, Some("test")).unwrap();
+    let live = parse(raw, Some("live")).unwrap();
+    assert_eq!(test.base_url, "https://licensed-test.wemiller.com");
+    assert_eq!(live.base_url, "https://licensed.wemiller.com");
+    for e in [&test, &live] {
+        assert!(!e.keys.is_empty());
+        for k in &e.keys {
+            assert_eq!(license::b64url_decode(k).unwrap().len(), 32, "{}", e.name);
+        }
+    }
+    assert_ne!(test.keys, live.keys, "each environment has its own signing key");
+    assert_eq!(parse(raw, None).unwrap().name, "test", "active stays test until the live cutover");
+    assert_eq!(parse(raw, Some("bogus")).unwrap().name, "test");
+    let _ = active();
+}
+
+#[test]
+fn the_old_issuer_key_is_gone() {
+    // The first design pinned a single issuer key. Nothing was ever released with it; keys signed
+    // by it must not verify against the Worker's pins.
+    let old = "SigdiZ4tG9fr8ChOcbqfGXfmQS3iuk92VtxJw0GGdJ4";
+    let env = super::endpoints::parse(include_str!("endpoints.json"), None).unwrap();
+    assert!(!env.keys.iter().any(|k| k == old));
+    assert!(!include_str!("endpoints.json").contains(old));
 }
 
 #[test]
 fn a_good_key_verifies() {
     let c = check(&mint(GOOD)).unwrap();
-    assert_eq!((c.id.as_str(), c.f.as_str()), ("k1", "pro"));
-    let all = r#"{"v":1,"id":"k2","p":"blip","f":"all","iat":1,"exp":2000000000,"h":"j***@example.com"}"#;
-    assert_eq!(check(&mint(all)).unwrap().h.as_deref(), Some("j***@example.com"));
+    assert_eq!((c.claims.id.as_str(), c.claims.f.as_slice(), c.grace), ("lic_1", ["pro".to_string()].as_slice(), false));
+    let all = r#"{"v":1,"id":"lic_2","p":"blip-desktop","f":["all"],"a":"acct_2","iat":1,"exp":0,"h":"j***@example.com"}"#;
+    let c = check(&mint(all)).unwrap();
+    assert_eq!(c.claims.h.as_deref(), Some("j***@example.com"));
+    assert_eq!(c.claims.exp, 0, "exp 0 never expires");
     // Surrounding whitespace from a paste is fine.
     assert!(check(&format!("  {}\n", mint(GOOD))).is_ok());
 }
@@ -79,7 +105,7 @@ fn refuses_tampered_expired_wrong_product_and_esl1() {
     let good = mint(GOOD);
     // Tampered claims (re-encoded payload, old signature).
     let parts: Vec<&str> = good.split('.').collect();
-    let forged = format!("BLP1.{}.{}", b64(GOOD.replace("pro", "all").as_bytes()), parts[2]);
+    let forged = format!("BLP1.{}.{}", b64(GOOD.replace("\"pro\"", "\"all\"").as_bytes()), parts[2]);
     assert_eq!(check(&forged), Err(LicenseError::BadSignature));
     // Tampered signature.
     let mut sig = license::b64url_decode(parts[2]).unwrap();
@@ -89,18 +115,24 @@ fn refuses_tampered_expired_wrong_product_and_esl1() {
         Err(LicenseError::BadSignature)
     );
     // Signed by somebody else.
-    assert_eq!(
-        verify_with(&good, PUBLIC_KEYS, NOW),
-        Err(LicenseError::BadSignature)
-    );
+    let pinned = super::endpoints::active();
+    let pinned: Vec<&str> = pinned.keys.iter().map(String::as_str).collect();
+    assert_eq!(verify_with(&good, &pinned, NOW, &[]), Err(LicenseError::BadSignature));
     // Expired.
-    let expired = mint(r#"{"v":1,"id":"k","p":"blip","f":"pro","iat":1,"exp":1799999999}"#);
+    let expired = mint(&format!(
+        r#"{{"v":1,"id":"k","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{}}}"#,
+        NOW - GRACE_SECS
+    ));
     assert_eq!(check(&expired), Err(LicenseError::Expired));
     // Another product, correctly signed.
-    let other = mint(r#"{"v":1,"id":"k","p":"enterspace","f":"pro","iat":1}"#);
-    assert_eq!(check(&other), Err(LicenseError::WrongProduct));
+    for app in ["enterspace", "blip-android", "blip"] {
+        let other = mint(&format!(r#"{{"v":1,"id":"k","p":"{app}","f":["pro"],"a":"a","iat":1,"exp":0}}"#));
+        assert_eq!(check(&other), Err(LicenseError::WrongProduct), "{app}");
+    }
     // Unknown tier.
-    assert!(check(&mint(r#"{"v":1,"id":"k","p":"blip","f":"lite","iat":1}"#)).is_err());
+    assert!(check(&mint(r#"{"v":1,"id":"k","p":"blip-desktop","f":["lite"],"a":"a","iat":1}"#)).is_err());
+    // The first design's single-string feature claim is not the Worker's format.
+    assert!(check(&mint(r#"{"v":1,"id":"k","p":"blip","f":"pro","iat":1}"#)).is_err());
     // An ESL1 token (even with blip claims) never verifies as BLP1: wrong prefix, and the
     // signature covers the prefix, so swapping the prefix breaks it too.
     let esl = mint_with("ESL1", GOOD);
@@ -120,8 +152,9 @@ fn refuses_tampered_expired_wrong_product_and_esl1() {
         assert!(check(bad).is_err(), "{bad}");
     }
     // Wrong version and empty id.
-    assert!(check(&mint(r#"{"v":2,"id":"k","p":"blip","f":"pro","iat":1}"#)).is_err());
-    assert!(check(&mint(r#"{"v":1,"id":"","p":"blip","f":"pro","iat":1}"#)).is_err());
+    assert!(check(&mint(r#"{"v":2,"id":"k","p":"blip-desktop","f":["pro"],"a":"a","iat":1}"#)).is_err());
+    assert!(check(&mint(r#"{"v":1,"id":"","p":"blip-desktop","f":["pro"],"a":"a","iat":1}"#)).is_err());
+    assert!(check(&mint(r#"{"v":1,"id":"k","p":"blip-desktop","f":["pro"],"a":"","iat":1}"#)).is_err());
 }
 
 #[test]
@@ -492,4 +525,106 @@ fn every_pro_string_has_all_locales() {
             .unwrap_or_else(|| panic!("{k:?} missing from the string table"));
         assert!(row.iter().all(|s| !s.is_empty()), "{k:?}");
     }
+}
+
+#[test]
+fn grace_covers_a_missed_refresh_for_seven_days() {
+    let claims = r#"{"v":1,"id":"lic_g","p":"blip-desktop","f":["pro"],"a":"acct_1","iat":1,"exp":1000}"#;
+    let tok = mint(claims);
+    let at = |now| verify_with(&tok, &[&pubkey()], now, &[]);
+    assert!(!at(999).unwrap().grace);
+    assert!(at(1000).unwrap().grace, "past exp, inside grace: still unlocked");
+    assert!(at(1000 + GRACE_SECS - 1).unwrap().grace);
+    assert_eq!(at(1000 + GRACE_SECS), Err(LicenseError::Expired));
+}
+
+#[test]
+fn a_revoked_licence_stops_unlocking() {
+    let tok = mint(GOOD);
+    assert_eq!(
+        verify_with(&tok, &[&pubkey()], NOW, &["lic_1".to_string()]),
+        Err(LicenseError::Revoked)
+    );
+    assert!(verify_with(&tok, &[&pubkey()], NOW, &["lic_other".to_string()]).is_ok());
+}
+
+fn mint_list(iat: u64, ids: &[&str]) -> String {
+    let body = format!(r#"{{"iat":{iat},"ids":{}}}"#, serde_json::to_string(ids).unwrap());
+    mint_with("BLPR1", &body)
+}
+
+#[test]
+fn the_revocation_list_keeps_only_newer_validly_signed_lists() {
+    use super::revocation::{newest, parse, Revocations};
+    let keys = [pubkey()];
+    let keys: Vec<&str> = keys.iter().map(String::as_str).collect();
+    let one = parse(&mint_list(10, &["lic_1"]), &keys).unwrap();
+    assert_eq!(one, Revocations { iat: 10, ids: vec!["lic_1".into()] });
+    // Equal or older never replaces (an old list cannot un-revoke); newer does.
+    assert_eq!(newest(one.clone(), parse(&mint_list(10, &[]), &keys)), one);
+    assert_eq!(newest(one.clone(), parse(&mint_list(9, &[]), &keys)), one);
+    assert_eq!(newest(one.clone(), parse(&mint_list(11, &["lic_1", "lic_2"]), &keys)).ids.len(), 2);
+    // Forged, wrong-prefix and junk lists are ignored.
+    assert!(parse(&mint_list(10, &["lic_1"]).replace("BLPR1", "BLP1"), &keys).is_none());
+    assert!(parse(&mint_with("BLPR1", r#"{"iat":5,"ids":[]}"#), &["TGxAhmjlQ5D795-w0d1RqMVeQQ-PywzZf3SWma90D-k"]).is_none());
+    assert!(parse("junk", &keys).is_none());
+    assert_eq!(newest(one.clone(), None), one);
+}
+
+struct Fake {
+    refresh_to: Option<String>,
+    calls: std::sync::Mutex<Vec<String>>,
+}
+
+impl service::Http for Fake {
+    fn get(&self, url: &str) -> Result<(u16, String), String> {
+        self.calls.lock().unwrap().push(format!("GET {url}"));
+        Err("offline".into())
+    }
+    fn post(&self, url: &str, bearer: Option<&str>, json: &str) -> Result<(u16, String), String> {
+        self.calls.lock().unwrap().push(format!("POST {url} bearer={} {json}", bearer.is_some()));
+        match (&self.refresh_to, url.ends_with("/v1/licence/refresh")) {
+            (Some(t), true) => Ok((200, format!(r#"{{"licence":"{t}"}}"#))),
+            _ if url.ends_with("/v1/claim") => Ok((202, r#"{"status":"pending"}"#.into())),
+            _ if url.ends_with("/v1/checkout") => Ok((200, r#"{"url":"https://pay.example/x","session_id":"cs_1"}"#.into())),
+            _ => Err("offline".into()),
+        }
+    }
+}
+
+fn endpoint() -> super::endpoints::Endpoint {
+    super::endpoints::Endpoint { name: "test".into(), base_url: "https://w.example".into(), keys: vec![pubkey()] }
+}
+
+#[test]
+fn sync_refreshes_only_near_expiry_and_never_removes_on_failure() {
+    let near = format!(r#"{{"v":1,"id":"lic_n","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{}}}"#, NOW + 3600);
+    let far = format!(r#"{{"v":1,"id":"lic_f","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{}}}"#, NOW + 12 * 24 * 3600);
+    let fresh = mint(&format!(r#"{{"v":1,"id":"lic_n2","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{}}}"#, NOW + 14 * 24 * 3600));
+    let http = Fake { refresh_to: Some(fresh.clone()), calls: Default::default() };
+    // Near expiry: refreshed, with the old licence as bearer.
+    assert_eq!(service::sync(&http, &endpoint(), Some(&mint(&near)), NOW), Some(fresh.clone()));
+    assert!(http.calls.lock().unwrap().iter().any(|c| c.contains("/v1/licence/refresh") && c.contains("bearer=true") && c.contains("blip-desktop")));
+    // Far from expiry: nothing to do.
+    let http = Fake { refresh_to: Some(fresh.clone()), calls: Default::default() };
+    assert_eq!(service::sync(&http, &endpoint(), Some(&mint(&far)), NOW), None);
+    // Refresh answers a token that doesn't verify: ignored.
+    let http = Fake { refresh_to: Some("BLP1.x.y".into()), calls: Default::default() };
+    assert_eq!(service::sync(&http, &endpoint(), Some(&mint(&near)), NOW), None);
+    // Offline: nothing changes, and no token is not an error.
+    let http = Fake { refresh_to: None, calls: Default::default() };
+    assert_eq!(service::sync(&http, &endpoint(), Some(&mint(&near)), NOW), None);
+    assert_eq!(service::sync(&http, &endpoint(), None, NOW), None);
+}
+
+#[test]
+fn checkout_and_claim_speak_the_workers_protocol() {
+    let http = Fake { refresh_to: None, calls: Default::default() };
+    let c = service::checkout(&http, &endpoint(), "https://example.com/back").unwrap();
+    assert_eq!((c.url.as_str(), c.session_id.as_str()), ("https://pay.example/x", "cs_1"));
+    let calls = http.calls.lock().unwrap().clone();
+    assert!(calls[0].contains(r#""product":"blip""#) && calls[0].contains(r#""plan":"pro""#));
+    assert!(!calls[0].contains("price"), "no price is sent or shown by the app");
+    assert_eq!(service::claim(&http, &endpoint(), "cs_1").unwrap(), service::Claim::Pending);
+    assert!(http.calls.lock().unwrap().last().unwrap().contains(r#""app":"blip-desktop""#));
 }

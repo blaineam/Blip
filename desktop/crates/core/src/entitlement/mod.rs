@@ -6,9 +6,12 @@
 //! to pay for the official build", not DRM. Nothing here phones home.
 
 pub mod allowance;
+pub mod endpoints;
 pub mod features;
 pub mod license;
 pub mod migration;
+pub mod revocation;
+pub mod service;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, RwLock};
@@ -17,7 +20,7 @@ use serde::{Deserialize, Serialize};
 
 pub use allowance::{limit_message, SpeedAllowance, SpeedKind, FREE_PER_DAY};
 pub use features::{cli_command_feature, Feature, FeatureInfo, CLI_COMMANDS, FEATURES};
-pub use license::{Claims, LicenseError};
+pub use license::{Claims, LicenseError, Verified};
 
 use crate::settings::Settings;
 
@@ -121,7 +124,7 @@ impl Entitlement {
 
     /// Verifies, stores and applies a license key typed or pasted by the user.
     pub fn enter_license(&self, token: &str) -> Result<Claims, LicenseError> {
-        let claims = license::verify(token)?;
+        let claims = license::verify(token)?.claims;
         let _ = license::save_key(token);
         if let Some(l) = &self.license {
             l.set_token(Some(token.trim().to_string()));
@@ -141,6 +144,19 @@ impl Entitlement {
     /// The stored license key's claims, when one is entered and valid.
     pub fn license_claims(&self) -> Option<Claims> {
         self.license.as_ref().and_then(|l| l.claims())
+    }
+
+    /// One background pass against the licensing Worker: newest revocation list, then refresh the
+    /// stored licence when it is near expiry. Silent on failure; never removes a licence.
+    pub fn sync_license(&self, http: &dyn service::Http) {
+        let Some(l) = &self.license else { return };
+        let ep = endpoints::active();
+        if let Some(fresh) = service::sync(http, &ep, l.token().as_deref(), license::now_secs()) {
+            let _ = license::save_key(&fresh);
+            l.set_token(Some(fresh));
+        }
+        l.set_revoked(revocation::load().ids);
+        self.refresh();
     }
 
     /// The Store provider's handle (the Store query thread reports through it).
@@ -217,6 +233,7 @@ pub struct ProState {
 pub struct LicenseProvider {
     token: RwLock<Option<String>>,
     keys: Vec<String>,
+    revoked: RwLock<Vec<String>>,
 }
 
 impl LicenseProvider {
@@ -227,7 +244,8 @@ impl LicenseProvider {
     pub fn with_token(token: Option<String>) -> Self {
         Self {
             token: RwLock::new(token),
-            keys: license::PUBLIC_KEYS.iter().map(|k| k.to_string()).collect(),
+            keys: endpoints::active().keys,
+            revoked: RwLock::new(revocation::load().ids),
         }
     }
 
@@ -236,17 +254,34 @@ impl LicenseProvider {
         Self {
             token: RwLock::new(token),
             keys,
+            revoked: RwLock::new(Vec::new()),
         }
+    }
+
+    /// Replaces the revoked ids (after a newer signed list was stored).
+    pub fn set_revoked(&self, ids: Vec<String>) {
+        *self.revoked.write().unwrap_or_else(|e| e.into_inner()) = ids;
     }
 
     pub fn set_token(&self, token: Option<String>) {
         *self.token.write().unwrap_or_else(|e| e.into_inner()) = token;
     }
 
-    pub fn claims(&self) -> Option<Claims> {
-        let token = self.token.read().unwrap_or_else(|e| e.into_inner()).clone()?;
+    pub fn token(&self) -> Option<String> {
+        self.token.read().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
+    /// The stored licence when it unlocks now: signed by a pinned key, for this app, not revoked,
+    /// and not past its expiry plus the 7-day offline grace.
+    pub fn verified(&self) -> Option<Verified> {
+        let token = self.token()?;
         let keys: Vec<&str> = self.keys.iter().map(String::as_str).collect();
-        license::verify_with(&token, &keys, license::now_secs()).ok()
+        let revoked = self.revoked.read().unwrap_or_else(|e| e.into_inner());
+        license::verify_with(&token, &keys, license::now_secs(), &revoked).ok()
+    }
+
+    pub fn claims(&self) -> Option<Claims> {
+        self.verified().map(|v| v.claims)
     }
 }
 

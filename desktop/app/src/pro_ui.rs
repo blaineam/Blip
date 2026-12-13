@@ -152,6 +152,27 @@ pub fn section(ui: &mut egui::Ui, app: &App, draft: &mut Draft) {
             }
         }
 
+        if !store && source == Source::None {
+            ui.separator();
+            let info = app.license_info.lock().unwrap().clone();
+            ui.horizontal_wrapped(|ui| {
+                if ui.add_enabled(!info.busy, egui::Button::new(t("Buy Blip Pro"))).clicked() {
+                    app.license_buy();
+                }
+                if info.session.is_some()
+                    && ui.add_enabled(!info.busy, egui::Button::new(t("I've paid"))).clicked()
+                {
+                    app.license_claim();
+                }
+                if info.busy {
+                    ui.spinner();
+                }
+            });
+            if let Some(m) = &info.message {
+                note(ui, &t(m));
+            }
+        }
+
         ui.separator();
         ui.label(RichText::new(t("License key")).strong());
         ui.horizontal(|ui| {

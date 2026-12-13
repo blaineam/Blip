@@ -75,6 +75,7 @@ pub struct Shared {
     /// Blip Pro: the union of the license key, the Store add-on and (later) the Miller Suite.
     pub pro: Entitlement,
     pub store_info: Mutex<StoreInfo>,
+    pub license_info: Mutex<LicenseInfo>,
     /// The free daily speed-test counters (docs/PRO.md).
     allowance: Mutex<SpeedAllowance>,
     /// 'Some of what you use is now part of Blip Pro' (docs/PRO.md): see `check_migration`.
@@ -113,6 +114,16 @@ pub struct StoreInfo {
     pub price: Option<String>,
     pub busy: bool,
     pub message: Option<String>,
+}
+
+/// The licence purchase flow (the Windows and Linux direct builds; the Store build buys through
+/// the Store): a started checkout waits here until the person says they have paid.
+#[derive(Default, Clone)]
+pub struct LicenseInfo {
+    pub busy: bool,
+    pub message: Option<String>,
+    /// The checkout session to claim; kept for this run only.
+    pub session: Option<String>,
 }
 
 impl Shared {
@@ -164,6 +175,7 @@ impl Shared {
             wan_ip: Mutex::new(None),
             pro,
             store_info: Mutex::new(StoreInfo::default()),
+            license_info: Mutex::new(LicenseInfo::default()),
             allowance: Mutex::new(SpeedAllowance::load()),
             migration: Mutex::new(MigrationState::default()),
             store_checked: std::sync::atomic::AtomicBool::new(false),
@@ -200,6 +212,76 @@ impl Shared {
     /// The stored settings, untouched by Pro locks (the Settings window edits these).
     pub fn settings_raw(&self) -> Settings {
         self.settings.read().unwrap().clone()
+    }
+
+    /// Where the purchase page sends people back to (an allowed origin on the Worker; the app
+    /// itself claims the session, so this page needs no code).
+    const LICENSE_RETURN_URL: &'static str = "https://wemiller.com/blip/";
+
+    /// Background pass against the licensing Worker: newest revocation list, and a refresh of the
+    /// stored licence when it is near expiry. Silent, never removes a licence.
+    pub fn license_sync(self: &App) {
+        let me = self.clone();
+        let _ = std::thread::Builder::new().name("blip-license".into()).spawn(move || {
+            me.pro.sync_license(&blip_core::entitlement::service::Net);
+            me.repaint();
+        });
+    }
+
+    /// Starts the one-time purchase: opens Stripe's checkout in the browser.
+    pub fn license_buy(self: &App) {
+        self.license_task(|me| {
+            let ep = blip_core::entitlement::endpoints::active();
+            let c = blip_core::entitlement::service::checkout(
+                &blip_core::entitlement::service::Net,
+                &ep,
+                Self::LICENSE_RETURN_URL,
+            )?;
+            me.license_info.lock().unwrap().session = Some(c.session_id);
+            blip_platform::open(&c.url);
+            Ok("When you've paid, come back and press I've paid.".to_string())
+        });
+    }
+
+    /// Claims the started checkout and keeps the licence it returns.
+    pub fn license_claim(self: &App) {
+        use blip_core::entitlement::service::{claim, Claim, Net};
+        self.license_task(|me| {
+            let Some(session) = me.license_info.lock().unwrap().session.clone() else {
+                return Err("Start the purchase first.".to_string());
+            };
+            let ep = blip_core::entitlement::endpoints::active();
+            match claim(&Net, &ep, &session)? {
+                Claim::Pending => Ok("The payment isn't confirmed yet. Try again in a moment.".to_string()),
+                Claim::Licence(token) => match me.pro.enter_license(&token) {
+                    Ok(_) => {
+                        me.license_info.lock().unwrap().session = None;
+                        Ok("License key accepted. Thank you!".to_string())
+                    }
+                    Err(e) => Err(e.message().to_string()),
+                },
+            }
+        });
+    }
+
+    fn license_task(self: &App, work: impl FnOnce(&App) -> Result<String, String> + Send + 'static) {
+        {
+            let mut i = self.license_info.lock().unwrap();
+            if i.busy {
+                return;
+            }
+            i.busy = true;
+            i.message = None;
+        }
+        let me = self.clone();
+        let _ = std::thread::Builder::new().name("blip-license".into()).spawn(move || {
+            let r = work(&me);
+            let mut i = me.license_info.lock().unwrap();
+            i.message = Some(r.unwrap_or_else(|e| e));
+            i.busy = false;
+            drop(i);
+            me.repaint();
+        });
     }
 
     /// Asks the Microsoft Store about the `blip_pro` add-on on a worker thread. Does nothing

@@ -1,40 +1,66 @@
 //! Offline license keys: `BLP1.<base64url JSON claims>.<base64url Ed25519 signature>`.
 //!
-//! Same shape as Enter Space Light's `ESL1` keys, signed by the same issuer. The signature covers
-//! the ASCII text `BLP1.<payload>`, so a token minted for another product can never be replayed
-//! here (its prefix differs). No account, no network.
+//! Issued by the shared licensing Worker (the Licensing repo, docs/LICENCE-FORMAT.md) and verified
+//! here offline against the public keys pinned in `endpoints.json`. The signature covers the ASCII
+//! text `BLP1.<payload>`, so a token minted for another product can never be replayed here. A
+//! licence is short-lived (the Worker mints 14 days) and refreshed in the background; a failed
+//! refresh never locks anyone out before `exp` plus a 7-day grace.
 
 use ed25519_dalek::{Signature, VerifyingKey};
 use serde::Deserialize;
 
 pub const PREFIX: &str = "BLP1";
+/// The catalog product id (what the Worker's `p`-less endpoints are keyed by).
 pub const PRODUCT: &str = "blip";
+/// The client app this build is: a licence's `p` claim must equal it. The Windows and Linux
+/// direct builds are `blip-desktop`; the Android direct APK is `blip-android`.
+pub const APP: &str = "blip-desktop";
+/// How long a licence keeps unlocking after `exp` when it can't be refreshed (offline).
+pub const GRACE_SECS: u64 = 7 * 24 * 3600;
 
-/// Issuer public keys (base64url, raw 32 bytes). More than one so a key can be rotated.
-pub const PUBLIC_KEYS: &[&str] = &["SigdiZ4tG9fr8ChOcbqfGXfmQS3iuk92VtxJw0GGdJ4"];
-
+/// The licensing Worker's licence claims (docs/LICENCE-FORMAT.md in the Licensing repo).
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct Claims {
     pub v: u32,
+    /// The licence id (`lic_…`), the unit of revocation.
     pub id: String,
+    /// The client app the licence is for.
     pub p: String,
-    pub f: String,
-    pub iat: u64,
+    /// The features it unlocks (`pro`, or `all`).
     #[serde(default)]
-    pub exp: Option<u64>,
+    pub f: Vec<String>,
+    /// The account id; binds the licence to an account, never a device.
+    #[serde(default)]
+    pub a: String,
+    #[serde(default)]
+    pub iat: u64,
+    /// Expiry, Unix seconds; 0 = never.
+    #[serde(default)]
+    pub exp: u64,
+    /// A masked holder hint such as `j***@example.com`, for display.
     #[serde(default)]
     pub h: Option<String>,
+}
+
+/// A licence that unlocks, and whether it is past `exp` and living on the offline grace.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Verified {
+    pub claims: Claims,
+    pub grace: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LicenseError {
     /// Not three dot-separated parts, bad base64url, or unreadable claims.
     Malformed,
-    /// A token for another product or another format (for example `ESL1`).
+    /// A token for another product or app (for example `ESL1`).
     WrongProduct,
-    /// The signature doesn't verify against any embedded key.
+    /// The signature doesn't verify against any pinned key.
     BadSignature,
+    /// Past `exp` and past the offline grace.
     Expired,
+    /// On the signed revocation list.
+    Revoked,
 }
 
 impl LicenseError {
@@ -42,6 +68,7 @@ impl LicenseError {
     pub fn message(self) -> &'static str {
         match self {
             LicenseError::Expired => "That license key has expired.",
+            LicenseError::Revoked => "That license key has been revoked.",
             _ => "That license key isn't valid for Blip.",
         }
     }
@@ -89,8 +116,14 @@ pub fn b64url_decode(s: &str) -> Option<Vec<u8>> {
     Some(out)
 }
 
-/// Verifies `token` against `keys` (base64url public keys) at time `now` (Unix seconds).
-pub fn verify_with(token: &str, keys: &[&str], now: u64) -> Result<Claims, LicenseError> {
+/// Verifies `token` against `keys` (base64url public keys) at time `now` (Unix seconds), in the
+/// order the format fixes: shape, signature, claims, app, revocation, expiry (then grace).
+pub fn verify_with(
+    token: &str,
+    keys: &[&str],
+    now: u64,
+    revoked: &[String],
+) -> Result<Verified, LicenseError> {
     let token = token.trim();
     let mut parts = token.split('.');
     let (Some(prefix), Some(payload), Some(sig), None) =
@@ -112,31 +145,37 @@ pub fn verify_with(token: &str, keys: &[&str], now: u64) -> Result<Claims, Licen
     let sig_bytes = b64url_decode(sig).ok_or(LicenseError::Malformed)?;
     let sig: [u8; 64] = sig_bytes.try_into().map_err(|_| LicenseError::Malformed)?;
     let signature = Signature::from_bytes(&sig);
-    let claims_json = b64url_decode(payload).ok_or(LicenseError::Malformed)?;
     let signed = format!("{PREFIX}.{payload}");
-    let verified = keys.iter().any(|k| {
+    if !any_key_verifies(keys, signed.as_bytes(), &signature) {
+        return Err(LicenseError::BadSignature);
+    }
+    let claims_json = b64url_decode(payload).ok_or(LicenseError::Malformed)?;
+    let claims: Claims = serde_json::from_slice(&claims_json).map_err(|_| LicenseError::Malformed)?;
+    if claims.v != 1 || claims.id.is_empty() || claims.a.is_empty() {
+        return Err(LicenseError::Malformed);
+    }
+    if claims.p != APP || !claims.f.iter().any(|f| f == "pro" || f == "all") {
+        return Err(LicenseError::WrongProduct);
+    }
+    if revoked.contains(&claims.id) {
+        return Err(LicenseError::Revoked);
+    }
+    if claims.exp == 0 || now < claims.exp {
+        return Ok(Verified { claims, grace: false });
+    }
+    if now < claims.exp + GRACE_SECS {
+        return Ok(Verified { claims, grace: true });
+    }
+    Err(LicenseError::Expired)
+}
+
+pub(crate) fn any_key_verifies(keys: &[&str], message: &[u8], signature: &Signature) -> bool {
+    keys.iter().any(|k| {
         b64url_decode(k)
             .and_then(|b| <[u8; 32]>::try_from(b).ok())
             .and_then(|b| VerifyingKey::from_bytes(&b).ok())
-            .is_some_and(|key| key.verify_strict(signed.as_bytes(), &signature).is_ok())
-    });
-    if !verified {
-        return Err(LicenseError::BadSignature);
-    }
-    let claims: Claims = serde_json::from_slice(&claims_json).map_err(|_| LicenseError::Malformed)?;
-    if claims.v != 1 || claims.id.is_empty() {
-        return Err(LicenseError::Malformed);
-    }
-    if claims.p != PRODUCT {
-        return Err(LicenseError::WrongProduct);
-    }
-    if claims.f != "pro" && claims.f != "all" {
-        return Err(LicenseError::WrongProduct);
-    }
-    if claims.exp.is_some_and(|e| e <= now) {
-        return Err(LicenseError::Expired);
-    }
-    Ok(claims)
+            .is_some_and(|key| key.verify_strict(message, signature).is_ok())
+    })
 }
 
 pub fn now_secs() -> u64 {
@@ -146,9 +185,11 @@ pub fn now_secs() -> u64 {
         .unwrap_or(0)
 }
 
-/// Verifies against the embedded issuer keys, now.
-pub fn verify(token: &str) -> Result<Claims, LicenseError> {
-    verify_with(token, PUBLIC_KEYS, now_secs())
+/// Verifies against the pinned keys of the active environment and the stored revocation list, now.
+pub fn verify(token: &str) -> Result<Verified, LicenseError> {
+    let env = super::endpoints::active();
+    let keys: Vec<&str> = env.keys.iter().map(String::as_str).collect();
+    verify_with(token, &keys, now_secs(), &super::revocation::load().ids)
 }
 
 /// Where the entered key is kept (next to settings; honours `BLIP_DATA_DIR`).
