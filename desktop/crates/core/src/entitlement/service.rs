@@ -79,7 +79,9 @@ pub fn claim(http: &dyn Http, ep: &Endpoint, session_id: &str) -> Result<Claim, 
     let body = serde_json::json!({ "session_id": session_id, "app": APP }).to_string();
     let (status, text) = http.post(&format!("{}/v1/claim", ep.base_url), None, &body)?;
     match status {
-        200 => json_str(&text, "licence").map(Claim::Licence).ok_or_else(|| "claim answered without a licence".into()),
+        200 => json_str(&text, "licence")
+            .map(Claim::Licence)
+            .ok_or_else(|| "claim answered without a licence".into()),
         202 => Ok(Claim::Pending),
         s => Err(format!("claim failed ({s})")),
     }
@@ -88,7 +90,11 @@ pub fn claim(http: &dyn Http, ep: &Endpoint, session_id: &str) -> Result<Claim, 
 /// Trades the current licence for a fresh one.
 pub fn refresh(http: &dyn Http, ep: &Endpoint, token: &str) -> Result<String, String> {
     let body = serde_json::json!({ "app": APP }).to_string();
-    let (status, text) = http.post(&format!("{}/v1/licence/refresh", ep.base_url), Some(token.trim()), &body)?;
+    let (status, text) = http.post(
+        &format!("{}/v1/licence/refresh", ep.base_url),
+        Some(token.trim()),
+        &body,
+    )?;
     if status != 200 {
         return Err(format!("refresh failed ({status})"));
     }

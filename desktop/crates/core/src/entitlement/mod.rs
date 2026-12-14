@@ -90,10 +90,7 @@ impl Entitlement {
     pub fn standard(settings: &Settings) -> Self {
         let license = Arc::new(LicenseProvider::from_file());
         let store = Arc::new(StoreProvider::new(settings.pro.store_owned));
-        let mut e = Self::new(vec![
-            Box::new(license.clone()),
-            Box::new(store.clone()),
-        ]);
+        let mut e = Self::new(vec![Box::new(license.clone()), Box::new(store.clone())]);
         e.license = Some(license);
         e.store = Some(store);
         e.refresh();

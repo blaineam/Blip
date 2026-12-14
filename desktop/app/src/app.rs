@@ -691,14 +691,18 @@ impl eframe::App for BlipApp {
                 .with_always_on_top();
             let mut choice = None;
             let mut closed = false;
-            ctx.show_viewport_immediate(ViewportId::from_hash_of("blip-pro-migration"), builder, |ui, _| {
-                if ui.ctx().input(|i| i.viewport().close_requested()) {
-                    closed = true;
-                }
-                egui::Frame::central_panel(ui.style()).show(ui, |ui| {
-                    choice = crate::pro_ui::migration_ui(ui, &features);
-                });
-            });
+            ctx.show_viewport_immediate(
+                ViewportId::from_hash_of("blip-pro-migration"),
+                builder,
+                |ui, _| {
+                    if ui.ctx().input(|i| i.viewport().close_requested()) {
+                        closed = true;
+                    }
+                    egui::Frame::central_panel(ui.style()).show(ui, |ui| {
+                        choice = crate::pro_ui::migration_ui(ui, &features);
+                    });
+                },
+            );
             match choice {
                 Some(crate::pro_ui::MigrationChoice::TurnOff) => self.app.migration_turn_off(),
                 Some(crate::pro_ui::MigrationChoice::Unlock) => {

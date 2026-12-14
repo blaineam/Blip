@@ -32,7 +32,9 @@ struct File {
 /// Picks `env` (or the file's `active`) out of `raw`.
 pub fn parse(raw: &str, env: Option<&str>) -> Option<Endpoint> {
     let file: File = serde_json::from_str(raw).ok()?;
-    let name = env.filter(|e| file.environments.contains_key(*e)).unwrap_or(&file.active);
+    let name = env
+        .filter(|e| file.environments.contains_key(*e))
+        .unwrap_or(&file.active);
     let e = file.environments.get(name)?;
     Some(Endpoint {
         name: name.to_string(),

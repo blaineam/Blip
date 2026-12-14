@@ -54,7 +54,8 @@ pub fn show(ui: &mut egui::Ui, c: &mut Ctx) {
                     && theme::icon_button(ui, Icon::Speed, 11.0, secondary(ui), &tip).clicked()
                 {
                     let dir = crate::state::folder_on_volume(&v.mount);
-                    c.app.start_disk_test(c.settings.disk_speed_size, dir, v.mount.clone());
+                    c.app
+                        .start_disk_test(c.settings.disk_speed_size, dir, v.mount.clone());
                 }
                 ui.label(
                     RichText::new(tf("%@ free", &[&fmt::disk_bytes(v.free)]))

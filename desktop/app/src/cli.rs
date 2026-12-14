@@ -749,7 +749,10 @@ mod tests {
         let none = blip_core::entitlement::Entitlement::none();
         for cmd in blip_core::entitlement::CLI_COMMANDS {
             let t = none.cli_gate(cmd).unwrap();
-            assert!(t.contains(&format!("blip-cli {cmd}")) && t.contains("Blip Pro"), "{t}");
+            assert!(
+                t.contains(&format!("blip-cli {cmd}")) && t.contains("Blip Pro"),
+                "{t}"
+            );
         }
     }
 
@@ -783,7 +786,10 @@ mod tests {
         for c in ["set", "trace", "ping", "metric", "line-test", "get"] {
             assert_eq!(run_with(args(&[c]), Settings::default(), &p), 1, "{c}");
         }
-        assert_eq!(run_with(args(&["metric", "no.such.metric"]), Settings::default(), &p), 2);
+        assert_eq!(
+            run_with(args(&["metric", "no.such.metric"]), Settings::default(), &p),
+            2
+        );
     }
 
     #[test]

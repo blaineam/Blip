@@ -358,7 +358,12 @@ pub fn thermal(ui: &mut egui::Ui, c: &mut Ctx) {
         any = true;
     }
     // Drive temperatures come from the drive health log (Blip Pro).
-    for d in s.disk.drives.iter().filter(|_| c.app.pro.allows(blip_core::entitlement::Feature::DriveHealth)) {
+    for d in s
+        .disk
+        .drives
+        .iter()
+        .filter(|_| c.app.pro.allows(blip_core::entitlement::Feature::DriveHealth))
+    {
         if let Some(tc) = d.temperature_c {
             widgets::kv(ui, &d.name, &fmt::temperature(tc as f64));
             any = true;

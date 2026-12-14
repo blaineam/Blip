@@ -222,10 +222,12 @@ impl Shared {
     /// stored licence when it is near expiry. Silent, never removes a licence.
     pub fn license_sync(self: &App) {
         let me = self.clone();
-        let _ = std::thread::Builder::new().name("blip-license".into()).spawn(move || {
-            me.pro.sync_license(&blip_core::entitlement::service::Net);
-            me.repaint();
-        });
+        let _ = std::thread::Builder::new()
+            .name("blip-license".into())
+            .spawn(move || {
+                me.pro.sync_license(&blip_core::entitlement::service::Net);
+                me.repaint();
+            });
     }
 
     /// Starts the one-time purchase: opens Stripe's checkout in the browser.
@@ -274,14 +276,16 @@ impl Shared {
             i.message = None;
         }
         let me = self.clone();
-        let _ = std::thread::Builder::new().name("blip-license".into()).spawn(move || {
-            let r = work(&me);
-            let mut i = me.license_info.lock().unwrap();
-            i.message = Some(r.unwrap_or_else(|e| e));
-            i.busy = false;
-            drop(i);
-            me.repaint();
-        });
+        let _ = std::thread::Builder::new()
+            .name("blip-license".into())
+            .spawn(move || {
+                let r = work(&me);
+                let mut i = me.license_info.lock().unwrap();
+                i.message = Some(r.unwrap_or_else(|e| e));
+                i.busy = false;
+                drop(i);
+                me.repaint();
+            });
     }
 
     /// Asks the Microsoft Store about the `blip_pro` add-on on a worker thread. Does nothing
@@ -543,7 +547,10 @@ impl Shared {
     /// Ends a process. Pro (`processControl`); `Err` carries the text to show.
     pub fn kill_process(&self, pid: u32) -> Result<(), String> {
         if !self.pro.allows(Feature::ProcessControl) {
-            return Err(blip_core::tf("%@ is part of Blip Pro.", &[&Feature::ProcessControl.name()]));
+            return Err(blip_core::tf(
+                "%@ is part of Blip Pro.",
+                &[&Feature::ProcessControl.name()],
+            ));
         }
         blip_platform::kill_process(pid)
     }
@@ -687,7 +694,10 @@ mod tests {
         let (dir, label) = disk_target(&s, &snap(), false);
         assert_eq!((dir, label.as_str()), (std::env::temp_dir(), "C:\\"));
         let (dir, label) = disk_target(&s, &snap(), true);
-        assert_eq!((dir, label.as_str()), (std::path::PathBuf::from("E:\\bench"), "E:\\bench"));
+        assert_eq!(
+            (dir, label.as_str()),
+            (std::path::PathBuf::from("E:\\bench"), "E:\\bench")
+        );
         // A folder on the system drive is free.
         let own = Settings {
             disk_speed_target: "C:\\tests".into(),

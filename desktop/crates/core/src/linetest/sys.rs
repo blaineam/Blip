@@ -88,7 +88,9 @@ mod imp {
         if rc != 0 || (len as usize) < TOTAL_RETRANS_OFFSET + 4 {
             return None;
         }
-        let b: [u8; 4] = buf[TOTAL_RETRANS_OFFSET..TOTAL_RETRANS_OFFSET + 4].try_into().ok()?;
+        let b: [u8; 4] = buf[TOTAL_RETRANS_OFFSET..TOTAL_RETRANS_OFFSET + 4]
+            .try_into()
+            .ok()?;
         Some(u32::from_ne_bytes(b) as u64)
     }
 

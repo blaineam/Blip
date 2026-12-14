@@ -76,7 +76,11 @@ pub fn feature_checkbox(
 /// What replaces the Run button once today's free speed tests are spent: the plain message and an
 /// Unlock button (docs/PRO.md).
 pub fn speed_limit_row(ui: &mut egui::Ui) {
-    ui.label(RichText::new(blip_core::entitlement::limit_message()).size(11.0).color(theme::ORANGE));
+    ui.label(
+        RichText::new(blip_core::entitlement::limit_message())
+            .size(11.0)
+            .color(theme::ORANGE),
+    );
     if ui.button(t("Unlock Blip Pro")).clicked() {
         request_open();
     }
@@ -121,7 +125,10 @@ pub fn section(ui: &mut egui::Ui, app: &App, draft: &mut Draft) {
             note(ui, &t(info.blurb));
         }
         ui.add_space(4.0);
-        note(ui, &t("Free: every monitor, the top-processes list, Blip Bench and two speed tests a day."));
+        note(
+            ui,
+            &t("Free: every monitor, the top-processes list, Blip Bench and two speed tests a day."),
+        );
 
         let owned_by_store = source == Source::Store;
         if store && !owned_by_store {
@@ -156,11 +163,16 @@ pub fn section(ui: &mut egui::Ui, app: &App, draft: &mut Draft) {
             ui.separator();
             let info = app.license_info.lock().unwrap().clone();
             ui.horizontal_wrapped(|ui| {
-                if ui.add_enabled(!info.busy, egui::Button::new(t("Buy Blip Pro"))).clicked() {
+                if ui
+                    .add_enabled(!info.busy, egui::Button::new(t("Buy Blip Pro")))
+                    .clicked()
+                {
                     app.license_buy();
                 }
                 if info.session.is_some()
-                    && ui.add_enabled(!info.busy, egui::Button::new(t("I've paid"))).clicked()
+                    && ui
+                        .add_enabled(!info.busy, egui::Button::new(t("I've paid")))
+                        .clicked()
                 {
                     app.license_claim();
                 }
@@ -222,9 +234,15 @@ pub enum MigrationChoice {
 pub fn migration_ui(ui: &mut egui::Ui, features: &[Feature]) -> Option<MigrationChoice> {
     let mut choice = None;
     ui.add_space(4.0);
-    ui.label(RichText::new(t("Some of what you use is now part of Blip Pro")).size(16.0).strong());
+    ui.label(
+        RichText::new(t("Some of what you use is now part of Blip Pro"))
+            .size(16.0)
+            .strong(),
+    );
     ui.add_space(6.0);
-    ui.label(t("Blip is free for the basics. These features now need Blip Pro:"));
+    ui.label(t(
+        "Blip is free for the basics. These features now need Blip Pro:",
+    ));
     ui.add_space(4.0);
     for f in features {
         ui.horizontal(|ui| {
@@ -240,7 +258,10 @@ pub fn migration_ui(ui: &mut egui::Ui, features: &[Feature]) -> Option<Migration
             choice = Some(MigrationChoice::TurnOff);
         }
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if ui.add(egui::Button::new(t("Unlock Blip Pro")).fill(theme::BLUE)).clicked() {
+            if ui
+                .add(egui::Button::new(t("Unlock Blip Pro")).fill(theme::BLUE))
+                .clicked()
+            {
                 choice = Some(MigrationChoice::Unlock);
             }
         });

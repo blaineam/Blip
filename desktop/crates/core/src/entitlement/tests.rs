@@ -34,7 +34,8 @@ fn mint(claims: &str) -> String {
 }
 
 const NOW: u64 = 1_800_000_000;
-const GOOD: &str = r#"{"v":1,"id":"lic_1","p":"blip-desktop","f":["pro"],"a":"acct_1","iat":1700000000,"exp":1801000000}"#;
+const GOOD: &str =
+    r#"{"v":1,"id":"lic_1","p":"blip-desktop","f":["pro"],"a":"acct_1","iat":1700000000,"exp":1801000000}"#;
 
 fn check(token: &str) -> Result<license::Verified, LicenseError> {
     verify_with(token, &[&pubkey()], NOW, &[])
@@ -60,7 +61,7 @@ fn b64_roundtrip_and_strictness() {
 
 #[test]
 fn pinned_endpoints_are_valid_and_start_on_test() {
-    use super::endpoints::{parse, active};
+    use super::endpoints::{active, parse};
     let raw = include_str!("endpoints.json");
     let test = parse(raw, Some("test")).unwrap();
     let live = parse(raw, Some("live")).unwrap();
@@ -73,7 +74,11 @@ fn pinned_endpoints_are_valid_and_start_on_test() {
         }
     }
     assert_ne!(test.keys, live.keys, "each environment has its own signing key");
-    assert_eq!(parse(raw, None).unwrap().name, "test", "active stays test until the live cutover");
+    assert_eq!(
+        parse(raw, None).unwrap().name,
+        "test",
+        "active stays test until the live cutover"
+    );
     assert_eq!(parse(raw, Some("bogus")).unwrap().name, "test");
     let _ = active();
 }
@@ -91,7 +96,10 @@ fn the_old_issuer_key_is_gone() {
 #[test]
 fn a_good_key_verifies() {
     let c = check(&mint(GOOD)).unwrap();
-    assert_eq!((c.claims.id.as_str(), c.claims.f.as_slice(), c.grace), ("lic_1", ["pro".to_string()].as_slice(), false));
+    assert_eq!(
+        (c.claims.id.as_str(), c.claims.f.as_slice(), c.grace),
+        ("lic_1", ["pro".to_string()].as_slice(), false)
+    );
     let all = r#"{"v":1,"id":"lic_2","p":"blip-desktop","f":["all"],"a":"acct_2","iat":1,"exp":0,"h":"j***@example.com"}"#;
     let c = check(&mint(all)).unwrap();
     assert_eq!(c.claims.h.as_deref(), Some("j***@example.com"));
@@ -105,7 +113,11 @@ fn refuses_tampered_expired_wrong_product_and_esl1() {
     let good = mint(GOOD);
     // Tampered claims (re-encoded payload, old signature).
     let parts: Vec<&str> = good.split('.').collect();
-    let forged = format!("BLP1.{}.{}", b64(GOOD.replace("\"pro\"", "\"all\"").as_bytes()), parts[2]);
+    let forged = format!(
+        "BLP1.{}.{}",
+        b64(GOOD.replace("\"pro\"", "\"all\"").as_bytes()),
+        parts[2]
+    );
     assert_eq!(check(&forged), Err(LicenseError::BadSignature));
     // Tampered signature.
     let mut sig = license::b64url_decode(parts[2]).unwrap();
@@ -117,7 +129,10 @@ fn refuses_tampered_expired_wrong_product_and_esl1() {
     // Signed by somebody else.
     let pinned = super::endpoints::active();
     let pinned: Vec<&str> = pinned.keys.iter().map(String::as_str).collect();
-    assert_eq!(verify_with(&good, &pinned, NOW, &[]), Err(LicenseError::BadSignature));
+    assert_eq!(
+        verify_with(&good, &pinned, NOW, &[]),
+        Err(LicenseError::BadSignature)
+    );
     // Expired.
     let expired = mint(&format!(
         r#"{{"v":1,"id":"k","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{}}}"#,
@@ -126,11 +141,16 @@ fn refuses_tampered_expired_wrong_product_and_esl1() {
     assert_eq!(check(&expired), Err(LicenseError::Expired));
     // Another product, correctly signed.
     for app in ["enterspace", "blip-android", "blip"] {
-        let other = mint(&format!(r#"{{"v":1,"id":"k","p":"{app}","f":["pro"],"a":"a","iat":1,"exp":0}}"#));
+        let other = mint(&format!(
+            r#"{{"v":1,"id":"k","p":"{app}","f":["pro"],"a":"a","iat":1,"exp":0}}"#
+        ));
         assert_eq!(check(&other), Err(LicenseError::WrongProduct), "{app}");
     }
     // Unknown tier.
-    assert!(check(&mint(r#"{"v":1,"id":"k","p":"blip-desktop","f":["lite"],"a":"a","iat":1}"#)).is_err());
+    assert!(check(&mint(
+        r#"{"v":1,"id":"k","p":"blip-desktop","f":["lite"],"a":"a","iat":1}"#
+    ))
+    .is_err());
     // The first design's single-string feature claim is not the Worker's format.
     assert!(check(&mint(r#"{"v":1,"id":"k","p":"blip","f":"pro","iat":1}"#)).is_err());
     // An ESL1 token (even with blip claims) never verifies as BLP1: wrong prefix, and the
@@ -152,9 +172,18 @@ fn refuses_tampered_expired_wrong_product_and_esl1() {
         assert!(check(bad).is_err(), "{bad}");
     }
     // Wrong version and empty id.
-    assert!(check(&mint(r#"{"v":2,"id":"k","p":"blip-desktop","f":["pro"],"a":"a","iat":1}"#)).is_err());
-    assert!(check(&mint(r#"{"v":1,"id":"","p":"blip-desktop","f":["pro"],"a":"a","iat":1}"#)).is_err());
-    assert!(check(&mint(r#"{"v":1,"id":"k","p":"blip-desktop","f":["pro"],"a":"","iat":1}"#)).is_err());
+    assert!(check(&mint(
+        r#"{"v":2,"id":"k","p":"blip-desktop","f":["pro"],"a":"a","iat":1}"#
+    ))
+    .is_err());
+    assert!(check(&mint(
+        r#"{"v":1,"id":"","p":"blip-desktop","f":["pro"],"a":"a","iat":1}"#
+    ))
+    .is_err());
+    assert!(check(&mint(
+        r#"{"v":1,"id":"k","p":"blip-desktop","f":["pro"],"a":"","iat":1}"#
+    ))
+    .is_err());
 }
 
 #[test]
@@ -253,9 +282,7 @@ fn providers_union_and_refresh() {
     e.refresh();
     assert_eq!(e.source(), Source::License);
     // A Suite-style provider added later grants without any gate changing.
-    let e = Entitlement::new(vec![
-        Box::new(Suite(true)),
-    ]);
+    let e = Entitlement::new(vec![Box::new(Suite(true))]);
     assert_eq!(e.source(), Source::Suite);
     for i in FEATURES {
         assert!(e.allows(i.feature));
@@ -277,7 +304,10 @@ fn locks_turn_gated_settings_off_and_leave_free_ones() {
     };
     let mut locked = s.clone();
     Entitlement::none().apply_locks(&mut locked);
-    assert_eq!(locked.accent_color_override, "", "custom colour falls back to category");
+    assert_eq!(
+        locked.accent_color_override, "",
+        "custom colour falls back to category"
+    );
     assert!(!locked.disk_speed_auto_run && !locked.net_speed_auto_run);
     assert!(!locked.geoip_auto_update && !locked.trace_map_shown);
     assert!(locked.show_gpu);
@@ -315,8 +345,21 @@ fn cli_gate_locks_every_command_except_help_version_license_demo() {
     assert_eq!(
         CLI_COMMANDS,
         [
-            "metric", "metrics", "snapshot", "ping", "trace", "speedtest", "line-test", "disktest",
-            "bench", "awake", "get", "set", "settings", "open", "install-info"
+            "metric",
+            "metrics",
+            "snapshot",
+            "ping",
+            "trace",
+            "speedtest",
+            "line-test",
+            "disktest",
+            "bench",
+            "awake",
+            "get",
+            "set",
+            "settings",
+            "open",
+            "install-info"
         ]
     );
     for cmd in CLI_COMMANDS {
@@ -426,7 +469,10 @@ fn migration_detects_what_is_in_use_and_turns_exactly_those_off() {
     };
     assert!(features_in_use(&free, &ext).is_empty());
     assert!(is_on_external("/media/usb/x", &ext) && is_on_external("e:/", &ext));
-    assert!(!is_on_external("/media/usbstick", &ext), "a prefix is not a mount");
+    assert!(
+        !is_on_external("/media/usbstick", &ext),
+        "a prefix is not a mount"
+    );
     let more = Settings {
         accent_color_override: "#112233".into(),
         keep_awake_minutes: 30,
@@ -435,26 +481,41 @@ fn migration_detects_what_is_in_use_and_turns_exactly_those_off() {
         ..Settings::default()
     };
     let used = features_in_use(&more, &[]);
-    for f in [Feature::CustomColors, Feature::KeepAwake, Feature::Traceroute, Feature::ScheduledTests] {
+    for f in [
+        Feature::CustomColors,
+        Feature::KeepAwake,
+        Feature::Traceroute,
+        Feature::ScheduledTests,
+    ] {
         assert!(used.contains(&f), "{f:?}");
     }
 
     assert!(should_prompt(false, &[Feature::KeepAwake], false));
     assert!(!should_prompt(true, &[Feature::KeepAwake], false), "Pro: never");
     assert!(!should_prompt(false, &[], false), "nothing in use");
-    assert!(!should_prompt(false, &[Feature::KeepAwake], true), "already handled");
+    assert!(
+        !should_prompt(false, &[Feature::KeepAwake], true),
+        "already handled"
+    );
 
     // Turn off: exactly the listed features, then the handled flag.
     let mut t = s.clone();
     turn_off(&mut t, &[Feature::ScheduledTests, Feature::CustomColors]);
     assert!(!t.net_speed_auto_run && t.accent_color_override.is_empty());
-    assert!(t.keep_awake_lid_closed && t.disk_speed_target == "E:\\tests", "others untouched");
+    assert!(
+        t.keep_awake_lid_closed && t.disk_speed_target == "E:\\tests",
+        "others untouched"
+    );
     assert!(t.pro.migration_handled);
     let mut all = s.clone();
     turn_off(&mut all, &features_in_use(&s, &ext));
     assert!(features_in_use(&all, &ext).is_empty());
     assert!(all.pro.migration_handled);
-    assert!(!should_prompt(false, &features_in_use(&all, &ext), all.pro.migration_handled));
+    assert!(!should_prompt(
+        false,
+        &features_in_use(&all, &ext),
+        all.pro.migration_handled
+    ));
     // Nothing else about the settings changed.
     let mut expect = s.clone();
     expect.net_speed_auto_run = false;
@@ -503,11 +564,7 @@ fn every_pro_string_has_all_locales() {
         keys.push(i.name);
         keys.push(i.blurb);
     }
-    for s in [
-        Source::Store,
-        Source::License,
-        Source::Suite,
-    ] {
+    for s in [Source::Store, Source::License, Source::Suite] {
         keys.push(s.label());
     }
     for e in [
@@ -559,14 +616,29 @@ fn the_revocation_list_keeps_only_newer_validly_signed_lists() {
     let keys = [pubkey()];
     let keys: Vec<&str> = keys.iter().map(String::as_str).collect();
     let one = parse(&mint_list(10, &["lic_1"]), &keys).unwrap();
-    assert_eq!(one, Revocations { iat: 10, ids: vec!["lic_1".into()] });
+    assert_eq!(
+        one,
+        Revocations {
+            iat: 10,
+            ids: vec!["lic_1".into()]
+        }
+    );
     // Equal or older never replaces (an old list cannot un-revoke); newer does.
     assert_eq!(newest(one.clone(), parse(&mint_list(10, &[]), &keys)), one);
     assert_eq!(newest(one.clone(), parse(&mint_list(9, &[]), &keys)), one);
-    assert_eq!(newest(one.clone(), parse(&mint_list(11, &["lic_1", "lic_2"]), &keys)).ids.len(), 2);
+    assert_eq!(
+        newest(one.clone(), parse(&mint_list(11, &["lic_1", "lic_2"]), &keys))
+            .ids
+            .len(),
+        2
+    );
     // Forged, wrong-prefix and junk lists are ignored.
     assert!(parse(&mint_list(10, &["lic_1"]).replace("BLPR1", "BLP1"), &keys).is_none());
-    assert!(parse(&mint_with("BLPR1", r#"{"iat":5,"ids":[]}"#), &["TGxAhmjlQ5D795-w0d1RqMVeQQ-PywzZf3SWma90D-k"]).is_none());
+    assert!(parse(
+        &mint_with("BLPR1", r#"{"iat":5,"ids":[]}"#),
+        &["TGxAhmjlQ5D795-w0d1RqMVeQQ-PywzZf3SWma90D-k"]
+    )
+    .is_none());
     assert!(parse("junk", &keys).is_none());
     assert_eq!(newest(one.clone(), None), one);
 }
@@ -582,49 +654,108 @@ impl service::Http for Fake {
         Err("offline".into())
     }
     fn post(&self, url: &str, bearer: Option<&str>, json: &str) -> Result<(u16, String), String> {
-        self.calls.lock().unwrap().push(format!("POST {url} bearer={} {json}", bearer.is_some()));
+        self.calls
+            .lock()
+            .unwrap()
+            .push(format!("POST {url} bearer={} {json}", bearer.is_some()));
         match (&self.refresh_to, url.ends_with("/v1/licence/refresh")) {
             (Some(t), true) => Ok((200, format!(r#"{{"licence":"{t}"}}"#))),
             _ if url.ends_with("/v1/claim") => Ok((202, r#"{"status":"pending"}"#.into())),
-            _ if url.ends_with("/v1/checkout") => Ok((200, r#"{"url":"https://pay.example/x","session_id":"cs_1"}"#.into())),
+            _ if url.ends_with("/v1/checkout") => Ok((
+                200,
+                r#"{"url":"https://pay.example/x","session_id":"cs_1"}"#.into(),
+            )),
             _ => Err("offline".into()),
         }
     }
 }
 
 fn endpoint() -> super::endpoints::Endpoint {
-    super::endpoints::Endpoint { name: "test".into(), base_url: "https://w.example".into(), keys: vec![pubkey()] }
+    super::endpoints::Endpoint {
+        name: "test".into(),
+        base_url: "https://w.example".into(),
+        keys: vec![pubkey()],
+    }
 }
 
 #[test]
 fn sync_refreshes_only_near_expiry_and_never_removes_on_failure() {
-    let near = format!(r#"{{"v":1,"id":"lic_n","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{}}}"#, NOW + 3600);
-    let far = format!(r#"{{"v":1,"id":"lic_f","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{}}}"#, NOW + 12 * 24 * 3600);
-    let fresh = mint(&format!(r#"{{"v":1,"id":"lic_n2","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{}}}"#, NOW + 14 * 24 * 3600));
-    let http = Fake { refresh_to: Some(fresh.clone()), calls: Default::default() };
+    let near = format!(
+        r#"{{"v":1,"id":"lic_n","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{}}}"#,
+        NOW + 3600
+    );
+    let far = format!(
+        r#"{{"v":1,"id":"lic_f","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{}}}"#,
+        NOW + 12 * 24 * 3600
+    );
+    let fresh = mint(&format!(
+        r#"{{"v":1,"id":"lic_n2","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{}}}"#,
+        NOW + 14 * 24 * 3600
+    ));
+    let http = Fake {
+        refresh_to: Some(fresh.clone()),
+        calls: Default::default(),
+    };
     // Near expiry: refreshed, with the old licence as bearer.
-    assert_eq!(service::sync(&http, &endpoint(), Some(&mint(&near)), NOW), Some(fresh.clone()));
-    assert!(http.calls.lock().unwrap().iter().any(|c| c.contains("/v1/licence/refresh") && c.contains("bearer=true") && c.contains("blip-desktop")));
+    assert_eq!(
+        service::sync(&http, &endpoint(), Some(&mint(&near)), NOW),
+        Some(fresh.clone())
+    );
+    assert!(http
+        .calls
+        .lock()
+        .unwrap()
+        .iter()
+        .any(|c| c.contains("/v1/licence/refresh")
+            && c.contains("bearer=true")
+            && c.contains("blip-desktop")));
     // Far from expiry: nothing to do.
-    let http = Fake { refresh_to: Some(fresh.clone()), calls: Default::default() };
+    let http = Fake {
+        refresh_to: Some(fresh.clone()),
+        calls: Default::default(),
+    };
     assert_eq!(service::sync(&http, &endpoint(), Some(&mint(&far)), NOW), None);
     // Refresh answers a token that doesn't verify: ignored.
-    let http = Fake { refresh_to: Some("BLP1.x.y".into()), calls: Default::default() };
+    let http = Fake {
+        refresh_to: Some("BLP1.x.y".into()),
+        calls: Default::default(),
+    };
     assert_eq!(service::sync(&http, &endpoint(), Some(&mint(&near)), NOW), None);
     // Offline: nothing changes, and no token is not an error.
-    let http = Fake { refresh_to: None, calls: Default::default() };
+    let http = Fake {
+        refresh_to: None,
+        calls: Default::default(),
+    };
     assert_eq!(service::sync(&http, &endpoint(), Some(&mint(&near)), NOW), None);
     assert_eq!(service::sync(&http, &endpoint(), None, NOW), None);
 }
 
 #[test]
 fn checkout_and_claim_speak_the_workers_protocol() {
-    let http = Fake { refresh_to: None, calls: Default::default() };
+    let http = Fake {
+        refresh_to: None,
+        calls: Default::default(),
+    };
     let c = service::checkout(&http, &endpoint(), "https://example.com/back").unwrap();
-    assert_eq!((c.url.as_str(), c.session_id.as_str()), ("https://pay.example/x", "cs_1"));
+    assert_eq!(
+        (c.url.as_str(), c.session_id.as_str()),
+        ("https://pay.example/x", "cs_1")
+    );
     let calls = http.calls.lock().unwrap().clone();
     assert!(calls[0].contains(r#""product":"blip""#) && calls[0].contains(r#""plan":"pro""#));
-    assert!(!calls[0].contains("price"), "no price is sent or shown by the app");
-    assert_eq!(service::claim(&http, &endpoint(), "cs_1").unwrap(), service::Claim::Pending);
-    assert!(http.calls.lock().unwrap().last().unwrap().contains(r#""app":"blip-desktop""#));
+    assert!(
+        !calls[0].contains("price"),
+        "no price is sent or shown by the app"
+    );
+    assert_eq!(
+        service::claim(&http, &endpoint(), "cs_1").unwrap(),
+        service::Claim::Pending
+    );
+    assert!(http
+        .calls
+        .lock()
+        .unwrap()
+        .last()
+        .unwrap()
+        .contains(r#""app":"blip-desktop""#));
 }

@@ -89,8 +89,5 @@ impl SpeedAllowance {
 
 /// The text shown where the Run button would be once the free runs are spent.
 pub fn limit_message() -> String {
-    crate::tf(
-        "You have used today's %lld free speed tests.",
-        &[&FREE_PER_DAY],
-    )
+    crate::tf("You have used today's %lld free speed tests.", &[&FREE_PER_DAY])
 }

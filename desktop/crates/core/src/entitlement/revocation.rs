@@ -42,7 +42,10 @@ pub fn parse(text: &str, keys: &[&str]) -> Option<Revocations> {
         return None;
     }
     let body: Body = serde_json::from_slice(&b64url_decode(payload)?).ok()?;
-    Some(Revocations { iat: body.iat, ids: body.ids })
+    Some(Revocations {
+        iat: body.iat,
+        ids: body.ids,
+    })
 }
 
 /// Keeps `incoming` only when it is strictly newer than `current`.

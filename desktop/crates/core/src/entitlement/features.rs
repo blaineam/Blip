@@ -43,17 +43,72 @@ macro_rules! row {
 }
 
 pub const FEATURES: &[FeatureInfo] = &[
-    row!(SpeedTests, "speedTests", "Unlimited speed tests", "More than 2 speed tests a day (the internet and disk speed tests are counted separately)"),
-    row!(ScheduledTests, "scheduledTests", "Scheduled tests", "Speed tests and disk tests that run on their own, on an interval"),
-    row!(CableSpeedTest, "cableSpeedTest", "Cable Speed Test", "Qualify an Ethernet run against an iperf3 server, with a result you can share"),
-    row!(Traceroute, "traceroute", "Traceroute and map", "Live traceroute, the hop map and its offline location database"),
-    row!(KeepAwake, "keepAwake", "Keep Awake", "Keep this PC awake for a while or until you turn it off, even with the lid closed"),
-    row!(DriveHealth, "driveHealth", "Drive health", "S.M.A.R.T. and NVMe health: life remaining, spare, wear and temperature"),
-    row!(ExternalDisks, "externalDisks", "External disks", "List external drives, see their activity and test them (free is the system drive)"),
-    row!(CustomColors, "customColors", "Monochrome and custom colors", "Monochrome or your own color for the tray and panels (free is category colors)"),
-    row!(HistoryExport, "historyExport", "History export", "A full device snapshot file to share or save"),
-    row!(Automation, "automation", "Automation", "Every blip-cli command, for scripts and schedules"),
-    row!(ProcessControl, "processControl", "Ending processes", "End a process from the top-processes list"),
+    row!(
+        SpeedTests,
+        "speedTests",
+        "Unlimited speed tests",
+        "More than 2 speed tests a day (the internet and disk speed tests are counted separately)"
+    ),
+    row!(
+        ScheduledTests,
+        "scheduledTests",
+        "Scheduled tests",
+        "Speed tests and disk tests that run on their own, on an interval"
+    ),
+    row!(
+        CableSpeedTest,
+        "cableSpeedTest",
+        "Cable Speed Test",
+        "Qualify an Ethernet run against an iperf3 server, with a result you can share"
+    ),
+    row!(
+        Traceroute,
+        "traceroute",
+        "Traceroute and map",
+        "Live traceroute, the hop map and its offline location database"
+    ),
+    row!(
+        KeepAwake,
+        "keepAwake",
+        "Keep Awake",
+        "Keep this PC awake for a while or until you turn it off, even with the lid closed"
+    ),
+    row!(
+        DriveHealth,
+        "driveHealth",
+        "Drive health",
+        "S.M.A.R.T. and NVMe health: life remaining, spare, wear and temperature"
+    ),
+    row!(
+        ExternalDisks,
+        "externalDisks",
+        "External disks",
+        "List external drives, see their activity and test them (free is the system drive)"
+    ),
+    row!(
+        CustomColors,
+        "customColors",
+        "Monochrome and custom colors",
+        "Monochrome or your own color for the tray and panels (free is category colors)"
+    ),
+    row!(
+        HistoryExport,
+        "historyExport",
+        "History export",
+        "A full device snapshot file to share or save"
+    ),
+    row!(
+        Automation,
+        "automation",
+        "Automation",
+        "Every blip-cli command, for scripts and schedules"
+    ),
+    row!(
+        ProcessControl,
+        "processControl",
+        "Ending processes",
+        "End a process from the top-processes list"
+    ),
 ];
 
 impl Feature {
@@ -84,8 +139,21 @@ impl Feature {
 
 /// Every `blip-cli` command that does something.
 pub const CLI_COMMANDS: &[&str] = &[
-    "metric", "metrics", "snapshot", "ping", "trace", "speedtest", "line-test", "disktest", "bench", "awake",
-    "get", "set", "settings", "open", "install-info",
+    "metric",
+    "metrics",
+    "snapshot",
+    "ping",
+    "trace",
+    "speedtest",
+    "line-test",
+    "disktest",
+    "bench",
+    "awake",
+    "get",
+    "set",
+    "settings",
+    "open",
+    "install-info",
 ];
 
 /// `blip-cli` is automation (docs/PRO.md): every command needs Pro except help, version, the
