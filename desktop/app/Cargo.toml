@@ -44,4 +44,4 @@ windows = { version = "0.101", features = ["Win32_Foundation", "Win32_System_Con
 winresource = "0.1"
 
 [dev-dependencies]
-egui_kittest = { version = "0.37", features = ["wgpu", "snapshot"] }
+egui_kittest = { version = "0.38", features = ["wgpu", "snapshot"] }
