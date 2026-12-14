@@ -127,12 +127,13 @@ jobs:
           exe=target/${{ matrix.target }}/release/blip-cli
           # A release build must name its tag's version: bug reports quote it.
           $exe --version | tee /dev/stderr | grep -qF "Blip ${BLIP_VERSION:-}"
-          $exe metric cpu.usage
-          $exe metric memory.usage --raw
-          $exe ping 127.0.0.1 --count 2
-          $exe snapshot --json > snapshot.json && test -s snapshot.json
-          $exe bench --quick
-          $exe disktest --size 128
+          # Blip Pro: the CLI is automation, so every command but help and version says so and exits 2.
+          # The commands' behaviour is covered by the Rust tests, which run with Pro unlocked.
+          for c in "metric cpu.usage" "metrics" "snapshot --json" "ping 127.0.0.1 --count 2" "bench --quick" "disktest --size 128"; do
+            set +e; out=$($exe $c 2>&1); rc=$?; set -e
+            test "$rc" -eq 2 || { echo "::error::blip-cli $c exited $rc, expected 2 (Blip Pro gate)"; exit 1; }
+            echo "$out" | grep -qF "Blip Pro" || { echo "::error::blip-cli $c did not mention Blip Pro"; exit 1; }
+          done
 
       - name: Launch the tray app under Xvfb
         run: |
