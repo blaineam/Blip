@@ -150,7 +150,7 @@ jobs:
           for img in ${{ matrix.distros }}; do
             echo "::group::$img"
             docker run --rm -v "$PWD/$exe:/blip-cli:ro" "$img" sh -c \
-              'cat /etc/os-release | head -2 && ldd --version | head -1 && /blip-cli --version && { /blip-cli metric cpu.usage >/dev/null 2>\&1; test \$? -eq 2; } && echo "runs here (Pro gate answered)"'
+              'cat /etc/os-release | head -2 && ldd --version | head -1 && /blip-cli --version && { /blip-cli metric cpu.usage >/dev/null 2>&1; test $? -eq 2; } && echo "runs here (Pro gate answered)"'
             echo "::endgroup::"
           done
 

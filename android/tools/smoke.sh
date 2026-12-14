@@ -298,9 +298,16 @@ step "snapshot shortcut"
 # The snapshot shortcut writes the Markdown file and opens the share sheet with it.
 "$adb" shell am start -n "$pkg/.MainActivity" -a "$pkg.SHARE_SNAPSHOT" >/dev/null
 sleep 4
-expect "Blip-Snapshot" 10
-alive "share snapshot"
-shot 15-share
+if [ -z "${SMOKE_PRO:-}" ]; then
+    # Shortcuts are Blip Pro (automation, historyExport): a free build opens the Pro sheet instead.
+    expect "Blip Pro" 10
+    alive "snapshot shortcut opened the Pro sheet"
+    shot 15-share-locked
+else
+    expect "Blip-Snapshot" 10
+    alive "share snapshot"
+    shot 15-share
+fi
 "$adb" shell input keyevent KEYCODE_BACK
 sleep 2
 
@@ -308,15 +315,30 @@ step "benchmark shortcut and rotation"
 # A shortcut runs once: rotating afterwards must not start the benchmark again.
 "$adb" shell am force-stop "$pkg"
 "$adb" shell am start -W -n "$pkg/.MainActivity" -a "$pkg.RUN_BENCHMARK" >/dev/null
-expect "Cancel" 15
-tap "Cancel"
-expect "Run Benchmark" 20
-"$adb" shell settings put system user_rotation 1
-sleep 6
-alive "rotated after a shortcut"
-if dump | grep -q 'text="Cancel"'; then
-    shot failure
-    fail "rotating ran the benchmark shortcut again"
+if [ -z "${SMOKE_PRO:-}" ]; then
+    # Free build: the shortcut opens the Pro sheet and runs nothing. Rotating must not crash it or
+    # start the benchmark behind it.
+    expect "Blip Pro" 15
+    "$adb" shell settings put system user_rotation 1
+    sleep 6
+    alive "rotated after a shortcut"
+    if dump | grep -q 'text="Cancel"'; then
+        shot failure
+        fail "rotating ran the benchmark shortcut"
+    fi
+    "$adb" shell input keyevent KEYCODE_BACK
+    sleep 2
+else
+    expect "Cancel" 15
+    tap "Cancel"
+    expect "Run Benchmark" 20
+    "$adb" shell settings put system user_rotation 1
+    sleep 6
+    alive "rotated after a shortcut"
+    if dump | grep -q 'text="Cancel"'; then
+        shot failure
+        fail "rotating ran the benchmark shortcut again"
+    fi
 fi
 shot 16-shortcut-rotated
 "$adb" shell settings put system user_rotation 0
