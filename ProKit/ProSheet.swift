@@ -20,7 +20,7 @@ struct ProSheet: View {
         ZStack {
             ProBackdrop(reduceMotion: reduceMotion)
             ScrollView {
-                VStack(alignment: .leading, spacing: 26) {
+                VStack(alignment: .leading, spacing: 22) {
                     hero
                     ProPreviewDeck(reduceMotion: reduceMotion)
                     featureGrid
@@ -30,7 +30,7 @@ struct ProSheet: View {
                 .padding(.horizontal, 22)
                 .padding(.top, 26)
                 .padding(.bottom, 24)
-                .frame(maxWidth: 760)
+                .frame(maxWidth: 900)
                 .frame(maxWidth: .infinity)
             }
         }
@@ -67,7 +67,7 @@ struct ProSheet: View {
     // MARK: Features
 
     private var featureGrid: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 320 : 250), spacing: 12, alignment: .top)], spacing: 12) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: typeSize.isAccessibilitySize ? 320 : 240), spacing: 12, alignment: .top)], spacing: 12) {
             ForEach(Array(ProFeatureCopy.rows.enumerated()), id: \.element.symbol) { i, r in
                 ProFeatureCard(symbol: r.symbol, title: r.title, detail: r.detail, tint: ProPalette.tint(i))
             }
@@ -317,20 +317,21 @@ private struct ProBackdrop: View {
                 let t = reduceMotion ? 0 : ctx.date.timeIntervalSinceReferenceDate
                 GeometryReader { g in
                     ZStack {
-                        orb(ProPalette.blue, g.size.width * 0.8).offset(x: -g.size.width * 0.25 + CGFloat(sin(t / 7)) * 24, y: -g.size.height * 0.30)
-                        orb(ProPalette.indigo, g.size.width * 0.7).offset(x: g.size.width * 0.35 + CGFloat(cos(t / 9)) * 24, y: -g.size.height * 0.05)
-                        orb(ProPalette.teal, g.size.width * 0.6).offset(x: -g.size.width * 0.05, y: g.size.height * 0.35 + CGFloat(sin(t / 8)) * 18)
+                        orb(ProPalette.blue, g.size.width * 0.9).offset(x: -g.size.width * 0.30 + CGFloat(sin(t / 7)) * 24, y: -g.size.height * 0.32)
+                        orb(ProPalette.indigo, g.size.width * 0.8).offset(x: g.size.width * 0.32 + CGFloat(cos(t / 9)) * 24, y: -g.size.height * 0.10)
+                        orb(ProPalette.teal, g.size.width * 0.7).offset(x: -g.size.width * 0.05, y: g.size.height * 0.40 + CGFloat(sin(t / 8)) * 18)
                     }
                     .frame(width: g.size.width, height: g.size.height)
                 }
             }
-            .blur(radius: 70)
-            .opacity(scheme == .dark ? 0.38 : 0.28)
+            .opacity(scheme == .dark ? 0.55 : 0.42)
         }
         .ignoresSafeArea()
         .accessibilityHidden(true)
     }
-    private func orb(_ c: Color, _ d: CGFloat) -> some View { Circle().fill(c).frame(width: d, height: d) }
+    private func orb(_ c: Color, _ d: CGFloat) -> some View {
+        Circle().fill(RadialGradient(colors: [c.opacity(0.55), c.opacity(0)], center: .center, startRadius: 0, endRadius: d / 2)).frame(width: d, height: d)
+    }
 }
 
 /// A feature as a card: tinted icon tile, title, one line.
@@ -368,12 +369,12 @@ private struct ProPreviewDeck: View {
     let reduceMotion: Bool
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: 12) { hopCard; VStack(spacing: 12) { latencyCard; menuBarCard } }
+            HStack(alignment: .top, spacing: 12) { hopCard; VStack(spacing: 12) { latencyCard; menuBarCard } }.fixedSize(horizontal: false, vertical: true)
             VStack(spacing: 12) { hopCard; latencyCard; menuBarCard }
         }
         .accessibilityHidden(true)
     }
-    private var hopCard: some View { ProPreviewCard(title: "Traceroute and map") { HopMapPreview(reduceMotion: reduceMotion) }.frame(minWidth: 260) }
+    private var hopCard: some View { ProPreviewCard(title: "Traceroute and map") { HopMapPreview(reduceMotion: reduceMotion).frame(maxHeight: .infinity) }.frame(minWidth: 260, maxHeight: .infinity) }
     private var latencyCard: some View { ProPreviewCard(title: "Unlimited speed tests") { LatencyPreview(reduceMotion: reduceMotion) } }
     private var menuBarCard: some View { ProPreviewCard(title: "Colors") { MenuBarPreview(reduceMotion: reduceMotion) } }
 }
@@ -423,7 +424,7 @@ private struct HopMapPreview: View {
                         }
                     }
                 }
-                .frame(height: 74)
+                .frame(minHeight: 74, maxHeight: .infinity)
                 HStack {
                     ForEach(ms, id: \.self) { m in
                         Text("\(m) ms").font(.system(size: 10, weight: .medium, design: .rounded)).foregroundStyle(.secondary).frame(maxWidth: .infinity)
@@ -480,11 +481,11 @@ private struct MenuBarPreview: View {
             let idx = reduceMotion ? 0 : Int(ctx.date.timeIntervalSinceReferenceDate / 2.4) % looks.count
             let look = looks[idx]
             VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 14) {
+                HStack(spacing: 10) {
                     ForEach(Array(zip(["CPU 12%", "MEM 48%", "NET 3.1M", "DSK 61%"], look.1)), id: \.0) { label, c in
                         HStack(spacing: 5) {
                             Capsule().fill(c).frame(width: 4, height: 14)
-                            Text(label).font(.system(size: 11, weight: .semibold, design: .rounded)).monospacedDigit()
+                            Text(label).font(.system(size: 11, weight: .semibold, design: .rounded)).monospacedDigit().lineLimit(1).fixedSize()
                         }
                     }
                 }

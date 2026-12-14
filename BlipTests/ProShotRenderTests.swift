@@ -12,8 +12,8 @@ import SwiftUI
 final class ProShotRenderTests: XCTestCase {
     private struct Variant { let name: String; let w: CGFloat; let h: CGFloat; let dark: Bool; let content: CGFloat }
     private let variants = [
-        Variant(name: "mac-light", w: 1440, h: 900, dark: false, content: 900),
-        Variant(name: "mac-dark", w: 1440, h: 900, dark: true, content: 900),
+        Variant(name: "mac-light", w: 1440, h: 900, dark: false, content: 1440),
+        Variant(name: "mac-dark", w: 1440, h: 900, dark: true, content: 1440),
         Variant(name: "phone-light", w: 390, h: 844, dark: false, content: 390),
         Variant(name: "phone-dark", w: 390, h: 844, dark: true, content: 390),
         Variant(name: "settings-light", w: 640, h: 760, dark: false, content: 640),
