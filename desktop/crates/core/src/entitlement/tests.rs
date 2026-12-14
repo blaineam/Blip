@@ -358,8 +358,7 @@ fn cli_gate_locks_every_command_except_help_version_license_demo() {
             "get",
             "set",
             "settings",
-            "open",
-            "install-info"
+            "open"
         ]
     );
     for cmd in CLI_COMMANDS {
@@ -368,7 +367,15 @@ fn cli_gate_locks_every_command_except_help_version_license_demo() {
         assert!(msg.contains(&format!("blip-cli {cmd}")), "{msg}");
         assert!(msg.contains("completely optional"), "{msg}");
     }
-    for cmd in ["help", "version", "license", "--demo", "", "frobnicate"] {
+    for cmd in [
+        "help",
+        "version",
+        "license",
+        "install-info",
+        "--demo",
+        "",
+        "frobnicate",
+    ] {
         assert!(none.cli_gate(cmd).is_none(), "{cmd} is not gated");
     }
     let pro = Entitlement::new(vec![Box::new(Suite(true))]);

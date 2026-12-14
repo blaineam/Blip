@@ -160,9 +160,18 @@ step "line tab"
 # (an iperf3 server this device can reach) the test runs end to end and the verdict is checked.
 tap "Line" last
 alive "line tab"
-expect "iperf3 server" 10
-shot 8b-line-setup
-if [ -n "${LINE_SERVER:-}" ]; then
+# The Cable Speed Test is Blip Pro. A free build shows the locked tab (name, plain sentence and an
+# Unlock button); only a build that holds Pro (SMOKE_PRO=1) goes on to the setup and the live run,
+# which the hermetic Rust link tests cover in CI.
+if [ -z "${SMOKE_PRO:-}" ]; then
+    expect "Cable Speed Test" 10
+    expect "Unlock Blip Pro" 10
+    shot 8b-line-locked
+else
+    expect "iperf3 server" 10
+    shot 8b-line-setup
+fi
+if [ -n "${LINE_SERVER:-}" ] && [ -n "${SMOKE_PRO:-}" ]; then
     tap "iperf3 server \(host or host:port\)"
     sleep 2
     # Typing into a slow emulator can drop keys: check what landed, and retype if it is short.

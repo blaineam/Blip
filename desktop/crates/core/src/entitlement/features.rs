@@ -137,7 +137,8 @@ impl Feature {
     }
 }
 
-/// Every `blip-cli` command that does something.
+/// Every `blip-cli` command that does something. `install-info` (how this copy was installed, for
+/// support) is a diagnostic and stays free, like `set launchAtLogin`, which is free in the app too.
 pub const CLI_COMMANDS: &[&str] = &[
     "metric",
     "metrics",
@@ -153,7 +154,6 @@ pub const CLI_COMMANDS: &[&str] = &[
     "set",
     "settings",
     "open",
-    "install-info",
 ];
 
 /// `blip-cli` is automation (docs/PRO.md): every command needs Pro except help, version, the

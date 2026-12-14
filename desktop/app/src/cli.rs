@@ -85,7 +85,9 @@ pub fn run_with(args: Vec<String>, s: Settings, pro: &blip_core::entitlement::En
     crate::state::apply_language(&s.language);
     let cmd = positional(&args, 0).unwrap_or("");
     // Blip Pro: `set` and `trace` are automation. Say so plainly (exit 2) rather than failing oddly.
-    if let Some(text) = pro.cli_gate(cmd) {
+    // `set launchAtLogin` is free (the same setting is free in the app); every other `set` is Pro.
+    let free_set = cmd == "set" && positional(&args, 1) == Some("launchAtLogin");
+    if let Some(text) = pro.cli_gate(cmd).filter(|_| !free_set) {
         eprintln!("{text}");
         return 2;
     }
@@ -766,6 +768,12 @@ mod tests {
         assert_eq!(run_with(args(&[]), Settings::default(), &none), 1);
         assert_eq!(run_with(args(&["--demo"]), Settings::default(), &none), 1);
         assert!(none.cli_gate("license").is_none());
+        // How this copy was installed is a diagnostic, and launch at login is free in the app too.
+        assert_eq!(run_with(args(&["install-info"]), Settings::default(), &none), 0);
+        assert_eq!(
+            run_with(args(&["set", "showCPU", "off"]), Settings::default(), &none),
+            2
+        );
         // An unknown word is a usage error (exit 1), not a Pro message.
         assert_eq!(run_with(args(&["frobnicate"]), Settings::default(), &none), 1);
     }
