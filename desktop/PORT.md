@@ -100,8 +100,7 @@ asks `migration::features_in_use`; if not Pro and something is in use, `app.rs` 
 (`pro_ui::migration_ui`) with Turn Off Pro Features (`migration::turn_off`, sets `migrationHandled` in
 `settings.json`, never shown again) and Unlock Blip Pro (opens Settings › Blip Pro; flag stays unset, so it
 returns next launch).
-The Store add-on `blip_pro` is `crates/platform/src/win/store.rs` (Windows.Services.Store, run on a worker
-thread, answer cached in settings as `storeOwned` so Blip starts offline; non-Store builds never call it).
+The Microsoft Store build sells no add-on: Pro is a license key from the licensing service in every Windows build.
 UI: `app/src/pro_ui.rs` (Settings section, the small "Blip Pro" badge, locked blocks, migration window).
 Strings are in `tools/desktop_strings.json`; the support note has a test that all nine locales carry it.
 

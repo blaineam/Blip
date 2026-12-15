@@ -10,7 +10,7 @@ use blip_core::entitlement::{Feature, Source, FEATURES, SUPPORT_NOTE};
 use blip_core::{t, tf};
 
 use crate::settings_ui::{group, note};
-use crate::state::{App, StoreTask};
+use crate::state::App;
 use crate::theme::{self, secondary};
 
 static OPEN: AtomicBool = AtomicBool::new(false);
@@ -101,7 +101,6 @@ pub fn locked_block(ui: &mut egui::Ui, feature: Feature) {
 
 /// The Settings section.
 pub fn section(ui: &mut egui::Ui, app: &App, draft: &mut Draft) {
-    let store = blip_platform::is_packaged();
     group(ui, &t("Blip Pro"), |ui| {
         if SCROLL.swap(false, Ordering::Relaxed) {
             ui.scroll_to_cursor(Some(egui::Align::TOP));
@@ -130,36 +129,7 @@ pub fn section(ui: &mut egui::Ui, app: &App, draft: &mut Draft) {
             &t("Free: every monitor, the top-processes list, Blip Bench and two speed tests a day."),
         );
 
-        let owned_by_store = source == Source::Store;
-        if store && !owned_by_store {
-            ui.separator();
-            let info = app.store_info.lock().unwrap().clone();
-            ui.horizontal_wrapped(|ui| {
-                let label = match &info.price {
-                    Some(p) => tf("Buy for %@", &[p]),
-                    None => t("Buy Blip Pro"),
-                };
-                if ui.add_enabled(!info.busy, egui::Button::new(label)).clicked() {
-                    app.store_task(StoreTask::Buy);
-                }
-                if ui
-                    .add_enabled(!info.busy, egui::Button::new(t("Restore purchase")))
-                    .clicked()
-                {
-                    app.store_task(StoreTask::Restore);
-                }
-                if info.busy {
-                    ui.spinner();
-                } else if info.price.is_none() && info.message.is_none() {
-                    ui.label(RichText::new(t("Price loading…")).size(10.5).color(secondary(ui)));
-                }
-            });
-            if let Some(m) = &info.message {
-                note(ui, &t(m));
-            }
-        }
-
-        if !store && source == Source::None {
+        if source == Source::None {
             ui.separator();
             let info = app.license_info.lock().unwrap().clone();
             ui.horizontal_wrapped(|ui| {

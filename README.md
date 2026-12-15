@@ -76,7 +76,7 @@ Blip runs on **Windows 10 and 11 (x64 and ARM64) without administrator rights**:
 - **Keep Awake:** timed or until turned off, optionally keeping the display on. "Stay awake with the lid closed" sets the lid action for the session and restores it afterwards, even after a crash. There's also an idle mouse jiggle.
 - **`blip-cli`:** the Windows counterpart of the Mac's Shortcuts actions. It covers `metric <id>` (the same 37 ids), `snapshot`, `ping`, `trace`, `speedtest`, `disktest`, `bench`, `awake`, and `get`/`set` for settings.
 - **Localized** in the same nine languages as the Mac.
-- **Blip Pro on Windows:** traceroute and the hop map, unlimited and scheduled speed tests, the Cable Speed Test, Keep Awake, drive health, external disks, monochrome and custom colours, history and export, every `blip-cli` command and ending processes are [Blip Pro](#-blip-pro-optional) (a Microsoft Store add-on, or a license key for the direct download). The basic monitor, Blip Bench and 2 speed tests a day are free.
+- **Blip Pro on Windows:** traceroute and the hop map, unlimited and scheduled speed tests, the Cable Speed Test, Keep Awake, drive health, external disks, monochrome and custom colours, history and export, every `blip-cli` command and ending processes are [Blip Pro](#-blip-pro-optional) (a license key, bought through the licensing service, in the direct download and the Microsoft Store build alike). The basic monitor, Blip Bench and 2 speed tests a day are free.
 
 **What Windows keeps behind admin rights or drivers:** fan RPM and CPU die temperature need a kernel driver, so Blip shows ACPI thermal zones, GPU and drive temperatures, and clock throttling instead. SATA drives report temperature and the SMART pass/fail prediction; their full attribute tables need admin. Windows has no OS-shipped ML model, so the benchmark's Neural leg drops out.
 
@@ -283,7 +283,7 @@ Blip is free and MIT-licensed. The free app is the basic monitor. **Blip Pro** i
 |---|---|
 | Mac App Store, iPhone, iPad | One in-app purchase, universal across all three |
 | **Mac direct download and Homebrew cask** | **Free features only.** No Pro, no key. Pro is in the App Store version |
-| Windows, Microsoft Store | Store add-on |
+| Windows, Microsoft Store | License key (licensing service, Stripe checkout) |
 | Windows and Linux direct downloads | Offline license key `BLP1.<claims>.<signature>`, verified on your device with no account and no phone-home |
 | Android, Google Play | Free features only (no Play Billing, no purchase in the app) |
 | Android, direct APK | License key |

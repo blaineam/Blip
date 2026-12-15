@@ -72,30 +72,19 @@ pub struct Shared {
     pub awake: Mutex<KeepAwake>,
     pub awake_session: Mutex<Option<AwakeSession>>,
     pub wan_ip: Mutex<Option<String>>,
-    /// Blip Pro: the union of the license key, the Store add-on and (later) the Miller Suite.
+    /// Blip Pro: the union of the license key and (later) the Miller Suite.
     pub pro: Entitlement,
-    pub store_info: Mutex<StoreInfo>,
     pub license_info: Mutex<LicenseInfo>,
     /// The free daily speed-test counters (docs/PRO.md).
     allowance: Mutex<SpeedAllowance>,
     /// 'Some of what you use is now part of Blip Pro' (docs/PRO.md): see `check_migration`.
     migration: Mutex<MigrationState>,
-    /// The Microsoft Store has answered at least once this run (so a Store owner is not asked).
-    store_checked: std::sync::atomic::AtomicBool,
     repaint: Mutex<Option<Arc<dyn Fn() + Send + Sync>>>,
     last_auto_net: Mutex<Option<Instant>>,
     last_auto_disk: Mutex<Option<Instant>>,
 }
 
 pub type App = Arc<Shared>;
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum StoreTask {
-    /// At start-up: refresh the cached answer and the price.
-    Check,
-    Buy,
-    Restore,
-}
 
 /// The one-time 'Some of what you use is now part of Blip Pro' window.
 #[derive(Default)]
@@ -107,17 +96,7 @@ struct MigrationState {
     dismissed: bool,
 }
 
-/// What the Store last told Settings' Blip Pro section.
-#[derive(Default, Clone)]
-pub struct StoreInfo {
-    /// The Store's own formatted price; never hardcoded.
-    pub price: Option<String>,
-    pub busy: bool,
-    pub message: Option<String>,
-}
-
-/// The licence purchase flow (the Windows and Linux direct builds; the Store build buys through
-/// the Store): a started checkout waits here until the person says they have paid.
+/// The licence purchase flow (Windows and Linux, direct and Microsoft Store builds): a started checkout waits here until the person says they have paid.
 #[derive(Default, Clone)]
 pub struct LicenseInfo {
     pub busy: bool,
@@ -174,11 +153,9 @@ impl Shared {
             awake_session: Mutex::new(None),
             wan_ip: Mutex::new(None),
             pro,
-            store_info: Mutex::new(StoreInfo::default()),
             license_info: Mutex::new(LicenseInfo::default()),
             allowance: Mutex::new(SpeedAllowance::load()),
             migration: Mutex::new(MigrationState::default()),
-            store_checked: std::sync::atomic::AtomicBool::new(false),
             repaint: Mutex::new(None),
             last_auto_net: Mutex::new(None),
             last_auto_disk: Mutex::new(None),
@@ -286,53 +263,6 @@ impl Shared {
                 drop(i);
                 me.repaint();
             });
-    }
-
-    /// Asks the Microsoft Store about the `blip_pro` add-on on a worker thread. Does nothing
-    /// outside a Store package; offline, the answer cached in settings stays in force.
-    pub fn store_task(self: &App, task: StoreTask) {
-        if !blip_platform::is_packaged() {
-            return;
-        }
-        {
-            let mut i = self.store_info.lock().unwrap();
-            if i.busy {
-                return;
-            }
-            i.busy = true;
-            i.message = None;
-        }
-        let me = self.clone();
-        std::thread::Builder::new()
-            .name("blip-store".into())
-            .spawn(move || {
-                let owned = match task {
-                    StoreTask::Buy => blip_platform::store::purchase(),
-                    _ => blip_platform::store::owned(),
-                };
-                let price = (task == StoreTask::Check).then(blip_platform::store::price);
-                let mut message = None;
-                match owned {
-                    Ok(owned) => {
-                        me.pro.set_store_owned(owned);
-                        me.update_settings(|s| s.pro.store_owned = owned);
-                        if !owned && task == StoreTask::Restore {
-                            message = Some("Nothing to restore.".to_string());
-                        }
-                    }
-                    Err(e) => message = (task != StoreTask::Check).then_some(e),
-                }
-                me.store_checked.store(true, std::sync::atomic::Ordering::Relaxed);
-                let mut i = me.store_info.lock().unwrap();
-                if let Some(Ok(p)) = price {
-                    i.price = Some(p).filter(|p| !p.is_empty());
-                }
-                i.message = message;
-                i.busy = false;
-                drop(i);
-                me.repaint();
-            })
-            .expect("spawn store check");
     }
 
     /// Applies a settings change and persists it.
@@ -560,9 +490,6 @@ impl Shared {
     fn check_migration(&self, snap: &Snapshot) {
         let mut m = self.migration.lock().unwrap();
         if m.checked {
-            return;
-        }
-        if blip_platform::is_packaged() && !self.store_checked.load(std::sync::atomic::Ordering::Relaxed) {
             return;
         }
         m.checked = true;

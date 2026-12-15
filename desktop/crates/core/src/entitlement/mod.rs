@@ -28,7 +28,7 @@ use crate::settings::Settings;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Source {
     None,
-    /// The Microsoft Store durable add-on.
+    /// Reserved: no build sells a Store add-on any more; kept so older settings files still load.
     Store,
     /// An offline license key.
     License,
@@ -288,9 +288,8 @@ impl Provider for LicenseProvider {
     }
 }
 
-/// The Microsoft Store durable add-on `blip_pro`. The answer comes from
-/// `blip_platform::store` on a worker thread; until it arrives, the last answer cached in
-/// settings is used, so Blip starts offline.
+/// A former Microsoft Store add-on answer, read from settings. Nothing sets it any more (the Store
+/// build sells no add-on), so it stays false; the provider remains so older settings files load.
 pub struct StoreProvider {
     owned: AtomicBool,
 }

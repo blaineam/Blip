@@ -46,7 +46,7 @@ Every feature is checked through one function (`Entitlement.allows(feature)`), a
 | **Mac direct download and the Homebrew cask** | **Free features only.** No license key, no purchase. Locked controls say Pro lives in the App Store version and link to it |
 | Android, Google Play | **Free features only.** No purchase, no key field, no payment link inside the Play build (Play's payments policy would require Play Billing; Blip uses none, in any app) |
 | Android, direct build (GitHub / F-Droid-style repo) | License key (sold on the web by the shared licensing service, outside this app) |
-| Windows, Microsoft Store | Store add-on `blip_pro` |
+| Windows, Microsoft Store | License key (the Store sells no add-on) |
 | Windows and Linux direct downloads | License key |
 
 ## Price and ids (proposed)

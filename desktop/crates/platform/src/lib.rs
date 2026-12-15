@@ -120,27 +120,6 @@ pub fn is_packaged() -> bool {
     }
 }
 
-/// Blip Pro's Microsoft Store durable add-on (`blip_pro`). Every function blocks on the Store, so
-/// call it from a worker thread. Off Windows, or outside the Store package, each returns an error
-/// (the caller then keeps its cached answer).
-pub mod store {
-    #[cfg(windows)]
-    pub use crate::win::store::{owned, price, purchase};
-
-    #[cfg(not(windows))]
-    pub fn owned() -> Result<bool, String> {
-        Err("The Microsoft Store isn't available right now.".into())
-    }
-    #[cfg(not(windows))]
-    pub fn price() -> Result<String, String> {
-        owned().map(|_| String::new())
-    }
-    #[cfg(not(windows))]
-    pub fn purchase() -> Result<bool, String> {
-        owned()
-    }
-}
-
 /// Start Blip when the user signs in (HKCU Run key or the package's startup task on Windows,
 /// XDG autostart on Linux).
 pub fn set_launch_at_login(enabled: bool) -> Result<(), String> {

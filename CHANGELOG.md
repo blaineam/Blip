@@ -1,5 +1,9 @@
 # Changelog
 
+## Windows: the Microsoft Store build no longer offers a Store add-on — 2026-12-15
+
+- **Windows:** Blip Pro in every Windows build, the Microsoft Store package included, is a license key from the licensing service (Stripe checkout, "I've paid", Activate), so `blip-cli` and the other Pro features work the same everywhere. The Store `blip_pro` add-on purchase, restore and price lookup were removed.
+
 ## Terms of Use and Privacy links (App Store) — 2026-12-14
 
 - **App Store:** the Blip Pro paywall now shows Terms of Use (Apple's standard EULA) and Privacy Policy links, and the Terms of Use link sits next to the privacy link in the App Store description, in all 9 languages. Apple requires both wherever a purchase is offered.
