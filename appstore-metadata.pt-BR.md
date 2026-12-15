@@ -23,7 +23,6 @@ GPU — Uso da GPU Apple Silicon, nome do renderizador e número de núcleos.*
 Bateria — Carga, saúde, ciclos, temperatura, tempo restante e status de carregamento.*
 Ventoinhas e Temperatura — RPM por ventoinha com faixas mín./máx., além das temperaturas de CPU e GPU.*
 Processos — Os 5 maiores por CPU e memória, com ícones. Encerrar processos (Pro, compra no app).*
-Sistema — Modelo do Mac, versão do macOS, tempo ativo, estado térmico e o consumo do próprio Blip.
 As métricas marcadas com * exigem acesso ao hardware. Instale o app gratuito Blip Helper para liberá-las, em github.com/blaineam/blip.
 
 Teste e automatize:

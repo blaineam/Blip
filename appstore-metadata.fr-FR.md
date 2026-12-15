@@ -20,10 +20,9 @@ Mémoire — Pourcentage d'utilisation en un coup d'œil. Détail : RAM totale, 
 Réseau — Connectivité en direct dans la barre des menus. Débits montant/descendant, interfaces avec leurs IP, détection VPN (Tailscale, WireGuard), IP publique révélée d'un geste et historique.
 Disque — Votre disque interne avec espace utilisé et libre, vitesses de lecture/écriture en temps réel, données transférées depuis le démarrage et graphique d'E/S. Disques externes et santé du disque (Pro, achat intégré).*
 GPU — Utilisation du GPU Apple Silicon, nom du moteur de rendu et nombre de cœurs.*
-Batterie — Charge, santé, cycles, température, autonomie restante et état de charge.*
+Batterie — Charge, santé, cycles, température, autonomie et charge.*
 Ventilateurs et températures — Régime de chaque ventilateur avec plages min/max, températures CPU et GPU.*
-Processus — Le top 5 par CPU et par mémoire, avec icônes. Fermer un processus (Pro, achat intégré).*
-Système — Modèle de Mac, version de macOS, temps de fonctionnement, état thermique et empreinte mémoire de Blip.
+Processus — Le top 5 par CPU et par mémoire. Fermer un processus (Pro, achat intégré).*
 Les mesures marquées * exigent un accès matériel. Installez l'app gratuite Blip Helper pour les débloquer : github.com/blaineam/blip.
 
 Tester et automatiser :

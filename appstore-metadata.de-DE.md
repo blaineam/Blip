@@ -23,7 +23,6 @@ GPU – Auslastung der Apple Silicon GPU, Renderer-Name, Kernanzahl und Verlaufs
 Batterie – Ladestand, Gesundheitszustand, Ladezyklen, Temperatur, Restlaufzeit, Ladestatus.*
 Lüfter & Temperaturen – Drehzahl pro Lüfter mit Min-/Max-Bereich, dazu CPU- und GPU-Temperaturen.*
 Top-Prozesse – Die fünf aktivsten nach CPU und Speicher, mit App-Symbolen und Delta-Messungen, die zur Aktivitätsanzeige passen. Prozesse beenden (Pro, In-App-Kauf).*
-System – Mac-Modell, macOS-Version, Laufzeit, thermischer Zustand und Blips eigener Speicherverbrauch.
 Mit * markierte Werte erfordern Hardwarezugriff. Installiere dafür die kostenlose Begleit-App Blip Helper: github.com/blaineam/blip.
 
 Testen und automatisieren:

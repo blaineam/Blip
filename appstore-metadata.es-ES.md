@@ -22,8 +22,7 @@ Disco: tu disco interno con espacio usado y libre, velocidades de lectura y escr
 GPU: uso de la GPU de Apple Silicon, nombre del renderizador y número de núcleos.*
 Batería: carga, salud, ciclos, temperatura, tiempo restante y estado de carga.*
 Ventiladores y temperatura: RPM por ventilador con rangos mín./máx., más temperaturas de CPU y GPU.*
-Procesos: los 5 que más CPU y memoria consumen, con iconos. Finalizar procesos (Pro, compra dentro de la app).*
-Sistema: modelo de Mac, versión de macOS, tiempo activo, estado térmico y la memoria de Blip.
+Procesos: los 5 que más CPU y memoria consumen. Finalizar procesos (Pro, compra dentro de la app).*
 Las métricas marcadas con * requieren acceso a nivel de hardware. Instala la app gratuita Blip Helper para desbloquearlas, en github.com/blaineam/blip.
 
 Prueba y automatiza:

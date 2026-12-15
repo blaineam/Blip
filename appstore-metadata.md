@@ -21,7 +21,6 @@ GPU — Apple Silicon GPU utilization, renderer name, core count, and a historic
 Battery — Charge, health, cycle count, temperature, time remaining, charging status, power source, and condition.*
 Fans & Thermals — RPM per fan with min/max ranges, plus CPU and GPU temperatures read straight from the SMC.*
 Top Processes — Top 5 by CPU and memory, with app icons and delta-based measurements that match Activity Monitor. Ending a process (Pro, in-app purchase).*
-System — Mac model, macOS version, uptime, thermal state, and Blip's own memory footprint so you can verify it stays tiny.
 Metrics marked * need hardware-level access. Install the free Blip Helper companion app to unlock them, at github.com/blaineam/blip.
 
 Test and automate:
