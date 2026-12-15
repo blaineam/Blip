@@ -57,7 +57,7 @@ systemmonitor,cpu auslastung,arbeitsspeicher,menüleiste,aktivitätsanzeige,gpu,
 Jetzt auch für iPhone und iPad. Blip Bench, benotete Speedtests: eine App für Mac und iOS. Extras wie Traceroute: optionales Blip Pro (In-App-Kauf).
 
 ## whats_new
-2.1.0 — Blip Pro, ganz freiwillig.
+2.1.1 — Blip Pro, ganz freiwillig.
 
 * Blip Pro ist ein völlig freiwilliger, einmaliger In-App-Kauf, der die kostenpflichtigen Funktionen freischaltet, jeweils mit „Pro“ gekennzeichnet. Der Basis-Monitor, Blip Bench und 2 Speedtests am Tag bleiben kostenlos.
 * Der neue Kabel-Speedtest (Pro, In-App-Kauf) prüft eine Ethernet-Strecke mit 1, 2,5, 5 oder 10 Gbit/s gegen einen beliebigen iperf3-Server: Durchsatz in beide Richtungen, Neuübertragungen, UDP-Verlust und Jitter, Latenz und ausgehandelte Verbindungsgeschwindigkeit – mit einem Urteil, das ein schlechtes Kabel von einem ausgelasteten Server unterscheidet.
@@ -87,13 +87,13 @@ Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes
 Datenschutzerklärung: https://wemiller.com/privacy/
 
 ## whats_new_ios
-2.1.0 — Blip Pro, ganz freiwillig.
+2.1.1 — Blip Pro, ganz freiwillig.
 
 * Blip Pro ist ein völlig freiwilliger, einmaliger In-App-Kauf, der die kostenpflichtigen Funktionen freischaltet, jeweils mit „Pro“ gekennzeichnet. Der Basis-Monitor, Blip Bench und 2 Speedtests am Tag bleiben kostenlos.
 * Der neue Kabel-Speedtest (Pro, In-App-Kauf) im Tab „Geschwindigkeit“ prüft eine Ethernet-Strecke mit 1, 2,5, 5 oder 10 Gbit/s gegen einen beliebigen iperf3-Server: Durchsatz in beide Richtungen, Neuübertragungen, UDP-Verlust und Jitter, Latenz und ausgehandelte Verbindungsgeschwindigkeit – mit einem Urteil, das ein schlechtes Kabel von einem ausgelasteten Server unterscheidet.
 
 ## whats_new_macos
-2.1.0 — Blip Pro, ganz freiwillig.
+2.1.1 — Blip Pro, ganz freiwillig.
 
 * Blip Pro ist ein völlig freiwilliger, einmaliger In-App-Kauf, der die kostenpflichtigen Funktionen freischaltet, jeweils mit „Pro“ gekennzeichnet. Der Basis-Monitor, Blip Bench und 2 Speedtests am Tag bleiben kostenlos.
 * Der neue Kabel-Speedtest (Pro, In-App-Kauf) in den Einstellungen prüft eine Ethernet-Strecke mit 1, 2,5, 5 oder 10 Gbit/s gegen einen beliebigen iperf3-Server: Durchsatz in beide Richtungen, Neuübertragungen, UDP-Verlust und Jitter, Latenz und ausgehandelte Verbindungsgeschwindigkeit – mit einem Urteil, das ein schlechtes Kabel von einem ausgelasteten Server unterscheidet.
