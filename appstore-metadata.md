@@ -47,6 +47,9 @@ One optional, one-time purchase unlocks unlimited and scheduled speed tests, the
 
 Blip Pro is completely optional. Blip is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the free app stays free either way.
 
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://wemiller.com/privacy/
+
 ## description_ios
 Blip puts honest device stats, a real benchmark, and serious network tools on your iPhone and iPad — the same featherlight philosophy as Blip for Mac — free to use, in one app, with an optional Pro unlock.
 
@@ -67,6 +70,9 @@ One optional, one-time purchase unlocks unlimited and scheduled speed tests, the
 Blip Pro is completely optional. Blip is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the free app stays free either way.
 
 No accounts, no ads, no tracking. Everything Blip shows is what iOS honestly exposes to a well-behaved app.
+
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://wemiller.com/privacy/
 
 ## review_notes_ios
 <!-- App Review Information → Notes for the iOS version, applied by rocket meta Blip.

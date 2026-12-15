@@ -57,6 +57,9 @@ Blip Pro（可选的 App 内购买）：
 
 Blip Pro 完全可选。Blip 是由一个人利用业余时间维护的 24 多款 App 之一，这些 App 的收入不足以维持生活。你的支持将用于开发新功能，以及应对每款新设备和每次软件更新所需的修复。如果你觉得 Blip 有用，我会很感激，而且无论如何，免费版都将继续免费。
 
+使用条款 (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+隐私政策: https://wemiller.com/privacy/
+
 ## keywords
 系统监控,CPU占用,内存占用,菜单栏,活动监视器,电池健康度,风扇转速,显卡,温度监控,状态栏,硬件监测,内存清理
 
@@ -89,6 +92,9 @@ Blip Pro（可选的 App 内购买）：
 Blip Pro 完全可选。Blip 是由一个人利用业余时间维护的 24 多款 App 之一，这些 App 的收入不足以维持生活。你的支持将用于开发新功能，以及应对每款新设备和每次软件更新所需的修复。如果你觉得 Blip 有用，我会很感激，而且无论如何，免费版都将继续免费。
 
 无需账户，没有广告，不做追踪。Blip 显示的一切，都是 iOS 向合规 App 如实开放的信息。
+
+使用条款 (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+隐私政策: https://wemiller.com/privacy/
 
 ## whats_new_ios
 2.1.0 — Blip Pro，完全自愿。

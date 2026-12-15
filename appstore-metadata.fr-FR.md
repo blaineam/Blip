@@ -47,6 +47,9 @@ Un achat unique et facultatif débloque : tests de vitesse illimités et planifi
 
 Blip Pro est entièrement facultatif. Blip fait partie de plus de 24 apps entretenues par une seule personne sur son temps libre, et elles ne rapportent pas de quoi vivre. Votre soutien finance de nouvelles fonctions et les correctifs qu'exigent chaque nouvel appareil et chaque mise à jour logicielle. Si Blip vous est utile, c'est apprécié, et l'app gratuite reste gratuite dans tous les cas.
 
+Conditions d’utilisation (CLUF): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Politique de confidentialité: https://wemiller.com/privacy/
+
 ## keywords
 moniteur système,cpu,processeur,mémoire,barre des menus,gpu,batterie,ventilateur,température,ram
 
@@ -79,6 +82,9 @@ Un achat unique et facultatif débloque : tests de vitesse illimités et planifi
 Blip Pro est entièrement facultatif. Blip fait partie de plus de 24 apps entretenues par une seule personne sur son temps libre, et elles ne rapportent pas de quoi vivre. Votre soutien finance de nouvelles fonctions et les correctifs qu'exigent chaque nouvel appareil et chaque mise à jour logicielle. Si Blip vous est utile, c'est apprécié, et l'app gratuite reste gratuite dans tous les cas.
 
 Aucun compte, aucune publicité, aucun pistage. Tout ce que Blip affiche, iOS le met ouvertement à la disposition des apps qui respectent les règles.
+
+Conditions d’utilisation (CLUF): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Politique de confidentialité: https://wemiller.com/privacy/
 
 ## whats_new_ios
 2.1.0 — Blip Pro, entièrement facultatif.

@@ -57,6 +57,9 @@ Blip Pro(선택 사항인 앱 내 구입):
 
 Blip Pro는 전적으로 선택 사항입니다. Blip은 한 사람이 여가 시간에 관리하는 24개 이상의 앱 중 하나이며, 이 앱들만으로는 생계를 유지하기 어렵습니다. 보내 주시는 후원은 새로운 기능과, 새 기기와 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. Blip이 유용하셨다면 감사한 일이며, 무료 앱은 어느 쪽이든 계속 무료입니다.
 
+이용 약관(EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+개인정보 처리방침: https://wemiller.com/privacy/
+
 ## keywords
 시스템 모니터,CPU 사용량,메모리,메뉴 막대,활성 상태 보기,GPU,배터리 성능,팬 속도,맥,시스템 정보,온도
 
@@ -89,6 +92,9 @@ Blip Pro(선택 사항인 앱 내 구입):
 Blip Pro는 전적으로 선택 사항입니다. Blip은 한 사람이 여가 시간에 관리하는 24개 이상의 앱 중 하나이며, 이 앱들만으로는 생계를 유지하기 어렵습니다. 보내 주시는 후원은 새로운 기능과, 새 기기와 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. Blip이 유용하셨다면 감사한 일이며, 무료 앱은 어느 쪽이든 계속 무료입니다.
 
 계정 없음, 광고 없음, 추적 없음. Blip이 보여주는 모든 정보는 iOS가 규칙을 지키는 앱에 있는 그대로 공개하는 것입니다.
+
+이용 약관(EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+개인정보 처리방침: https://wemiller.com/privacy/
 
 ## whats_new_ios
 2.1.0 — Blip Pro는 선택 사항입니다.

@@ -47,6 +47,9 @@ Ein einmaliger, optionaler Kauf schaltet frei: unbegrenzte und geplante Speedtes
 
 Blip Pro ist völlig optional. Blip ist eine von mehr als 24 Apps, die eine einzelne Person in ihrer Freizeit pflegt, und sie reichen nicht zum Leben. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordern. Wenn du Blip nützlich findest, freut es mich, und die kostenlose App bleibt in jedem Fall kostenlos.
 
+Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Datenschutzerklärung: https://wemiller.com/privacy/
+
 ## keywords
 systemmonitor,cpu auslastung,arbeitsspeicher,menüleiste,aktivitätsanzeige,gpu,akku,lüfter,mac
 
@@ -79,6 +82,9 @@ Ein einmaliger, optionaler Kauf schaltet frei: unbegrenzte und geplante Speedtes
 Blip Pro ist völlig optional. Blip ist eine von mehr als 24 Apps, die eine einzelne Person in ihrer Freizeit pflegt, und sie reichen nicht zum Leben. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordern. Wenn du Blip nützlich findest, freut es mich, und die kostenlose App bleibt in jedem Fall kostenlos.
 
 Keine Accounts, keine Werbung, kein Tracking. Blip zeigt genau das, was iOS einer regelkonformen App offen zur Verfügung stellt.
+
+Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Datenschutzerklärung: https://wemiller.com/privacy/
 
 ## whats_new_ios
 2.1.0 — Blip Pro, ganz freiwillig.

@@ -47,6 +47,9 @@ Uma compra única e opcional libera: testes de velocidade ilimitados e agendados
 
 O Blip Pro é totalmente opcional. O Blip é um dos mais de 24 apps mantidos por uma única pessoa no tempo livre, e eles não rendem o suficiente para viver. Seu apoio financia novos recursos e as correções que cada novo aparelho e cada atualização de software exigem. Se o Blip é útil para você, isso é apreciado, e o app gratuito continua gratuito de qualquer forma.
 
+Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de Privacidade: https://wemiller.com/privacy/
+
 ## keywords
 monitor de sistema,cpu,uso de memória,barra de menus,gpu,bateria,ventoinha,temperatura,mac
 
@@ -79,6 +82,9 @@ Uma compra única e opcional libera: testes de velocidade ilimitados e agendados
 O Blip Pro é totalmente opcional. O Blip é um dos mais de 24 apps mantidos por uma única pessoa no tempo livre, e eles não rendem o suficiente para viver. Seu apoio financia novos recursos e as correções que cada novo aparelho e cada atualização de software exigem. Se o Blip é útil para você, isso é apreciado, e o app gratuito continua gratuito de qualquer forma.
 
 Sem contas, sem anúncios, sem rastreamento. Tudo o que o Blip mostra é o que o iOS disponibiliza abertamente para apps que seguem as regras.
+
+Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de Privacidade: https://wemiller.com/privacy/
 
 ## whats_new_ios
 2.1.0 — Blip Pro, totalmente opcional.

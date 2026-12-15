@@ -47,6 +47,9 @@ Un acquisto unico e facoltativo sblocca: speed test illimitati e programmati, te
 
 Blip Pro è del tutto facoltativo. Blip è una delle oltre 24 app mantenute da una sola persona nel tempo libero, e non rendono abbastanza per viverci. Il tuo supporto finanzia nuove funzioni e le correzioni che ogni nuovo dispositivo e aggiornamento software richiede. Se trovi utile Blip, è apprezzato, e l'app gratuita resta gratuita in ogni caso.
 
+Termini di utilizzo (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Informativa sulla privacy: https://wemiller.com/privacy/
+
 ## keywords
 monitor sistema,cpu,ram,memoria,batteria,ventole,gpu,barra menu,temperatura,monitoraggio attività
 
@@ -79,6 +82,9 @@ Un acquisto unico e facoltativo sblocca: speed test illimitati e programmati, te
 Blip Pro è del tutto facoltativo. Blip è una delle oltre 24 app mantenute da una sola persona nel tempo libero, e non rendono abbastanza per viverci. Il tuo supporto finanzia nuove funzioni e le correzioni che ogni nuovo dispositivo e aggiornamento software richiede. Se trovi utile Blip, è apprezzato, e l'app gratuita resta gratuita in ogni caso.
 
 Nessun account, nessuna pubblicità, nessun tracciamento. Tutto ciò che Blip mostra è ciò che iOS mette apertamente a disposizione delle app che rispettano le regole.
+
+Termini di utilizzo (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Informativa sulla privacy: https://wemiller.com/privacy/
 
 ## whats_new_ios
 2.1.0 — Blip Pro, del tutto facoltativo.
