@@ -1,5 +1,9 @@
 # Changelog
 
+## Terms of Use and Privacy links (App Store) — 2026-12-14
+
+- **App Store:** the Blip Pro paywall now shows Terms of Use (Apple's standard EULA) and Privacy Policy links, and the Terms of Use link sits next to the privacy link in the App Store description, in all 9 languages. Apple requires both wherever a purchase is offered.
+
 ## Android: backups turned off — 2026-12-13
 
 - **Security (Android):** `android:allowBackup` is now `false`, so Auto Backup and `adb backup` no longer copy the app's settings, saved server addresses and speed-test history off the device. Trade-off: that data does not carry over to a new phone through Google backup; it starts fresh.

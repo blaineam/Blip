@@ -137,6 +137,14 @@ struct ProSheet: View {
                             .padding(.vertical, 2)
                             .disabled(store.isWorking)
                             .accessibilityIdentifier("ProRestoreButton")
+                        HStack(spacing: 14) {
+                            Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                                .accessibilityIdentifier("ProTermsLink")
+                            Link("Privacy Policy", destination: URL(string: "https://wemiller.com/privacy/")!)
+                                .accessibilityIdentifier("ProPrivacyLink")
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     }
                 }
                 if let onDone {
