@@ -3,7 +3,7 @@
 
 pub const LANGS: [&str; 8] = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans"];
 
-pub static TABLE: [(&str, [&str; 8]); 864] = [
+pub static TABLE: [(&str, [&str; 8]); 866] = [
     (" The server's CPU was %@%% busy.", [" Die CPU des Servers war zu %@ %% ausgelastet.", " La CPU del servidor estaba al %@ %%.", " Le processeur du serveur était occupé à %@ %%.", " La CPU del server era occupata al %@%%.", " サーバの CPU 使用率は %@%% でした。", " 서버 CPU 사용률이 %@%% 였습니다.", " A CPU do servidor estava em %@%%.", " 服务器 CPU 占用率为 %@%%。"]),
     (" This device was near its CPU limit (%@%% of one core).", [" Dieses Gerät war nahe an seiner CPU-Grenze (%@ %% eines Kerns).", " Este dispositivo estaba cerca de su límite de CPU (%@ %% de un núcleo).", " Cet appareil approchait de sa limite de processeur (%@ %% d’un cœur).", " Questo dispositivo era vicino al limite della CPU (%@%% di un core).", " このデバイスは CPU の上限に近づいていました(1 コアの %@%%)。", " 이 기기는 CPU 한계에 가까웠습니다(1코어의 %@%%).", " Este dispositivo estava perto do limite de CPU (%@%% de um núcleo).", " 此设备的 CPU 接近上限(单核的 %@%%)。"]),
     ("%.2f%% loss", ["%.2f %% Verlust", "%.2f %% de pérdida", "%.2f %% de perte", "%.2f %% di perdita", "損失 %.2f %%", "손실 %.2f %%", "%.2f %% de perda", "丢包 %.2f %%"]),
@@ -506,6 +506,7 @@ pub static TABLE: [(&str, [&str; 8]); 864] = [
     ("Pressure", ["Druck", "Presión", "Pression", "Pressione", "プレッシャー", "압박", "Pressão", "压力"]),
     ("Preview:", ["Vorschau:", "Vista previa:", "Aperçu :", "Anteprima:", "プレビュー:", "미리보기:", "Prévia:", "预览："]),
     ("Price loading…", ["Preis wird geladen …", "Cargando precio…", "Chargement du prix…", "Caricamento del prezzo…", "価格を読み込み中…", "가격 불러오는 중…", "Carregando preço…", "正在加载价格…"]),
+    ("Privacy Policy", ["Datenschutzerklärung", "Política de privacidad", "Politique de confidentialité", "Informativa sulla privacy", "プライバシーポリシー", "개인정보 처리방침", "Política de Privacidade", "隐私政策"]),
     ("Pro", ["Pro", "Pro", "Pro", "Pro", "Pro", "Pro", "Pro", "Pro"]),
     ("Probing…", ["Prüfen…", "Sondeando…", "Sondage…", "Rilevamento…", "調査中…", "탐색 중…", "Sondando…", "探测中…"]),
     ("Profile", ["Profil", "Perfil", "Profil", "Profilo", "プロファイル", "프로파일", "Perfil", "模式"]),
@@ -668,6 +669,7 @@ pub static TABLE: [(&str, [&str; 8]); 864] = [
     ("Temp", ["Temp.", "Temp.", "Temp.", "Temp.", "温度", "온도", "Temp.", "温度"]),
     ("Temperature", ["Temperatur", "Temperatura", "Température", "Temperatura", "温度", "온도", "Temperatura", "温度"]),
     ("Temperatures", ["Temperaturen", "Temperaturas", "Températures", "Temperature", "温度", "온도", "Temperaturas", "温度"]),
+    ("Terms of Use", ["Nutzungsbedingungen", "Términos de uso", "Conditions d’utilisation", "Termini di utilizzo", "利用規約", "이용 약관", "Termos de Uso", "使用条款"]),
     ("Test Size", ["Testgröße", "Tamaño de la prueba", "Taille du test", "Dimensione test", "テストサイズ", "테스트 크기", "Tamanho do Teste", "测试大小"]),
     ("Test again", ["Erneut testen", "Probar de nuevo", "Tester à nouveau", "Prova di nuovo", "もう一度テスト", "다시 테스트", "Testar de novo", "再测一次"]),
     ("Test automatically", ["Automatisch testen", "Probar automáticamente", "Tester automatiquement", "Testa automaticamente", "自動的にテスト", "자동으로 테스트", "Testar automaticamente", "自动测试"]),

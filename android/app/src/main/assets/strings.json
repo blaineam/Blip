@@ -6850,6 +6850,16 @@
 "Carregando preço…",
 "正在加载价格…"
 ],
+"Privacy Policy": [
+"Datenschutzerklärung",
+"Política de privacidad",
+"Politique de confidentialité",
+"Informativa sulla privacy",
+"プライバシーポリシー",
+"개인정보 처리방침",
+"Política de Privacidade",
+"隐私政策"
+],
 "Private DNS": [
 "Privates DNS",
 "DNS privado",
@@ -8909,6 +8919,16 @@
 "온도",
 "Temperaturas",
 "温度"
+],
+"Terms of Use": [
+"Nutzungsbedingungen",
+"Términos de uso",
+"Conditions d’utilisation",
+"Termini di utilizzo",
+"利用規約",
+"이용 약관",
+"Termos de Uso",
+"使用条款"
 ],
 "Test External Volume…": [
 "Externes Volume testen …",
