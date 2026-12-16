@@ -5520,6 +5520,16 @@
 "Métricas",
 "指标"
 ],
+"Miller Suite or Ultimate subscriber? Paste your Blip Pro license key to unlock it here.": [
+"Miller Suite oder Ultimate abonniert? Füge deinen Blip-Pro-Lizenzschlüssel ein, um Pro hier freizuschalten.",
+"¿Suscriptor de Miller Suite o Ultimate? Pega tu clave de licencia de Blip Pro para desbloquearlo aquí.",
+"Abonné à Miller Suite ou Ultimate ? Collez votre clé de licence Blip Pro pour la débloquer ici.",
+"Abbonato a Miller Suite o Ultimate? Incolla la tua chiave di licenza di Blip Pro per sbloccarlo qui.",
+"Miller Suite または Ultimate をご利用ですか？ Blip Pro のライセンスキーを貼り付けると、ここで有効になります。",
+"Miller Suite 또는 Ultimate 구독자이신가요? Blip Pro 라이선스 키를 붙여넣으면 여기서 잠금이 해제됩니다.",
+"Assinante do Miller Suite ou Ultimate? Cole sua chave de licença do Blip Pro para desbloqueá-lo aqui.",
+"是 Miller Suite 或 Ultimate 订阅用户？粘贴你的 Blip Pro 许可证密钥即可在此解锁。"
+],
 "Min: %lld": [
 "Min: %lld",
 "Mín.: %lld",
@@ -9069,6 +9079,16 @@
 "이 라이선스 키는 Blip에서 유효하지 않습니다.",
 "Essa chave de licença não é válida para o Blip.",
 "该许可证密钥对 Blip 无效。"
+],
+"That license key was not accepted. Check that you copied all of it.": [
+"Dieser Lizenzschlüssel wurde nicht akzeptiert. Prüfe, ob du ihn vollständig kopiert hast.",
+"No se aceptó esa clave de licencia. Comprueba que la copiaste completa.",
+"Cette clé de licence n’a pas été acceptée. Vérifiez que vous l’avez copiée en entier.",
+"Questa chiave di licenza non è stata accettata. Controlla di averla copiata per intero.",
+"そのライセンスキーは受け付けられませんでした。すべてコピーされているか確認してください。",
+"해당 라이선스 키가 받아들여지지 않았습니다. 전체를 복사했는지 확인하세요.",
+"Essa chave de licença não foi aceita. Confira se você a copiou por inteiro.",
+"该许可证密钥未被接受。请确认已完整复制。"
 ],
 "That metric doesn't exist.": [
 "Diese Metrik existiert nicht.",
