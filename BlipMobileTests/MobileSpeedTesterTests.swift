@@ -204,15 +204,6 @@ final class MobileSpeedTesterTests: XCTestCase {
         XCTAssertGreaterThan(reports.value[0], 0)
         XCTAssertGreaterThanOrEqual(counter.elapsed, 0)
     }
-}
-
-/// Tiny thread-safe box for values written from @Sendable callbacks.
-final class LockedBox<T>: @unchecked Sendable {
-    private let lock = NSLock()
-    private var _value: T
-    init(_ v: T) { _value = v }
-    var value: T { lock.lock(); defer { lock.unlock() }; return _value }
-    func mutate(_ f: (inout T) -> Void) { lock.lock(); f(&_value); lock.unlock() }
 
     // MARK: - Server address rules (ATS no longer allows arbitrary loads)
 
@@ -227,4 +218,13 @@ final class LockedBox<T>: @unchecked Sendable {
         XCTAssertNil(url("http://speed.example.com"), "plain HTTP to a public name must be refused")
         XCTAssertNil(url("http://"))
     }
+}
+
+/// Tiny thread-safe box for values written from @Sendable callbacks.
+final class LockedBox<T>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var _value: T
+    init(_ v: T) { _value = v }
+    var value: T { lock.lock(); defer { lock.unlock() }; return _value }
+    func mutate(_ f: (inout T) -> Void) { lock.lock(); f(&_value); lock.unlock() }
 }
