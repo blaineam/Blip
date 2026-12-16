@@ -45,7 +45,7 @@ class LicenceTest {
     private fun verify(token: String, at: Long = now, revoked: Set<String> = emptySet()) = License.verify(token, at, keys, revoked)
 
     @Test
-    fun pinsComeFromTheEndpointsFileAndStartOnTest() {
+    fun pinsComeFromTheEndpointsFileAndReleaseUsesLive() {
         val test = Endpoints.parse(env = "test")
         val live = Endpoints.parse(env = "live")
         assertEquals("https://licensed-test.wemiller.com", test.baseUrl)
@@ -55,7 +55,11 @@ class LicenceTest {
             e.keys.forEach { assertEquals(32, Base64.getUrlDecoder().decode(it).size) }
         }
         assertTrue(test.keys.intersect(live.keys.toSet()).isEmpty())
-        assertEquals("test", Endpoints.active().name)
+        // The service has been live since 2026-12-13: the shipped default is the live service and key, never the test one.
+        assertEquals("live", Endpoints.active().name)
+        assertEquals("https://licensed.wemiller.com", Endpoints.active().baseUrl)
+        assertEquals(live.keys, Endpoints.active().keys)
+        assertTrue(Endpoints.active().keys.intersect(test.keys.toSet()).isEmpty())
         // The first design's single issuer key is gone.
         assertFalse(Endpoints.RAW.contains("SigdiZ4tG9fr8ChOcbqfGXfmQS3iuk92VtxJw0GGdJ4"))
     }

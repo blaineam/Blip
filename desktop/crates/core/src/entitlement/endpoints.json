@@ -1,6 +1,6 @@
 {
   "_comment": "One switch for every client (Windows, Linux, Android direct, desktop, TS, Kotlin, Swift): read `active`, take that environment's baseUrl and pinned public keys. Flip `active` to \"live\" (or set the app's LICENSING_ENV override) to go live: no code change. `publicKeys` are the Ed25519 public keys (base64url) printed by `npm run keygen` for that environment's signing seed; fill them in when the owner creates each seed. Clients verify licences offline against these pinned keys, never against whatever the server says.",
-  "active": "test",
+  "active": "live",
   "environments": {
     "test": {
       "baseUrl": "https://licensed-test.wemiller.com",

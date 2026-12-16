@@ -1,6 +1,6 @@
 //! The licensing Worker's address and pinned public keys, read from `endpoints.json` (a copy of
-//! the Licensing repo's `clients/endpoints.json`: one switch for every client). `active` picks the
-//! environment; `LICENSING_ENV=test|live` overrides it. Licences are verified offline against the
+//! the Licensing repo's `clients/endpoints.json`: one switch for every client). `active` ("live") picks the
+//! environment; `LICENSING_ENV=test|live` overrides it in debug and test builds only. Licences are verified offline against the
 //! pinned keys, never against whatever a server says.
 
 use serde::Deserialize;
@@ -43,7 +43,14 @@ pub fn parse(raw: &str, env: Option<&str>) -> Option<Endpoint> {
     })
 }
 
+/// The override applies only to debug and test builds. A release build always uses the file's
+/// `active` environment, so a shipped app can never be pointed at the test service or its key.
+pub fn resolve(raw: &str, over: Option<&str>, allow_override: bool) -> Option<Endpoint> {
+    parse(raw, if allow_override { over } else { None })
+}
+
 pub fn active() -> Endpoint {
     let over = std::env::var("LICENSING_ENV").ok();
-    parse(RAW, over.as_deref()).expect("endpoints.json is valid (checked by a test)")
+    resolve(RAW, over.as_deref(), cfg!(debug_assertions) || cfg!(test))
+        .expect("endpoints.json is valid (checked by a test)")
 }

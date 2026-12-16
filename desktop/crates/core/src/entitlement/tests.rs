@@ -60,7 +60,7 @@ fn b64_roundtrip_and_strictness() {
 }
 
 #[test]
-fn pinned_endpoints_are_valid_and_start_on_test() {
+fn pinned_endpoints_are_valid_and_release_builds_use_live() {
     use super::endpoints::{active, parse};
     let raw = include_str!("endpoints.json");
     let test = parse(raw, Some("test")).unwrap();
@@ -74,13 +74,38 @@ fn pinned_endpoints_are_valid_and_start_on_test() {
         }
     }
     assert_ne!(test.keys, live.keys, "each environment has its own signing key");
-    assert_eq!(
-        parse(raw, None).unwrap().name,
-        "test",
-        "active stays test until the live cutover"
-    );
-    assert_eq!(parse(raw, Some("bogus")).unwrap().name, "test");
+    // The service has been live since 2026-12-13: the shipped default is live, with the live key.
+    let default = parse(raw, None).unwrap();
+    assert_eq!(default.name, "live");
+    assert_eq!(default.keys, vec!["z9RNhJ6Qevnl3Zp3mw3nLZ-NJtcx1kmNEAU_s5m2PAQ"]);
+    assert_eq!(parse(raw, Some("bogus")).unwrap().name, "live");
     let _ = active();
+}
+
+#[test]
+fn a_release_build_can_never_pin_the_test_service_or_key() {
+    use super::endpoints::resolve;
+    let raw = include_str!("endpoints.json");
+    let test_key = parse_keys(raw, "test");
+    // Release: the override is ignored, whatever the environment says.
+    let release = resolve(raw, Some("test"), false).unwrap();
+    assert_eq!(release.name, "live");
+    assert_eq!(release.base_url, "https://licensed.wemiller.com");
+    for k in &test_key {
+        assert!(
+            !release.keys.contains(k),
+            "a release build must not trust the test key"
+        );
+    }
+    // Debug and test builds may still choose the test service.
+    assert_eq!(resolve(raw, Some("test"), true).unwrap().name, "test");
+    // And the cfg that guards the real call is what we expect: tests are not release builds.
+    #[cfg(not(debug_assertions))]
+    assert_eq!(super::endpoints::active().name, "live");
+}
+
+fn parse_keys(raw: &str, env: &str) -> Vec<String> {
+    super::endpoints::parse(raw, Some(env)).unwrap().keys
 }
 
 #[test]
