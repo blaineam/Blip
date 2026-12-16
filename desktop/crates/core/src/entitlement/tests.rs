@@ -296,7 +296,9 @@ fn providers_union_and_refresh() {
 struct SwitchedSuite(std::sync::atomic::AtomicBool);
 impl Provider for SwitchedSuite {
     fn grant(&self) -> Option<Source> {
-        self.0.load(std::sync::atomic::Ordering::SeqCst).then_some(Source::Suite)
+        self.0
+            .load(std::sync::atomic::Ordering::SeqCst)
+            .then_some(Source::Suite)
     }
 }
 
@@ -312,7 +314,11 @@ fn own_licence_and_suite_each_unlock_and_neither_revokes_the_other() {
 
     license.set_token(Some(mint(GOOD)));
     e.refresh();
-    assert_eq!(e.source(), Source::License, "both grant: the purchase is the stronger label");
+    assert_eq!(
+        e.source(),
+        Source::License,
+        "both grant: the purchase is the stronger label"
+    );
 
     suite.0.store(false, Ordering::SeqCst); // the Suite lapses: the purchase still unlocks
     e.refresh();
