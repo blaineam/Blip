@@ -154,7 +154,7 @@ final class BlipProTests: XCTestCase {
 
         static func revocations(iat: Int64, ids: [String], signer: Curve25519.Signing.PrivateKey = key) -> String {
             let body = b64(try! JSONSerialization.data(withJSONObject: ["iat": iat, "ids": ids], options: [.sortedKeys]))
-            return "BLR1.\(body)." + b64(try! signer.signature(for: Data("BLR1.\(body)".utf8)))
+            return "BLPR1.\(body)." + b64(try! signer.signature(for: Data("BLPR1.\(body)".utf8)))
         }
     }
 
