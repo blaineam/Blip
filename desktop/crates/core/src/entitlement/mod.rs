@@ -32,7 +32,7 @@ pub enum Source {
     Store,
     /// An offline license key.
     License,
-    /// The Miller Suite subscription (a provider added later).
+    /// The Miller Suite or Ultimate subscription (the licensing service mints the same BLP1 licence for it; Apple builds read it on device).
     Suite,
 }
 

@@ -8,8 +8,8 @@
 //
 //  App Store builds (Mac + iPhone/iPad, one universal-purchase product) use StoreKit 2.
 //  The direct Mac download and Homebrew cask are the free app: no purchase, no key.
-//  Apple builds never accept license keys (guideline 3.1.1). A Miller Suite provider registers with
-//  `register(_:)`; no gate changes.
+//  Apple builds never accept license keys (guideline 3.1.1). The Miller Suite provider
+//  (ProSuite.swift) is one more union member: Pro is free for Suite and Ultimate subscribers.
 //
 
 import Foundation
@@ -95,6 +95,10 @@ final class ProStore: ObservableObject {
         self.facts = facts
         self.canBuyInApp = true
         self.providers = [StorePurchaseProvider(facts: facts)]
+        #if canImport(MillerSuite)
+        // Free for Miller Suite and Ultimate subscribers. A union with the own purchase: never subtracts.
+        self.providers.append(SuiteProvider(facts: MillerSuiteFacts()))
+        #endif
         #else
         self.canBuyInApp = false
         // The Mac direct download and Homebrew cask are the free app: no purchase, no key.
@@ -104,12 +108,12 @@ final class ProStore: ObservableObject {
 
     #if APPSTORE || os(iOS)
     /// Tests: a store with fake StoreKit facts.
-    init(defaults: UserDefaults, facts: ProStoreFacts) {
+    init(defaults: UserDefaults, facts: ProStoreFacts, suite: ProSuiteFacts? = nil) {
         self.defaults = defaults
         self.facts = facts
         self.canBuyInApp = true
         self.source = ProCache.source(defaults)
-        self.providers = [StorePurchaseProvider(facts: facts)]
+        self.providers = [StorePurchaseProvider(facts: facts)] + (suite.map { [SuiteProvider(facts: $0)] } ?? [])
     }
     #endif
 

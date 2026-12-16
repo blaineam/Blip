@@ -18,6 +18,14 @@ private actor FakeFacts: ProStoreFacts {
         return buyWorks
     }
     func sync() async {}
+    func set(purchased value: Bool) { purchased = value }
+}
+
+private actor FakeSuite: ProSuiteFacts {
+    var covered: Bool
+    init(covered: Bool) { self.covered = covered }
+    func covers() async -> Bool { covered }
+    func set(_ value: Bool) { covered = value }
 }
 
 /// Points the app's gates at an isolated defaults suite, locked or unlocked, for one test.
@@ -72,6 +80,38 @@ final class MobileProTests: XCTestCase {
         for feature in ProFeature.allCases { XCTAssertTrue(store.allows(feature), "\(feature)") }
         XCTAssertEqual(ProCache.source(d), .store, "offline launches start unlocked")
         XCTAssertTrue(ProCache.allows(.automation, defaults: d))
+    }
+
+    func testRealPurchaseAndSuiteCoexistAndOneLapsingKeepsPro() async {
+        let d = defaults("suite-coexist")
+        let facts = FakeFacts(purchased: true)
+        let suite = FakeSuite(covered: true)
+        let store = ProStore(defaults: d, facts: facts, suite: suite)
+        await store.refresh()
+        XCTAssertEqual(store.source, .store, "both grant: the purchase is the stronger label")
+
+        await suite.set(false)   // the Suite lapses: the purchase still unlocks
+        await store.refresh()
+        XCTAssertEqual(store.source, .store)
+        for feature in ProFeature.allCases { XCTAssertTrue(store.allows(feature), "\(feature)") }
+
+        await suite.set(true)
+        await facts.set(purchased: false)   // refunded: the Suite still unlocks
+        await store.refresh()
+        XCTAssertEqual(store.source, .suite)
+        XCTAssertEqual(ProCache.source(d), .suite)
+        for feature in ProFeature.allCases { XCTAssertTrue(store.allows(feature), "\(feature)") }
+
+        await suite.set(false)   // both gone
+        await store.refresh()
+        XCTAssertNil(store.source)
+    }
+
+    func testSuiteAloneUnlocksWithoutAnyPurchase() async {
+        let store = ProStore(defaults: defaults("suite-only"), facts: FakeFacts(), suite: FakeSuite(covered: true))
+        await store.refresh()
+        XCTAssertEqual(store.source, .suite)
+        XCTAssertTrue(store.isPro)
     }
 
     func testAnEarlierPurchaseIsFoundOnRefresh() async {

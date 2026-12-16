@@ -82,6 +82,59 @@ final class BlipProTests: XCTestCase {
         XCTAssertTrue(ProStore(defaults: d).isPro, "an offline relaunch starts unlocked")
     }
 
+    // MARK: - Miller Suite (free for Suite and Ultimate subscribers)
+
+    /// A grant that tests flip, so a purchase or a Suite entitlement can lapse mid-test.
+    private final class Switch: ProSuiteFacts, @unchecked Sendable {
+        private let lock = NSLock()
+        private var on: Bool
+        init(_ on: Bool) { self.on = on }
+        func set(_ value: Bool) { lock.lock(); on = value; lock.unlock() }
+        func covers() async -> Bool { lock.lock(); defer { lock.unlock() }; return on }
+    }
+
+    private struct OwnPurchase: ProProvider {
+        let flag: Switch
+        func grant() async -> ProSource? { await flag.covers() ? .store : nil }
+    }
+
+    func testSuiteProviderGrantsOnlyWhileCovered() async {
+        let flag = Switch(true)
+        let provider = SuiteProvider(facts: flag)
+        let granted = await provider.grant()
+        XCTAssertEqual(granted, .suite)
+        flag.set(false)
+        let lapsed = await provider.grant()
+        XCTAssertNil(lapsed)
+    }
+
+    func testOwnPurchaseAndSuiteEachUnlockAndNeitherRevokesTheOther() async {
+        let own = Switch(true), suite = Switch(true)
+        let store = ProStore(defaults: scratch())
+        store.register(OwnPurchase(flag: own))
+        store.register(SuiteProvider(facts: suite))
+        await store.refresh()
+        XCTAssertEqual(store.source, .store, "both grant: the purchase is the stronger label")
+        for f in ProFeature.allCases { XCTAssertTrue(store.allows(f), "\(f)") }
+
+        suite.set(false)   // the Suite lapses: the purchase still holds Pro
+        await store.refresh()
+        XCTAssertEqual(store.source, .store)
+        XCTAssertTrue(store.isPro)
+
+        suite.set(true)
+        own.set(false)     // the purchase is refunded: the Suite still holds Pro
+        await store.refresh()
+        XCTAssertEqual(store.source, .suite)
+        XCTAssertTrue(store.isPro)
+        for f in ProFeature.allCases { XCTAssertTrue(store.allows(f), "\(f)") }
+
+        suite.set(false)   // both gone: only now is it locked
+        await store.refresh()
+        XCTAssertNil(store.source)
+        XCTAssertFalse(store.isPro)
+    }
+
     func testCacheRoundTrip() {
         let d = scratch()
         for f in ProFeature.allCases { XCTAssertFalse(ProCache.allows(f, defaults: d)) }

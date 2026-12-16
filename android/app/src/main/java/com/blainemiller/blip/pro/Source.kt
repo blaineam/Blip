@@ -5,7 +5,7 @@ enum class Source { None, Store, License, Suite }
 
 /**
  * Something that answers "does this device hold Blip Pro, and from which source?". Null is "no
- * grant from me". Adding the Miller Suite later is one more implementation, registered in
+ * grant from me". The Miller Suite reaches Android through the licensing service (it grants the same BLP1 licence); a direct provider would be one more implementation, registered in
  * [Pro.providersFor]; no gate changes.
  */
 interface EntitlementProvider {

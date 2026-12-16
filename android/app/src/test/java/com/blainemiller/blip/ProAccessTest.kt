@@ -248,6 +248,34 @@ class ProAccessTest {
     }
 
     @Test
+    fun ownPurchaseAndSuiteEachUnlockAndNeitherRevokesTheOther() = runBlocking {
+        // Blip Pro is free for Miller Suite and Ultimate subscribers and a one-time purchase for everyone else.
+        // Whichever source the licence service reports, one lapsing never touches the other.
+        var own: Source? = Source.License
+        var suite: Source? = Source.Suite
+        val entitlement = Entitlement(
+            listOf(
+                object : EntitlementProvider { override suspend fun grant() = own },
+                object : EntitlementProvider { override suspend fun grant() = suite },
+            ),
+        )
+        assertEquals(Source.License, entitlement.refresh())
+
+        suite = null // the Suite lapses: the purchase still unlocks
+        assertEquals(Source.License, entitlement.refresh())
+        for (feature in Feature.entries) assertTrue(feature.id, entitlement.allows(feature))
+
+        suite = Source.Suite
+        own = null // the purchase is revoked: the Suite still unlocks
+        assertEquals(Source.Suite, entitlement.refresh())
+        for (feature in Feature.entries) assertTrue(feature.id, entitlement.allows(feature))
+
+        suite = null // both gone: only now is it locked
+        assertNull(entitlement.refresh())
+        assertFalse(entitlement.allows(Feature.Automation))
+    }
+
+    @Test
     fun refreshFollowsAProviderThatChanges() = runBlocking {
         var granted: Source? = null
         val live = object : EntitlementProvider {

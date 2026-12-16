@@ -292,6 +292,49 @@ fn providers_union_and_refresh() {
     assert_eq!(e.source(), Source::Store);
 }
 
+/// A Suite grant a test can switch off.
+struct SwitchedSuite(std::sync::atomic::AtomicBool);
+impl Provider for SwitchedSuite {
+    fn grant(&self) -> Option<Source> {
+        self.0.load(std::sync::atomic::Ordering::SeqCst).then_some(Source::Suite)
+    }
+}
+
+#[test]
+fn own_licence_and_suite_each_unlock_and_neither_revokes_the_other() {
+    use std::sync::atomic::Ordering;
+    // Blip Pro is free for Miller Suite and Ultimate subscribers (the licensing service mints the same BLP1
+    // licence for them) and a one-time purchase for everyone else. Whichever grants, losing the other changes nothing.
+    let license = Arc::new(LicenseProvider::with_keys(None, vec![pubkey()]));
+    let suite = Arc::new(SwitchedSuite(std::sync::atomic::AtomicBool::new(true)));
+    let e = Entitlement::new(vec![Box::new(license.clone()), Box::new(suite.clone())]);
+    assert_eq!(e.source(), Source::Suite, "only the Suite grants");
+
+    license.set_token(Some(mint(GOOD)));
+    e.refresh();
+    assert_eq!(e.source(), Source::License, "both grant: the purchase is the stronger label");
+
+    suite.0.store(false, Ordering::SeqCst); // the Suite lapses: the purchase still unlocks
+    e.refresh();
+    assert_eq!(e.source(), Source::License);
+    for i in FEATURES {
+        assert!(e.allows(i.feature));
+    }
+
+    suite.0.store(true, Ordering::SeqCst);
+    license.set_token(None); // the licence goes: the Suite still unlocks
+    e.refresh();
+    assert_eq!(e.source(), Source::Suite);
+    for i in FEATURES {
+        assert!(e.allows(i.feature));
+    }
+
+    suite.0.store(false, Ordering::SeqCst); // both gone: only now is it locked
+    e.refresh();
+    assert_eq!(e.source(), Source::None);
+    assert!(!e.allows(Feature::Automation));
+}
+
 #[test]
 fn locks_turn_gated_settings_off_and_leave_free_ones() {
     let s = Settings {

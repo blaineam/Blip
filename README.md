@@ -288,7 +288,7 @@ Blip is free and MIT-licensed. The free app is the basic monitor. **Blip Pro** i
 | Android, Google Play | Free features only (no Play Billing, no purchase in the app) |
 | Android, direct APK | License key |
 
-The Miller Suite subscription can unlock it too.
+Miller Suite and Ultimate subscribers get Blip Pro free (App Store builds read the subscription on the device; the other builds use the same license-key flow).
 
 ## ❤️ Support future development
 

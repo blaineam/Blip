@@ -51,7 +51,7 @@ Every feature is checked through one function (`Entitlement.allows(feature)`), a
 
 ## Price and ids (proposed)
 
-One-time price (set in the store and on the licensing service's checkout page, never in this repository). App Store `com.blainemiller.Blip.pro` (non-consumable), Microsoft Store durable `blip_pro`. No subscription. The Miller Suite (subscription-only) plugs in as another provider.
+One-time price (set in the store and on the licensing service's checkout page, never in this repository). App Store `com.blainemiller.Blip.pro` (non-consumable); everywhere else a licence key from the licensing service (there is no Microsoft Store add-on). No subscription for Blip Pro itself. Miller Suite and Ultimate subscribers (a subscription sold separately) get Blip Pro free, as another way to hold the same Pro.
 
 ## Entitlement interface
 
@@ -62,7 +62,15 @@ Provider     = answers "does this device hold Blip Pro, and from which source?"
 Entitlement  = the union of providers; allows(feature) is true when any provider grants Pro
 ```
 
-Adding the Miller Suite is one more `Provider`, no gate changes. There is no grandfather provider.
+The Miller Suite is one more `Provider`, no gate changes. There is no grandfather provider.
+
+### Miller Suite and Ultimate (free Pro)
+
+An active Suite or Ultimate subscription unlocks Blip Pro, and the own purchase unlocks it too; the two are only ever unioned, so one lapsing, being refunded or never existing never touches the other.
+
+- **App Store Mac and iPhone/iPad:** `SuiteProvider` (`ProKit/ProSuite.swift`) asks the shared `MillerSuite` package (vendored library-only copy in `Vendor/MillerSuite`, refresh with `Scripts/sync-millersuite.sh`) whether the verified, Apple-signed entitlement covers `com.blainemiller.Blip`. A Suite bought inside Blip always counts; one bought in another of the owner's apps needs the shared keychain access group and CloudKit container in this build's entitlements, and is skipped quietly while they are absent.
+- **Windows, Linux, direct Android:** nothing in the client. The licensing service mints the app's own `BLP1` licence (feature `pro`) for an account with an active Suite or Ultimate subscription (catalog `includes`), so the same licence key flow applies and a lapsed Suite revokes only the licence it minted.
+- **Mac direct download, Homebrew, Google Play:** free features only, unchanged.
 
 ### Licences (Windows and Linux direct, sideloaded Android; never the Mac direct build or Google Play)
 

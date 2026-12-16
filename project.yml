@@ -28,6 +28,10 @@ packages:
   MillerKit:
     url: https://github.com/blaineam/MillerKit
     from: "1.2.2"   # 1.2.2: structural funding-link gate (iOS never; macOS by code signature — TF-receipt heuristic leaked)
+  # Miller Suite entitlement (Apple-signed receipts, verified on device). Vendored library-only copy so a clean
+  # clone builds; refresh with Scripts/sync-millersuite.sh. Used by the App Store Mac and iOS builds only.
+  MillerSuite:
+    path: Vendor/MillerSuite
 
 targets:
 
@@ -175,6 +179,7 @@ targets:
       - sdk: IOKit.framework
     dependencies:
       - package: MillerKit
+      - package: MillerSuite
 
   # ---------- Helper App (Direct Distribution, unsandboxed) ----------
   BlipHelper:
@@ -228,6 +233,7 @@ targets:
       - target: BlipMobileWidgets
         embed: true
       - package: MillerKit
+      - package: MillerSuite
     postBuildScripts:
       - name: Strip xattrs (iCloud Documents detritus)
         script: 'xattr -cr "${CODESIGNING_FOLDER_PATH}" || true'

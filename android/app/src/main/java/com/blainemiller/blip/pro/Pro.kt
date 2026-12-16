@@ -16,7 +16,8 @@ import kotlinx.coroutines.launch
  * Providers, in priority order:
  *  1. [Licensing] (direct build: the shared licensing service). The Play build is free-only: no providers at all, and
  *     no Google Play Billing anywhere.
- *  2. Later: a Miller Suite provider. Add it to [providersFor]; no gate changes.
+ *  Miller Suite and Ultimate subscribers get Pro free through the same licensing service: it mints the app's own
+ *  BLP1 licence for them (catalog `includes`), so no separate provider is needed and nothing here changes.
  *
  * There is no grandfathering (docs/PRO.md): someone who had Blip before Pro is owed nothing.
  *
