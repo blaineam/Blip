@@ -166,7 +166,7 @@ final class BlipProTests: XCTestCase {
         XCTAssertTrue(v.verify(Mint.token(features: ["all"], exp: 0), now: now).unlocked, "a never-expiring key")
         XCTAssertFalse(v.verify(Mint.token(app: "blip-android", exp: now + 1000), now: now).unlocked, "another app's key")
         XCTAssertFalse(v.verify(Mint.token(features: ["studio"], exp: now + 1000), now: now).unlocked, "a key that is not Blip Pro")
-        XCTAssertFalse(v.verify(Mint.token(prefix: "ESL1", exp: now + 1000), now: now).unlocked, "another product's prefix")
+        XCTAssertFalse(v.verify(Mint.token(exp: now + 1000, prefix: "ESL1"), now: now).unlocked, "another product's prefix")
         XCTAssertFalse(v.verify(Mint.token(exp: now + 1000, signer: Curve25519.Signing.PrivateKey()), now: now).unlocked, "a key signed by someone else")
         XCTAssertFalse(v.verify("not a key", now: now).unlocked)
         var tampered = Array(Mint.token(exp: now + 1000)); tampered[tampered.count - 3] = tampered[tampered.count - 3] == "A" ? "B" : "A"
