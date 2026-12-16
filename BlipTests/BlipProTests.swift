@@ -1,4 +1,5 @@
 import XCTest
+import os
 @testable import Blip
 
 /// Blip Pro on the Mac: the feature table, how entitlement sources combine, the free daily
@@ -86,11 +87,10 @@ final class BlipProTests: XCTestCase {
 
     /// A grant that tests flip, so a purchase or a Suite entitlement can lapse mid-test.
     private final class Switch: ProSuiteFacts, @unchecked Sendable {
-        private let lock = NSLock()
-        private var on: Bool
-        init(_ on: Bool) { self.on = on }
-        func set(_ value: Bool) { lock.lock(); on = value; lock.unlock() }
-        func covers() async -> Bool { lock.lock(); defer { lock.unlock() }; return on }
+        private let state: OSAllocatedUnfairLock<Bool>
+        init(_ on: Bool) { state = OSAllocatedUnfairLock(initialState: on) }
+        func set(_ value: Bool) { state.withLock { $0 = value } }
+        func covers() async -> Bool { state.withLock { $0 } }
     }
 
     private struct OwnPurchase: ProProvider {
