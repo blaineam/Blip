@@ -162,6 +162,20 @@ export default {
       tags: ['pro'],
     },
     // The paywall and the locked controls as a free user sees them (-BlipUITestFree 1), Mac then iPhone.
+    // Blip Pro on iPhone/iPad (MobileProTests): the store with faked StoreKit and Suite facts, incl. the own-purchase
+    // OR Suite coexistence cases. Tests run in the QA guest's simulator (Soren compiles on this Mac only).
+    'pro-unit-ios': {
+      type: 'xcodebuild-test',
+      platform: 'ios',
+      project: 'Blip.xcodeproj',
+      scheme: 'BlipMobile',
+      destination: 'platform=iOS Simulator,name=Blip UI iPhone 17 Pro,OS=27.0',
+      xcodegen: true,
+      derivedDataPath: DD('pro-unit-ios'),
+      extraArgs: ['-only-testing:BlipMobileTests/MobileProTests'],
+      description: 'Blip Pro on iPhone: store, purchase and Miller Suite union (iOS simulator in the QA guest)',
+      tags: ['pro'],
+    },
     'pro-ui-macos': {
       type: 'xcodebuild-test',
       vm: true, // guest-only: XCUITest drives the real mouse and keyboard, never run it on the owner's Mac
