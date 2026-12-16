@@ -53,6 +53,8 @@ enum ProFeature: String, CaseIterable, Sendable {
 /// Why a device holds Blip Pro. There is no grandfathering: nobody gets Pro for free.
 enum ProSource: String, Sendable, Equatable {
     case store
+    /// A signed licence key from the licensing service (the Mac direct and Homebrew builds only).
+    case license
     case suite
 }
 
@@ -66,7 +68,7 @@ protocol ProProvider: Sendable {
 
 enum ProEntitlement {
     /// The strongest reason wins when several providers grant.
-    static let priority: [ProSource] = [.store, .suite]
+    static let priority: [ProSource] = [.store, .license, .suite]
 
     static func merge(_ grants: [ProSource?]) -> ProSource? {
         let present = Set(grants.compactMap { $0 })
@@ -79,8 +81,9 @@ enum ProEntitlement {
 }
 
 enum ProBuild {
-    /// The Mac direct download and Homebrew cask carry the free features only: Pro is sold
-    /// in the App Store version, so there is no purchase and no license key here (Apple builds never take license keys).
+    /// The Mac direct download and Homebrew cask sell nothing: Pro is sold in the App Store version. A Miller Suite or
+    /// Ultimate subscriber can still paste a license key from the licensing service (ProLicence.swift); the Apple builds
+    /// never take license keys (guideline 3.1.1).
     #if os(macOS) && !APPSTORE
     static let isFreeOnlyBuild = true
     #else

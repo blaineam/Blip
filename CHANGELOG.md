@@ -3,6 +3,7 @@
 ## Blip Pro is free for Miller Suite and Ultimate — 2026-12-15
 
 - **App Store (Mac, iPhone, iPad):** an active Miller Suite or Ultimate subscription unlocks Blip Pro, alongside the one-time purchase. Either one keeps Pro on its own; neither can take it away from the other.
+- **Mac direct download and Homebrew:** a Suite or Ultimate subscriber can paste a Blip Pro license key in the Pro screen to unlock Pro; it is checked on the device, refreshed in the background and never removes anything else. There is still no purchase in these builds.
 - **Windows, Linux, Android (direct):** the licensing service issues the usual Blip Pro license to Suite and Ultimate subscribers, so no app change.
 
 ## Windows: the Microsoft Store build no longer offers a Store add-on — 2026-12-15

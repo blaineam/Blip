@@ -43,7 +43,7 @@ Every feature is checked through one function (`Entitlement.allows(feature)`), a
 | Build | Pro? |
 |---|---|
 | Mac App Store, iPhone/iPad | StoreKit 2 purchase `com.blainemiller.Blip.pro` (universal purchase: one buy covers Mac and iOS) |
-| **Mac direct download and the Homebrew cask** | **Free features only.** No license key, no purchase. Locked controls say Pro lives in the App Store version and link to it |
+| **Mac direct download and the Homebrew cask** | **Free features, no purchase.** Pro is sold only in the App Store version (locked controls link to it). A Miller Suite or Ultimate subscriber can paste a license key from the licensing service to unlock Pro here (`ProKit/ProLicence.swift`: offline Ed25519 check against pinned keys, background refresh, revocation list) |
 | Android, Google Play | **Free features only.** No purchase, no key field, no payment link inside the Play build (Play's payments policy would require Play Billing; Blip uses none, in any app) |
 | Android, direct build (GitHub / F-Droid-style repo) | License key (sold on the web by the shared licensing service, outside this app) |
 | Windows, Microsoft Store | License key (the Store sells no add-on) |
@@ -70,9 +70,10 @@ An active Suite or Ultimate subscription unlocks Blip Pro, and the own purchase 
 
 - **App Store Mac and iPhone/iPad:** `SuiteProvider` (`ProKit/ProSuite.swift`) asks the shared `MillerSuite` package (vendored library-only copy in `Vendor/MillerSuite`, refresh with `Scripts/sync-millersuite.sh`) whether the verified, Apple-signed entitlement covers `com.blainemiller.Blip`. A Suite bought inside Blip always counts; one bought in another of the owner's apps needs the shared keychain access group and CloudKit container in this build's entitlements, and is skipped quietly while they are absent.
 - **Windows, Linux, direct Android:** nothing in the client. The licensing service mints the app's own `BLP1` licence (feature `pro`) for an account with an active Suite or Ultimate subscription (catalog `includes`), so the same licence key flow applies and a lapsed Suite revokes only the licence it minted.
-- **Mac direct download, Homebrew, Google Play:** free features only, unchanged.
+- **Mac direct download and Homebrew:** `LicenceProvider` (`ProKit/ProLicence.swift`) checks a pasted `BLP1` key from the same service, offline, and keeps it fresh in the background. There is no purchase and no checkout in these builds; the key is only for Suite and Ultimate subscribers. An own purchase is never possible here, so the union is key OR nothing.
+- **Google Play:** free features only, unchanged: no purchase path, no key field, no Suite unlock, no Play Billing.
 
-### Licences (Windows and Linux direct, sideloaded Android; never the Mac direct build or Google Play)
+### Licences (Windows and Linux direct, sideloaded Android, and the Mac direct build for Suite and Ultimate; never Google Play or the App Store builds)
 
 Bought once on the shared licensing service's checkout page (Stripe; the price is shown there, never in the app or this repository): the app starts the checkout (`POST /v1/checkout`, product `blip`, plan `pro`), opens it in the browser, and after payment claims the session (`POST /v1/claim`). The service issues `BLP1.<base64url JSON claims>.<base64url Ed25519 signature>`. Claims `v,id,p,f[],a,iat,exp,h`: `p` is the client app (`blip-desktop` for Windows and Linux, `blip-android` for the APK, each accepting only its own), `f` contains `pro` or `all`, `a` is the account (never a device). Verified offline against the public keys **pinned in `endpoints.json`** (a copy of the Licensing repo's `clients/endpoints.json`: `active` is `test` until the live cutover, `LICENSING_ENV=test|live` overrides; each environment has its own signing key). The first design's single issuer key (`SigdiZ4t…`) was never released and is gone; keys it signed are refused.
 

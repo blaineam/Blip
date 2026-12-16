@@ -1,4 +1,5 @@
 import XCTest
+import CryptoKit
 import os
 @testable import Blip
 
@@ -57,10 +58,9 @@ final class BlipProTests: XCTestCase {
         }
     }
 
-    func testThereIsNoGrandfatherOrLicenseSource() {
-        XCTAssertEqual(ProEntitlement.priority, [.store, .suite])
+    func testThereIsNoGrandfatherSource() {
+        XCTAssertEqual(ProEntitlement.priority, [.store, .license, .suite])
         XCTAssertNil(ProSource(rawValue: "grandfathered"))
-        XCTAssertNil(ProSource(rawValue: "license"))
     }
 
     func testSourcesMergeByPriority() {
@@ -134,6 +134,144 @@ final class BlipProTests: XCTestCase {
         XCTAssertNil(store.source)
         XCTAssertFalse(store.isPro)
     }
+
+    // MARK: - License key (Mac direct and Homebrew: Suite and Ultimate subscribers)
+
+    private enum Mint {
+        static let key = Curve25519.Signing.PrivateKey()
+        static var verifier: ProLicenceVerifier { ProLicenceVerifier(publicKeys: [b64(key.publicKey.rawRepresentation)]) }
+
+        static func b64(_ d: Data) -> String {
+            d.base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
+        }
+
+        static func token(id: String = "lic_1", app: String = "blip-desktop", features: [String] = ["pro"], exp: Int64, prefix: String = "BLP1", signer: Curve25519.Signing.PrivateKey = key) -> String {
+            let claims: [String: Any] = ["v": 1, "id": id, "p": app, "f": features, "a": "acct_1", "iat": 1, "exp": exp, "h": "j***@example.com"]
+            let body = b64(try! JSONSerialization.data(withJSONObject: claims, options: [.sortedKeys]))
+            let signed = "\(prefix).\(body)"
+            return signed + "." + b64(try! signer.signature(for: Data(signed.utf8)))
+        }
+
+        static func revocations(iat: Int64, ids: [String], signer: Curve25519.Signing.PrivateKey = key) -> String {
+            let body = b64(try! JSONSerialization.data(withJSONObject: ["iat": iat, "ids": ids], options: [.sortedKeys]))
+            return "BLR1.\(body)." + b64(try! signer.signature(for: Data("BLR1.\(body)".utf8)))
+        }
+    }
+
+    private let now: Int64 = 1_800_000_000
+
+    func testLicenceVerifierAcceptsOnlyAGoodKeyForThisApp() {
+        let v = Mint.verifier
+        XCTAssertTrue(v.verify(Mint.token(exp: now + 1000), now: now).unlocked)
+        XCTAssertTrue(v.verify(Mint.token(features: ["all"], exp: 0), now: now).unlocked, "a never-expiring key")
+        XCTAssertFalse(v.verify(Mint.token(app: "blip-android", exp: now + 1000), now: now).unlocked, "another app's key")
+        XCTAssertFalse(v.verify(Mint.token(features: ["studio"], exp: now + 1000), now: now).unlocked, "a key that is not Blip Pro")
+        XCTAssertFalse(v.verify(Mint.token(prefix: "ESL1", exp: now + 1000), now: now).unlocked, "another product's prefix")
+        XCTAssertFalse(v.verify(Mint.token(exp: now + 1000, signer: Curve25519.Signing.PrivateKey()), now: now).unlocked, "a key signed by someone else")
+        XCTAssertFalse(v.verify("not a key", now: now).unlocked)
+        var tampered = Array(Mint.token(exp: now + 1000)); tampered[tampered.count - 3] = tampered[tampered.count - 3] == "A" ? "B" : "A"
+        XCTAssertFalse(v.verify(String(tampered), now: now).unlocked)
+        XCTAssertFalse(v.verify(Mint.token(id: "lic_r", exp: now + 1000), now: now, revoked: ["lic_r"]).unlocked, "revoked")
+    }
+
+    func testLicenceGraceThenExpiry() {
+        let v = Mint.verifier
+        let t = Mint.token(exp: now - 3600)
+        if case .grace = v.verify(t, now: now) {} else { XCTFail("an hour past exp is the offline grace") }
+        XCTAssertFalse(v.verify(t, now: now + 8 * 24 * 3600).unlocked, "past the 7-day grace")
+    }
+
+    func testRevocationListsOnlyEverGetNewerAndMustBeSigned() {
+        let store = ProLicenceStore(defaults: scratch())
+        let keys = [Mint.b64(Mint.key.publicKey.rawRepresentation)]
+        XCTAssertTrue(store.acceptRevocations(Mint.revocations(iat: 10, ids: ["a"]), publicKeys: keys))
+        XCTAssertFalse(store.acceptRevocations(Mint.revocations(iat: 10, ids: ["b"]), publicKeys: keys), "not newer")
+        XCTAssertFalse(store.acceptRevocations(Mint.revocations(iat: 5, ids: []), publicKeys: keys), "older cannot un-revoke")
+        XCTAssertFalse(store.acceptRevocations(Mint.revocations(iat: 99, ids: ["z"], signer: Curve25519.Signing.PrivateKey()), publicKeys: keys), "forged")
+        XCTAssertEqual(store.revoked.ids, ["a"])
+        XCTAssertTrue(store.acceptRevocations(Mint.revocations(iat: 11, ids: ["a", "c"]), publicKeys: keys))
+        XCTAssertEqual(store.revoked.ids, ["a", "c"])
+    }
+
+    private struct FakeNet: ProLicenceNetwork {
+        var fresh: String?
+        var list: String?
+        func refresh(token: String) async -> String? { fresh }
+        func revocations() async -> String? { list }
+    }
+
+    func testSyncRefreshesNearExpiryAndNeverRemovesOnFailure() async {
+        let store = ProLicenceStore(defaults: scratch())
+        let old = Mint.token(id: "lic_old", exp: now + 3 * 24 * 3600)
+        let fresh = Mint.token(id: "lic_new", exp: now + 14 * 24 * 3600)
+        store.token = old
+        let failed = await ProLicenceSync.run(store: store, network: FakeNet(), verifier: Mint.verifier, now: now)
+        XCTAssertFalse(failed)
+        XCTAssertEqual(store.token, old, "a failed refresh keeps the key")
+        let bad = await ProLicenceSync.run(store: store, network: FakeNet(fresh: "garbage"), verifier: Mint.verifier, now: now)
+        XCTAssertFalse(bad)
+        XCTAssertEqual(store.token, old, "an unverifiable replacement is ignored")
+        let ok = await ProLicenceSync.run(store: store, network: FakeNet(fresh: fresh), verifier: Mint.verifier, now: now)
+        XCTAssertTrue(ok)
+        XCTAssertEqual(store.token, fresh)
+        // A key with weeks left is not refreshed.
+        let far = Mint.token(id: "lic_far", exp: now + 60 * 24 * 3600)
+        store.token = far
+        let skipped = await ProLicenceSync.run(store: store, network: FakeNet(fresh: fresh), verifier: Mint.verifier, now: now)
+        XCTAssertFalse(skipped)
+        XCTAssertEqual(store.token, far)
+    }
+
+    func testLicenceProviderFollowsTheStoredKey() async {
+        let store = ProLicenceStore(defaults: scratch())
+        let provider = LicenceProvider(store: store, verifier: Mint.verifier, now: { 1_800_000_000 })
+        var granted = await provider.grant()
+        XCTAssertNil(granted)
+        store.token = Mint.token(exp: now + 1000)
+        granted = await provider.grant()
+        XCTAssertEqual(granted, .license)
+        store.token = Mint.token(id: "lic_x", exp: now + 1000)
+        _ = store.acceptRevocations(Mint.revocations(iat: 1, ids: ["lic_x"]), publicKeys: [Mint.b64(Mint.key.publicKey.rawRepresentation)])
+        granted = await provider.grant()
+        XCTAssertNil(granted, "a revoked key stops granting")
+    }
+
+    func testLicenceOwnPurchaseAndSuiteCoexistAndNothingRevokesTheOthers() async {
+        let own = Switch(true), suite = Switch(true)
+        let lic = ProLicenceStore(defaults: scratch())
+        let store = ProStore(defaults: scratch())
+        store.register(OwnPurchase(flag: own))
+        store.register(LicenceProvider(store: lic, verifier: Mint.verifier, now: { 1_800_000_000 }))
+        store.register(SuiteProvider(facts: suite))
+        lic.token = Mint.token(exp: now + 100_000)
+        await store.refresh()
+        XCTAssertEqual(store.source, .store)
+        own.set(false)
+        await store.refresh()
+        XCTAssertEqual(store.source, .license, "the purchase is gone: the key still unlocks")
+        suite.set(false)
+        await store.refresh()
+        XCTAssertEqual(store.source, .license)
+        lic.token = nil
+        suite.set(true)
+        await store.refresh()
+        XCTAssertEqual(store.source, .suite, "the key is gone: the Suite still unlocks")
+        suite.set(false)
+        await store.refresh()
+        XCTAssertNil(store.source)
+    }
+
+    #if os(macOS) && !APPSTORE
+    func testTheDirectBuildKeepsAValidKeyAndRefusesAGarbageOne() async {
+        let d = scratch()
+        let store = ProStore(defaults: d)
+        XCTAssertTrue(store.isFreeOnlyBuild)
+        await store.activateLicence("BLP1.garbage.garbage")
+        XCTAssertNil(store.licenceStore.token, "a key that does not verify is never kept")
+        XCTAssertNotNil(store.message)
+        XCTAssertFalse(store.isPro)
+    }
+    #endif
 
     func testCacheRoundTrip() {
         let d = scratch()

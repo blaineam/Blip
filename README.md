@@ -282,7 +282,7 @@ Blip is free and MIT-licensed. The free app is the basic monitor. **Blip Pro** i
 | Build | Pro |
 |---|---|
 | Mac App Store, iPhone, iPad | One in-app purchase, universal across all three |
-| **Mac direct download and Homebrew cask** | **Free features only.** No Pro, no key. Pro is in the App Store version |
+| **Mac direct download and Homebrew cask** | Free features, no purchase. Pro is sold in the App Store version; Miller Suite and Ultimate subscribers can paste a license key to unlock it |
 | Windows, Microsoft Store | License key (licensing service, Stripe checkout) |
 | Windows and Linux direct downloads | Offline license key `BLP1.<claims>.<signature>`, verified on your device with no account and no phone-home |
 | Android, Google Play | Free features only (no Play Billing, no purchase in the app) |

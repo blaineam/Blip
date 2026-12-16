@@ -12,6 +12,7 @@ import SwiftUI
 struct ProSheet: View {
     var onDone: (() -> Void)?
     @ObservedObject private var store = ProStore.shared
+    @State private var licenceText = ""
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -103,6 +104,13 @@ struct ProSheet: View {
                 Text("This download includes the free features. Blip Pro is part of the App Store version.")
                     .font(.footnote)
             }
+            if store.source == .license {
+                Button("Remove license key") { Task { await store.removeLicence() } }
+                    .buttonStyle(.plain)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("ProLicenceRemove")
+            }
             if let message = store.message {
                 Text(message).font(.footnote).foregroundStyle(.secondary)
             }
@@ -120,6 +128,7 @@ struct ProSheet: View {
                             ctaLabel(Text("Get Blip Pro on the App Store"))
                         }
                         .accessibilityIdentifier("ProAppStoreLink")
+                        licenceEntry
                     } else {
                         Button {
                             Task { await store.buy() }
@@ -161,6 +170,25 @@ struct ProSheet: View {
             .frame(maxWidth: .infinity)
             .background(.regularMaterial)
             .overlay(alignment: .top) { Divider().opacity(0.5) }
+        }
+    }
+
+    /// The Mac direct and Homebrew builds: a Miller Suite or Ultimate subscriber pastes the license key.
+    @ViewBuilder private var licenceEntry: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Miller Suite or Ultimate subscriber? Paste your Blip Pro license key to unlock it here.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 8) {
+                TextField("License key", text: $licenceText)
+                    .textFieldStyle(.roundedBorder)
+                    .autocorrectionDisabled()
+                    .accessibilityIdentifier("ProLicenceField")
+                Button("Activate") { Task { await store.activateLicence(licenceText); if store.isPro { licenceText = "" } } }
+                    .disabled(licenceText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || store.isWorking)
+                    .accessibilityIdentifier("ProLicenceActivate")
+            }
         }
     }
 

@@ -82,6 +82,10 @@ final class ProStore: ObservableObject {
 
     private var providers: [ProProvider]
     private let defaults: UserDefaults
+    /// The stored licence key and revocation list (the Mac direct and Homebrew builds only use them).
+    let licenceStore: ProLicenceStore
+    /// The licensing service calls; tests replace it so nothing touches the network.
+    var licenceNetwork: ProLicenceNetwork = LiveProLicenceNetwork()
     #if APPSTORE || os(iOS)
     private let facts: ProStoreFacts?
     #endif
@@ -89,6 +93,7 @@ final class ProStore: ObservableObject {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        self.licenceStore = ProLicenceStore(defaults: defaults)
         self.source = ProCache.source(defaults)
         #if APPSTORE || os(iOS)
         let facts = StoreKitFacts()
@@ -101,8 +106,9 @@ final class ProStore: ObservableObject {
         #endif
         #else
         self.canBuyInApp = false
-        // The Mac direct download and Homebrew cask are the free app: no purchase, no key.
-        self.providers = []
+        // The Mac direct download and Homebrew cask sell nothing. A Miller Suite or Ultimate subscriber
+        // holds a signed licence key from the licensing service (ProLicence.swift).
+        self.providers = [LicenceProvider(store: licenceStore)]
         #endif
     }
 
@@ -110,6 +116,7 @@ final class ProStore: ObservableObject {
     /// Tests: a store with fake StoreKit facts.
     init(defaults: UserDefaults, facts: ProStoreFacts, suite: ProSuiteFacts? = nil) {
         self.defaults = defaults
+        self.licenceStore = ProLicenceStore(defaults: defaults)
         self.facts = facts
         self.canBuyInApp = true
         self.source = ProCache.source(defaults)
@@ -137,7 +144,30 @@ final class ProStore: ObservableObject {
             }
         }
         #endif
-        Task { await refresh() }
+        Task {
+            if isFreeOnlyBuild { await ProLicenceSync.run(store: licenceStore, network: licenceNetwork) }
+            await refresh()
+        }
+    }
+
+    /// The Mac direct and Homebrew builds: a licence key from the licensing service (Miller Suite or Ultimate).
+    /// Checked offline against the pinned keys before it is kept; a bad key changes nothing.
+    func activateLicence(_ text: String) async {
+        guard isFreeOnlyBuild else { return }
+        let key = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        switch ProLicenceVerifier().verify(key, now: Int64(Date().timeIntervalSince1970), revoked: licenceStore.revoked.ids) {
+        case .active, .grace:
+            licenceStore.token = key
+            message = nil
+            await refresh()
+        case .invalid:
+            message = String(localized: "That license key was not accepted. Check that you copied all of it.")
+        }
+    }
+
+    func removeLicence() async {
+        licenceStore.token = nil
+        await refresh()
     }
 
     func refresh() async {
