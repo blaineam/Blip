@@ -80,7 +80,11 @@ class DeviceStats(private val context: Context) {
         memoryHistory.add(snap.memoryPercentUsed)
         thermalHistory.add(snap.thermalState.toDouble())
         // The bench samples thermals from the core: keep it current.
-        runCatching { Native.setThermal(snap.thermalState, snap.batteryTempC ?: Double.NaN) }
+        try {
+            Native.setThermal(snap.thermalState, snap.batteryTempC ?: Double.NaN)
+        } catch (_: Throwable) {
+            // Best effort: a missing core must not break a stats sample.
+        }
         return snap
     }
 

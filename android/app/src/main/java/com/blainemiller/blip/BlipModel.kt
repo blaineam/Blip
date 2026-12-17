@@ -245,7 +245,13 @@ class BlipModel(app: Application) : AndroidViewModel(app) {
     private fun unbindLine() {
         lineBound = false
         getApplication<Application>().getSystemService(ConnectivityManager::class.java)
-            ?.let { runCatching { it.bindProcessToNetwork(null) } }
+            ?.let {
+                try {
+                    it.bindProcessToNetwork(null)
+                } catch (_: Throwable) {
+                    // Best effort: the binding dies with the process anyway.
+                }
+            }
     }
 
     fun startDisk(dir: String, sizeMb: Int, label: String) {
