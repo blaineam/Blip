@@ -250,11 +250,11 @@ pub fn render(card: &ShareCard, scale: f32) -> egui::ColorImage {
                     }
                     Some([x0, y0]) => {
                         if let Some(dst) = textures.get_mut(id) {
-                            for row in 0..img.size[1] {
-                                let from = row * img.size[0];
-                                let to = (y0 + row) * dst.size[0] + x0;
-                                dst.pixels[to..to + img.size[0]]
-                                    .copy_from_slice(&img.pixels[from..from + img.size[0]]);
+                            for row in 0..img.size()[1] {
+                                let from = row * img.size()[0];
+                                let to = (y0 + row) * dst.size()[0] + x0;
+                                dst.pixels_mut()[to..to + img.size()[0]]
+                                    .copy_from_slice(&img.pixels()[from..from + img.size()[0]]);
                             }
                         }
                     }
@@ -296,7 +296,7 @@ fn raster_mesh(
     ppp: f32,
     tex: Option<&egui::ColorImage>,
 ) {
-    let (w, h) = (img.size[0] as f32, img.size[1] as f32);
+    let (w, h) = (img.size()[0] as f32, img.size()[1] as f32);
     let clip_min = Pos2::new((clip.min.x * ppp).max(0.0), (clip.min.y * ppp).max(0.0));
     let clip_max = Pos2::new((clip.max.x * ppp).min(w), (clip.max.y * ppp).min(h));
     for tri in mesh.indices.as_chunks::<3>().0.iter().map(|t| &t[..]) {
@@ -356,14 +356,15 @@ fn raster_mesh(
                 if let Some(t) = tex {
                     let u = mix(&|i| v[i].uv.x);
                     let vv = mix(&|i| v[i].uv.y);
-                    let tx = ((u * t.size[0] as f32) as usize).min(t.size[0] - 1);
-                    let ty = ((vv * t.size[1] as f32) as usize).min(t.size[1] - 1);
-                    let tc = t.pixels[ty * t.size[0] + tx];
+                    let tx = ((u * t.size()[0] as f32) as usize).min(t.size()[0] - 1);
+                    let ty = ((vv * t.size()[1] as f32) as usize).min(t.size()[1] - 1);
+                    let tc = t.pixels()[ty * t.size()[0] + tx];
                     for (slot, tv) in s.iter_mut().zip([tc.r(), tc.g(), tc.b(), tc.a()]) {
                         *slot *= tv as f32 / 255.0;
                     }
                 }
-                let dst = &mut img.pixels[y as usize * img.size[0] + x as usize];
+                let idx = y as usize * img.size()[0] + x as usize;
+                let dst = &mut img.pixels_mut()[idx];
                 let d = [dst.r(), dst.g(), dst.b(), dst.a()];
                 let out: Vec<u8> = (0..4)
                     .map(|ch| {
@@ -385,11 +386,11 @@ pub fn png(card: &ShareCard) -> Vec<u8> {
 
 pub fn encode_png(img: &egui::ColorImage) -> Vec<u8> {
     let mut out = Vec::new();
-    let mut enc = png::Encoder::new(&mut out, img.size[0] as u32, img.size[1] as u32);
+    let mut enc = png::Encoder::new(&mut out, img.size()[0] as u32, img.size()[1] as u32);
     enc.set_color(png::ColorType::Rgba);
     enc.set_depth(png::BitDepth::Eight);
     let bytes: Vec<u8> = img
-        .pixels
+        .pixels()
         .iter()
         .flat_map(|c| c.to_srgba_unmultiplied())
         .collect();
@@ -448,16 +449,16 @@ mod tests {
     #[test]
     fn card_renders_to_a_valid_opaque_png() {
         let img = render(&card(), 1.0);
-        assert_eq!(img.size, [CARD_W as usize, CARD_H as usize]);
+        assert_eq!(img.size(), [CARD_W as usize, CARD_H as usize]);
         // Centre of the card is background or content, never transparent.
-        let opaque = img.pixels.iter().filter(|p| p.a() == 255).count();
-        assert!(opaque > img.pixels.len() * 9 / 10, "{opaque}");
+        let opaque = img.pixels().iter().filter(|p| p.a() == 255).count();
+        assert!(opaque > img.pixels().len() * 9 / 10, "{opaque}");
         // The verdict dot is drawn in the verdict colour.
-        let dot = img.pixels[40 * img.size[0] + 34];
+        let dot = img.pixels()[40 * img.size()[0] + 34];
         assert!(dot.g() > dot.r() && dot.g() > 150, "{dot:?}");
         // Text and graph paint something other than the background.
-        let busy = img.pixels.iter().filter(|p| **p != BG).count();
-        assert!(busy > img.pixels.len() / 12, "{busy}");
+        let busy = img.pixels().iter().filter(|p| **p != BG).count();
+        assert!(busy > img.pixels().len() / 12, "{busy}");
         let bytes = encode_png(&img);
         assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n");
         let dec = png::Decoder::new(std::io::Cursor::new(&bytes));
@@ -489,6 +490,6 @@ mod tests {
         c.graph_down.clear();
         c.graph_up.clear();
         c.label.clear();
-        assert_eq!(render(&c, 1.0).size, [360, 440]);
+        assert_eq!(render(&c, 1.0).size(), [360, 440]);
     }
 }
