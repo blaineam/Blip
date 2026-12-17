@@ -56,10 +56,9 @@ monitor sistema,uso cpu,memoria ram,barra menús,actividad,gpu,batería,temperat
 Ahora también en iPhone y iPad. Blip Bench, tests con nota: una app para Mac e iOS. Extras como el traceroute: Blip Pro opcional (compra dentro de la app).
 
 ## whats_new
-2.1.1 — Blip Pro, totalmente opcional.
+2.1.2 — Blip Pro está incluido en Miller Suite y Ultimate.
 
-* Blip Pro es una compra integrada única y totalmente opcional que desbloquea las funciones de pago, cada una marcada como Pro. El monitor básico, Blip Bench y 2 pruebas de velocidad al día siguen siendo gratis.
-* La nueva prueba de velocidad del cable (Pro, compra dentro de la app) califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
+* Si te suscribes a Miller Suite o Ultimate, Blip Pro se desbloquea sin coste adicional. Para el resto, Blip Pro sigue siendo una compra única opcional dentro de la app. El monitor básico, Blip Bench y 2 pruebas de velocidad al día siguen siendo gratis.
 
 ## description_ios
 Blip lleva a tu iPhone y iPad estadísticas fiables del dispositivo, un benchmark de verdad y herramientas de red completas — con la misma filosofía ultraligera de Blip para Mac, de uso gratuito y en una sola app, con desbloqueo Pro opcional.
@@ -86,16 +85,14 @@ Términos de uso (EULA): https://www.apple.com/legal/internet-services/itunes/de
 Política de privacidad: https://wemiller.com/privacy/
 
 ## whats_new_ios
-2.1.1 — Blip Pro, totalmente opcional.
+2.1.2 — Blip Pro está incluido en Miller Suite y Ultimate.
 
-* Blip Pro es una compra integrada única y totalmente opcional que desbloquea las funciones de pago, cada una marcada como Pro. El monitor básico, Blip Bench y 2 pruebas de velocidad al día siguen siendo gratis.
-* La nueva prueba de velocidad del cable (Pro, compra dentro de la app) en la pestaña Velocidad califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
+* Si te suscribes a Miller Suite o Ultimate, Blip Pro se desbloquea sin coste adicional. Para el resto, Blip Pro sigue siendo una compra única opcional dentro de la app. El monitor básico, Blip Bench y 2 pruebas de velocidad al día siguen siendo gratis.
 
 ## whats_new_macos
-2.1.1 — Blip Pro, totalmente opcional.
+2.1.2 — Blip Pro está incluido en Miller Suite y Ultimate.
 
-* Blip Pro es una compra integrada única y totalmente opcional que desbloquea las funciones de pago, cada una marcada como Pro. El monitor básico, Blip Bench y 2 pruebas de velocidad al día siguen siendo gratis.
-* La nueva prueba de velocidad del cable (Pro, compra dentro de la app) en Ajustes califica un tendido Ethernet a 1, 2,5, 5 o 10 Gbit/s frente a cualquier servidor iperf3: rendimiento en ambos sentidos, retransmisiones, pérdida y jitter UDP, latencia y velocidad de enlace negociada, con un veredicto que distingue un cable defectuoso de un servidor ocupado.
+* Si te suscribes a Miller Suite o Ultimate, Blip Pro se desbloquea sin coste adicional. Para el resto, Blip Pro sigue siendo una compra única opcional dentro de la app. El monitor básico, Blip Bench y 2 pruebas de velocidad al día siguen siendo gratis.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

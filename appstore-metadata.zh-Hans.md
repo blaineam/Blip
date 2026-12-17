@@ -67,10 +67,9 @@ Blip Pro 完全可选。Blip 是由一个人利用业余时间维护的 24 多�
 现已同时登陆 iPhone 与 iPad。实时数据、Blip Bench、分级速度测试——Mac 与 iOS 通用的一款 App。路由追踪等更多功能来自可选的 Blip Pro（App 内购买）。
 
 ## whats_new
-2.1.1 — Blip Pro，完全自愿。
+2.1.2 — Miller Suite 和 Ultimate 已包含 Blip Pro。
 
-* Blip Pro 是完全自愿的一次性 App 内购买，可解锁付费功能（均标有“Pro”）。基础监控、Blip Bench 以及每天 2 次测速仍然免费。
-* 全新的网线测速（Pro，App 内购买）可针对任意 iperf3 服务器，按 1、2.5、5 或 10 Gbit/s 标准检验 Ethernet 布线：双向吞吐量、重传、UDP 丢包与抖动、延迟和协商链路速率，并给出能区分线缆不良与服务器繁忙的结论。
+* 如果你订阅了 Miller Suite 或 Ultimate，无需额外付费即可解锁 Blip Pro。其他用户仍可选择一次性应用内购买 Blip Pro。基础监测、Blip Bench 以及每天 2 次测速仍然免费。
 
 ## description_ios
 Blip 为你的 iPhone 和 iPad 带来可靠的设备数据、真正的性能跑分和实用的网络工具。延续 Mac 版 Blip 一贯的轻巧设计，免费使用，全部集成在一个 App 中，并可选择解锁 Pro。
@@ -97,16 +96,14 @@ Blip Pro 完全可选。Blip 是由一个人利用业余时间维护的 24 多�
 隐私政策: https://wemiller.com/privacy/
 
 ## whats_new_ios
-2.1.1 — Blip Pro，完全自愿。
+2.1.2 — Miller Suite 和 Ultimate 已包含 Blip Pro。
 
-* Blip Pro 是完全自愿的一次性 App 内购买，可解锁付费功能（均标有“Pro”）。基础监控、Blip Bench 以及每天 2 次测速仍然免费。
-* 全新的网线测速（位于“速度”标签页，Pro，App 内购买）可针对任意 iperf3 服务器，按 1、2.5、5 或 10 Gbit/s 标准检验 Ethernet 布线：双向吞吐量、重传、UDP 丢包与抖动、延迟和协商链路速率，并给出能区分线缆不良与服务器繁忙的结论。
+* 如果你订阅了 Miller Suite 或 Ultimate，无需额外付费即可解锁 Blip Pro。其他用户仍可选择一次性应用内购买 Blip Pro。基础监测、Blip Bench 以及每天 2 次测速仍然免费。
 
 ## whats_new_macos
-2.1.1 — Blip Pro，完全自愿。
+2.1.2 — Miller Suite 和 Ultimate 已包含 Blip Pro。
 
-* Blip Pro 是完全自愿的一次性 App 内购买，可解锁付费功能（均标有“Pro”）。基础监控、Blip Bench 以及每天 2 次测速仍然免费。
-* 全新的网线测速（位于设置中，Pro，App 内购买）可针对任意 iperf3 服务器，按 1、2.5、5 或 10 Gbit/s 标准检验 Ethernet 布线：双向吞吐量、重传、UDP 丢包与抖动、延迟和协商链路速率，并给出能区分线缆不良与服务器繁忙的结论。
+* 如果你订阅了 Miller Suite 或 Ultimate，无需额外付费即可解锁 Blip Pro。其他用户仍可选择一次性应用内购买 Blip Pro。基础监测、Blip Bench 以及每天 2 次测速仍然免费。
 
 ## marketing_url
 https://wemiller.com/apps/blip/

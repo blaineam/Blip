@@ -111,22 +111,19 @@ system monitor,cpu usage,memory pressure,menu bar,activity monitor,gpu,battery h
 Now on iPhone and iPad. Live vitals, Blip Bench, graded speed tests: one app across Mac and iOS. Extras like traceroute are optional Blip Pro (in-app purchase).
 
 ## whats_new
-2.1.1 — Blip Pro, optional.
+2.1.2 — Blip Pro is included with Miller Suite and Ultimate.
 
-* Blip Pro is a completely optional one-time in-app purchase that unlocks the paid features, each labeled Pro. The basic monitor, Blip Bench and 2 speed tests a day stay free.
-* New Cable Speed Test (Pro, in-app purchase) qualifies an Ethernet run at 1, 2.5, 5 or 10 Gbit/s against any iperf3 server: throughput both ways, retransmits, UDP loss and jitter, latency and the negotiated link speed, with a verdict that tells a bad cable from a busy server.
+* If you subscribe to Miller Suite or Ultimate, Blip Pro is unlocked for you at no extra cost. Blip Pro is still an optional one-time in-app purchase for everyone else. The basic monitor, Blip Bench and 2 speed tests a day stay free.
 
 ## whats_new_macos
-2.1.1 — Blip Pro, optional.
+2.1.2 — Blip Pro is included with Miller Suite and Ultimate.
 
-* Blip Pro is a completely optional one-time in-app purchase that unlocks the paid features, each labeled Pro. The basic monitor, Blip Bench and 2 speed tests a day stay free.
-* New Cable Speed Test (Pro, in-app purchase) in Settings qualifies an Ethernet run at 1, 2.5, 5 or 10 Gbit/s against any iperf3 server: throughput both ways, retransmits, UDP loss and jitter, latency and the negotiated link speed, with a verdict that tells a bad cable from a busy server.
+* If you subscribe to Miller Suite or Ultimate, Blip Pro is unlocked for you at no extra cost. Blip Pro is still an optional one-time in-app purchase for everyone else. The basic monitor, Blip Bench and 2 speed tests a day stay free.
 
 ## whats_new_ios
-2.1.1 — Blip Pro, optional.
+2.1.2 — Blip Pro is included with Miller Suite and Ultimate.
 
-* Blip Pro is a completely optional one-time in-app purchase that unlocks the paid features, each labeled Pro. The basic monitor, Blip Bench and 2 speed tests a day stay free.
-* New Cable Speed Test (Pro, in-app purchase) on the Speed tab qualifies an Ethernet run at 1, 2.5, 5 or 10 Gbit/s against any iperf3 server: throughput both ways, retransmits, UDP loss and jitter, latency and the negotiated link speed, with a verdict that tells a bad cable from a busy server.
+* If you subscribe to Miller Suite or Ultimate, Blip Pro is unlocked for you at no extra cost. Blip Pro is still an optional one-time in-app purchase for everyone else. The basic monitor, Blip Bench and 2 speed tests a day stay free.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

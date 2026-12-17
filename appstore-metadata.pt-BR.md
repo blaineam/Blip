@@ -56,10 +56,9 @@ monitor de sistema,cpu,uso de memória,barra de menus,gpu,bateria,ventoinha,temp
 Agora também no iPhone e iPad. Blip Bench, testes com nota: um app para Mac e iOS. Extras como o traceroute: Blip Pro opcional (compra no app).
 
 ## whats_new
-2.1.1 — Blip Pro, totalmente opcional.
+2.1.2 — O Blip Pro está incluído no Miller Suite e no Ultimate.
 
-* O Blip Pro é uma compra no app única e totalmente opcional que libera os recursos pagos, cada um marcado como Pro. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam grátis.
-* O novo teste de velocidade do cabo (Pro, compra no app) qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
+* Se você assina o Miller Suite ou o Ultimate, o Blip Pro é liberado sem custo adicional. Para os demais, o Blip Pro continua sendo uma compra única opcional dentro do app. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam gratuitos.
 
 ## description_ios
 O Blip traz para o seu iPhone e iPad estatísticas confiáveis do aparelho, um benchmark de verdade e ferramentas de rede completas — com a mesma filosofia ultraleve do Blip para Mac, grátis para usar e em um só app, com desbloqueio Pro opcional.
@@ -86,16 +85,14 @@ Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/s
 Política de Privacidade: https://wemiller.com/privacy/
 
 ## whats_new_ios
-2.1.1 — Blip Pro, totalmente opcional.
+2.1.2 — O Blip Pro está incluído no Miller Suite e no Ultimate.
 
-* O Blip Pro é uma compra no app única e totalmente opcional que libera os recursos pagos, cada um marcado como Pro. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam grátis.
-* O novo teste de velocidade do cabo (Pro, compra no app) na aba Velocidade qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
+* Se você assina o Miller Suite ou o Ultimate, o Blip Pro é liberado sem custo adicional. Para os demais, o Blip Pro continua sendo uma compra única opcional dentro do app. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam gratuitos.
 
 ## whats_new_macos
-2.1.1 — Blip Pro, totalmente opcional.
+2.1.2 — O Blip Pro está incluído no Miller Suite e no Ultimate.
 
-* O Blip Pro é uma compra no app única e totalmente opcional que libera os recursos pagos, cada um marcado como Pro. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam grátis.
-* O novo teste de velocidade do cabo (Pro, compra no app) em Ajustes qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
+* Se você assina o Miller Suite ou o Ultimate, o Blip Pro é liberado sem custo adicional. Para os demais, o Blip Pro continua sendo uma compra única opcional dentro do app. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam gratuitos.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

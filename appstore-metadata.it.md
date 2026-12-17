@@ -56,10 +56,9 @@ monitor sistema,cpu,ram,memoria,batteria,ventole,gpu,barra menu,temperatura,moni
 Ora anche su iPhone e iPad. Blip Bench, speed test con voto: un'app per Mac e iOS. Extra come il traceroute: Blip Pro facoltativo (acquisto in-app).
 
 ## whats_new
-2.1.1 — Blip Pro, del tutto facoltativo.
+2.1.2 — Blip Pro è incluso in Miller Suite e Ultimate.
 
-* Blip Pro è un acquisto in-app una tantum, del tutto facoltativo, che sblocca le funzioni a pagamento, ciascuna contrassegnata come Pro. Il monitor di base, Blip Bench e 2 speed test al giorno restano gratuiti.
-* Il nuovo test di velocità del cavo (Pro, acquisto in-app) qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
+* Se sei abbonato a Miller Suite o Ultimate, Blip Pro è sbloccato senza costi aggiuntivi. Per tutti gli altri Blip Pro resta un acquisto singolo facoltativo in-app. Il monitor di base, Blip Bench e 2 test di velocità al giorno restano gratuiti.
 
 ## description_ios
 Blip porta su iPhone e iPad statistiche affidabili sul dispositivo, un vero benchmark e strumenti di rete professionali — con la stessa filosofia ultraleggera di Blip per Mac, gratis da usare e in un'unica app, con sblocco Pro facoltativo.
@@ -86,16 +85,14 @@ Termini di utilizzo (EULA): https://www.apple.com/legal/internet-services/itunes
 Informativa sulla privacy: https://wemiller.com/privacy/
 
 ## whats_new_ios
-2.1.1 — Blip Pro, del tutto facoltativo.
+2.1.2 — Blip Pro è incluso in Miller Suite e Ultimate.
 
-* Blip Pro è un acquisto in-app una tantum, del tutto facoltativo, che sblocca le funzioni a pagamento, ciascuna contrassegnata come Pro. Il monitor di base, Blip Bench e 2 speed test al giorno restano gratuiti.
-* Il nuovo test di velocità del cavo (Pro, acquisto in-app) nella scheda Velocità qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
+* Se sei abbonato a Miller Suite o Ultimate, Blip Pro è sbloccato senza costi aggiuntivi. Per tutti gli altri Blip Pro resta un acquisto singolo facoltativo in-app. Il monitor di base, Blip Bench e 2 test di velocità al giorno restano gratuiti.
 
 ## whats_new_macos
-2.1.1 — Blip Pro, del tutto facoltativo.
+2.1.2 — Blip Pro è incluso in Miller Suite e Ultimate.
 
-* Blip Pro è un acquisto in-app una tantum, del tutto facoltativo, che sblocca le funzioni a pagamento, ciascuna contrassegnata come Pro. Il monitor di base, Blip Bench e 2 speed test al giorno restano gratuiti.
-* Il nuovo test di velocità del cavo (Pro, acquisto in-app) in Impostazioni qualifica un collegamento Ethernet a 1, 2,5, 5 o 10 Gbit/s rispetto a qualsiasi server iperf3: throughput in entrambe le direzioni, ritrasmissioni, perdita e jitter UDP, latenza e velocità di collegamento negoziata, con un verdetto che distingue un cavo difettoso da un server occupato.
+* Se sei abbonato a Miller Suite o Ultimate, Blip Pro è sbloccato senza costi aggiuntivi. Per tutti gli altri Blip Pro resta un acquisto singolo facoltativo in-app. Il monitor di base, Blip Bench e 2 test di velocità al giorno restano gratuiti.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

@@ -67,10 +67,9 @@ Blip Pro는 전적으로 선택 사항입니다. Blip은 한 사람이 여가 �
 이제 iPhone과 iPad에서도. 라이브 통계, Blip Bench, 등급이 있는 속도 테스트 — Mac과 iOS에서 쓰는 앱 하나. 트레이스라우트 같은 추가 기능은 선택 사항인 Blip Pro(앱 내 구입).
 
 ## whats_new
-2.1.1 — Blip Pro는 선택 사항입니다.
+2.1.2 — Blip Pro가 Miller Suite와 Ultimate에 포함됩니다.
 
-* Blip Pro는 유료 기능(각각 ‘Pro’ 표시)을 사용할 수 있게 해 주는, 전적으로 선택 사항인 1회성 앱 내 구입입니다. 기본 모니터, Blip Bench, 하루 2회 속도 테스트는 계속 무료입니다.
-* 새로운 케이블 속도 테스트(Pro, 앱 내 구입)는 Ethernet 배선을 1, 2.5, 5, 10 Gbit/s 기준으로 임의의 iperf3 서버와 비교해 검증합니다. 양방향 처리량, 재전송, UDP 손실과 지터, 지연 시간, 협상된 링크 속도를 확인하고, 케이블 불량과 서버 부하를 구분하는 판정을 보여 줍니다.
+* Miller Suite 또는 Ultimate를 구독 중이라면 추가 비용 없이 Blip Pro가 잠금 해제됩니다. 그 외의 경우 Blip Pro는 이전처럼 선택 사항인 1회 인앱 구입입니다. 기본 모니터, Blip Bench, 하루 2회 속도 테스트는 계속 무료입니다.
 
 ## description_ios
 Blip은 믿을 수 있는 기기 정보, 제대로 된 벤치마크, 실용적인 네트워크 도구를 iPhone과 iPad에 담았습니다. Mac용 Blip과 같은 가벼움은 그대로, 하나의 앱에서 무료로 사용할 수 있고 선택적으로 Pro를 잠금 해제할 수 있습니다.
@@ -97,16 +96,14 @@ Blip Pro는 전적으로 선택 사항입니다. Blip은 한 사람이 여가 �
 개인정보 처리방침: https://wemiller.com/privacy/
 
 ## whats_new_ios
-2.1.1 — Blip Pro는 선택 사항입니다.
+2.1.2 — Blip Pro가 Miller Suite와 Ultimate에 포함됩니다.
 
-* Blip Pro는 유료 기능(각각 ‘Pro’ 표시)을 사용할 수 있게 해 주는, 전적으로 선택 사항인 1회성 앱 내 구입입니다. 기본 모니터, Blip Bench, 하루 2회 속도 테스트는 계속 무료입니다.
-* 새로운 케이블 속도 테스트(속도 탭에서 사용, Pro, 앱 내 구입)는 Ethernet 배선을 1, 2.5, 5, 10 Gbit/s 기준으로 임의의 iperf3 서버와 비교해 검증합니다. 양방향 처리량, 재전송, UDP 손실과 지터, 지연 시간, 협상된 링크 속도를 확인하고, 케이블 불량과 서버 부하를 구분하는 판정을 보여 줍니다.
+* Miller Suite 또는 Ultimate를 구독 중이라면 추가 비용 없이 Blip Pro가 잠금 해제됩니다. 그 외의 경우 Blip Pro는 이전처럼 선택 사항인 1회 인앱 구입입니다. 기본 모니터, Blip Bench, 하루 2회 속도 테스트는 계속 무료입니다.
 
 ## whats_new_macos
-2.1.1 — Blip Pro는 선택 사항입니다.
+2.1.2 — Blip Pro가 Miller Suite와 Ultimate에 포함됩니다.
 
-* Blip Pro는 유료 기능(각각 ‘Pro’ 표시)을 사용할 수 있게 해 주는, 전적으로 선택 사항인 1회성 앱 내 구입입니다. 기본 모니터, Blip Bench, 하루 2회 속도 테스트는 계속 무료입니다.
-* 새로운 케이블 속도 테스트(설정에서 사용, Pro, 앱 내 구입)는 Ethernet 배선을 1, 2.5, 5, 10 Gbit/s 기준으로 임의의 iperf3 서버와 비교해 검증합니다. 양방향 처리량, 재전송, UDP 손실과 지터, 지연 시간, 협상된 링크 속도를 확인하고, 케이블 불량과 서버 부하를 구분하는 판정을 보여 줍니다.
+* Miller Suite 또는 Ultimate를 구독 중이라면 추가 비용 없이 Blip Pro가 잠금 해제됩니다. 그 외의 경우 Blip Pro는 이전처럼 선택 사항인 1회 인앱 구입입니다. 기본 모니터, Blip Bench, 하루 2회 속도 테스트는 계속 무료입니다.
 
 ## marketing_url
 https://wemiller.com/apps/blip/
