@@ -1,7 +1,7 @@
 // Blip for Android. Versions match Scripture Alone's and Haven's Android builds.
 plugins {
     id("com.android.application") version "9.5.3" apply false
-    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.5.0" apply false
 }
 
 // BLIP_ANDROID_BUILD_DIR moves every build output out of the source tree (the owner's checkout
