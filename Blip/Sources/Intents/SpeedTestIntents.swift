@@ -128,11 +128,15 @@ struct RunDriveSpeedTestIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
-        // Re-validate against the live volume set — the entity may be stale.
+        try AppIntentsEnvironment.requirePro()
+        // Re-validate against the live volume set — the entity may be stale. Free sees the
+        // internal volume only, so an external volume reads as not mounted.
         let volumes = AppIntentsEnvironment.volumesProvider()
         guard let live = volumes.first(where: { $0.mountPoint == volume.id }) else {
             throw BlipIntentError.volumeNotMounted(volume.name)
         }
+        if live.mountPoint != "/" { try AppIntentsEnvironment.requirePro(.externalDisks) }
+        try AppIntentsEnvironment.requireSpeedAllowance(.disk, consume: true)
 
         let result: DiskSpeedResult
         do {
@@ -212,6 +216,7 @@ struct RunNetworkSpeedTestIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        try AppIntentsEnvironment.requirePro()
         guard let runner = AppIntentsEnvironment.networkSpeedRunner else { throw BlipIntentError.appNotReady }
 
         let defaults = AppIntentsEnvironment.defaults
@@ -224,6 +229,7 @@ struct RunNetworkSpeedTestIntent: AppIntent {
         guard case let .server(server) = resolution else {
             throw BlipIntentError.failed("No self-hosted OpenSpeedTest server is configured. Set its address in Blip's Settings → Network.")
         }
+        try AppIntentsEnvironment.requireSpeedAllowance(.internet, consume: false)
 
         let result: NetSpeedResult
         do {

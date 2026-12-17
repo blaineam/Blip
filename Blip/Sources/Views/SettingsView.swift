@@ -30,6 +30,12 @@ struct SettingsView: View {
 
     /// Settings opens on General (tag 0), the first tab — not Menu Bar.
     @State private var selectedTab: Int = 0
+    @ObservedObject private var pro = ProStore.shared
+
+    /// The Pro tab, and how a locked control elsewhere in the app brings the user to it.
+    static let proTab = 3
+    static var pendingTab: Int?
+    static let selectProTabNotification = Notification.Name("BLIP.settings.selectProTab")
     @State private var selectedMode: ColorMode = .category
     @State private var customColor: Color = .blue
     @State private var helperConnected = false
@@ -73,11 +79,27 @@ struct SettingsView: View {
                     Label("Menu Bar", systemImage: "menubar.rectangle")
                 }
                 .tag(2)
+
+            ProSheet(onDone: nil)
+                .tabItem {
+                    Label("Pro", systemImage: "sparkles")
+                }
+                .tag(Self.proTab)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: Self.selectProTabNotification)) { _ in
+            selectedTab = Self.proTab
         }
         .frame(minWidth: 440, idealWidth: 460, maxWidth: .infinity,
                minHeight: 320, idealHeight: 360, maxHeight: .infinity)
         .onAppear {
-            if colorOverride == "MENU_BAR" {
+            if let tab = Self.pendingTab { selectedTab = tab; Self.pendingTab = nil }
+            #if DEBUG
+            if UITestMode.value("UITestSettingsTab") == "pro" { selectedTab = Self.proTab }
+            #endif
+            if !pro.allows(.customColors) {
+                // Monochrome and custom are Blip Pro: a saved value is ignored (category colours).
+                selectedMode = .category
+            } else if colorOverride == "MENU_BAR" {
                 selectedMode = .monochrome
             } else if colorOverride.isEmpty {
                 selectedMode = .category
@@ -164,7 +186,21 @@ struct SettingsView: View {
             }
 
             Section("Traceroute Map — Location Database") {
-                locationDatabaseControls
+                if pro.allows(.traceroute) {
+                    locationDatabaseControls
+                } else {
+                    HStack(spacing: 6) {
+                        ProBadge()
+                        Text("Traceroute and the map are part of Blip Pro.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Button("See Blip Pro") {
+                            NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
+                        }
+                        .accessibilityIdentifier("settings.pro.open")
+                    }
+                }
             }
 
             Section("Recommendations") {
@@ -264,7 +300,21 @@ struct SettingsView: View {
                 .pickerStyle(.radioGroup)
                 .accessibilityIdentifier("settings.colorMode")
                 .onChange(of: selectedMode) { _, newMode in
+                    // Monochrome and custom colours are Blip Pro; category colours stay free.
+                    if newMode != .category, !pro.allows(.customColors) {
+                        selectedMode = .category
+                        NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
+                        return
+                    }
                     applyColorMode(newMode)
+                }
+                if !pro.allows(.customColors) {
+                    HStack(spacing: 6) {
+                        ProBadge()
+                        Text("Monochrome and custom colors are part of Blip Pro.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 if selectedMode == .custom {

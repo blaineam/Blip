@@ -320,6 +320,8 @@ impl IconCache {
 pub enum RowAction {
     None,
     Kill(u32, String),
+    /// The End button was pressed without Blip Pro (ending a process is Pro).
+    Locked,
 }
 
 /// A process row: icon, name, value, and (for the user's own processes) an End button.
@@ -329,6 +331,7 @@ pub fn process_row(
     p: &blip_core::model::ProcessInfo,
     value: &str,
     width: f32,
+    can_end: bool,
 ) -> RowAction {
     let mut action = RowAction::None;
     ui.allocate_ui_with_layout(
@@ -354,16 +357,26 @@ pub fn process_row(
                 let killable = p.user_owned && !blip_core::recommend::is_system_process(&p.name);
                 let row_hovered = ui.rect_contains_pointer(ui.max_rect().expand2(Vec2::new(width, 0.0)));
                 if killable && row_hovered {
-                    if theme::icon_button(
-                        ui,
-                        Icon::Kill,
-                        10.0,
-                        theme::RED,
-                        &blip_core::tf("Quit %@", &[&blip_core::recommend::display_name(&p.name)]),
-                    )
-                    .clicked()
-                    {
-                        action = RowAction::Kill(p.pid, p.name.clone());
+                    let (color, tip) = if can_end {
+                        (
+                            theme::RED,
+                            blip_core::tf("Quit %@", &[&blip_core::recommend::display_name(&p.name)]),
+                        )
+                    } else {
+                        (
+                            secondary(ui),
+                            blip_core::tf(
+                                "%@ is part of Blip Pro.",
+                                &[&blip_core::entitlement::Feature::ProcessControl.name()],
+                            ),
+                        )
+                    };
+                    if theme::icon_button(ui, Icon::Kill, 10.0, color, &tip).clicked() {
+                        action = if can_end {
+                            RowAction::Kill(p.pid, p.name.clone())
+                        } else {
+                            RowAction::Locked
+                        };
                     }
                 } else {
                     ui.add_space(16.0);

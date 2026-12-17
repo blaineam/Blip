@@ -140,6 +140,7 @@ final class LiveMonitorTests: XCTestCase {
 
     func testDiskReadCachesDriveHealthAndComputesRatesOnTheSecondRead() {
         let monitor = DiskMonitor()
+        monitor.gate = .unlocked   // drive health is Pro; this reads it
         let first = monitor.read()
         XCTAssertFalse(first.volumes.isEmpty)
         let second = monitor.read()

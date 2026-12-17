@@ -57,6 +57,7 @@ final class SystemMonitorTests: XCTestCase {
 
     func testKillRefusesPidsThatWouldSignalTheWholeSession() async {
         let monitor = SystemMonitor(defaults: scratch)
+        monitor.gate = .unlocked   // ending processes is Pro; this tests the pid guard
         for pid: pid_t in [0, 1, -1] {
             let r = await monitor.killProcess(pid: pid, force: true)
             XCTAssertFalse(r.ok, "pid \(pid)")
@@ -66,6 +67,7 @@ final class SystemMonitorTests: XCTestCase {
     #if !APPSTORE
     func testLocalTracerouteSessionStartsAndStopsAndRefusesBadHosts() async {
         let monitor = SystemMonitor(defaults: scratch)
+        monitor.gate = .unlocked   // traceroute is Pro; this tests the session
         await monitor.startTraceroute(host: "-oProxyCommand=evil")
         var state = await monitor.tracerouteHops()
         XCTAssertFalse(state.running, "an option-looking host is never run")

@@ -426,6 +426,7 @@ private struct TracerouteSection: View {
     @State private var hops: [HelperTraceHop] = []
     @State private var pollTimer: Timer?
     @AppStorage("traceMapShown") private var showMap = false
+    @ObservedObject private var pro = ProStore.shared
 
     private var effectiveHost: String {
         let t = tracerouteTarget.trimmingCharacters(in: .whitespaces)
@@ -447,6 +448,7 @@ private struct TracerouteSection: View {
                         .foregroundStyle(.purple)
                     Text("Traceroute / MTR")
                         .font(.system(size: 11, weight: .medium))
+                    if !pro.allows(.traceroute) { ProBadge() }
                     Spacer()
                     if running {
                         Circle().fill(.green).frame(width: 5, height: 5)
@@ -466,7 +468,10 @@ private struct TracerouteSection: View {
             // row (it is part of the button's label, so it has no element of its own).
             .accessibilityIdentifier("detail.network.trace.toggle")
 
-            if expanded {
+            if expanded, !pro.allows(.traceroute) {
+                // Traceroute, the hop table and the map are Blip Pro.
+                ProLockedRow(text: "Traceroute and the map are part of Blip Pro.")
+            } else if expanded {
                 // Target (set in Settings → Network) + controls
                 HStack(spacing: 6) {
                     Image(systemName: "target")
@@ -582,7 +587,7 @@ private struct TracerouteSection: View {
 
     private func startTrace() {
         let target = effectiveHost.trimmingCharacters(in: .whitespaces)
-        guard !target.isEmpty else { return }
+        guard !target.isEmpty, pro.allows(.traceroute) else { return }
         running = true
         hops = []
         Task { await start(target) }
@@ -645,6 +650,13 @@ struct SpeedTestSection: View {
     // their widget); "selfhosted" = your own OpenSpeedTest server (URL in Settings).
     @AppStorage("speedTestServerKind") private var serverKind = "public"
     @AppStorage("speedTestOpenSpeedTestURL") private var openSpeedTestURL = ""
+    @ObservedObject private var pro = ProStore.shared
+
+    /// The free app runs 2 internet speed tests a day; Pro is unmetered. Re-read on every render
+    /// (a run starting republishes the tester), so the message appears as the allowance is spent.
+    private var allowanceSpent: Bool {
+        !pro.allows(.speedTests) && !tester.gate.canRun(.internet)
+    }
 
     private let intervalOptions = [1, 5, 15, 30, 60]
 
@@ -662,6 +674,7 @@ struct SpeedTestSection: View {
 
     /// Apply the chosen server and start a run.
     private func runTest() {
+        guard !allowanceSpent else { return }
         tester.server = selectedServer
         tester.start()
     }
@@ -773,7 +786,7 @@ struct SpeedTestSection: View {
                     .foregroundStyle(needsServerURL ? Color.secondary : Color.blue)
                 }
                 .buttonStyle(.plain)
-                .disabled(needsServerURL)
+                .disabled(needsServerURL || allowanceSpent)
                 .accessibilityIdentifier("detail.network.speed.run")
                 if needsServerURL {
                     Text("Set server URL in Settings")
@@ -782,6 +795,10 @@ struct SpeedTestSection: View {
                 }
                 Spacer()
             }
+        }
+
+        if allowanceSpent {
+            ProLockedRow(text: "You have used today's 2 free speed tests.")
         }
 
         // Phase + live throughput
@@ -829,7 +846,9 @@ struct SpeedTestSection: View {
 
         // Auto-run controls — interval testing is only allowed against your own server
         // (auto-running the public service would hammer their donated infrastructure).
-        if usingSelfHosted {
+        if usingSelfHosted, !pro.allows(.scheduledTests) {
+            ProLockedRow(text: "Scheduled tests are part of Blip Pro.")
+        } else if usingSelfHosted {
             BlipToggle(title: "Auto-run on interval", isOn: $autoRunPref) { v in tester.autoRun = v }
 
             if autoRunPref {
@@ -1230,8 +1249,26 @@ struct TracerouteWindowView: View {
     @State private var running = false
     @State private var hops: [HelperTraceHop] = []
     @State private var pollTimer: Timer?
+    @ObservedObject private var pro = ProStore.shared
 
     var body: some View {
+        if pro.allows(.traceroute) {
+            unlockedBody
+        } else {
+            VStack(spacing: 12) {
+                ProBadge()
+                Text("Traceroute and the map are part of Blip Pro.").font(.headline)
+                Button("See Blip Pro") {
+                    NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
+                }
+                .accessibilityIdentifier("ProLockedRow")
+            }
+            .padding(14)
+            .frame(minWidth: 480, minHeight: 520)
+        }
+    }
+
+    private var unlockedBody: some View {
         VStack(spacing: 10) {
             HStack(spacing: 8) {
                 Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
@@ -1322,7 +1359,7 @@ struct TracerouteWindowView: View {
 
     private func startTrace() {
         let target = host.trimmingCharacters(in: .whitespaces)
-        guard !target.isEmpty else { return }
+        guard !target.isEmpty, pro.allows(.traceroute) else { return }
         tracerouteTarget = target
         running = true
         hops = []

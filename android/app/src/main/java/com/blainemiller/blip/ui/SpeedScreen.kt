@@ -21,6 +21,11 @@ import androidx.compose.ui.unit.dp
 import com.blainemiller.blip.BuildConfig
 import com.blainemiller.blip.L
 import com.blainemiller.blip.core.SpeedState
+import com.blainemiller.blip.pro.Feature
+import com.blainemiller.blip.pro.Pro
+import com.blainemiller.blip.pro.SpeedKind
+import com.blainemiller.blip.pro.SpeedLimitNotice
+import com.blainemiller.blip.pro.allowsPro
 import com.blainemiller.blip.speed.openPublicSpeedTest
 import com.blainemiller.blip.stats.Fmt
 
@@ -37,6 +42,9 @@ fun SpeedScreen(
     val context = LocalContext.current
     val inBrowser = isPublic && !publicInApp
     var error by remember { mutableStateOf<String?>(null) }
+    // Free: SpeedAllowance.FREE_PER_DAY internet runs a day; Pro (speedTests) is unlimited.
+    val pro = allowsPro(Feature.SpeedTests)
+    var spent by remember { mutableStateOf(!Pro.allowance.canStart(SpeedKind.Internet)) }
     Text(
         if (inBrowser) {
             t("Opens OpenSpeedTest's public test in your browser. Its results aren't saved in Blip.")
@@ -64,14 +72,25 @@ fun SpeedScreen(
         BigValue(Fmt.mbps(state.liveMbps), color = if (state.phase == "upload") Tint.Blue else Tint.Green, size = 36)
         DualCurve(state.down, Tint.Green, state.up, Tint.Blue)
         OutlinedButton(onClick = cancel) { Text(t("Cancel")) }
+    } else if (spent && !pro) {
+        SpeedLimitNotice()
     } else {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 onClick = {
-                    error = when {
-                        !inBrowser -> start()
-                        openPublicSpeedTest(context) -> null
-                        else -> L.t("No browser is available to open the test.")
+                    if (!Pro.allowance.canStart(SpeedKind.Internet)) {
+                        spent = true
+                    } else {
+                        error = when {
+                            !inBrowser -> start()
+                            openPublicSpeedTest(context) -> null
+                            else -> L.t("No browser is available to open the test.")
+                        }
+                        // Only a run that actually started uses up one of today's free runs.
+                        if (error == null) {
+                            Pro.allowance.consume(SpeedKind.Internet)
+                            spent = !Pro.allowance.canStart(SpeedKind.Internet)
+                        }
                     }
                 },
                 enabled = isPublic || server.isNotBlank(),

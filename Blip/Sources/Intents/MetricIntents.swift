@@ -80,6 +80,10 @@ enum BlipIntentError: Error, CustomLocalizedStringResourceConvertible {
     case volumeNotMounted(String)
     case busy(String)
     case failed(String)
+    /// The shortcut needs Blip Pro (the support note is on the Pro screen, not here).
+    case proRequired
+    /// The free daily allowance of speed tests is spent.
+    case speedAllowanceSpent
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
@@ -99,6 +103,10 @@ enum BlipIntentError: Error, CustomLocalizedStringResourceConvertible {
             return "\(message)"
         case .failed(let message):
             return "\(message)"
+        case .proRequired:
+            return "This shortcut is part of Blip Pro, an optional one-time purchase. Open Blip › Settings › Pro to learn more."
+        case .speedAllowanceSpent:
+            return "You have used today's 2 free speed tests. Blip Pro removes the limit. Open Blip › Settings › Pro to learn more."
         }
     }
 }
@@ -124,6 +132,7 @@ struct GetMetricIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<Double> & ProvidesDialog {
+        try AppIntentsEnvironment.requirePro()
         guard let source = AppIntentsEnvironment.metricSource else { throw BlipIntentError.appNotReady }
         guard let descriptor = MetricCatalog.descriptor(forRawID: metric.id) else { throw BlipIntentError.unknownMetric }
 

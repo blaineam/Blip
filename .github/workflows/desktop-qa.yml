@@ -33,16 +33,16 @@ jobs:
         if: runner.os == 'Windows' && runner.arch == 'ARM64'
         shell: pwsh
         run: icacls $env:RUNNER_TEMP /inheritance:r /grant:r "$($env:USERNAME):(OI)(CI)F" "SYSTEM:(OI)(CI)F" "Administrators:(OI)(CI)F"
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with: { path: Blip, persist-credentials: false }
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: blaineam/ark
           ssh-key: ${{ secrets.ARK_DEPLOY_KEY }}
           persist-credentials: false
           sparse-checkout: soren
           path: _shared
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
         with: { node-version: 22 }
       - name: Rust toolchain
         shell: bash
@@ -65,7 +65,7 @@ jobs:
         env:
           BLIP_SMOKE_GUI: '1'
         run: xvfb-run -a dbus-run-session -- node ../_shared/soren/soren.mjs ci Blip $SUITES --junit soren.xml
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         if: always()
         with: { name: 'soren-${{ matrix.runner }}', path: Blip/soren.xml, if-no-files-found: warn, retention-days: 7 }
 
@@ -105,16 +105,16 @@ jobs:
             zypper)
               zypper --non-interactive install --force-resolution bash git openssh-clients curl ca-certificates gcc glibc-devel tar gzip which fontconfig xvfb-run xorg-x11-server-Xvfb xauth dbus-1-daemon Mesa-dri Mesa-libEGL1 Mesa-libGL1 libxkbcommon-x11-0 libX11-xcb1 libXcursor1 libXrandr2 libXi6 dejavu-fonts ;;
           esac
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with: { path: Blip, persist-credentials: false }
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: blaineam/ark
           ssh-key: ${{ secrets.ARK_DEPLOY_KEY }}
           persist-credentials: false
           sparse-checkout: soren
           path: _shared
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
         with: { node-version: 22 }
       - name: Rust toolchain
         run: |
@@ -128,6 +128,6 @@ jobs:
           cat /etc/os-release
           # 24-bit colour spelled out: not every distro's xvfb-run defaults to it, and OpenGL needs it.
           xvfb-run -a -s '-screen 0 1280x1024x24' dbus-run-session -- node ../_shared/soren/soren.mjs ci Blip $SUITES --junit soren.xml
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         if: always()
         with: { name: 'soren-${{ matrix.name }}', path: Blip/soren.xml, if-no-files-found: warn, retention-days: 7 }

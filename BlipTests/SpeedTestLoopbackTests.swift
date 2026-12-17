@@ -10,6 +10,7 @@ final class SpeedTestLoopbackTests: XCTestCase {
 
     private func tester() -> SpeedTester {
         let t = SpeedTester()
+        t.gate = .unlocked   // the speed test itself; the Pro gate and allowance are in BlipProTests
         t.phaseDuration = 1.5
         t.warmup = 0.3
         t.latencyHost = "127.0.0.1"

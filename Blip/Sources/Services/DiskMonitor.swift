@@ -17,6 +17,10 @@ final class DiskMonitor: @unchecked Sendable {
     private var lastVolumeCount = -1
     #endif
 
+    /// Blip Pro: drive health (S.M.A.R.T. / NVMe log) is not even read while it is locked.
+    /// `SystemMonitor.applyFreeLimits` trims what reaches the UI; this only skips the work.
+    var gate: ProGate = .live
+
     func read() -> DiskStats {
         var stats = DiskStats()
         stats.volumes = Self.readVolumes()
@@ -24,6 +28,9 @@ final class DiskMonitor: @unchecked Sendable {
         #if !APPSTORE
         // Read disk I/O from IOKit (undocumented IOBlockStorageDriver properties)
         readDiskIO(&stats)
+
+        // Drive health is Blip Pro: skip the diskutil and IOKit reads entirely while locked.
+        guard gate.allows(.driveHealth) else { return stats }
 
         // SMART status (cached, only read once — uses diskutil subprocess)
         if let cached = cachedSmartStatus {
@@ -556,9 +563,15 @@ final class DiskSpeedTester: ObservableObject {
     @Published private(set) var history: [DiskSpeedResult] = []
     @Published var size: DiskBenchmark.Size = .medium
 
+    /// Blip Pro: 2 disk speed tests a day are free; interval auto-runs and external volumes are Pro.
+    /// Tests inject their own gate.
+    var gate: ProGate = .live
+
     @Published var autoRun = false {
         didSet {
             if autoRun {
+                // Scheduled tests are Blip Pro.
+                guard gate.allows(.scheduledTests) else { autoRun = false; return }
                 startTimer()
                 if !suppressImmediateRun, autoRunAllowedNow, !isRunning { start() }   // instant feedback
             } else {
@@ -594,7 +607,10 @@ final class DiskSpeedTester: ObservableObject {
     private var task: Task<Void, Never>?
     private var timer: Timer?
 
-    init() { restoreLocationLabel() }
+    init(gate: ProGate = .live) {
+        self.gate = gate
+        restoreLocationLabel()
+    }
 
     private var bookmarkData: Data? {
         get { UserDefaults.standard.data(forKey: Self.bookmarkKey) }
@@ -613,6 +629,11 @@ final class DiskSpeedTester: ObservableObject {
         if mountPoint == "/" {
             useBootVolume()
             start()
+            return
+        }
+        // External volumes are Blip Pro: free tests the internal disk only.
+        guard gate.allows(.externalDisks) else {
+            lastError = String(localized: "External disks are part of Blip Pro.")
             return
         }
         let url = URL(fileURLWithPath: mountPoint, isDirectory: true)
@@ -637,6 +658,11 @@ final class DiskSpeedTester: ObservableObject {
     /// Prompts the user to pick a folder on the volume to benchmark, persisting a
     /// (security-scoped) bookmark so the choice survives relaunch and works sandboxed.
     func chooseLocation(startingAt: URL? = nil) {
+        // Choosing a drive to test (the sandbox bookmark flow for external disks) is Blip Pro.
+        guard gate.allows(.externalDisks) else {
+            lastError = String(localized: "External disks are part of Blip Pro.")
+            return
+        }
         let panel = NSOpenPanel()
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
@@ -671,7 +697,7 @@ final class DiskSpeedTester: ObservableObject {
     }
 
     private func restoreLocationLabel() {
-        guard let data = bookmarkData else { return }
+        guard gate.allows(.externalDisks), let data = bookmarkData else { return }
         var stale = false
         #if APPSTORE
         let opts: URL.BookmarkResolutionOptions = [.withSecurityScope]
@@ -686,7 +712,8 @@ final class DiskSpeedTester: ObservableObject {
     /// Resolves the chosen directory and begins security-scoped access (caller must
     /// balance with `stopAccessingSecurityScopedResource`). Returns nil for boot volume.
     private func resolveTargetDirectory() -> (url: URL, scoped: Bool)? {
-        guard let data = bookmarkData else { return nil }
+        // A saved external-drive target is ignored while external disks are locked: the boot volume is tested.
+        guard gate.allows(.externalDisks), let data = bookmarkData else { return nil }
         var stale = false
         #if APPSTORE
         let opts: URL.BookmarkResolutionOptions = [.withSecurityScope]
@@ -702,6 +729,11 @@ final class DiskSpeedTester: ObservableObject {
 
     func start() {
         guard !isRunning else { return }
+        // Spend one of today's free runs (Pro is unmetered); a spent allowance does not start.
+        guard gate.consume(.disk) else {
+            lastError = ProGate.allowanceSpentMessage
+            return
+        }
         isRunning = true
         phase = .writing
         progress = 0
@@ -821,7 +853,8 @@ final class DiskSpeedTester: ObservableObject {
         let t = Timer(timeInterval: interval, repeats: true) { [weak self] timer in
             guard self != nil else { timer.invalidate(); return }
             Task { @MainActor in
-                guard let self, !self.isRunning, self.autoRunAllowedNow else { return }
+                guard let self, !self.isRunning, self.autoRunAllowedNow,
+                      self.gate.allows(.scheduledTests) else { return }
                 self.start()
             }
         }

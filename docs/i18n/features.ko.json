@@ -52,7 +52,7 @@
   "network.53ebc5": "네트워크",
   "no-telemetry-no-tracking.dc76f0": "원격 측정도, 추적도, 분석도, 서버도 없습니다. 트레이스라우트 위치는 내 기기의 선택형 데이터베이스에서 가져오고, Blip이 여는 연결은 내가 시작한 것뿐입니다.",
   "now-on-iphone-ipad.h2a933": "이제 iPhone과 iPad에서도",
-  "one-free-app-across.s8b174": "Mac, iPhone, iPad에서 쓰는 하나의 무료 앱. 상세 화면이 있는 라이브 카드, Neural Engine 채점이 있는 Blip Bench, 등급이 매겨지는 속도 테스트, 오프라인 홉 지도가 있는 Ping·트레이스라우트, 디스크 속도 테스트, 위젯과 단축어.",
+  "one-app-across-mac.ce6ca1": "Mac, iPhone, iPad에서 쓰는 무료 앱. 상세 화면으로 이어지는 라이브 기기 카드, Neural Engine 채점이 있는 Blip Bench, 등급이 있는 속도 테스트, Ping, 디스크 속도 테스트, 위젯. 오프라인 홉 지도가 있는 트레이스라우트와 단축어는 선택 사항인 Blip Pro입니다.",
   "open-traceroute-map.58a1f3": "<span class=\"sc-chip-dot\"></span>Traceroute 지도 열기",
   "optimization-advisor.7e11ca": "최적화 어드바이저",
   "optional-download-blip-helper.57ce2c": "선택 사항: App Store 버전에서 팬 속도, 온도, GPU 사용률, 디스크 I/O, 배터리 상태, 프로세스 모니터링, 깨어 있기의 덮개 닫힘 모드와 마우스 흔들기를 사용하려면 <a href=\"https://github.com/blaineam/blip/releases/latest/download/BlipHelper.dmg\" style=\"color:var(--accent-cyan)\">Blip Helper 다운로드</a>.",

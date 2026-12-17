@@ -13,81 +13,86 @@ Estatísticas e Bench
 ## description
 O Blip é um monitor de sistema ultraleve que vive na sua barra de menus. Um clique mostra tudo o que acontece dentro do seu Mac — CPU, memória, disco, rede e muito mais. Sem bagunça, sem assinaturas, sem excessos.
 
-Por que as pessoas amam o Blip:
-
-O Blip torna visível tudo o que seu Mac faz, sem atrapalhar. Ele atualiza a cada dois segundos, usa cerca de 42 MB de memória e ocupa uns 2 MB em disco. A maioria dos monitores consome mais de 200 MB e traz recursos que você nunca vai usar.
-
 O que você recebe:
 
-CPU — Barra de uso total na barra de menus. Clique para ver uso por núcleo, divisão usuário/sistema/ocioso, médias de carga e contagem de núcleos P e E.
-Memória — Percentual de uso num relance. Detalhe a RAM total, a divisão ativa/reservada/comprimida/apps, o swap e a pressão de memória.
-Rede — Conectividade ao vivo na barra de menus. Toque para ver velocidades de envio/recebimento, tráfego desde o boot, interfaces com IPs, detecção de VPN (Tailscale, WireGuard), IP público revelado com um toque e gráfico de histórico.
-Disco — Todos os volumes montados com espaço usado e livre, velocidades de leitura/gravação em tempo real, total transferido desde o boot e gráfico de histórico de I/O ao vivo.*
-GPU — Uso da GPU Apple Silicon, nome do renderizador, número de núcleos e gráfico histórico. Leitura opcional na barra de menus.*
-Bateria — Carga, saúde, ciclos, temperatura, tempo restante, status de carregamento, fonte de energia e condição.*
-Ventoinhas e Temperatura — RPM por ventoinha com faixas mín./máx., além das temperaturas de CPU e GPU lidas direto do SMC. Mostra "Mac sem ventoinha" com elegância no MacBook Air.*
-Processos — Os 5 maiores por CPU e memória, com ícones e medições precisas que batem com o Monitor de Atividade.*
-Sistema — Modelo do Mac, versão do macOS, tempo ativo, estado térmico e o consumo do próprio Blip, para você conferir que ele continua mínimo.
+CPU — Barra de uso total na barra de menus. Clique para ver uso por núcleo, médias de carga e contagem de núcleos P e E.
+Memória — Percentual de uso num relance. Detalhe a RAM total, a divisão, o swap e a pressão de memória.
+Rede — Conectividade ao vivo na barra de menus. Toque para ver velocidades de envio/recebimento, interfaces com IPs, detecção de VPN (Tailscale, WireGuard), IP público revelado com um toque e histórico.
+Disco — Seu disco interno com espaço usado e livre, velocidades de leitura/gravação em tempo real, total transferido desde o boot e gráfico de I/O ao vivo. Discos externos e saúde do disco (Pro, compra no app).*
+GPU — Uso da GPU Apple Silicon, nome do renderizador e número de núcleos.*
+Bateria — Carga, saúde, ciclos, temperatura, tempo restante e status de carregamento.*
+Ventoinhas e Temperatura — RPM por ventoinha com faixas mín./máx., além das temperaturas de CPU e GPU.*
+Processos — Os 5 maiores por CPU e memória, com ícones. Encerrar processos (Pro, compra no app).*
 As métricas marcadas com * exigem acesso ao hardware. Instale o app gratuito Blip Helper para liberá-las, em github.com/blaineam/blip.
 
 Teste e automatize:
 
-Testes de velocidade integrados — avalie qualquer unidade montada com gravação/leitura sequencial sem cache e IOPS de leitura aleatória, e meça a rede no servidor público do OpenSpeedTest ou no seu próprio. Rode um traceroute (MTR) ao vivo com perda e latência por salto, mapeado salto a salto.
-Suporte a Shortcuts — o Get System Metric expõe 37 métricas ao vivo como números encadeáveis. Rode testes de velocidade, inicie ou pare um traceroute, abra o Mapa de Traceroute e leia ou altere os ajustes do Blip — direto do app Shortcuts.
+Testes de velocidade integrados — meça a rede no servidor público do OpenSpeedTest ou no seu próprio e avalie o disco interno. 2 testes por dia são grátis; testes ilimitados e agendados (Pro, compra no app). Traceroute (MTR) ao vivo com perda e latência por salto, mapeado no Mapa de Traceroute (Pro, compra no app). Teste de velocidade do cabo para Ethernet (Pro, compra no app).
+Manter ativo (Pro, compra no app) — impede o Mac de dormir, até com a tampa fechada.
+Suporte a Shortcuts (Pro, compra no app) — o Get System Metric expõe 37 métricas ao vivo como números encadeáveis. Rode testes de velocidade, inicie ou pare um traceroute, abra o mapa e altere ajustes.
 
 Feito para não atrapalhar:
 
-Dois layouts de barra de menus: horizontal ou empilhado. Passe o mouse em qualquer linha para abrir um painel ao vivo. Cores personalizáveis: por categoria, monocromática ou a sua escolha — além de alternadores de rótulos, colorização opcional em uso alto e início no login.
-
-Bem construído:
-
-Escrito em Swift com concorrência estrita e zero dependências externas. Nativo para Apple Silicon, notarizado pela Apple.
+Dois layouts de barra de menus: horizontal ou empilhado. Passe o mouse em qualquer linha para abrir um painel ao vivo. Cores: por categoria, monocromáticas ou a sua escolha (Pro, compra no app), além de alternadores de rótulos e início no login. Histórico salvo e exportação (Pro, compra no app).
 
 Blip Bench:
 
-Meça o que sua máquina realmente consegue. O Blip Bench pontua CPU (núcleo único e todos), largura de banda e latência de memória, GPU e desempenho do Neural Engine em unidades de referência fixas — uma escala única para cada Mac, iPhone e iPad com o Blip. O perfil completo adiciona uma fase sustentada que mostra quanto desempenho os limites térmicos tiram, comparada com dados ao vivo de ventoinhas e temperatura.
+O Blip Bench pontua CPU (núcleo único e todos), largura de banda e latência de memória, GPU e desempenho do Neural Engine em unidades de referência fixas — uma escala única para cada Mac, iPhone e iPad com o Blip. O perfil completo adiciona uma fase sustentada que mostra quanto desempenho os limites térmicos tiram.
 
-Agora no iPhone e no iPad:
+Agora também no iPhone e iPad: um app para Mac, iPhone e iPad com cartões ao vivo, Blip Bench, testes de velocidade, ping e widgets. Traceroute com mapa GeoIP, Shortcuts e instantâneos (Pro, compra no app).
 
-O Blip Stats 2.0 é um único app gratuito no seu Mac, iPhone e iPad. O app de iOS traz cartões ao vivo com detalhes, Blip Bench, testes de velocidade de curva dupla com latência ociosa e sob carga e notas por atividade, ping e traceroute com mapa GeoIP off-line, testes de disco, widgets na Tela de Início, Shortcuts e instantâneos de estatísticas em um arquivo.
+Blip Pro (compra opcional dentro do app):
+Uma compra única e opcional libera: testes de velocidade ilimitados e agendados, teste de velocidade do cabo, traceroute com mapa, Manter ativo, saúde dos discos, discos externos, cores monocromáticas e personalizadas, histórico e exportação, todas as ações do Shortcuts e encerrar processos. Sempre grátis: a barra de menus e os painéis de CPU, memória, GPU, rede, disco interno, bateria, temperaturas, sistema e processos, layouts, cores por categoria, widgets, Blip Bench e 2 testes de velocidade por dia.
+
+O Blip Pro é totalmente opcional. O Blip é um dos mais de 24 apps mantidos por uma única pessoa no tempo livre, e eles não rendem o suficiente para viver. Seu apoio financia novos recursos e as correções que cada novo aparelho e cada atualização de software exigem. Se o Blip é útil para você, isso é apreciado, e o app gratuito continua gratuito de qualquer forma.
+
+Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de Privacidade: https://wemiller.com/privacy/
 
 ## keywords
 monitor de sistema,cpu,uso de memória,barra de menus,gpu,bateria,ventoinha,temperatura,mac
 
 ## promotional_text
-Agora também no iPhone e iPad. Dados ao vivo, Blip Bench com Neural Engine, testes com nota, traceroute com mapa de saltos — um app gratuito para Mac e iOS.
+Agora também no iPhone e iPad. Blip Bench, testes com nota: um app para Mac e iOS. Extras como o traceroute: Blip Pro opcional (compra no app).
 
 ## whats_new
-2.0.14 — Teste seus trechos de cabo.
+2.1.2 — O Blip Pro está incluído no Miller Suite e no Ultimate.
 
-* O novo teste de velocidade do cabo qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
+* Se você assina o Miller Suite ou o Ultimate, o Blip Pro é liberado sem custo adicional. Para os demais, o Blip Pro continua sendo uma compra única opcional dentro do app. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam gratuitos.
 
 ## description_ios
-O Blip traz para o seu iPhone e iPad estatísticas confiáveis do aparelho, um benchmark de verdade e ferramentas de rede completas — com a mesma filosofia ultraleve do Blip para Mac, gratuito e em um só app.
+O Blip traz para o seu iPhone e iPad estatísticas confiáveis do aparelho, um benchmark de verdade e ferramentas de rede completas — com a mesma filosofia ultraleve do Blip para Mac, grátis para usar e em um só app, com desbloqueio Pro opcional.
 
 Visão geral — cartões em tempo real de CPU, memória, armazenamento, bateria, estado térmico e rede. Toque em qualquer cartão para ver todos os detalhes: divisão da memória, médias de carga, número de núcleos, tempo de atividade desde a última inicialização, IPs locais que você copia com um toque, IP público que só aparece quando você toca e detecção de VPN e de rede celular. As sugestões só aparecem quando há um motivo real.
 
 Blip Bench — desempenho de CPU, memória, GPU e Neural Engine nas unidades de referência fixas do Blip, comparáveis entre todos os aparelhos que rodam o Blip. O perfil completo inclui uma fase sustentada que mede o throttling térmico, e os resultados aparecem etapa por etapa.
 
-Velocidade — meça sua conexão com o serviço público OpenSpeedTest ou com o seu próprio servidor. Download e upload aparecem em curvas separadas, a latência é medida em repouso e sob carga (bufferbloat), e cada resultado recebe uma nota por atividade: navegação, streaming em HD e 4K, videochamadas, cloud gaming e uploads grandes.
+Velocidade — meça sua conexão com o serviço público OpenSpeedTest ou com o seu próprio servidor; 2 testes por dia são grátis, os ilimitados e agendados são Pro (compra no app). Download e upload aparecem em curvas separadas, a latência é medida em repouso e sob carga (bufferbloat), e cada resultado recebe uma nota por atividade: navegação, streaming em HD e 4K, videochamadas, cloud gaming e uploads grandes. O teste de velocidade do cabo para Ethernet é Pro (compra no app).
 
-Rede — ping e traceroute com latência por salto, detecção de timeout e um mapa GeoIP da rota que funciona offline. O banco de dados de localização é baixado uma única vez e as consultas nunca saem do seu aparelho.
+Rede — ping com latência por salto e detecção de timeout. O traceroute ao vivo e o mapa GeoIP da rota, que funciona offline, são Pro (compra no app); o banco de dados de localização é baixado uma única vez e as consultas nunca saem do seu aparelho.
 
-Armazenamento — testes de velocidade sequencial no armazenamento interno ou em qualquer volume acessível pelo app Arquivos, com cache desativado e flush incluído.
+Armazenamento — testes de velocidade sequencial no armazenamento interno, com cache desativado e flush incluído. Outros volumes do app Arquivos e a saúde do disco são Pro (compra no app).
 
-Widgets — pontuação do bench, armazenamento e último teste de velocidade na Tela de Início, cada um mostrando há quanto tempo foi medido. Atalhos — rode benchmarks e testes de velocidade ou salve um resumo completo das estatísticas pelas Automações.
+Widgets — pontuação do bench, armazenamento e último teste de velocidade na Tela de Início, cada um mostrando há quanto tempo foi medido. Atalhos — rode benchmarks e testes de velocidade ou salve um resumo completo das estatísticas pelas Automações (Pro, compra no app). Histórico e exportação (Pro, compra no app).
+
+Blip Pro (compra opcional dentro do app):
+Uma compra única e opcional libera: testes de velocidade ilimitados e agendados, teste de velocidade do cabo, traceroute e mapa, volumes externos e saúde do disco, histórico e exportação, todas as ações de Atalhos. Sempre grátis: todos os cartões ao vivo e detalhes, ping, Blip Bench, widgets, testes do armazenamento interno e 2 testes de velocidade por dia.
+O Blip Pro é totalmente opcional. O Blip é um dos mais de 24 apps mantidos por uma única pessoa no tempo livre, e eles não rendem o suficiente para viver. Seu apoio financia novos recursos e as correções que cada novo aparelho e cada atualização de software exigem. Se o Blip é útil para você, isso é apreciado, e o app gratuito continua gratuito de qualquer forma.
 
 Sem contas, sem anúncios, sem rastreamento. Tudo o que o Blip mostra é o que o iOS disponibiliza abertamente para apps que seguem as regras.
 
-## whats_new_ios
-2.0.14 — Teste seus trechos de cabo.
+Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Política de Privacidade: https://wemiller.com/privacy/
 
-* O novo teste de velocidade do cabo na aba Velocidade qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
+## whats_new_ios
+2.1.2 — O Blip Pro está incluído no Miller Suite e no Ultimate.
+
+* Se você assina o Miller Suite ou o Ultimate, o Blip Pro é liberado sem custo adicional. Para os demais, o Blip Pro continua sendo uma compra única opcional dentro do app. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam gratuitos.
 
 ## whats_new_macos
-2.0.14 — Teste seus trechos de cabo.
+2.1.2 — O Blip Pro está incluído no Miller Suite e no Ultimate.
 
-* O novo teste de velocidade do cabo em Ajustes qualifica um trecho Ethernet a 1, 2,5, 5 ou 10 Gbit/s contra qualquer servidor iperf3: throughput nos dois sentidos, retransmissões, perda e jitter UDP, latência e velocidade de link negociada, com um veredito que distingue um cabo ruim de um servidor ocupado.
+* Se você assina o Miller Suite ou o Ultimate, o Blip Pro é liberado sem custo adicional. Para os demais, o Blip Pro continua sendo uma compra única opcional dentro do app. O monitor básico, o Blip Bench e 2 testes de velocidade por dia continuam gratuitos.
 
 ## marketing_url
 https://wemiller.com/apps/blip/

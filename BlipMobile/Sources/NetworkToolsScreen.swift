@@ -99,7 +99,29 @@ struct NetworkToolsScreen: View {
 
     // MARK: - Traceroute
 
+    @ViewBuilder
     private var traceView: some View {
+        if MobilePro.allows(.traceroute) { unlockedTraceView } else { lockedTraceView }
+    }
+
+    /// Free: ping only. Traceroute, its hop list, map and hop locations are Blip Pro.
+    private var lockedTraceView: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Button { MobilePro.showSheet() } label: {
+                HStack(spacing: 8) {
+                    Text("Run Traceroute").frame(maxWidth: .infinity)
+                    ProBadge()
+                }
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.indigo)
+            .accessibilityIdentifier("net.trace.locked")
+            MobileProLockedButton(text: "Traceroute, the hop list, the map and hop locations are part of Blip Pro. Ping stays free.",
+                                  identifier: "net.trace.proHint")
+        }
+    }
+
+    private var unlockedTraceView: some View {
         VStack(alignment: .leading, spacing: 12) {
             targetHeader(NetworkTargets.trace)
             Button {

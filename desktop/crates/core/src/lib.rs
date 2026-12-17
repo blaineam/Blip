@@ -2,6 +2,7 @@
 
 pub mod bench;
 pub mod disktest;
+pub mod entitlement;
 pub mod export;
 pub mod fmt;
 pub mod geoip;

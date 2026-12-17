@@ -43,6 +43,10 @@ pub fn speed_history_file() -> PathBuf {
 pub fn disk_history_file() -> PathBuf {
     data_dir().join("disk-speed-history.json")
 }
+/// The free daily speed-test counters (docs/PRO.md): a small plain file, honest by design.
+pub fn speed_allowance_file() -> PathBuf {
+    data_dir().join("speed-allowance.json")
+}
 pub fn geoip_file() -> PathBuf {
     data_dir().join("dbip-city-lite.mmdb")
 }

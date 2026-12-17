@@ -48,6 +48,7 @@ struct KeepAwakeHelperUpdateNote: View {
 /// the value column (40), and the chevron to the hover panel.
 struct KeepAwakeOverviewRow: View {
     @ObservedObject var keepAwake: KeepAwake
+    @ObservedObject private var pro = ProStore.shared
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 15)) { context in
@@ -66,19 +67,30 @@ struct KeepAwakeOverviewRow: View {
 
                 PillSwitch(isOn: Binding(
                     get: { keepAwake.isActive },
-                    set: { _ in keepAwake.toggle() }
+                    set: { _ in
+                        // Keep Awake is Blip Pro: a locked switch opens the Pro tab instead.
+                        if pro.allows(.keepAwake) {
+                            keepAwake.toggle()
+                        } else {
+                            NotificationCenter.default.post(name: ProAccess.showSheetNotification, object: nil)
+                        }
+                    }
                 ), label: "Keep Mac Awake")
                 .accessibilityIdentifier("popover.row.awake.switch")
                 .help(keepAwake.isActive ? "Let the Mac sleep" : "Keep the Mac awake (\(keepAwake.lastDuration.title))")
                 .frame(width: 60, alignment: .leading)
 
-                Text(valueText(at: context.date))
-                    .accessibilityIdentifier("popover.row.awake.value")
-                    .font(.system(size: 10, design: .monospaced))
-                    .foregroundStyle(keepAwake.isActive ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                    .frame(width: 40, alignment: .trailing)
+                if pro.allows(.keepAwake) {
+                    Text(valueText(at: context.date))
+                        .accessibilityIdentifier("popover.row.awake.value")
+                        .font(.system(size: 10, design: .monospaced))
+                        .foregroundStyle(keepAwake.isActive ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(width: 40, alignment: .trailing)
+                } else {
+                    ProBadge().frame(width: 40, alignment: .trailing)
+                }
 
                 RowChevron()
             }
@@ -104,8 +116,26 @@ struct KeepAwakeDetailPanel: View {
     @AppStorage(KeepAwake.Keys.keepDisplayOn) private var keepDisplayOn = true
     @AppStorage(KeepAwake.Keys.lidClosed) private var lidClosed = false
     @AppStorage(KeepAwake.Keys.jiggle) private var jiggle = false
+    @ObservedObject private var pro = ProStore.shared
 
     var body: some View {
+        if pro.allows(.keepAwake) {
+            unlockedBody
+        } else {
+            // Keep Awake is Blip Pro: the panel says so instead of offering controls that would not start.
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Image(systemName: "cup.and.saucer").foregroundStyle(.orange)
+                    Text("Keep Awake").font(.system(size: 13, weight: .semibold))
+                    Spacer()
+                }
+                ProLockedRow(text: "Keep Awake is part of Blip Pro.")
+            }
+            .padding(12)
+        }
+    }
+
+    private var unlockedBody: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Image(systemName: keepAwake.isActive ? "cup.and.saucer.fill" : "cup.and.saucer")
@@ -243,9 +273,13 @@ struct KeepAwakeSettingsSection: View {
     @AppStorage(KeepAwake.Keys.lidClosed) private var lidClosed = false
     @AppStorage(KeepAwake.Keys.jiggle) private var jiggle = false
     @AppStorage(KeepAwake.Keys.menuBarIndicator) private var menuBarIndicator = true
+    @ObservedObject private var pro = ProStore.shared
 
     var body: some View {
         Section("Keep Awake") {
+            if !pro.allows(.keepAwake) {
+                ProLockedRow(text: "Keep Awake is part of Blip Pro.")
+            } else {
             Toggle("Keep the display on", isOn: $keepDisplayOn)
             Toggle("Show a cup in the menu bar while awake", isOn: $menuBarIndicator)
             if extrasAvailable {
@@ -267,8 +301,9 @@ struct KeepAwakeSettingsSection: View {
             Text("Turn Keep Awake on from the Awake row in Blip's menu. Lid-closed mode asks for an administrator password once while Blip is running, and ends when Keep Awake does, when Blip quits, or at 10% battery.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+            }
         }
-        .onAppear { keepAwake.refreshExtras() }
+        .onAppear { if pro.allows(.keepAwake) { keepAwake.refreshExtras() } }
     }
 }
 

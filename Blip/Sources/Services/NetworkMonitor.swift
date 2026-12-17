@@ -102,6 +102,10 @@ final class SpeedTester: ObservableObject {
 
     private var runTask: Task<Void, Never>?
 
+    /// Blip Pro: the free app runs 2 internet speed tests a day; interval auto-runs are Pro.
+    /// Tests inject their own gate.
+    var gate: ProGate = .live
+
     var isRunning: Bool {
         if case .idle = phase { return false }
         if case .done = phase { return false }
@@ -111,6 +115,11 @@ final class SpeedTester: ObservableObject {
 
     func start() {
         guard runTask == nil else { return }
+        // Spend one of today's free runs. Pro is unmetered; a spent allowance does not start.
+        guard gate.consume(.internet) else {
+            phase = .failed(ProGate.allowanceSpentMessage)
+            return
+        }
         liveMbps = 0
         downCurve = []
         upCurve = []
@@ -216,6 +225,8 @@ final class SpeedTester: ObservableObject {
     @Published var autoRun = false {
         didSet {
             if autoRun {
+                // Scheduled tests are Blip Pro.
+                guard gate.allows(.scheduledTests) else { autoRun = false; return }
                 startAutoTimer()
                 // Never auto-run the public widget (it leans on donated infra) — manual only.
                 if !suppressImmediateRun, !autoRunBlocked, !server.isPublic, !isRunning { start() }
@@ -251,7 +262,8 @@ final class SpeedTester: ObservableObject {
         let timer = Timer(timeInterval: interval, repeats: true) { [weak self] t in
             guard let self else { t.invalidate(); return }
             Task { @MainActor in
-                guard !self.autoRunBlocked, !self.server.isPublic, !self.isRunning else { return }
+                guard !self.autoRunBlocked, !self.server.isPublic, !self.isRunning,
+                      self.gate.allows(.scheduledTests) else { return }
                 self.start()
             }
         }

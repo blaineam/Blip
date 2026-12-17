@@ -32,6 +32,10 @@ final class LineQualityModel: ObservableObject {
 
     private var cancel = LineCancelToken()
 
+    /// Entitlement seam. The Mac app wires this to Blip Pro (Cable Speed Test is a Pro feature);
+    /// the default allows, so other hosts and tests are unaffected.
+    var isAllowed: () -> Bool = { true }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         host = defaults.string(forKey: "lineTest.host") ?? ""
@@ -92,7 +96,7 @@ final class LineQualityModel: ObservableObject {
     func start() { start(config) }
 
     func start(_ config: LineTestConfig) {
-        guard !running else { return }
+        guard !running, isAllowed() else { return }
         running = true; errorText = nil; verdict = nil; measurements = nil
         downCurve = []; upCurve = []; liveMbps = 0; progress = nil; finishedAt = nil
         remember(host)

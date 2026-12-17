@@ -32,6 +32,7 @@ struct RunBenchmarkIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<Double> & ProvidesDialog {
+        try AppIntentsEnvironment.requirePro()
         guard let result = await AppIntentsEnvironment.benchRunner(profile.profile) else {
             throw BlipIntentError.failed("The benchmark was cancelled or produced no result.")
         }

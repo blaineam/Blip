@@ -16,6 +16,7 @@ final class MobileSpeedScreenTests: XCTestCase {
     private let standardKeys = ["mobile.speed.source", "mobile.speed.server"]
 
     override func setUp() async throws {
+        ProTestEnv.unlock(self)
         defaults = DefaultsGuard(standard: standardKeys, shared: ["speed.history", "widget.speed"])
         for k in standardKeys { UserDefaults.standard.removeObject(forKey: k) }
         MobileSharedStore.defaults.removeObject(forKey: "speed.history")

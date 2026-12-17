@@ -3,6 +3,7 @@ package com.blainemiller.blip
 import android.app.Application
 import android.content.res.Configuration
 import com.blainemiller.blip.core.Native
+import com.blainemiller.blip.pro.Pro
 import com.blainemiller.blip.widget.Widgets
 import java.util.Locale
 
@@ -10,6 +11,7 @@ class BlipApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         applyLanguage(resources.configuration.locales[0])
+        Pro.init(this)
     }
 
     /** The phone's language, or Blip's own on Android 13+, can change while the process lives. */

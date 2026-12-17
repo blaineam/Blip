@@ -124,6 +124,8 @@ final class KeepAwake: ObservableObject {
     var extrasBackend: (any KeepAwakeExtrasBackend)?
     var defaults: UserDefaults = .standard
     var now: () -> Date = Date.init
+    /// Blip Pro: Keep Awake is a Pro feature. Tests inject their own gate.
+    var gate: ProGate = .live
 
     private var assertionID: UInt32?
     private var assertionKeepsDisplayOn = false
@@ -160,6 +162,11 @@ final class KeepAwake: ObservableObject {
     }
 
     func start(_ duration: KeepAwakeDuration) {
+        // Locked: never starts, whoever asks (switch, panel, menu, Shortcut).
+        guard gate.allows(.keepAwake) else {
+            notice = String(localized: "Keep Awake is part of Blip Pro.")
+            return
+        }
         defaults.set(duration.rawValue, forKey: Keys.lastDuration)
         endsAt = duration.interval.map { now().addingTimeInterval($0) }
         notice = nil
@@ -178,6 +185,14 @@ final class KeepAwake: ObservableObject {
         timer?.invalidate()
         timer = nil
         pushExtras(force: true)
+    }
+
+    /// Releases Keep Awake if it is running without the entitlement (checked at launch once the
+    /// entitlement is known, and when Pro is lost).
+    func enforceEntitlement() {
+        guard isActive, !gate.allows(.keepAwake) else { return }
+        stop()
+        notice = String(localized: "Keep Awake is part of Blip Pro.")
     }
 
     /// Ends Keep Awake once its time is up and refreshes the extras heartbeat.

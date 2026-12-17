@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.IosShare
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -41,6 +42,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.blainemiller.blip.pro.Feature
+import com.blainemiller.blip.pro.Pro
+import com.blainemiller.blip.pro.ProBadge
+import com.blainemiller.blip.pro.ProHost
+import com.blainemiller.blip.pro.ProLocked
+import com.blainemiller.blip.pro.allowsPro
 import com.blainemiller.blip.speed.PublicSpeedTestHost
 import com.blainemiller.blip.speed.openPublicSpeedTest
 import com.blainemiller.blip.stats.SnapshotExport
@@ -48,6 +55,7 @@ import com.blainemiller.blip.ui.BatteryDetail
 import com.blainemiller.blip.ui.BenchScreen
 import com.blainemiller.blip.ui.BlipTheme
 import com.blainemiller.blip.ui.CpuDetail
+import com.blainemiller.blip.ui.DetailColumn
 import com.blainemiller.blip.ui.DeviceDetail
 import com.blainemiller.blip.ui.GpuName
 import com.blainemiller.blip.ui.MemoryDetail
@@ -125,23 +133,31 @@ private fun App(model: BlipModel, action: String?, consumed: () -> Unit) {
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: "overview"
     val isTab = tabs.any { it.route == route }
+    val snapshotAllowed = allowsPro(Feature.HistoryExport)
 
-    // Launcher shortcuts.
+    // Launcher shortcuts are Pro (automation): the Android counterpart of the Shortcuts actions.
+    // Locked, a shortcut still opens its tab but runs nothing, and the Pro sheet explains why.
+    // A Pro run needs no allowance: Pro has no daily limit.
     LaunchedEffect(action) {
+        val automation = Pro.allows(Feature.Automation)
         when (action) {
             MainActivity.ACTION_BENCH -> {
                 nav.go("bench")
-                if (!model.bench.value.running) model.startBench(false)
+                if (!automation) Pro.showSheet() else if (!model.bench.value.running) model.startBench(false)
             }
             MainActivity.ACTION_SPEED -> {
                 nav.go("speed")
-                if (!BuildConfig.PUBLIC_SPEED_IN_APP && model.store.speedServerPublic) {
+                if (!automation) {
+                    Pro.showSheet()
+                } else if (!BuildConfig.PUBLIC_SPEED_IN_APP && model.store.speedServerPublic) {
                     openPublicSpeedTest(context)
                 } else if (!model.speed.value.running) {
                     model.startSpeed()
                 }
             }
-            MainActivity.ACTION_SNAPSHOT -> shareSnapshot(context, model)
+            // Sharing the snapshot file is also Pro (historyExport).
+            MainActivity.ACTION_SNAPSHOT ->
+                if (automation && Pro.allows(Feature.HistoryExport)) shareSnapshot(context, model) else Pro.showSheet()
         }
         if (action != null) consumed()
     }
@@ -157,7 +173,9 @@ private fun App(model: BlipModel, action: String?, consumed: () -> Unit) {
                 },
                 actions = {
                     if (route == "overview") {
-                        IconButton(onClick = { shareSnapshot(context, model) }) { Icon(Icons.Filled.IosShare, t("Share snapshot")) }
+                        IconButton(onClick = { if (snapshotAllowed) shareSnapshot(context, model) else Pro.showSheet() }) {
+                            BadgedBox(badge = { if (!snapshotAllowed) ProBadge() }) { Icon(Icons.Filled.IosShare, t("Share snapshot")) }
+                        }
                         IconButton(onClick = { nav.navigate("settings") }) { Icon(Icons.Filled.Settings, t("Settings")) }
                     }
                 },
@@ -198,30 +216,40 @@ private fun App(model: BlipModel, action: String?, consumed: () -> Unit) {
                     )
                 }
                 composable("line") {
-                    val line by model.line.collectAsState()
-                    val link by model.lineLink.collectAsState()
-                    val startError by model.lineStartError.collectAsState()
-                    var server by remember { mutableStateOf(model.store.lineServer) }
-                    var recent by remember { mutableStateOf(model.store.lineRecent) }
-                    var options by remember {
-                        mutableStateOf(LineOptions(model.store.lineTarget, model.store.lineDuration, model.store.lineStreams))
+                    // The Cable Speed Test is Pro (cableSpeedTest): the tab stays, locked.
+                    if (!allowsPro(Feature.CableSpeedTest)) {
+                        DetailColumn {
+                            ProLocked(
+                                t("Cable Speed Test"),
+                                t("Qualify a wired link against any iperf3 server and share the result card. The Cable Speed Test is part of Blip Pro."),
+                            )
+                        }
+                    } else {
+                        val line by model.line.collectAsState()
+                        val link by model.lineLink.collectAsState()
+                        val startError by model.lineStartError.collectAsState()
+                        var server by remember { mutableStateOf(model.store.lineServer) }
+                        var recent by remember { mutableStateOf(model.store.lineRecent) }
+                        var options by remember {
+                            mutableStateOf(LineOptions(model.store.lineTarget, model.store.lineDuration, model.store.lineStreams))
+                        }
+                        var label by remember { mutableStateOf(model.store.lineLabel) }
+                        LaunchedEffect(server) { model.refreshLineLink(server) }
+                        LineScreen(
+                            state = line, link = link, startError = startError, server = server, recent = recent,
+                            options = options, label = label,
+                            onServer = { server = it; model.store.lineServer = it },
+                            onOptions = { options = it },
+                            onLabel = { label = it; model.store.lineLabel = it },
+                            start = {
+                                model.startLine(server, options)?.let { msg -> android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show() }
+                                recent = model.store.lineRecent
+                            },
+                            cancel = model::cancelLine,
+                            shareCard = { LineShare.shareCard(context, it, label) },
+                            shareReport = { LineShare.shareReport(context, it, label) },
+                        )
                     }
-                    var label by remember { mutableStateOf(model.store.lineLabel) }
-                    LaunchedEffect(server) { model.refreshLineLink(server) }
-                    LineScreen(
-                        state = line, link = link, startError = startError, server = server, recent = recent,
-                        options = options, label = label,
-                        onServer = { server = it; model.store.lineServer = it },
-                        onOptions = { options = it },
-                        onLabel = { label = it; model.store.lineLabel = it },
-                        start = {
-                            model.startLine(server, options)?.let { msg -> android.widget.Toast.makeText(context, msg, android.widget.Toast.LENGTH_SHORT).show() }
-                            recent = model.store.lineRecent
-                        },
-                        cancel = model::cancelLine,
-                        shareCard = { LineShare.shareCard(context, it, label) },
-                        shareReport = { LineShare.shareReport(context, it, label) },
-                    )
                 }
                 composable("network") {
                     val trace by model.trace.collectAsState()
@@ -256,6 +284,7 @@ private fun App(model: BlipModel, action: String?, consumed: () -> Unit) {
             }
             // The public speed test's page lives only while a public run is in flight.
             if (BuildConfig.PUBLIC_SPEED_IN_APP && publicRun) PublicSpeedTestHost(onFinished = model::publicRunFinished)
+            ProHost()
         }
     }
 }

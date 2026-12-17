@@ -24,7 +24,7 @@ jobs:
       # The signed pre-release needs secrets, which Dependabot and fork pull requests do not get.
       PRERELEASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
 
 
       - name: Install XcodeGen
@@ -314,7 +314,7 @@ jobs:
 
       - name: Create Pre-release
         if: env.PRERELEASE == 'true'
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5  # v3
         with:
           tag_name: pr-${{ github.event.pull_request.number }}
           name: "PR #${{ github.event.pull_request.number }} — ${{ github.event.pull_request.title }}"

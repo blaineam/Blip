@@ -45,6 +45,8 @@ struct BlipMobileApp: App {
         }
     }
 
+    @State private var showPro = false
+
     init() {
         #if DEBUG
         // Must run before anything reads the shared store (seeding, the engines below).
@@ -78,6 +80,9 @@ struct BlipMobileApp: App {
             .onOpenURL { url in
                 router.tab = Self.tab(for: url)
             }
+            .sheet(isPresented: $showPro) { ProSheet(onDone: { showPro = false }) }
+            .onReceive(NotificationCenter.default.publisher(for: ProAccess.showSheetNotification)) { _ in showPro = true }
+            .task { ProStore.shared.start() }
             .uiTestAnimationsOff()
         }
     }

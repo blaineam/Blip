@@ -1,3 +1,6 @@
+#if os(macOS)
+// Mac only: it starts a real `iperf3 -s` process, and the iOS test bundle (which compiles this folder too) has neither
+// the Blip module nor Process.
 import XCTest
 @testable import Blip
 
@@ -143,3 +146,4 @@ final class LineQualityLiveEngineTests: XCTestCase {
         }
     }
 }
+#endif

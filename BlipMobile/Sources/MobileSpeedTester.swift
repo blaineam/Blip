@@ -72,6 +72,20 @@ final class MobileSpeedTester: ObservableObject {
 
     func toggle(interface: String) { isRunning ? cancel() : start(interface: interface) }
 
+    /// Set when a manual run was refused because today's free speed tests (2 a day, Blip Pro
+    /// lifts the limit) are spent. The Speed tab shows the message and an Unlock button.
+    @Published private(set) var freeRunsSpent = false
+
+    /// The Speed tab's run button: counts the run against the free daily allowance first and
+    /// does not start when it is spent. `start(interface:)` itself is ungated (Shortcuts, which
+    /// are Pro already, and tests use it).
+    func toggleCounted(interface: String) {
+        if isRunning { cancel(); return }
+        guard MobilePro.consumeSpeedRun(.internet) else { freeRunsSpent = true; return }
+        freeRunsSpent = false
+        start(interface: interface)
+    }
+
     func cancel() {
         task?.cancel()
         loadedProbeTask?.cancel(); loadedProbeTask = nil
@@ -207,6 +221,42 @@ final class MobileSpeedTester: ObservableObject {
         return (error as NSError).localizedDescription
     }
 
+
+    // MARK: - Server address rules (App Transport Security)
+
+    struct ServerAddressError: Error { let message: String }
+
+    /// True for hosts App Transport Security's local-networking exception covers: IP literals,
+    /// `.local` names and single-label names. Only these may use plain HTTP.
+    static func isLocalHost(_ host: String) -> Bool {
+        let h = host.lowercased()
+        if h.hasSuffix(".local") || !h.contains(".") { return true }
+        if h.contains(":") { return true } // IPv6 literal
+        let parts = h.split(separator: ".")
+        return parts.count == 4 && parts.allSatisfy { UInt8($0) != nil }
+    }
+
+    /// Turns what the user typed into a server URL. A bare address gets `http://` on the local
+    /// network and `https://` anywhere else; an explicit `http://` to a public name is refused
+    /// instead of silently sending test traffic unencrypted over the internet.
+    static func resolveServerURL(_ typed: String) -> Result<URL, ServerAddressError> {
+        var base = typed.trimmingCharacters(in: .whitespacesAndNewlines)
+        let explicit = base.lowercased().hasPrefix("http://") || base.lowercased().hasPrefix("https://")
+        if !explicit {
+            let host = base.split(separator: "/").first.map(String.init) ?? base
+            let bare = host.hasPrefix("[") ? host : (host.split(separator: ":").first.map(String.init) ?? host)
+            base = (isLocalHost(bare) ? "http://" : "https://") + base
+        }
+        while base.hasSuffix("/") { base.removeLast() }
+        guard let url = URL(string: base), let host = url.host, !host.isEmpty else {
+            return .failure(ServerAddressError(message: "That server address isn't a URL."))
+        }
+        if url.scheme?.lowercased() == "http", !isLocalHost(host) {
+            return .failure(ServerAddressError(message: "Plain http:// is only allowed for servers on your local network. Use https:// for \(host)."))
+        }
+        return .success(url)
+    }
+
     // MARK: - Self-hosted server (delegate-counted HTTP)
 
     private func startCustom(interface: String) {
@@ -214,9 +264,12 @@ final class MobileSpeedTester: ObservableObject {
         guard !base.isEmpty else {
             phase = .failed("Set your server address in Settings first."); return
         }
-        if !base.lowercased().hasPrefix("http") { base = "http://" + base }
         while base.hasSuffix("/") { base.removeLast() }
-        guard let baseURL = URL(string: base) else { phase = .failed("That server address isn't a URL."); return }
+        let baseURL: URL
+        switch Self.resolveServerURL(base) {
+        case .success(let url): baseURL = url
+        case .failure(let e): phase = .failed(e.message); return
+        }
         #if DEBUG
         if UITestMode.isActive { startUITestRun(interface: interface, source: baseURL.host ?? "custom"); return }
         #endif

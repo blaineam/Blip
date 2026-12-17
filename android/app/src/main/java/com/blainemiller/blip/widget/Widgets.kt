@@ -39,11 +39,13 @@ object Widgets {
     fun refresh(context: Context) {
         val app = context.applicationContext
         CoroutineScope(Dispatchers.Default).launch {
-            runCatching {
+            try {
                 val mgr = GlanceAppWidgetManager(app)
                 if (mgr.getGlanceIds(BenchWidget::class.java).isNotEmpty()) BenchWidget().updateAll(app)
                 if (mgr.getGlanceIds(StorageWidget::class.java).isNotEmpty()) StorageWidget().updateAll(app)
                 if (mgr.getGlanceIds(SpeedWidget::class.java).isNotEmpty()) SpeedWidget().updateAll(app)
+            } catch (_: Throwable) {
+                // Best effort: a widget refresh must never take the app down.
             }
         }
     }

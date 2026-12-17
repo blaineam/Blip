@@ -146,6 +146,92 @@ export default {
       tags: ['ui'],
     },
 
+    // ── Blip Pro (optional paid unlock): the gates, grandfathering, license keys and the Suite
+    //    plug-in point. Fast and focused so a change to the paid/free split can be re-run on its own;
+    //    the full `unit` / `mobile` suites run these tests too. Runs in the QA VM only.
+    'pro-unit': {
+      type: 'xcodebuild-test',
+      vm: true,
+      platform: 'macos',
+      project: 'Blip.xcodeproj',
+      scheme: 'Blip',
+      destination: 'platform=macOS',
+      xcodegen: true,
+      extraArgs: ['-only-testing:BlipTests/BlipProTests', '-only-testing:BlipTests/SettingIntentTests', '-only-testing:BlipTests/TracerouteIntentTests'],
+      description: 'Blip Pro: feature table, grandfathering, BLP1 license keys, provider union, Shortcuts gates (macOS)',
+      tags: ['pro'],
+    },
+    // The paywall and the locked controls as a free user sees them (-BlipUITestFree 1), Mac then iPhone.
+    // Blip Pro on iPhone/iPad (MobileProTests): the store with faked StoreKit and Suite facts, incl. the own-purchase
+    // OR Suite coexistence cases. Tests run in the QA guest's simulator (Soren compiles on this Mac only).
+    'pro-unit-ios': {
+      type: 'xcodebuild-test',
+      platform: 'ios',
+      project: 'Blip.xcodeproj',
+      scheme: 'BlipMobile',
+      destination: 'platform=iOS Simulator,name=Blip UI iPhone 17 Pro,OS=27.0',
+      xcodegen: true,
+      derivedDataPath: DD('pro-unit-ios'),
+      extraArgs: ['-only-testing:BlipMobileTests/MobileProTests'],
+      description: 'Blip Pro on iPhone: store, purchase and Miller Suite union (iOS simulator in the QA guest)',
+      tags: ['pro'],
+    },
+    'pro-ui-macos': {
+      type: 'xcodebuild-test',
+      vm: true, // guest-only: XCUITest drives the real mouse and keyboard, never run it on the owner's Mac
+      platform: 'macos',
+      project: 'Blip.xcodeproj',
+      scheme: 'BlipUITests',
+      destination: 'platform=macOS',
+      xcodegen: true,
+      derivedDataPath: DD('pro-ui-macos'),
+      extraArgs: ['CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', '-only-testing:BlipUITests/BlipProUITests'],
+      description: 'Blip Pro paywall + locked controls on the Mac (XCUITest, free-app mode)',
+      tags: ['pro', 'ui'],
+    },
+    // Captures the purchase screen (App Store variant) as an xcresult attachment: the in-app
+    // purchase's App Store Connect review screenshot. Guest-only.
+    'pro-shot-macos': {
+      type: 'xcodebuild-test',
+      vm: true,
+      platform: 'macos',
+      project: 'Blip.xcodeproj',
+      scheme: 'BlipUITests',
+      destination: 'platform=macOS',
+      xcodegen: true,
+      derivedDataPath: DD('pro-shot-macos'),
+      extraArgs: ['CODE_SIGNING_ALLOWED=YES', 'CODE_SIGN_IDENTITY=-', 'SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG APPSTORE', '-only-testing:BlipUITests/BlipProShotTests'],
+      description: 'Blip Pro purchase screen screenshot (App Store variant) for the IAP review',
+      tags: ['pro', 'ui'],
+    },
+    // Renders the purchase screen off-screen (2880x1800) to /tmp/blip-iap-review.png in the guest; the
+    // display price comes from /tmp/blip-shot-price there (never a file in the repo). Guest-only.
+    'pro-shot-render': {
+      type: 'xcodebuild-test',
+      vm: true,
+      platform: 'macos',
+      project: 'Blip.xcodeproj',
+      scheme: 'Blip',
+      destination: 'platform=macOS',
+      xcodegen: true,
+      extraArgs: ['SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG APPSTORE', '-only-testing:BlipTests/ProShotRenderTests'],
+      description: 'Off-screen render of the Blip Pro purchase screen for the IAP review screenshot (App Store variant)',
+      tags: ['pro'],
+    },
+    'pro-ui-ios': {
+      type: 'xcodebuild-test',
+      platform: 'ios',
+      project: 'Blip.xcodeproj',
+      scheme: 'BlipMobileUITests',
+      destination: 'platform=iOS Simulator,name=Blip UI iPhone 17 Pro,OS=27.0',
+      shutdownSimulator: true,
+      xcodegen: true,
+      derivedDataPath: DD('pro-ui-ios'),
+      extraArgs: ['-only-testing:BlipMobileUITests/BlipProUITests'],
+      description: 'Blip Pro paywall + locked snapshot export on iPhone (XCUITest, free-app mode)',
+      tags: ['pro', 'ui'],
+    },
+
     // ── The Mac App Store target itself (sandboxed entitlements, APPSTORE) must still compile;
     //    `appstore-unit` covers its logic, this catches target-only breakage before an upload.
     appstore: {

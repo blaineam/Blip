@@ -14,7 +14,7 @@ USAGE
   blip-cli metrics                       list metric ids
   blip-cli snapshot [--json|--md]        everything Blip knows right now
   blip-cli ping <host> [--count N]
-  blip-cli trace <host> [--passes N]     traceroute / MTR summary
+  blip-cli trace <host> [--passes N]     traceroute / MTR summary (Blip Pro)
   blip-cli speedtest [--server URL]      self-hosted OpenSpeedTest server (default: Settings)
   blip-cli line-test <host> [--target 1g|2.5g|5g|10g] [--duration quick|sustained|<secs>]
                          [--streams N] [--port 5201] [--json]
@@ -23,7 +23,7 @@ USAGE
   blip-cli disktest [--size 128|512|1024] [--path DIR]
   blip-cli bench [--quick] [--json]      Blip Bench (records into the app's history)
   blip-cli awake <minutes> [--display]   keep the PC awake while this runs (0 = until Ctrl+C)
-  blip-cli get <key> | set <key> <value> | settings
+  blip-cli get <key> | set <key> <value> (Blip Pro) | settings
   blip-cli open                          open the Blip popover
   blip-cli install-info                  Store package or not, and launch at login
   blip-cli --version
@@ -76,8 +76,21 @@ fn positional(args: &[String], n: usize) -> Option<&str> {
 
 pub fn run(args: Vec<String>) -> i32 {
     let s = Settings::load();
+    let pro = blip_core::entitlement::Entitlement::standard(&s);
+    run_with(args, s, &pro)
+}
+
+/// `run` with the settings and Blip Pro entitlement given (tests pass their own).
+pub fn run_with(args: Vec<String>, s: Settings, pro: &blip_core::entitlement::Entitlement) -> i32 {
     crate::state::apply_language(&s.language);
     let cmd = positional(&args, 0).unwrap_or("");
+    // Blip Pro: `set` and `trace` are automation. Say so plainly (exit 2) rather than failing oddly.
+    // `set launchAtLogin` is free (the same setting is free in the app); every other `set` is Pro.
+    let free_set = cmd == "set" && positional(&args, 1) == Some("launchAtLogin");
+    if let Some(text) = pro.cli_gate(cmd).filter(|_| !free_set) {
+        eprintln!("{text}");
+        return 2;
+    }
     let rest: Vec<String> = {
         let mut r = args.clone();
         if let Some(i) = r.iter().position(|a| a == cmd) {
@@ -686,6 +699,105 @@ mod tests {
         assert_eq!(line_test(&a(&["h", "--streams", "99"]), &s), 3);
         assert_eq!(line_test(&a(&["h", "--port", "x"]), &s), 3);
         assert_eq!(line_test(&a(&[]), &s), 1);
+    }
+
+    fn args(v: &[&str]) -> Vec<String> {
+        v.iter().map(|s| s.to_string()).collect()
+    }
+
+    /// A Pro entitlement that needs no license or Store.
+    fn pro() -> blip_core::entitlement::Entitlement {
+        struct Always;
+        impl blip_core::entitlement::Provider for Always {
+            fn grant(&self) -> Option<blip_core::entitlement::Source> {
+                Some(blip_core::entitlement::Source::Suite)
+            }
+        }
+        blip_core::entitlement::Entitlement::new(vec![Box::new(Always)])
+    }
+
+    #[test]
+    fn every_command_is_locked_without_pro_and_never_crashes() {
+        let none = blip_core::entitlement::Entitlement::none();
+        // Every command word, with and without arguments, exits 2 before doing anything.
+        for cmd in blip_core::entitlement::CLI_COMMANDS {
+            for extra in [vec![], vec!["x"], vec!["x", "y"], vec!["--json"]] {
+                let mut a = vec![*cmd];
+                a.extend(extra);
+                assert_eq!(run_with(args(&a), Settings::default(), &none), 2, "{a:?}");
+            }
+        }
+        // The documented spot checks.
+        for a in [
+            vec!["set", "showCPU", "off"],
+            vec!["trace", "1.1.1.1"],
+            vec!["line-test", "nas"],
+            vec!["awake", "5"],
+            vec!["bench", "--quick"],
+            vec!["get", "showCPU"],
+            vec!["settings"],
+            vec!["snapshot"],
+            vec!["ping", "1.1.1.1"],
+            vec!["metric", "cpu.usage"],
+            vec!["speedtest"],
+            vec!["disktest"],
+        ] {
+            assert_eq!(run_with(args(&a), Settings::default(), &none), 2, "{a:?}");
+        }
+    }
+
+    #[test]
+    fn gate_text_names_automation_and_the_command() {
+        let none = blip_core::entitlement::Entitlement::none();
+        for cmd in blip_core::entitlement::CLI_COMMANDS {
+            let t = none.cli_gate(cmd).unwrap();
+            assert!(
+                t.contains(&format!("blip-cli {cmd}")) && t.contains("Blip Pro"),
+                "{t}"
+            );
+        }
+    }
+
+    #[test]
+    fn help_version_license_and_demo_stay_free() {
+        let none = blip_core::entitlement::Entitlement::none();
+        assert_eq!(run_with(args(&["help"]), Settings::default(), &none), 0);
+        assert_eq!(run_with(args(&["--help"]), Settings::default(), &none), 0);
+        assert_eq!(run_with(args(&["--version"]), Settings::default(), &none), 0);
+        // `blip-cli` alone prints the help and exits 1 (usage), not the Pro message.
+        assert_eq!(run_with(args(&[]), Settings::default(), &none), 1);
+        assert_eq!(run_with(args(&["--demo"]), Settings::default(), &none), 1);
+        assert!(none.cli_gate("license").is_none());
+        // How this copy was installed is a diagnostic, and launch at login is free in the app too.
+        assert_eq!(run_with(args(&["install-info"]), Settings::default(), &none), 0);
+        assert_eq!(
+            run_with(args(&["set", "showCPU", "off"]), Settings::default(), &none),
+            2
+        );
+        // An unknown word is a usage error (exit 1), not a Pro message.
+        assert_eq!(run_with(args(&["frobnicate"]), Settings::default(), &none), 1);
+    }
+
+    #[test]
+    fn commands_run_with_pro() {
+        let p = pro();
+        for cmd in blip_core::entitlement::CLI_COMMANDS {
+            assert!(p.cli_gate(cmd).is_none(), "{cmd}");
+        }
+        // The quick ones, for real: the gate is open and the commands behave as before.
+        assert_eq!(run_with(args(&["get", "showCPU"]), Settings::default(), &p), 0);
+        assert_eq!(run_with(args(&["get", "nope"]), Settings::default(), &p), 2);
+        assert_eq!(run_with(args(&["settings"]), Settings::default(), &p), 0);
+        assert_eq!(run_with(args(&["metrics"]), Settings::default(), &p), 0);
+        assert_eq!(run_with(args(&["install-info"]), Settings::default(), &p), 0);
+        // Missing arguments: usage (1), proving it got past the gate.
+        for c in ["set", "trace", "ping", "metric", "line-test", "get"] {
+            assert_eq!(run_with(args(&[c]), Settings::default(), &p), 1, "{c}");
+        }
+        assert_eq!(
+            run_with(args(&["metric", "no.such.metric"]), Settings::default(), &p),
+            2
+        );
     }
 
     #[test]

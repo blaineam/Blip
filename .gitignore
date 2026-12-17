@@ -22,6 +22,7 @@ Package.resolved
 # Signing & Secrets
 *.p12
 *.cer
+!ProKit/AppleRootCA-G3.cer
 *.key
 *.pem
 *.mobileprovision

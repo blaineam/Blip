@@ -52,7 +52,7 @@ jobs:
     name: Every Line Test string is translated
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
       - name: The gate catches bad translations
         run: python3 Tools/check_linetest_i18n.py --self-test
       - name: Strings are current (Windows/Linux and Android tables match their sources)

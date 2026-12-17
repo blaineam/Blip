@@ -1,5 +1,43 @@
 # Changelog
 
+## Blip Pro is free for Miller Suite and Ultimate — 2026-12-15
+
+- **App Store (Mac, iPhone, iPad):** an active Miller Suite or Ultimate subscription unlocks Blip Pro, alongside the one-time purchase. Either one keeps Pro on its own; neither can take it away from the other.
+- **Mac direct download and Homebrew:** a Suite or Ultimate subscriber can paste a Blip Pro license key in the Pro screen to unlock Pro; it is checked on the device, refreshed in the background and never removes anything else. There is still no purchase in these builds.
+- **Windows, Linux, Android (direct):** the licensing service issues the usual Blip Pro license to Suite and Ultimate subscribers, so no app change.
+
+## Windows: the Microsoft Store build no longer offers a Store add-on — 2026-12-15
+
+- **Windows:** Blip Pro in every Windows build, the Microsoft Store package included, is a license key from the licensing service (Stripe checkout, "I've paid", Activate), so `blip-cli` and the other Pro features work the same everywhere. The Store `blip_pro` add-on purchase, restore and price lookup were removed.
+
+## Terms of Use and Privacy links (App Store) — 2026-12-14
+
+- **App Store:** the Blip Pro paywall now shows Terms of Use (Apple's standard EULA) and Privacy Policy links, and the Terms of Use link sits next to the privacy link in the App Store description, in all 9 languages. Apple requires both wherever a purchase is offered.
+
+## Android: backups turned off — 2026-12-13
+
+- **Security (Android):** `android:allowBackup` is now `false`, so Auto Backup and `adb backup` no longer copy the app's settings, saved server addresses and speed-test history off the device. Trade-off: that data does not carry over to a new phone through Google backup; it starts fresh.
+
+## iOS App Transport Security tightened — 2026-12-13
+
+- **Security (iOS):** the app no longer sets `NSAllowsArbitraryLoads`. Plain HTTP is allowed only on the local network (IP addresses, `.local` and single-label names) through `NSAllowsLocalNetworking`; everything else must be HTTPS. For the self-hosted speed test server, a bare address now gets `http://` when it is local and `https://` otherwise, and an explicit `http://` to a public hostname is refused with a clear message. Test: `testServerAddressDefaultsAndRefusals`.
+- **Repo:** removed the stale `Casks/blip.rb` (1.8.0, `sha256 :no_check`). The published cask lives in `blaineam/homebrew-tap` and pins the real SHA-256 for every release (checked against v2.0.14).
+
+## Blip Pro: an optional one-time unlock for everything beyond the basic monitor (Mac, iPhone/iPad, Windows, Linux, Android) — 2026-12-10
+
+Blip stays MIT-licensed. The free app is the basic monitor; **Blip Pro** is one optional, one-time purchase that unlocks everything else. It funds new features and the fixes each new device and OS release needs, and it is never required to look at your system. The split and the entitlement design are in `docs/PRO.md`.
+
+- **Free:** the menu bar / tray / popover and the panels for CPU, memory, GPU, network (throughput, interfaces, addresses, WAN and router ping), internal disk usage and I/O, battery, thermals and fans, system info and the top-processes list; layouts, detail-panel styles, category colours; widgets; Blip Bench; and the internet speed test and disk speed test up to **2 runs a day each**.
+- **Blip Pro unlocks:** unlimited speed tests (`speedTests`) and scheduled tests (`scheduledTests`); the Cable Speed Test (`cableSpeedTest`); live traceroute/MTR and the geolocated hop map (`traceroute`); Keep Awake (`keepAwake`); drive health (`driveHealth`); external disks (`externalDisks`); monochrome and custom colours (`customColors`); saved history and export (`historyExport`); every Shortcuts action and every `blip-cli` command (`automation`); and ending a process (`processControl`).
+- **The daily allowance:** one rule (`SpeedAllowance`) on every platform lets the internet speed test and the disk speed test run 2 times each per local day without Pro; the limit is shown before a run, never as a surprise after it.
+- **No grandfathering:** people who had Blip before Pro get no free unlock, and the earlier grandfathering provider is removed on every platform. Anyone using something that is now Pro (scheduled tests, a monochrome or custom colour, external disks, Keep Awake settings and the like) gets **one** prompt after launch with two buttons: *Unlock Blip Pro* or *Turn Off Pro Features*, which switches every listed feature off in one click. The prompt does not return.
+- **The Mac direct download and the Homebrew cask are free-only:** they carry no Pro and no license key. Locked controls there say Pro is in the App Store version and link to it. The Mac App Store, iPhone and iPad use one non-consumable in-app purchase, `com.blainemiller.Blip.pro`, as a universal purchase (StoreKit 2, cached last-verified answer for offline start). Google Play carries no purchase at all (the Play build is the free features only; Blip uses no Play Billing in any app) and the Microsoft Store a durable add-on `blip_pro`. The Windows and Linux direct downloads and the sideloaded Android APK unlock with a `BLP1` licence from the shared licensing service: bought once in the app (checkout opens in the browser, the app claims it), verified offline against pinned keys (test until the live cutover), refreshed in the background with a signed revocation list and a 7-day offline grace; the Google Play build compiles none of it.
+- **Miller Suite:** plugs in as one more entitlement source (`Source.suite`) next to store and license; adding it is one new provider, with no gate changes.
+- **Honest by design:** Blip is open source, so anyone can build it with the checks removed, and nothing tries to stop that: no obfuscation, no server round-trips, no anti-tamper. The purchase buys the official, signed, updated build and the maintainer's time.
+- **The optional-support note:** every paywall surface shows that Blip Pro is completely optional, that Blip is one of more than 24 apps maintained by one person, and that the free app stays free either way, translated into all nine app languages.
+- **Store copy and site:** App Store descriptions label every Pro feature as an in-app purchase beside the mention (guideline 2.3.2), add a Blip Pro paragraph that lists what it adds and what stays free (including the 2 daily speed tests) in all nine languages, and the review notes describe the purchase and Restore Purchase (Settings › Pro on Mac, Settings › Blip Pro on iPhone and iPad). The README gets a Blip Pro section with the builds table, and the site's "Is Blip really free?" and "What does Blip Pro add?" answers, the Homebrew answer (the cask is the free version) and the trust line are rewritten in nine languages. No price appears in any copy.
+- **Tests:** the pure decisions (feature table, daily allowance, migration detection, license verification, provider union) are unit-tested on every platform: `BlipTests/BlipProTests.swift`, `desktop/crates/core/src/entitlement`, `android/app/src/test/.../ProAccessTest.kt`, plus the mobile suites. Soren suites `pro-unit`, `pro-ui-macos` and `pro-ui-ios` drive the gates in the Hank guest only.
+
 ## Android is a closed beta on Google Play — 2026-12-10
 
 Docs and site only. Nothing was deployed, tagged or released.

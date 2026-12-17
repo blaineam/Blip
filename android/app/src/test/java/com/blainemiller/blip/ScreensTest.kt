@@ -58,7 +58,12 @@ class ScreensTest {
     @get:Rule val compose = createComposeRule()
 
     @Before
-    fun english() = L.load(ApplicationProvider.getApplicationContext(), Locale.US)
+    fun english() {
+        L.load(ApplicationProvider.getApplicationContext(), Locale.US)
+        // These tests exercise the screens' behaviour with Blip Pro held; the locked and
+        // spent states are in ProSheetTest.
+        ProTest.unlock()
+    }
 
     private fun show(content: @Composable () -> Unit) = compose.setContent { BlipTheme { content() } }
 
@@ -240,7 +245,7 @@ class ScreensTest {
 
     @Test
     fun speedShowsAStartError() {
-        show { SpeedScreen(SpeedState(), true, "", { "bad address" }, {}, {}) }
+        show { SpeedScreen(SpeedState(), true, "", { "bad address" }, {}, {}, publicInApp = true) }
         compose.onNodeWithText("Run Test").assertIsEnabled()
         press("Run Test")
         see("bad address")

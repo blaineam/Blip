@@ -113,6 +113,9 @@ pub struct Settings {
     // System
     pub launch_at_login: bool,
     pub first_run_done: bool,
+    // Blip Pro bookkeeping (storeOwned, migrationHandled)
+    #[serde(flatten)]
+    pub pro: crate::entitlement::ProState,
 }
 
 impl Default for Settings {
@@ -164,6 +167,7 @@ impl Default for Settings {
             keep_awake_jiggle: false,
             launch_at_login: false,
             first_run_done: false,
+            pro: Default::default(),
         }
     }
 }

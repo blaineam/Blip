@@ -10,6 +10,7 @@ struct SettingsScreen: View {
     @AppStorage("mobile.ping.target") private var pingTarget = ""
     @AppStorage("mobile.trace.target") private var traceTarget = ""
     @StateObject private var geo = GeoIPDatabase.shared
+    @ObservedObject private var pro = ProStore.shared
 
     var body: some View {
         Form {
@@ -39,7 +40,30 @@ struct SettingsScreen: View {
             }
 
             Section {
-                geoRow
+                NavigationLink { ProSheet(onDone: nil) } label: {
+                    HStack { Label("Blip Pro", systemImage: "sparkles"); Spacer(); if !pro.isPro { ProBadge() } }
+                }
+                .accessibilityIdentifier("settings.pro")
+            } footer: {
+                Text("Optional one-time purchase. The free app is the basic monitor and Blip Bench, with 2 speed tests a day. Blip Pro unlocks the rest: more speed tests, the Cable Speed Test, traceroute and the map, external volumes, exports, and Shortcuts. It funds new features and the fixes each new device and iOS release needs.")
+            }
+
+            Section {
+                if MobilePro.allows(.traceroute) {
+                    geoRow
+                } else {
+                    Button { MobilePro.showSheet() } label: {
+                        HStack { ProBadge(); Text("Traceroute and hop locations are part of Blip Pro"); Spacer() }
+                    }
+                    .accessibilityIdentifier("settings.geoip.locked")
+                    // Free people who installed the database earlier can still reclaim the space.
+                    if case .ready = geo.status {
+                        Button(role: .destructive) { geo.remove() } label: {
+                            Label("Remove Database", systemImage: "trash")
+                        }
+                        .accessibilityIdentifier("settings.geoip.remove")
+                    }
+                }
             } header: {
                 Text("Hop Locations")
             } footer: {

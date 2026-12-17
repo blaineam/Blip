@@ -91,6 +91,7 @@ impl BlipApp {
             live.samples = 60;
         } else {
             app.start_sampler();
+            app.license_sync();
         }
 
         // Tray events arrive on the UI thread's message loop; forward them and wake egui (the
@@ -287,12 +288,16 @@ impl BlipApp {
         for a in actions {
             match a {
                 Action::Kill(pid, name) => {
-                    if let Err(e) = blip_platform::kill_process(pid) {
+                    if let Err(e) = self.app.kill_process(pid) {
                         self.toast = Some((
                             format!("{} — {e}", blip_core::recommend::display_name(&name)),
                             Instant::now(),
                         ));
                     }
+                }
+                Action::Locked(f) => {
+                    crate::pro_ui::request_open();
+                    self.toast = Some((crate::pro_ui::locked_text(f), Instant::now()));
                 }
                 Action::OpenSettings => self.settings_open = true,
                 Action::Pin(s) => {
@@ -581,9 +586,20 @@ impl eframe::App for BlipApp {
             if out.share {
                 let speeds = self.app.speed.state().history;
                 let bench = self.app.bench.state().last_result;
-                let md = blip_core::export::markdown(&snap, &speeds, bench.as_ref());
-                if let Some(p) = crate::shell::save_snapshot(&md) {
-                    self.toast = Some((blip_core::tf("Saved %@", &[&p]), Instant::now()));
+                match self
+                    .app
+                    .pro
+                    .export_snapshot_markdown(&snap, &speeds, bench.as_ref())
+                {
+                    Ok(md) => {
+                        if let Some(p) = crate::shell::save_snapshot(&md) {
+                            self.toast = Some((blip_core::tf("Saved %@", &[&p]), Instant::now()));
+                        }
+                    }
+                    Err(locked) => {
+                        crate::pro_ui::request_open();
+                        self.toast = Some((crate::pro_ui::locked_text(locked.0), Instant::now()));
+                    }
                 }
             }
             if out.quit {
@@ -639,6 +655,9 @@ impl eframe::App for BlipApp {
 
         // Settings window.
         self.settings_focused = false;
+        if crate::pro_ui::open_requested() {
+            self.settings_open = true;
+        }
         if self.settings_open {
             let builder = ViewportBuilder::default()
                 .with_title(t("Blip Settings"))
@@ -657,6 +676,40 @@ impl eframe::App for BlipApp {
             });
             self.settings_open = open;
             self.settings_focused = focused;
+        }
+
+        // 'Some of what you use is now part of Blip Pro': one window, listing what is in use, shown
+        // after the entitlement check on launch (docs/PRO.md). No grandfathering.
+        if let Some(features) = self.app.migration_pending() {
+            let builder = ViewportBuilder::default()
+                .with_title(t("Blip Pro"))
+                .with_inner_size(Vec2::new(460.0, 400.0))
+                .with_min_inner_size(Vec2::new(380.0, 300.0))
+                .with_always_on_top();
+            let mut choice = None;
+            let mut closed = false;
+            ctx.show_viewport_immediate(
+                ViewportId::from_hash_of("blip-pro-migration"),
+                builder,
+                |ui, _| {
+                    if ui.ctx().input(|i| i.viewport().close_requested()) {
+                        closed = true;
+                    }
+                    egui::Frame::central_panel(ui.style()).show(ui, |ui| {
+                        choice = crate::pro_ui::migration_ui(ui, &features);
+                    });
+                },
+            );
+            match choice {
+                Some(crate::pro_ui::MigrationChoice::TurnOff) => self.app.migration_turn_off(),
+                Some(crate::pro_ui::MigrationChoice::Unlock) => {
+                    self.app.migration_unlock();
+                    crate::pro_ui::request_open();
+                }
+                // Closed with the X: ask again next launch, not again this run.
+                None if closed => self.app.migration_unlock(),
+                None => {}
+            }
         }
     }
 

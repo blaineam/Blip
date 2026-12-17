@@ -130,6 +130,10 @@ pub fn show(ui: &mut egui::Ui, c: &mut Ctx) {
     if !open {
         return;
     }
+    if !c.app.pro.allows(blip_core::entitlement::Feature::CableSpeedTest) {
+        crate::pro_ui::locked_block(ui, blip_core::entitlement::Feature::CableSpeedTest);
+        return;
+    }
     let st = c.app.line.state();
     let running = st.phase.is_running();
     let target = Target::parse(&c.settings.line_test_target).unwrap_or_default();
@@ -214,7 +218,7 @@ fn setup_view(ui: &mut egui::Ui, c: &mut Ctx, target: Target, length: Length, ha
                 s.line_test_host = h.clone();
                 card::remember_server(&mut s.line_test_recent, &h);
             });
-            c.app.line.start(cfg);
+            c.app.start_line_test(cfg);
             ui.ctx().request_repaint();
         }
     }

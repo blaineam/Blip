@@ -103,6 +103,14 @@ enum Fixtures {
     }
 
     /// A scratch, isolated defaults suite (cleared by the caller).
+    /// Scratch defaults that hold Blip Pro, for tests of a feature itself (the Pro gates have
+    /// their own tests in BlipProTests). Seeds the entitlement cache the gates read.
+    static func proDefaults(_ name: String) -> UserDefaults {
+        let d = scratchDefaults(name)
+        ProCache.write(.store, defaults: d)
+        return d
+    }
+
     static func scratchDefaults(_ name: String) -> UserDefaults {
         let suite = "com.blainemiller.BlipTests.\(name)"
         let d = UserDefaults(suiteName: suite)!

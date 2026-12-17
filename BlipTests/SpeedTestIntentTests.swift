@@ -7,7 +7,7 @@ final class SpeedTestIntentTests: XCTestCase {
     private var defaults: UserDefaults!
 
     override func setUp() async throws {
-        defaults = Fixtures.scratchDefaults("speedtest")
+        defaults = Fixtures.proDefaults("speedtest")
         AppIntentsEnvironment.defaults = defaults
         AppIntentsEnvironment.volumesProvider = {
             [
@@ -20,7 +20,7 @@ final class SpeedTestIntentTests: XCTestCase {
     override func tearDown() async throws {
         defaults.removePersistentDomain(forName: "com.blainemiller.BlipTests.speedtest")
         AppIntentsEnvironment.defaults = .standard
-        AppIntentsEnvironment.volumesProvider = { DiskMonitor.readVolumes() }
+        AppIntentsEnvironment.volumesProvider = AppIntentsEnvironment.liveVolumesProvider
         AppIntentsEnvironment.networkSpeedRunner = nil
         AppIntentsEnvironment.diskSpeedRunner = { size, mountPoint in
             try await IntentDiskSpeedRunner.run(size: size, mountPoint: mountPoint)
@@ -237,6 +237,7 @@ final class SpeedTestIntentTests: XCTestCase {
     /// suspends — so `runOnce` (and the panel) can never observe a stale phase.
     func testSpeedTesterStartMarksRunningSynchronously() {
         let tester = SpeedTester()
+        tester.gate = .unlocked
         tester.server = .openSpeedTest(baseURL: "http://127.0.0.1:9")
         tester.start()
         XCTAssertTrue(tester.isRunning, "start() must mark the tester running before any suspension")
@@ -250,6 +251,7 @@ final class SpeedTestIntentTests: XCTestCase {
     /// the pre-fix "The speed test was cancelled." stale-phase error.
     func testSpeedTesterRunOnceWaitsForRunOutcome() async {
         let tester = SpeedTester()
+        tester.gate = .unlocked
         tester.phaseDuration = 0.4   // keep the failing run fast + deterministic
         tester.warmup = 0.05
         do {

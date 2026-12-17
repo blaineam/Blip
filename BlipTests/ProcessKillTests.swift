@@ -54,6 +54,7 @@ final class ProcessKillTests: XCTestCase {
     func testSystemMonitorKillsDirectlyInTheDirectBuild() async throws {
         let child = try spawnSleeper()
         let monitor = SystemMonitor(defaults: Fixtures.scratchDefaults("kill"))
+        monitor.gate = .unlocked   // ending processes is Pro; this tests the signalling
         let result = await monitor.killProcess(pid: child.processIdentifier, force: false)
         XCTAssertTrue(result.ok)
         child.waitUntilExit()
@@ -65,6 +66,7 @@ final class ProcessKillTests: XCTestCase {
     @MainActor
     func testSystemMonitorRefusesProcessGroupPIDs() async {
         let monitor = SystemMonitor(defaults: Fixtures.scratchDefaults("kill"))
+        monitor.gate = .unlocked   // ending processes is Pro; this tests the signalling
         let zero = await monitor.killProcess(pid: 0, force: false)
         XCTAssertFalse(zero.ok)
         XCTAssertEqual(zero.message, "Invalid PID")

@@ -18,9 +18,10 @@ pub struct Drafts {
     color: Option<String>,
     error: Option<String>,
     autostart_error: Option<String>,
+    pro: crate::pro_ui::Draft,
 }
 
-fn group(ui: &mut egui::Ui, title: &str, body: impl FnOnce(&mut egui::Ui)) {
+pub(crate) fn group(ui: &mut egui::Ui, title: &str, body: impl FnOnce(&mut egui::Ui)) {
     ui.add_space(10.0);
     ui.label(RichText::new(title).font(theme::bold(13.0)));
     ui.add_space(2.0);
@@ -33,12 +34,12 @@ fn group(ui: &mut egui::Ui, title: &str, body: impl FnOnce(&mut egui::Ui)) {
         });
 }
 
-fn note(ui: &mut egui::Ui, text: &str) {
+pub(crate) fn note(ui: &mut egui::Ui, text: &str) {
     ui.label(RichText::new(text).size(10.5).color(tertiary(ui)));
 }
 
 pub fn show(ui: &mut egui::Ui, app: &App, drafts: &mut Drafts) {
-    let mut s: Settings = app.settings();
+    let mut s: Settings = app.settings_raw();
     let before = s.clone();
     egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
         ui.add_space(4.0);
@@ -102,6 +103,8 @@ pub fn show(ui: &mut egui::Ui, app: &App, drafts: &mut Drafts) {
             });
         });
 
+        crate::pro_ui::section(ui, app, &mut drafts.pro);
+
         group(ui, &t("Notification area"), |ui| {
             ui.horizontal(|ui| {
                 ui.label(t("Style"));
@@ -128,17 +131,26 @@ pub fn show(ui: &mut egui::Ui, app: &App, drafts: &mut Drafts) {
             ui.separator();
             ui.horizontal(|ui| {
                 ui.label(t("Colors"));
-                let mode = if s.accent_color_override.is_empty() { 0 } else if s.accent_color_override == "monochrome" { 1 } else { 2 };
+                let colors_ok = app.pro.allows(blip_core::entitlement::Feature::CustomColors);
+                // Locked: the stored colour is not applied, so show "Category" as the active one.
+                let mode = if s.accent_color_override.is_empty() || !colors_ok { 0 } else if s.accent_color_override == "monochrome" { 1 } else { 2 };
                 if ui.selectable_label(mode == 0, t("Category")).clicked() {
                     s.accent_color_override.clear();
                 }
-                if ui.selectable_label(mode == 1, t("Monochrome")).clicked() {
-                    s.accent_color_override = "monochrome".into();
+                if colors_ok {
+                    if ui.selectable_label(mode == 1, t("Monochrome")).clicked() {
+                        s.accent_color_override = "monochrome".into();
+                    }
+                    if ui.selectable_label(mode == 2, t("Custom")).clicked() && mode != 2 {
+                        s.accent_color_override = "#0A84FF".into();
+                    }
+                } else {
+                    // Monochrome and custom colours are Blip Pro; category colours are free.
+                    ui.add_enabled(false, egui::Button::selectable(false, t("Monochrome")));
+                    ui.add_enabled(false, egui::Button::selectable(false, t("Custom")));
+                    crate::pro_ui::badge(ui);
                 }
-                if ui.selectable_label(mode == 2, t("Custom")).clicked() && mode != 2 {
-                    s.accent_color_override = "#0A84FF".into();
-                }
-                if mode == 2 {
+                if mode == 2 && colors_ok {
                     let mut c = theme::parse_hex(&s.accent_color_override).unwrap_or(theme::BLUE);
                     if ui.color_edit_button_srgba(&mut c).changed() {
                         s.accent_color_override = format!("#{:02X}{:02X}{:02X}", c.r(), c.g(), c.b());
@@ -204,7 +216,7 @@ pub fn show(ui: &mut egui::Ui, app: &App, drafts: &mut Drafts) {
                         s.speed_test_open_speed_test_url = url.trim().to_string();
                     }
                 });
-                ui.checkbox(&mut s.net_speed_auto_run, t("Test automatically"));
+                crate::pro_ui::feature_checkbox(ui, app, blip_core::entitlement::Feature::ScheduledTests, &mut s.net_speed_auto_run, t("Test automatically"));
                 if s.net_speed_auto_run {
                     ui.horizontal(|ui| {
                         ui.label(t("Every"));
@@ -250,7 +262,7 @@ pub fn show(ui: &mut egui::Ui, app: &App, drafts: &mut Drafts) {
                     s.disk_speed_target.clear();
                 }
             });
-            ui.checkbox(&mut s.disk_speed_auto_run, t("Test automatically"));
+            crate::pro_ui::feature_checkbox(ui, app, blip_core::entitlement::Feature::ScheduledTests, &mut s.disk_speed_auto_run, t("Test automatically"));
             if s.disk_speed_auto_run {
                 ui.horizontal(|ui| {
                     ui.label(t("Every"));
@@ -264,6 +276,10 @@ pub fn show(ui: &mut egui::Ui, app: &App, drafts: &mut Drafts) {
         });
 
         group(ui, &t("Traceroute Map"), |ui| {
+            if !app.pro.allows(blip_core::entitlement::Feature::Traceroute) {
+                crate::pro_ui::locked_block(ui, blip_core::entitlement::Feature::Traceroute);
+                return;
+            }
             note(ui, &t("Plots traceroute hops with DB-IP's free City Lite database, stored on this PC. Nothing is downloaded until you ask."));
             match app.geo.status() {
                 GeoStatus::Absent => {

@@ -25,6 +25,8 @@ pub const WIDTH: f32 = 300.0;
 #[derive(Debug, Clone)]
 pub enum Action {
     Kill(u32, String),
+    /// A Blip Pro feature was used without Pro: say so and open the Pro section.
+    Locked(blip_core::entitlement::Feature),
     OpenSettings,
     Pin(Section),
     Toast(String),

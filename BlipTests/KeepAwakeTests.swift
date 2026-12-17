@@ -40,6 +40,7 @@ final class KeepAwakeTests: XCTestCase {
         assertions = MockPowerAssertions()
         extras = MockExtras()
         let k = KeepAwake()
+        k.gate = .unlocked   // these test Keep Awake itself; the Pro gate is in BlipProTests
         k.defaults = defaults
         k.assertions = assertions
         k.extrasBackend = extras
@@ -165,8 +166,10 @@ final class KeepAwakeTests: XCTestCase {
 
     func testDurationIntentStartsAndReportsEnd() async throws {
         let k = make()
+        ProCache.write(.store, defaults: defaults)
+        AppIntentsEnvironment.defaults = defaults
         AppIntentsEnvironment.keepAwake = k
-        defer { AppIntentsEnvironment.keepAwake = .shared }
+        defer { AppIntentsEnvironment.keepAwake = .shared; AppIntentsEnvironment.defaults = .standard }
         let intent = KeepMacAwakeIntent()
         intent.duration = .twoHours
         _ = try await intent.perform()

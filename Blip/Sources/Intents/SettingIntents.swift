@@ -201,6 +201,7 @@ struct GetSettingIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
+        try AppIntentsEnvironment.requirePro()
         guard let descriptor = BlipSettingDescriptor.descriptor(for: setting.id) else {
             throw SettingIntentError.unknownSetting
         }
@@ -232,6 +233,7 @@ struct SetSettingIntent: AppIntent {
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog {
+        try AppIntentsEnvironment.requirePro()
         guard let descriptor = BlipSettingDescriptor.descriptor(for: setting.id) else {
             throw SettingIntentError.unknownSetting
         }

@@ -10,6 +10,8 @@ import Combine
 @MainActor
 final class MobileFeatureTests: XCTestCase {
 
+    override func setUp() async throws { ProTestEnv.unlock(self) }
+
     /// Waits until `publisher` emits a value satisfying `condition` (event-driven, no sleeps).
     private func waitFor<P: Publisher>(_ publisher: P, timeout: TimeInterval = 60,
                                        _ condition: @escaping (P.Output) -> Bool) async where P.Failure == Never {

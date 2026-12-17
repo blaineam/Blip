@@ -204,6 +204,20 @@ final class MobileSpeedTesterTests: XCTestCase {
         XCTAssertGreaterThan(reports.value[0], 0)
         XCTAssertGreaterThanOrEqual(counter.elapsed, 0)
     }
+
+    // MARK: - Server address rules (ATS no longer allows arbitrary loads)
+
+    func testServerAddressDefaultsAndRefusals() throws {
+        func url(_ t: String) -> String? { try? MobileSpeedTester.resolveServerURL(t).get().absoluteString }
+        XCTAssertEqual(url("192.168.1.20:5201"), "http://192.168.1.20:5201")
+        XCTAssertEqual(url("nas.local/"), "http://nas.local")
+        XCTAssertEqual(url("nas"), "http://nas")
+        XCTAssertEqual(url("speed.example.com"), "https://speed.example.com")
+        XCTAssertEqual(url("https://speed.example.com/"), "https://speed.example.com")
+        XCTAssertEqual(url("http://127.0.0.1:8080"), "http://127.0.0.1:8080")
+        XCTAssertNil(url("http://speed.example.com"), "plain HTTP to a public name must be refused")
+        XCTAssertNil(url("http://"))
+    }
 }
 
 /// Tiny thread-safe box for values written from @Sendable callbacks.

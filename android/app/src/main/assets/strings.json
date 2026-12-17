@@ -310,6 +310,16 @@
 "%@ agora é %@.",
 "%@ 已设为 %@。"
 ],
+"%@ is part of Blip Pro.": [
+"%@ gehört zu Blip Pro.",
+"%@ forma parte de Blip Pro.",
+"%@ fait partie de Blip Pro.",
+"%@ fa parte di Blip Pro.",
+"%@ は Blip Pro の機能です。",
+"%@ 은(는) Blip Pro에 포함된 기능입니다.",
+"%@ faz parte do Blip Pro.",
+"%@ 属于 Blip Pro。"
+],
 "%@ is using %lld%% CPU": [
 "%@ nutzt %lld%% CPU",
 "%@ está usando el %lld%% de la CPU",
@@ -1150,6 +1160,16 @@
 "Um banco de dados gratuito de localização de IP off-line (DB-IP Lite) que anota os saltos do traceroute com cidade e país. Cerca de 100 MB; baixado uma vez, atualizado mensalmente se mantido instalado. As consultas nunca saem do dispositivo.",
 "免费的离线 IP 位置数据库（DB-IP Lite），为路由跟踪的跃点标注城市和国家/地区。约 100 MB；下载一次，保留安装则每月更新。查询绝不离开设备。"
 ],
+"A full device snapshot file to share or save": [
+"Eine vollständige Geräte-Snapshot-Datei zum Teilen oder Speichern",
+"Un archivo de instantánea completa del dispositivo para compartir o guardar",
+"Un fichier d’instantané complet de l’appareil à partager ou enregistrer",
+"Un file di istantanea completa del dispositivo da condividere o salvare",
+"共有や保存ができる、デバイス全体のスナップショットファイル",
+"공유하거나 저장할 수 있는 전체 기기 스냅숏 파일",
+"Um arquivo de instantâneo completo do aparelho para compartilhar ou salvar",
+"可分享或保存的完整设备快照文件"
+],
 "A self-hosted OpenSpeedTest server (Docker) or compatible endpoint. The Speed tab's source menu switches between this and the public OpenSpeedTest service — same rule as Blip for Mac: open-source endpoints only, nothing reverse-engineered.": [
 "Ein selbst gehosteter OpenSpeedTest-Server (Docker) oder kompatibler Endpunkt. Das Quellenmenü im Speedtest-Tab wechselt zwischen diesem und dem öffentlichen OpenSpeedTest-Dienst — gleiche Regel wie bei Blip für Mac: nur Open-Source-Endpunkte, nichts Reverse-Engineertes.",
 "Un servidor OpenSpeedTest autoalojado (Docker) o un punto compatible. El menú de fuente de Velocidad alterna entre este y el servicio público de OpenSpeedTest; la misma regla que Blip para Mac: solo endpoints de código abierto, nada de ingeniería inversa.",
@@ -1199,6 +1219,16 @@
 "약 6초, 지속 부하 없음",
 "Cerca de 6 segundos, sem fase sustentada",
 "约 6 秒，无持续负载阶段"
+],
+"Activate": [
+"Aktivieren",
+"Activar",
+"Activer",
+"Attiva",
+"有効にする",
+"활성화",
+"Ativar",
+"激活"
 ],
 "Active": [
 "Aktiv",
@@ -1469,6 +1499,16 @@
 "데이터 통신 연결에서는 자동 테스트를 건너뜁니다.",
 "Testes automáticos ignoram conexões limitadas.",
 "自动测试会跳过按流量计费的连接。"
+],
+"Automation": [
+"Automatisierung",
+"Automatización",
+"Automatisation",
+"Automazione",
+"オートメーション",
+"자동화",
+"Automação",
+"自动化"
 ],
 "Available": [
 "Verfügbar",
@@ -1860,6 +1900,36 @@
 "Métrica do Blip",
 "Blip 指标"
 ],
+"Blip Pro": [
+"Blip Pro",
+"Blip Pro",
+"Blip Pro",
+"Blip Pro",
+"Blip Pro",
+"Blip Pro",
+"Blip Pro",
+"Blip Pro"
+],
+"Blip Pro is completely optional. Blip is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the free app stays free either way.": [
+"Blip Pro ist völlig optional. Blip ist eine von mehr als 24 Apps, die eine einzelne Person in ihrer Freizeit pflegt, und sie werfen nicht genug ab, um davon zu leben. Ihre Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordert. Wenn Sie Blip nützlich finden, freue ich mich darüber, und die kostenlose App bleibt in jedem Fall kostenlos.",
+"Blip Pro es totalmente opcional. Blip es una de las más de 24 apps que mantiene una sola persona en su tiempo libre, y no generan lo suficiente para vivir de ellas. Tu apoyo financia nuevas funciones y las correcciones que exige cada nuevo dispositivo y cada actualización de software. Si Blip te resulta útil, se agradece, y la app gratuita seguirá siendo gratuita de todos modos.",
+"Blip Pro est entièrement facultatif. Blip fait partie de plus de 24 apps entretenues par une seule personne sur son temps libre, et elles ne rapportent pas assez pour en vivre. Votre soutien finance de nouvelles fonctions et les correctifs que réclament chaque nouvel appareil et chaque mise à jour logicielle. Si Blip vous est utile, c’est très apprécié, et l’app gratuite reste gratuite dans tous les cas.",
+"Blip Pro è del tutto facoltativo. Blip è una delle oltre 24 app mantenute da una sola persona nel tempo libero, e non rendono abbastanza per viverci. Il tuo supporto finanzia nuove funzioni e le correzioni che ogni nuovo dispositivo e aggiornamento software richiede. Se trovi Blip utile, è molto apprezzato, e l’app gratuita resta gratuita in ogni caso.",
+"Blip Proは完全に任意です。Blipは、1人が余暇に開発・保守している24以上のアプリのひとつで、それだけでは生活できるほどの収益はありません。いただいたご支援は、新機能や、新しい端末やソフトウェアアップデートのたびに必要になる修正の費用に充てられます。Blipを役に立つと感じていただけたなら、とてもありがたいです。無料版はこれからも無料のままです。",
+"Blip Pro는 전적으로 선택 사항입니다. Blip은 한 사람이 여가 시간에 관리하는 24개 이상의 앱 중 하나이며, 생계를 꾸릴 만큼의 수익은 되지 않습니다. 여러분의 후원은 새로운 기능과, 새 기기와 소프트웨어 업데이트마다 필요한 수정에 쓰입니다. Blip이 유용하다면 감사한 마음으로 받겠습니다. 무료 앱은 어느 쪽이든 계속 무료입니다.",
+"O Blip Pro é totalmente opcional. O Blip é um dos mais de 24 apps mantidos por uma única pessoa no tempo livre, e eles não rendem o suficiente para viver. Seu apoio financia novos recursos e as correções que cada novo aparelho e cada atualização de software exigem. Se você acha o Blip útil, isso é muito apreciado, e o app gratuito continua gratuito de qualquer forma.",
+"Blip Pro 完全是可选的。Blip 是一个人利用业余时间维护的 24 多款应用之一，这些应用的收入不足以维持生计。你的支持将用于开发新功能，以及适配每一款新设备和每一次软件更新所需的修复。如果你觉得 Blip 有用，我会非常感谢；无论如何，免费应用都会继续免费。"
+],
+"Blip Pro is unlocked": [
+"Blip Pro ist freigeschaltet",
+"Blip Pro está desbloqueado",
+"Blip Pro est débloqué",
+"Blip Pro è sbloccato",
+"Blip Pro は有効です",
+"Blip Pro가 잠금 해제되었습니다",
+"O Blip Pro está desbloqueado",
+"Blip Pro 已解锁"
+],
 "Blip Setting": [
 "Blip-Einstellung",
 "Ajuste de Blip",
@@ -1949,6 +2019,36 @@
 "Blip은 무료 오픈 소스입니다. 유용하다면 후원해 주세요.",
 "O Blip é gratuito e de código aberto. Se ele for útil para você, você pode contribuir.",
 "Blip 免费且开源。如果它对你有用，欢迎支持一下。"
+],
+"Blip is free for the basics, and these features now need Blip Pro:": [
+"Blip ist für die Grundlagen kostenlos, und diese Funktionen erfordern jetzt Blip Pro:",
+"Blip es gratis para lo básico, y estas funciones ahora requieren Blip Pro:",
+"Blip est gratuit pour l'essentiel, et ces fonctions nécessitent désormais Blip Pro :",
+"Blip è gratuito per le funzioni di base, e queste funzioni ora richiedono Blip Pro:",
+"基本機能は無料ですが、次の機能には Blip Pro が必要になりました。",
+"기본 기능은 무료이며, 다음 기능은 이제 Blip Pro가 필요합니다.",
+"O Blip é gratuito no básico, e estes recursos agora exigem o Blip Pro:",
+"基础功能免费，以下功能现在需要 Blip Pro："
+],
+"Blip is free for the basics. Pro unlocks everything else.": [
+"Blip ist für die Grundlagen kostenlos. Pro schaltet alles andere frei.",
+"Blip es gratis para lo básico. Pro desbloquea todo lo demás.",
+"Blip est gratuit pour l'essentiel. Pro débloque tout le reste.",
+"Blip è gratuito per le funzioni di base. Pro sblocca tutto il resto.",
+"基本機能は無料です。Pro ではそれ以外のすべてが使えるようになります。",
+"기본 기능은 무료입니다. Pro를 구입하면 나머지 모든 기능을 사용할 수 있습니다.",
+"O Blip é gratuito no básico. O Pro libera todo o resto.",
+"基础功能免费。Pro 解锁其余所有功能。"
+],
+"Blip is free for the basics. These features now need Blip Pro:": [
+"Blip ist für die Grundfunktionen kostenlos. Diese Funktionen brauchen jetzt Blip Pro:",
+"Blip es gratis para lo básico. Estas funciones ahora requieren Blip Pro:",
+"Blip est gratuit pour l’essentiel. Ces fonctions nécessitent désormais Blip Pro :",
+"Blip è gratuito per le funzioni di base. Queste funzioni ora richiedono Blip Pro:",
+"基本機能は無料です。次の機能には Blip Pro が必要になりました：",
+"기본 기능은 무료입니다. 다음 기능은 이제 Blip Pro가 필요합니다:",
+"O Blip é grátis no básico. Estes recursos agora exigem o Blip Pro:",
+"基础功能免费。以下功能现在需要 Blip Pro："
 ],
 "Blip is still starting up — try again in a moment.": [
 "Blip startet noch – versuch es gleich noch einmal.",
@@ -2059,6 +2159,26 @@
 "웹 서핑",
 "Navegação",
 "网页浏览"
+],
+"Buy Blip Pro": [
+"Blip Pro kaufen",
+"Comprar Blip Pro",
+"Acheter Blip Pro",
+"Acquista Blip Pro",
+"Blip Pro を購入",
+"Blip Pro 구매",
+"Comprar o Blip Pro",
+"购买 Blip Pro"
+],
+"Buy for %@": [
+"Für %@ kaufen",
+"Comprar por %@",
+"Acheter pour %@",
+"Acquista a %@",
+"%@で購入",
+"%@에 구매",
+"Comprar por %@",
+"以 %@ 购买"
 ],
 "CPU": [
 "CPU",
@@ -2790,6 +2910,16 @@
 "Não foi possível resolver esse host.",
 "无法解析该主机。"
 ],
+"Couldn't start the purchase. Try again in a moment.": [
+"Der Kauf konnte nicht gestartet werden. Versuche es gleich noch einmal.",
+"No se pudo iniciar la compra. Inténtalo de nuevo en un momento.",
+"Impossible de lancer l'achat. Réessayez dans un instant.",
+"Impossibile avviare l'acquisto. Riprova tra un momento.",
+"購入を開始できませんでした。しばらくしてからもう一度お試しください。",
+"구매를 시작할 수 없어요. 잠시 후 다시 시도하세요.",
+"Não foi possível iniciar a compra. Tente de novo daqui a pouco.",
+"无法开始购买，请稍后再试。"
+],
 "Couldn't write to the server": [
 "Schreiben zum Server nicht möglich",
 "No se pudo escribir en el servidor",
@@ -2879,6 +3009,16 @@
 "사용자 지정 색상",
 "Cor personalizada",
 "自定颜色"
+],
+"Custom colors": [
+"Eigene Farben",
+"Colores personalizados",
+"Couleurs personnalisées",
+"Colori personalizzati",
+"カスタムカラー",
+"사용자 지정 색상",
+"Cores personalizadas",
+"自定义颜色"
 ],
 "Cycle Count": [
 "Ladezyklen",
@@ -3100,6 +3240,16 @@
 "Teste de velocidade do armazenamento",
 "存储速度测试"
 ],
+"Disk speed tests on SD cards and USB drives": [
+"Speicher-Speedtests auf SD-Karten und USB-Laufwerken",
+"Pruebas de velocidad de disco en tarjetas SD y unidades USB",
+"Tests de vitesse de disque sur cartes SD et lecteurs USB",
+"Test di velocità del disco su schede SD e unità USB",
+"SDカードやUSBドライブでのディスク速度テスト",
+"SD 카드와 USB 드라이브의 디스크 속도 테스트",
+"Testes de velocidade de disco em cartões SD e unidades USB",
+"对 SD 卡和 USB 驱动器进行磁盘测速"
+],
 "Dismiss": [
 "Ausblenden",
 "Descartar",
@@ -3290,6 +3440,36 @@
 "Teste de velocidade do disco",
 "硬盘速度测试"
 ],
+"Drive health": [
+"Laufwerkszustand",
+"Salud de la unidad",
+"État du disque",
+"Stato dell’unità",
+"ドライブの健全性",
+"드라이브 상태",
+"Saúde da unidade",
+"驱动器健康度"
+],
+"Drive health and external disks": [
+"Laufwerkszustand und externe Festplatten",
+"Estado de la unidad y discos externos",
+"État du disque et disques externes",
+"Stato dell'unità e dischi esterni",
+"ドライブの状態と外付けディスク",
+"드라이브 상태 및 외장 디스크",
+"Integridade da unidade e discos externos",
+"驱动器健康状况与外置磁盘"
+],
+"Drive health is part of Blip Pro.": [
+"Der Laufwerkszustand gehört zu Blip Pro.",
+"El estado de la unidad forma parte de Blip Pro.",
+"L'état du disque fait partie de Blip Pro.",
+"Lo stato dell'unità fa parte di Blip Pro.",
+"ドライブの状態表示は Blip Pro に含まれます。",
+"드라이브 상태는 Blip Pro에 포함되어 있습니다.",
+"A integridade da unidade faz parte do Blip Pro.",
+"驱动器健康状况属于 Blip Pro。"
+],
 "Duplex isn't reported for this connection.": [
 "Für diese Verbindung wird kein Duplexmodus gemeldet.",
 "Esta conexión no informa del dúplex.",
@@ -3339,6 +3519,46 @@
 "긴급",
 "Emergência",
 "紧急"
+],
+"End a process from the top-processes list": [
+"Einen Prozess aus der Liste der aktivsten Prozesse beenden",
+"Finaliza un proceso desde la lista de procesos principales",
+"Fermer un processus depuis la liste des processus principaux",
+"Chiudi un processo dalla lista dei processi principali",
+"上位プロセスの一覧からプロセスを終了します",
+"상위 프로세스 목록에서 프로세스를 종료합니다",
+"Encerre um processo a partir da lista de processos principais",
+"从进程列表中结束某个进程"
+],
+"Ending processes": [
+"Prozesse beenden",
+"Finalizar procesos",
+"Fermer des processus",
+"Chiudere i processi",
+"プロセスの終了",
+"프로세스 종료",
+"Encerrar processos",
+"结束进程"
+],
+"Ending processes is part of Blip Pro": [
+"Das Beenden von Prozessen gehört zu Blip Pro",
+"Finalizar procesos forma parte de Blip Pro",
+"La fin de processus fait partie de Blip Pro",
+"La chiusura dei processi fa parte di Blip Pro",
+"プロセスの終了は Blip Pro に含まれます",
+"프로세스 종료는 Blip Pro에 포함되어 있습니다",
+"Encerrar processos faz parte do Blip Pro",
+"结束进程属于 Blip Pro"
+],
+"Ending processes is part of Blip Pro.": [
+"Das Beenden von Prozessen gehört zu Blip Pro.",
+"Finalizar procesos forma parte de Blip Pro.",
+"La fin de processus fait partie de Blip Pro.",
+"La chiusura dei processi fa parte di Blip Pro.",
+"プロセスの終了は Blip Pro に含まれます。",
+"프로세스 종료는 Blip Pro에 포함되어 있습니다.",
+"Encerrar processos faz parte do Blip Pro.",
+"结束进程属于 Blip Pro。"
 ],
 "Engines": [
 "Engines",
@@ -3400,6 +3620,26 @@
 "A cada",
 "每隔"
 ],
+"Every Blip action in the Shortcuts app, and ending processes from the list.": [
+"Jede Blip-Aktion in der Kurzbefehle-App und das Beenden von Prozessen aus der Liste.",
+"Todas las acciones de Blip en la app Atajos y la finalización de procesos desde la lista.",
+"Toutes les actions de Blip dans l'app Raccourcis, et la fin de processus depuis la liste.",
+"Ogni azione di Blip nell'app Comandi rapidi e la chiusura dei processi dall'elenco.",
+"ショートカット App のすべての Blip アクションと、リストからのプロセス終了。",
+"단축어 앱의 모든 Blip 동작과 목록에서 프로세스 종료.",
+"Todas as ações do Blip no app Atalhos e o encerramento de processos pela lista.",
+"快捷指令 App 中的所有 Blip 操作，以及在列表中结束进程。"
+],
+"Every blip-cli command, for scripts and schedules": [
+"Jeder blip-cli-Befehl, für Skripte und Zeitpläne",
+"Todos los comandos de blip-cli, para scripts y programaciones",
+"Toutes les commandes blip-cli, pour les scripts et les planifications",
+"Tutti i comandi di blip-cli, per script e pianificazioni",
+"すべての blip-cli コマンド（スクリプトやスケジュール用）",
+"모든 blip-cli 명령(스크립트와 예약 작업용)",
+"Todos os comandos do blip-cli, para scripts e agendamentos",
+"所有 blip-cli 命令，用于脚本和计划任务"
+],
 "Every check passed: link speed, duplex, retransmits, UDP loss and jitter, latency and stability.": [
 "Alle Prüfungen bestanden: Verbindungsgeschwindigkeit, Duplex, Neuübertragungen, UDP-Verlust und Jitter, Latenz und Stabilität.",
 "Todas las comprobaciones superadas: velocidad del enlace, dúplex, retransmisiones, pérdida y jitter UDP, latencia y estabilidad.",
@@ -3429,6 +3669,26 @@
 "외부",
 "Externo",
 "外部"
+],
+"External disks": [
+"Externe Laufwerke",
+"Discos externos",
+"Disques externes",
+"Dischi esterni",
+"外付けディスク",
+"외장 디스크",
+"Discos externos",
+"外接磁盘"
+],
+"External disks are part of Blip Pro.": [
+"Externe Festplatten gehören zu Blip Pro.",
+"Los discos externos forman parte de Blip Pro.",
+"Les disques externes font partie de Blip Pro.",
+"I dischi esterni fanno parte di Blip Pro.",
+"外付けディスクは Blip Pro に含まれます。",
+"외장 디스크는 Blip Pro에 포함되어 있습니다.",
+"Os discos externos fazem parte do Blip Pro.",
+"外置磁盘属于 Blip Pro。"
 ],
 "Failing": [
 "Fehlerhaft",
@@ -3520,6 +3780,16 @@
 "Livre se os caches forem limpos",
 "清除缓存后可用"
 ],
+"Free includes two speed tests a day. Pro has no limit, and can run them on a schedule.": [
+"Kostenlos sind zwei Geschwindigkeitstests pro Tag enthalten. Pro hat kein Limit und kann sie nach Zeitplan ausführen.",
+"La versión gratuita incluye dos pruebas de velocidad al día. Pro no tiene límite y puede ejecutarlas de forma programada.",
+"La version gratuite inclut deux tests de débit par jour. Pro n'a aucune limite et peut les lancer selon un calendrier.",
+"La versione gratuita include due test di velocità al giorno. Pro non ha limiti e può eseguirli a intervalli programmati.",
+"無料版では速度テストを1日2回まで実行できます。Pro なら回数の制限がなく、スケジュール実行も可能です。",
+"무료 버전에서는 하루 두 번 속도 테스트를 할 수 있습니다. Pro는 횟수 제한이 없고 일정에 따라 자동 실행도 할 수 있습니다.",
+"A versão gratuita inclui dois testes de velocidade por dia. O Pro não tem limite e pode executá-los de forma agendada.",
+"免费版每天可进行两次速度测试。Pro 不限次数，还可按计划自动运行。"
+],
 "Free up space — a nearly-full SSD slows down and has less room for wear-leveling.": [
 "Schaffe Platz – eine fast volle SSD wird langsamer und hat weniger Reserve fürs Wear-Leveling.",
 "Libera espacio: un SSD casi lleno se vuelve más lento y tiene menos margen para el wear-leveling.",
@@ -3529,6 +3799,26 @@
 "공간을 확보하세요. 거의 가득 찬 SSD는 느려지고 웨어 레벨링 여유도 줄어듭니다.",
 "Libere espaço — um SSD quase cheio fica mais lento e tem menos margem para o wear-leveling.",
 "请释放空间——接近装满的 SSD 会变慢，磨损均衡的余量也更少。"
+],
+"Free: every monitor, the top-processes list, Blip Bench and two speed tests a day.": [
+"Kostenlos: alle Monitore, die Prozessliste, Blip Bench und zwei Geschwindigkeitstests pro Tag.",
+"Gratis: todos los monitores, la lista de procesos, Blip Bench y dos pruebas de velocidad al día.",
+"Gratuit : tous les moniteurs, la liste des processus, Blip Bench et deux tests de débit par jour.",
+"Gratis: tutti i monitor, l’elenco dei processi, Blip Bench e due test di velocità al giorno.",
+"無料：すべてのモニター、プロセス一覧、Blip Bench、1日2回の速度テスト。",
+"무료: 모든 모니터, 프로세스 목록, Blip Bench, 하루 두 번의 속도 테스트.",
+"Grátis: todos os monitores, a lista de processos, Blip Bench e dois testes de velocidade por dia.",
+"免费：所有监测项、进程列表、Blip Bench，以及每天两次速度测试。"
+],
+"Free: the basic monitor, Blip Bench, the widgets, ping and 2 speed tests a day (internet and disk each). Everything else is Blip Pro.": [
+"Kostenlos: der Basis-Monitor, Blip Bench, die Widgets, Ping und 2 Speedtests pro Tag (je Internet und Speicher). Alles andere ist Blip Pro.",
+"Gratis: el monitor básico, Blip Bench, los widgets, el ping y 2 pruebas de velocidad al día (internet y disco cada uno). Todo lo demás es Blip Pro.",
+"Gratuit : le moniteur de base, Blip Bench, les widgets, le ping et 2 tests de débit par jour (internet et disque chacun). Tout le reste, c’est Blip Pro.",
+"Gratis: il monitor di base, Blip Bench, i widget, il ping e 2 test di velocità al giorno (internet e disco ciascuno). Tutto il resto è Blip Pro.",
+"無料：基本モニター、Blip Bench、ウィジェット、ping、1日2回のスピードテスト（インターネットとディスクそれぞれ）。それ以外はBlip Proです。",
+"무료: 기본 모니터, Blip Bench, 위젯, 핑, 하루 2회 속도 테스트(인터넷과 디스크 각각). 나머지는 모두 Blip Pro입니다.",
+"Grátis: o monitor básico, o Blip Bench, os widgets, o ping e 2 testes de velocidade por dia (internet e disco, cada um). Todo o resto é Blip Pro.",
+"免费：基础监测、Blip Bench、小组件、Ping，以及每天 2 次测速（网络与磁盘各 2 次）。其余均为 Blip Pro。"
 ],
 "Frequent swapping adds SSD writes. Closing memory-hungry apps helps.": [
 "Häufiges Swapping erzeugt zusätzliche SSD-Schreibvorgänge. Speicherhungrige Apps zu schließen hilft.",
@@ -3660,6 +3950,16 @@
 "Obter ${statistic} de ${metric}",
 "获取 ${statistic} ${metric}"
 ],
+"Get Blip Pro on the App Store": [
+"Blip Pro im App Store laden",
+"Obtener Blip Pro en la App Store",
+"Obtenir Blip Pro sur l'App Store",
+"Ottieni Blip Pro su App Store",
+"App Store で Blip Pro を入手",
+"App Store에서 Blip Pro 받기",
+"Obter o Blip Pro na App Store",
+"在 App Store 获取 Blip Pro"
+],
 "Get Blip Setting": [
 "Blip-Einstellung abrufen",
 "Obtener ajuste de Blip",
@@ -3790,6 +4090,26 @@
 "Histórico",
 "历史记录"
 ],
+"History and export": [
+"Verlauf und Export",
+"Historial y exportación",
+"Historique et export",
+"Cronologia ed esportazione",
+"履歴とエクスポート",
+"기록 및 내보내기",
+"Histórico e exportação",
+"历史记录与导出"
+],
+"History export": [
+"Verlauf exportieren",
+"Exportar historial",
+"Export de l’historique",
+"Esporta cronologia",
+"履歴のエクスポート",
+"기록 내보내기",
+"Exportar histórico",
+"导出历史记录"
+],
 "Hop Locations": [
 "Hop-Standorte",
 "Ubicaciones de saltos",
@@ -3909,6 +4229,16 @@
 "직접 호스팅하는 방법",
 "Como hospedar por conta própria",
 "如何自托管"
+],
+"I've paid": [
+"Ich habe bezahlt",
+"Ya pagué",
+"J'ai payé",
+"Ho pagato",
+"支払いました",
+"결제했어요",
+"Já paguei",
+"我已付款"
 ],
 "I/O over time": [
 "I/O im Zeitverlauf",
@@ -4180,6 +4510,16 @@
 "Duração de Manter ativo",
 "保持唤醒时长"
 ],
+"Keep Awake is part of Blip Pro.": [
+"Keep Awake gehört zu Blip Pro.",
+"Keep Awake forma parte de Blip Pro.",
+"Keep Awake fait partie de Blip Pro.",
+"Keep Awake fa parte di Blip Pro.",
+"Keep Awake は Blip Pro に含まれます。",
+"Keep Awake는 Blip Pro에 포함되어 있습니다.",
+"O Keep Awake faz parte do Blip Pro.",
+"Keep Awake 属于 Blip Pro。"
+],
 "Keep Display On While Awake": [
 "Display beim Wachhalten anlassen",
 "Mantener la pantalla encendida",
@@ -4259,6 +4599,36 @@
 "디스플레이 켜 두기",
 "Manter a tela ligada",
 "保持显示器开启"
+],
+"Keep this PC awake for a while or until you turn it off, even with the lid closed": [
+"Den PC eine Zeit lang oder bis zum Ausschalten wach halten, sogar bei geschlossenem Deckel",
+"Mantén este PC activo un rato o hasta que lo desactives, incluso con la tapa cerrada",
+"Garder ce PC éveillé un moment ou jusqu’à ce que vous l’arrêtiez, même capot fermé",
+"Tieni questo PC attivo per un po’ o finché non lo disattivi, anche a coperchio chiuso",
+"しばらくの間、または解除するまでPCを起こしたままにします（蓋を閉じていても）",
+"잠시 동안 또는 끌 때까지 PC를 깨어 있게 합니다(덮개를 닫아도 가능)",
+"Mantenha este PC ativo por um tempo ou até você desativar, mesmo com a tampa fechada",
+"让此电脑保持唤醒一段时间或直到你关闭，合上盖子也可以"
+],
+"Keep your Mac awake, even with the lid closed.": [
+"Halte deinen Mac wach, auch bei geschlossenem Deckel.",
+"Mantén tu Mac despierto, incluso con la tapa cerrada.",
+"Gardez votre Mac éveillé, même avec l'écran fermé.",
+"Mantieni il Mac attivo, anche con il coperchio chiuso.",
+"Macのスリープを防ぎます。蓋を閉じていても有効です。",
+"덮개를 닫아도 Mac이 잠자기 상태가 되지 않게 합니다.",
+"Mantenha o Mac ativo, mesmo com a tampa fechada.",
+"让 Mac 保持唤醒，合盖时也不例外。"
+],
+"Keep your full test history and export it.": [
+"Behalte deinen vollständigen Testverlauf und exportiere ihn.",
+"Conserva todo tu historial de pruebas y expórtalo.",
+"Conservez tout votre historique de tests et exportez-le.",
+"Conserva l'intera cronologia dei test ed esportala.",
+"テスト履歴をすべて保存し、エクスポートできます。",
+"전체 테스트 기록을 보관하고 내보낼 수 있습니다.",
+"Guarde todo o histórico de testes e exporte-o.",
+"保存完整的测试历史并导出。"
 ],
 "Label (optional)": [
 "Beschriftung (optional)",
@@ -4400,6 +4770,16 @@
 "Abrir ao iniciar sessão",
 "登录时启动"
 ],
+"Launcher shortcuts that run a benchmark or a speed test, or share a snapshot": [
+"Launcher-Verknüpfungen, die einen Benchmark oder Speedtest starten oder einen Snapshot teilen",
+"Accesos directos del lanzador que ejecutan un benchmark o una prueba de velocidad, o comparten una instantánea",
+"Raccourcis du lanceur qui lancent un benchmark ou un test de débit, ou partagent un instantané",
+"Scorciatoie del launcher che avviano un benchmark o un test di velocità, o condividono uno snapshot",
+"ベンチマークやスピードテストの実行、スナップショットの共有を行うランチャーのショートカット",
+"벤치마크나 속도 테스트를 실행하거나 스냅샷을 공유하는 런처 바로가기",
+"Atalhos do launcher que executam um benchmark ou um teste de velocidade, ou compartilham um snapshot",
+"可运行基准测试或测速、或分享快照的启动器快捷方式"
+],
 "Layout": [
 "Layout",
 "Disposición",
@@ -4449,6 +4829,26 @@
 "Mac 잠자기 허용",
 "Deixar o Mac repousar",
 "允许 Mac 睡眠"
+],
+"License key": [
+"Lizenzschlüssel",
+"Clave de licencia",
+"Clé de licence",
+"Chiave di licenza",
+"ライセンスキー",
+"라이선스 키",
+"Chave de licença",
+"许可证密钥"
+],
+"License key accepted. Thank you!": [
+"Lizenzschlüssel akzeptiert. Danke!",
+"Clave de licencia aceptada. ¡Gracias!",
+"Clé de licence acceptée. Merci !",
+"Chiave di licenza accettata. Grazie!",
+"ライセンスキーが承認されました。ありがとうございます！",
+"라이선스 키가 확인되었습니다. 감사합니다!",
+"Chave de licença aceita. Obrigado!",
+"许可证密钥已接受。谢谢！"
 ],
 "Lid-closed mode needs your administrator password.": [
 "Für den Modus mit geschlossenem Deckel ist dein Administratorpasswort nötig.",
@@ -4599,6 +4999,46 @@
 "링크 알 수 없음",
 "Link desconhecido",
 "链路未知"
+],
+"List external drives, see their activity and test them (free is the system drive)": [
+"Externe Laufwerke auflisten, ihre Aktivität sehen und sie testen (kostenlos: das Systemlaufwerk)",
+"Lista las unidades externas, ve su actividad y pruébalas (gratis: la unidad del sistema)",
+"Lister les disques externes, voir leur activité et les tester (gratuit : le disque système)",
+"Elenca i dischi esterni, vedi la loro attività e provali (gratis: il disco di sistema)",
+"外付けドライブを一覧表示し、動作状況を確認してテストできます（無料はシステムドライブのみ）",
+"외장 드라이브를 나열하고 활동을 확인하고 테스트합니다(무료는 시스템 드라이브)",
+"Liste as unidades externas, veja a atividade delas e teste-as (grátis: a unidade do sistema)",
+"列出外接驱动器、查看其活动并进行测试（免费版仅限系统盘）"
+],
+"Live traceroute with loss and latency for every hop, and a city and country for each one. Traceroute is part of Blip Pro; ping stays free.": [
+"Live-Traceroute mit Verlust und Latenz für jeden Hop sowie Stadt und Land dazu. Traceroute gehört zu Blip Pro; Ping bleibt kostenlos.",
+"Traceroute en vivo con pérdida y latencia de cada salto, y la ciudad y el país de cada uno. Traceroute forma parte de Blip Pro; el ping sigue siendo gratuito.",
+"Traceroute en direct avec perte et latence pour chaque saut, et la ville et le pays de chacun. Traceroute fait partie de Blip Pro ; le ping reste gratuit.",
+"Traceroute in tempo reale con perdita e latenza per ogni hop, più città e paese di ciascuno. Traceroute fa parte di Blip Pro; il ping resta gratuito.",
+"各ホップの損失率とレイテンシ、都市と国をライブで表示するトレースルート。トレースルートはBlip Proの機能で、pingは無料のままです。",
+"각 홉의 손실과 지연 시간, 도시와 국가를 실시간으로 보여 주는 트레이스라우트. 트레이스라우트는 Blip Pro 기능이며 핑은 계속 무료입니다.",
+"Traceroute ao vivo com perda e latência de cada salto, e a cidade e o país de cada um. O Traceroute faz parte do Blip Pro; o ping continua grátis.",
+"实时路由追踪，显示每一跳的丢包与延迟，以及各自的城市和国家。路由追踪属于 Blip Pro；Ping 仍然免费。"
+],
+"Live traceroute with per-hop loss and latency, and a hop map.": [
+"Live-Traceroute mit Paketverlust und Latenz pro Hop sowie einer Hop-Karte.",
+"Traceroute en vivo con pérdida y latencia por salto, y un mapa de saltos.",
+"Traceroute en direct avec perte et latence par saut, et une carte des sauts.",
+"Traceroute in tempo reale con perdita e latenza per hop e una mappa degli hop.",
+"ホップごとの損失と遅延を表示するライブのトレースルートと、ホップの地図。",
+"홉별 손실과 지연 시간을 보여 주는 실시간 트레이스라우트와 홉 지도.",
+"Traceroute ao vivo com perda e latência por salto e um mapa dos saltos.",
+"实时路由追踪，显示每一跳的丢包与延迟，并提供跳点地图。"
+],
+"Live traceroute, the hop map and its offline location database": [
+"Live-Traceroute, die Karte der Hops und ihre Offline-Standortdatenbank",
+"Traceroute en vivo, el mapa de saltos y su base de datos de ubicaciones sin conexión",
+"Traceroute en direct, la carte des sauts et sa base de localisation hors ligne",
+"Traceroute dal vivo, la mappa dei salti e il suo database di posizioni offline",
+"ライブのトレースルート、ホップのマップ、オフラインの位置情報データベース",
+"실시간 트레이스루트, 홉 지도, 오프라인 위치 데이터베이스",
+"Traceroute ao vivo, o mapa dos saltos e o banco de dados de localização offline",
+"实时路由追踪、跳点地图及其离线位置数据库"
 ],
 "Load": [
 "Auslastung",
@@ -5080,6 +5520,16 @@
 "Métricas",
 "指标"
 ],
+"Miller Suite or Ultimate subscriber? Paste your Blip Pro license key to unlock it here.": [
+"Miller Suite oder Ultimate abonniert? Füge deinen Blip-Pro-Lizenzschlüssel ein, um Pro hier freizuschalten.",
+"¿Suscriptor de Miller Suite o Ultimate? Pega tu clave de licencia de Blip Pro para desbloquearlo aquí.",
+"Abonné à Miller Suite ou Ultimate ? Collez votre clé de licence Blip Pro pour la débloquer ici.",
+"Abbonato a Miller Suite o Ultimate? Incolla la tua chiave di licenza di Blip Pro per sbloccarlo qui.",
+"Miller Suite または Ultimate をご利用ですか？ Blip Pro のライセンスキーを貼り付けると、ここで有効になります。",
+"Miller Suite 또는 Ultimate 구독자이신가요? Blip Pro 라이선스 키를 붙여넣으면 여기서 잠금이 해제됩니다.",
+"Assinante do Miller Suite ou Ultimate? Cole sua chave de licença do Blip Pro para desbloqueá-lo aqui.",
+"是 Miller Suite 或 Ultimate 订阅用户？粘贴你的 Blip Pro 许可证密钥即可在此解锁。"
+],
 "Min: %lld": [
 "Min: %lld",
 "Mín.: %lld",
@@ -5149,6 +5599,66 @@
 "단색",
 "Monocromático",
 "单色"
+],
+"Monochrome and custom colors": [
+"Monochrom und eigene Farben",
+"Monocromo y colores personalizados",
+"Monochrome et couleurs personnalisées",
+"Monocromatico e colori personalizzati",
+"モノクロとカスタムカラー",
+"단색 및 사용자 지정 색상",
+"Monocromático e cores personalizadas",
+"单色和自定义颜色"
+],
+"Monochrome and custom colors are part of Blip Pro.": [
+"Einfarbig und eigene Farben gehören zu Blip Pro.",
+"El modo monocromo y los colores personalizados forman parte de Blip Pro.",
+"Le monochrome et les couleurs personnalisées font partie de Blip Pro.",
+"Il monocromatico e i colori personalizzati fanno parte di Blip Pro.",
+"モノクロとカスタムカラーは Blip Pro に含まれます。",
+"단색 및 사용자 지정 색상은 Blip Pro에 포함되어 있습니다.",
+"O modo monocromático e as cores personalizadas fazem parte do Blip Pro.",
+"单色与自定义颜色属于 Blip Pro。"
+],
+"Monochrome or your own color for the tray and panels (free is category colors)": [
+"Monochrom oder eine eigene Farbe für die Taskleiste und die Bereiche (kostenlos: Kategoriefarben)",
+"Monocromo o tu propio color para la bandeja y los paneles (gratis: colores por categoría)",
+"Monochrome ou votre propre couleur pour la zone de notification et les panneaux (gratuit : couleurs par catégorie)",
+"Monocromatico o un colore a tua scelta per la barra e i pannelli (gratis: colori per categoria)",
+"トレイとパネルをモノクロまたは好きな色に（無料はカテゴリ別の色）",
+"트레이와 패널을 단색 또는 원하는 색으로(무료는 카테고리 색상)",
+"Monocromático ou uma cor sua para a bandeja e os painéis (grátis: cores por categoria)",
+"托盘和面板可用单色或自选颜色（免费版为分类颜色）"
+],
+"Monochrome or your own menu bar color.": [
+"Einfarbig oder deine eigene Farbe für die Menüleiste.",
+"Monocromo o tu propio color para la barra de menús.",
+"Monochrome ou votre propre couleur pour la barre des menus.",
+"Monocromatico o il tuo colore per la barra dei menu.",
+"モノクロ、またはメニューバーの好きな色。",
+"단색 또는 원하는 메뉴 막대 색상.",
+"Monocromático ou a sua própria cor para a barra de menus.",
+"单色，或自选菜单栏颜色。"
+],
+"More than 2 speed tests a day (internet and disk are counted separately)": [
+"Mehr als 2 Speedtests pro Tag (Internet und Speicher werden getrennt gezählt)",
+"Más de 2 pruebas de velocidad al día (internet y disco se cuentan por separado)",
+"Plus de 2 tests de débit par jour (internet et disque comptés séparément)",
+"Più di 2 test di velocità al giorno (internet e disco contati separatamente)",
+"1日2回を超えるスピードテスト（インターネットとディスクは別々に集計）",
+"하루 2회를 넘는 속도 테스트 (인터넷과 디스크는 따로 집계)",
+"Mais de 2 testes de velocidade por dia (internet e disco são contados separadamente)",
+"每天超过 2 次测速（网络与磁盘分别计数）"
+],
+"More than 2 speed tests a day (the internet and disk speed tests are counted separately)": [
+"Mehr als 2 Geschwindigkeitstests am Tag (Internet- und Festplattentest werden getrennt gezählt)",
+"Más de 2 pruebas de velocidad al día (las de internet y las de disco se cuentan por separado)",
+"Plus de 2 tests de débit par jour (internet et disque sont comptés séparément)",
+"Più di 2 test di velocità al giorno (internet e disco sono conteggiati separatamente)",
+"1日2回を超える速度テスト（インターネットとディスクは別々に数えます）",
+"하루 2회를 넘는 속도 테스트(인터넷과 디스크 테스트는 따로 집계)",
+"Mais de 2 testes de velocidade por dia (internet e disco são contados separadamente)",
+"每天超过 2 次的速度测试（网络和磁盘测试分别计数）"
 ],
 "Multi": [
 "Multi",
@@ -5339,6 +5849,16 @@
 "테스트를 열 수 있는 브라우저가 없습니다.",
 "Nenhum navegador disponível para abrir o teste.",
 "没有可用于打开测试的浏览器。"
+],
+"No earlier purchase was found for this Apple Account.": [
+"Für diesen Apple-Account wurde kein früherer Kauf gefunden.",
+"No se encontró ninguna compra anterior en esta cuenta de Apple.",
+"Aucun achat antérieur n'a été trouvé pour ce compte Apple.",
+"Non è stato trovato alcun acquisto precedente per questo account Apple.",
+"この Apple アカウントでは過去の購入が見つかりませんでした。",
+"이 Apple 계정에서 이전 구입 내역을 찾을 수 없습니다.",
+"Nenhuma compra anterior foi encontrada nesta conta Apple.",
+"未在此 Apple 账户中找到过往购买记录。"
 ],
 "No internet connection.": [
 "Keine Internetverbindung.",
@@ -5540,6 +6060,16 @@
 "Não qualificado para %@",
 "未达到 %@ 标准"
 ],
+"Nothing to restore.": [
+"Nichts wiederherzustellen.",
+"No hay nada que restaurar.",
+"Rien à restaurer.",
+"Niente da ripristinare.",
+"復元できるものはありません。",
+"복원할 항목이 없습니다.",
+"Nada para restaurar.",
+"没有可恢复的内容。"
+],
 "Notification area": [
 "Infobereich",
 "Área de notificación",
@@ -5660,6 +6190,16 @@
 "Na bateria, as pontuações podem sair baixas. Conecte à energia para um teste completo justo.",
 "使用电池时分数可能偏低。连接电源以获得公平的完整测试结果。"
 ],
+"One purchase, yours on every device signed in to your Apple Account. No subscription.": [
+"Ein Kauf, gültig auf jedem Gerät, das mit deinem Apple-Account angemeldet ist. Kein Abo.",
+"Una sola compra, tuya en todos los dispositivos con la sesión de tu cuenta de Apple. Sin suscripción.",
+"Un seul achat, valable sur tous les appareils connectés à votre compte Apple. Sans abonnement.",
+"Un solo acquisto, valido su ogni dispositivo con l'accesso al tuo account Apple. Nessun abbonamento.",
+"一度の購入で、Apple アカウントでサインインしているすべてのデバイスで使えます。サブスクリプションはありません。",
+"한 번 구매하면 Apple 계정으로 로그인한 모든 기기에서 사용할 수 있습니다. 구독이 아닙니다.",
+"Uma única compra, válida em todos os dispositivos conectados à sua conta Apple. Sem assinatura.",
+"一次购买，登录同一 Apple 账户的所有设备均可使用。无需订阅。"
+],
 "Open Blip once": [
 "Blip einmal öffnen",
 "Abre Blip una vez",
@@ -5679,6 +6219,16 @@
 "측정하려면 Blip을 한 번 여세요",
 "Abra o Blip uma vez para medir",
 "打开一次 Blip 以开始测量"
+],
+"Open Blip › Settings › Blip Pro to unlock it.": [
+"Öffne Blip › Einstellungen › Blip Pro, um es freizuschalten.",
+"Abre Blip › Ajustes › Blip Pro para desbloquearlo.",
+"Ouvrez Blip › Réglages › Blip Pro pour le débloquer.",
+"Apri Blip › Impostazioni › Blip Pro per sbloccarlo.",
+"Blip › 設定 › Blip Pro を開いて有効にしてください。",
+"Blip › 설정 › Blip Pro에서 잠금을 해제하세요.",
+"Abra Blip › Ajustes › Blip Pro para desbloquear.",
+"请打开 Blip › 设置 › Blip Pro 来解锁。"
 ],
 "Open Support in Its Own Window": [
 "Support in eigenem Fenster öffnen",
@@ -5820,6 +6370,16 @@
 "Nome de host ou IP opcional para predefinir o destino.",
 "可选的预设目标主机名或 IP。"
 ],
+"Optional one-time purchase. The free app is the basic monitor and Blip Bench, with 2 speed tests a day. Blip Pro unlocks the rest: more speed tests, the Cable Speed Test, traceroute and the map, external volumes, exports, and Shortcuts. It funds new features and the fixes each new device and iOS release needs.": [
+"Optionaler Einmalkauf. Die kostenlose App ist der einfache Monitor und Blip Bench, mit 2 Geschwindigkeitstests pro Tag. Blip Pro schaltet den Rest frei: mehr Geschwindigkeitstests, den Kabel-Speedtest, Traceroute und die Karte, externe Volumes, Exporte und Kurzbefehle. Es finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jede iOS-Version erfordert.",
+"Compra única opcional. La app gratuita es el monitor básico y Blip Bench, con 2 pruebas de velocidad al día. Blip Pro desbloquea el resto: más pruebas de velocidad, la prueba de velocidad del cable, traceroute y el mapa, volúmenes externos, exportaciones y Atajos. Financia nuevas funciones y las correcciones que exige cada dispositivo nuevo y cada versión de iOS.",
+"Achat unique facultatif. L'app gratuite est le moniteur de base et Blip Bench, avec 2 tests de débit par jour. Blip Pro débloque le reste : plus de tests de débit, le test de débit du câble, le traceroute et la carte, les volumes externes, les exports et Raccourcis. Il finance de nouvelles fonctions et les correctifs que demandent chaque nouvel appareil et chaque version d'iOS.",
+"Acquisto singolo facoltativo. L'app gratuita è il monitor di base e Blip Bench, con 2 test di velocità al giorno. Blip Pro sblocca il resto: più test di velocità, il test di velocità del cavo, il traceroute e la mappa, i volumi esterni, le esportazioni e Comandi rapidi. Finanzia nuove funzioni e le correzioni richieste da ogni nuovo dispositivo e versione di iOS.",
+"1回限りの任意購入です。無料版は基本のモニターと Blip Bench で、速度テストは1日2回までです。Blip Pro では、速度テストの回数拡大、ケーブル速度テスト、トレースルートと地図、外部ボリューム、書き出し、ショートカットなど、残りの機能が使えます。購入代金は、新機能の開発と、新しいデバイスや iOS のリリースごとに必要な修正に充てられます。",
+"일회성 선택 구입입니다. 무료 앱은 기본 모니터와 Blip Bench이며 속도 테스트는 하루 2회입니다. Blip Pro를 구입하면 속도 테스트 횟수 확대, 케이블 속도 테스트, 트레이스라우트와 지도, 외부 볼륨, 내보내기, 단축어 등 나머지 기능을 사용할 수 있습니다. 구입 금액은 새로운 기능과 새 기기 및 iOS 릴리스마다 필요한 수정에 사용됩니다.",
+"Compra única opcional. O app gratuito é o monitor básico e o Blip Bench, com 2 testes de velocidade por dia. O Blip Pro libera o restante: mais testes de velocidade, o teste de velocidade do cabo, o traceroute e o mapa, volumes externos, exportações e Atalhos. Ele financia novos recursos e as correções que cada novo dispositivo e versão do iOS exigem.",
+"可选的一次性购买。免费版包含基础监测和 Blip Bench，每天可进行 2 次速度测试。Blip Pro 解锁其余功能：更多速度测试、线缆速度测试、路由追踪与地图、外部卷、导出和快捷指令。它为新功能以及适配每款新设备和每个 iOS 版本所需的修复提供资金。"
+],
 "Optional. The traceroute map plots hops using this on-device database — no IP addresses are ever sent to a third-party geolocation service. About 130 MB; published monthly, so you can update it here whenever you like.": [
 "Optional. Die Traceroute-Karte zeichnet Hops anhand dieser Datenbank auf dem Gerät — es werden nie IP-Adressen an einen externen Geolokalisierungsdienst gesendet. Rund 130 MB; monatlich veröffentlicht, du kannst sie hier also jederzeit aktualisieren.",
 "Opcional. El mapa de traceroute sitúa los saltos con esta base de datos local del dispositivo: nunca se envía ninguna dirección IP a un servicio de geolocalización externo. Ocupa unos 130 MB y se publica mensualmente, así que puedes actualizarla aquí cuando quieras.",
@@ -5920,6 +6480,26 @@
 "Streams paralelos",
 "并行流"
 ],
+"Part of Blip Pro": [
+"Teil von Blip Pro",
+"Forma parte de Blip Pro",
+"Fait partie de Blip Pro",
+"Parte di Blip Pro",
+"Blip Pro に含まれます",
+"Blip Pro에 포함",
+"Parte do Blip Pro",
+"属于 Blip Pro"
+],
+"Paste your license key": [
+"Lizenzschlüssel einfügen",
+"Pega tu clave de licencia",
+"Collez votre clé de licence",
+"Incolla la chiave di licenza",
+"ライセンスキーを貼り付け",
+"라이선스 키 붙여넣기",
+"Cole sua chave de licença",
+"粘贴你的许可证密钥"
+],
 "Path": [
 "Pfad",
 "Ruta",
@@ -5959,6 +6539,16 @@
 "일시 정지됨 — 종량제 네트워크입니다. 수동 실행은 계속 가능합니다.",
 "Pausado — esta é uma rede limitada. Execuções manuais continuam funcionando.",
 "已暂停——当前网络按流量计费。仍可手动运行。"
+],
+"Pay once. Blip Pro unlocks everything below.": [
+"Einmal bezahlen. Blip Pro schaltet alles unten frei.",
+"Pago único. Blip Pro desbloquea todo lo de abajo.",
+"Un seul paiement. Blip Pro débloque tout ce qui suit.",
+"Un solo pagamento. Blip Pro sblocca tutto qui sotto.",
+"お支払いは1回だけ。Blip Pro で以下がすべて使えます。",
+"한 번만 결제하세요. Blip Pro로 아래 기능이 모두 열립니다.",
+"Pague uma vez. O Blip Pro libera tudo abaixo.",
+"一次付费，解锁下方全部功能。"
 ],
 "Performance": [
 "Performance",
@@ -6260,6 +6850,26 @@
 "Prévia:",
 "预览："
 ],
+"Price loading…": [
+"Preis wird geladen …",
+"Cargando precio…",
+"Chargement du prix…",
+"Caricamento del prezzo…",
+"価格を読み込み中…",
+"가격 불러오는 중…",
+"Carregando preço…",
+"正在加载价格…"
+],
+"Privacy Policy": [
+"Datenschutzerklärung",
+"Política de privacidad",
+"Politique de confidentialité",
+"Informativa sulla privacy",
+"プライバシーポリシー",
+"개인정보 처리방침",
+"Política de Privacidade",
+"隐私政策"
+],
 "Private DNS": [
 "Privates DNS",
 "DNS privado",
@@ -6269,6 +6879,16 @@
 "비공개 DNS",
 "DNS particular",
 "私人 DNS"
+],
+"Pro": [
+"Pro",
+"Pro",
+"Pro",
+"Pro",
+"Pro",
+"Pro",
+"Pro",
+"Pro"
 ],
 "Probing…": [
 "Prüfen…",
@@ -6339,6 +6959,36 @@
 "%@ 기준 충족",
 "Qualificado para %@",
 "已达到 %@ 标准"
+],
+"Qualify a wired link against any iperf3 server and share the result card. The Cable Speed Test is part of Blip Pro.": [
+"Prüfe eine Kabelverbindung gegen einen beliebigen iperf3-Server und teile die Ergebniskarte. Der Kabel-Speedtest gehört zu Blip Pro.",
+"Comprueba un enlace por cable contra cualquier servidor iperf3 y comparte la tarjeta del resultado. La prueba de velocidad de cable forma parte de Blip Pro.",
+"Qualifiez une liaison filaire avec n’importe quel serveur iperf3 et partagez la carte du résultat. Le test de débit câble fait partie de Blip Pro.",
+"Verifica un collegamento cablato con qualsiasi server iperf3 e condividi la scheda del risultato. Il test di velocità via cavo fa parte di Blip Pro.",
+"有線接続を任意のiperf3サーバーで検証し、結果カードを共有できます。ケーブル速度テストはBlip Proの機能です。",
+"아무 iperf3 서버로 유선 연결을 점검하고 결과 카드를 공유하세요. 케이블 속도 테스트는 Blip Pro 기능입니다.",
+"Qualifique um link cabeado em qualquer servidor iperf3 e compartilhe o cartão do resultado. O Teste de Velocidade de Cabo faz parte do Blip Pro.",
+"用任意 iperf3 服务器检测有线链路，并分享结果卡片。线缆速度测试属于 Blip Pro。"
+],
+"Qualify an Ethernet run against an iperf3 server, with a result you can share": [
+"Eine Ethernet-Strecke gegen einen iperf3-Server prüfen, mit einem teilbaren Ergebnis",
+"Valida un tramo de Ethernet contra un servidor iperf3, con un resultado que puedes compartir",
+"Qualifier une liaison Ethernet face à un serveur iperf3, avec un résultat à partager",
+"Qualifica un collegamento Ethernet con un server iperf3, con un risultato da condividere",
+"iperf3 サーバーでイーサネット回線を検証し、結果を共有できます",
+"iperf3 서버로 이더넷 구간을 검증하고 결과를 공유합니다",
+"Qualifique um trecho de Ethernet com um servidor iperf3, com um resultado que você pode compartilhar",
+"用 iperf3 服务器检验以太网线路，并可分享结果"
+],
+"Qualify an Ethernet run against any iperf3 server.": [
+"Prüfe eine Ethernet-Strecke gegen einen beliebigen iperf3-Server.",
+"Valida un tendido Ethernet con cualquier servidor iperf3.",
+"Qualifiez une liaison Ethernet avec n'importe quel serveur iperf3.",
+"Verifica un collegamento Ethernet con qualsiasi server iperf3.",
+"任意の iperf3 サーバに対して、Ethernet 配線の品質を検証できます。",
+"어떤 iperf3 서버를 대상으로든 이더넷 구간의 품질을 검증합니다.",
+"Qualifique um cabeamento Ethernet com qualquer servidor iperf3.",
+"通过任意 iperf3 服务器检验以太网线路的质量。"
 ],
 "Qualify an Ethernet run. Run iperf3 -s on a device at the other end of the cable, then enter its address. A router or spare computer works best: a busy NAS can run out of CPU first.": [
 "Prüfe eine Ethernet-Strecke. Starte iperf3 -s auf einem Gerät am anderen Kabelende und gib dessen Adresse ein. Ein Router oder ein freier Rechner eignet sich am besten: Ein ausgelastetes NAS kann zuerst an die CPU-Grenze stoßen.",
@@ -6600,6 +7250,16 @@
 "Remover banco de dados",
 "移除数据库"
 ],
+"Remove license key": [
+"Lizenzschlüssel entfernen",
+"Quitar la clave de licencia",
+"Retirer la clé de licence",
+"Rimuovi la chiave di licenza",
+"ライセンスキーを削除",
+"라이선스 키 제거",
+"Remover a chave de licença",
+"移除许可证密钥"
+],
 "Renderer": [
 "Renderer",
 "Renderizador",
@@ -6630,6 +7290,16 @@
 "Redefinir",
 "重置"
 ],
+"Restore Purchase": [
+"Kauf wiederherstellen",
+"Restaurar compra",
+"Restaurer l'achat",
+"Ripristina acquisto",
+"購入を復元",
+"구입 복원",
+"Restaurar compra",
+"恢复购买"
+],
 "Restore dismissed suggestions": [
 "Ausgeblendete Vorschläge wiederherstellen",
 "Restaurar sugerencias descartadas",
@@ -6639,6 +7309,16 @@
 "닫은 제안 복원",
 "Restaurar sugestões dispensadas",
 "恢复已忽略的建议"
+],
+"Restore purchase": [
+"Kauf wiederherstellen",
+"Restaurar compra",
+"Restaurer l’achat",
+"Ripristina acquisto",
+"購入を復元",
+"구매 복원",
+"Restaurar compra",
+"恢复购买"
 ],
 "Retransmits": [
 "Neuübertragungen",
@@ -6930,6 +7610,16 @@
 "Executa o teste público do OpenSpeedTest em segundo plano e exibe o resultado no gráfico aqui. Infraestrutura pública — apenas execuções manuais.",
 "在后台运行 OpenSpeedTest 的公共测试，并在此绘制结果图表。公共基础设施——仅限手动运行。"
 ],
+"S.M.A.R.T. and NVMe health: life remaining, spare, wear and temperature": [
+"S.M.A.R.T. und NVMe-Zustand: Restlebensdauer, Reserve, Verschleiß und Temperatur",
+"Estado S.M.A.R.T. y NVMe: vida restante, reserva, desgaste y temperatura",
+"État S.M.A.R.T. et NVMe : durée de vie restante, réserve, usure et température",
+"Stato S.M.A.R.T. e NVMe: vita residua, riserva, usura e temperatura",
+"S.M.A.R.T. と NVMe の状態：残り寿命、予備領域、消耗、温度",
+"S.M.A.R.T. 및 NVMe 상태: 남은 수명, 여유 공간, 마모, 온도",
+"Saúde S.M.A.R.T. e NVMe: vida restante, reserva, desgaste e temperatura",
+"S.M.A.R.T. 和 NVMe 健康信息：剩余寿命、备用空间、磨损和温度"
+],
 "S.M.A.R.T. warning": [
 "S.M.A.R.T.-Warnung",
 "Advertencia de S.M.A.R.T.",
@@ -6949,6 +7639,16 @@
 "SD 카드",
 "Cartão SD",
 "SD 卡"
+],
+"SSD health, and monitoring and testing of external drives.": [
+"SSD-Zustand sowie Überwachung und Tests externer Laufwerke.",
+"Estado del SSD y supervisión y pruebas de unidades externas.",
+"État du SSD, et surveillance et test des disques externes.",
+"Stato dell'SSD, monitoraggio e test delle unità esterne.",
+"SSD の状態確認と、外付けドライブの監視およびテスト。",
+"SSD 상태 확인, 외장 드라이브 모니터링 및 테스트.",
+"Integridade do SSD, além de monitoramento e testes de unidades externas.",
+"SSD 健康状况，以及外置驱动器的监测与测试。"
 ],
 "Sample For (seconds)": [
 "Messdauer (Sekunden)",
@@ -7000,6 +7700,26 @@
 "Salvo em %@",
 "已存储到 %@"
 ],
+"Scheduled tests": [
+"Geplante Tests",
+"Pruebas programadas",
+"Tests planifiés",
+"Test pianificati",
+"スケジュールテスト",
+"예약 테스트",
+"Testes agendados",
+"定时测试"
+],
+"Scheduled tests are part of Blip Pro.": [
+"Geplante Tests gehören zu Blip Pro.",
+"Las pruebas programadas forman parte de Blip Pro.",
+"Les tests planifiés font partie de Blip Pro.",
+"I test pianificati fanno parte di Blip Pro.",
+"スケジュールテストは Blip Pro の機能です。",
+"예약 테스트는 Blip Pro에 포함되어 있습니다.",
+"Os testes agendados fazem parte do Blip Pro.",
+"定时测试属于 Blip Pro。"
+],
 "Security patch": [
 "Sicherheitspatch",
 "Parche de seguridad",
@@ -7009,6 +7729,16 @@
 "보안 패치",
 "Patch de segurança",
 "安全补丁"
+],
+"See Blip Pro": [
+"Blip Pro ansehen",
+"Ver Blip Pro",
+"Découvrir Blip Pro",
+"Scopri Blip Pro",
+"Blip Pro を見る",
+"Blip Pro 보기",
+"Ver o Blip Pro",
+"查看 Blip Pro"
 ],
 "Self-Hosted Speed Test Server": [
 "Eigener Speedtest-Server",
@@ -7250,6 +7980,16 @@
 "Compartilhar um instantâneo de tudo em um arquivo",
 "将全部统计快照作为一个文件分享"
 ],
+"Share a snapshot of all stats: part of Blip Pro": [
+"Momentaufnahme aller Werte teilen: gehört zu Blip Pro",
+"Compartir una instantánea de todas las estadísticas: forma parte de Blip Pro",
+"Partager un instantané de toutes les statistiques : fait partie de Blip Pro",
+"Condividi un'istantanea di tutte le statistiche: fa parte di Blip Pro",
+"すべての統計のスナップショットを共有: Blip Pro に含まれます",
+"모든 통계의 스냅샷 공유: Blip Pro에 포함되어 있습니다",
+"Compartilhar um instantâneo de todas as estatísticas: faz parte do Blip Pro",
+"分享所有统计数据的快照：属于 Blip Pro"
+],
 "Share card": [
 "Karte teilen",
 "Compartir tarjeta",
@@ -7319,6 +8059,26 @@
 "공유…",
 "Compartilhar…",
 "分享…"
+],
+"Shortcuts": [
+"Kurzbefehle",
+"Atajos",
+"Raccourcis",
+"Comandi rapidi",
+"ショートカット",
+"단축어",
+"Atalhos",
+"快捷指令"
+],
+"Shortcuts actions are part of Blip Pro. Open Blip and unlock Pro (an optional one-time purchase) to use them.": [
+"Kurzbefehl-Aktionen gehören zu Blip Pro. Öffne Blip und schalte Pro frei (ein optionaler Einmalkauf), um sie zu nutzen.",
+"Las acciones de Atajos forman parte de Blip Pro. Abre Blip y desbloquea Pro (una compra única opcional) para usarlas.",
+"Les actions Raccourcis font partie de Blip Pro. Ouvrez Blip et débloquez Pro (un achat unique facultatif) pour les utiliser.",
+"Le azioni di Comandi rapidi fanno parte di Blip Pro. Apri Blip e sblocca Pro (un acquisto singolo facoltativo) per usarle.",
+"ショートカットのアクションは Blip Pro に含まれます。使うには Blip を開いて Pro を購入してください(1回限りの任意購入)。",
+"단축어 동작은 Blip Pro에 포함되어 있습니다. 사용하려면 Blip을 열어 Pro를 잠금 해제하세요(일회성 선택 구입).",
+"As ações dos Atalhos fazem parte do Blip Pro. Abra o Blip e desbloqueie o Pro (uma compra única opcional) para usá-las.",
+"快捷指令操作属于 Blip Pro。请打开 Blip 并解锁 Pro（可选的一次性购买）后使用。"
 ],
 "Show CPU in Menu Bar": [
 "CPU in der Menüleiste anzeigen",
@@ -7510,6 +8270,16 @@
 "Tamanho",
 "大小"
 ],
+"Some of what you use is now part of Blip Pro": [
+"Einiges von dem, was du nutzt, gehört jetzt zu Blip Pro",
+"Parte de lo que usas ahora forma parte de Blip Pro",
+"Une partie de ce que vous utilisez fait maintenant partie de Blip Pro",
+"Parte di ciò che usi ora fa parte di Blip Pro",
+"ご利用中の機能の一部が Blip Pro に含まれるようになりました",
+"사용 중인 기능 일부가 이제 Blip Pro에 포함됩니다",
+"Parte do que você usa agora faz parte do Blip Pro",
+"你正在使用的部分功能现已归入 Blip Pro"
+],
 "Source": [
 "Quelle",
 "Fuente",
@@ -7600,6 +8370,16 @@
 "Teste de velocidade iniciado no Blip.",
 "已在 Blip 中开始测速。"
 ],
+"Speed tests and disk tests that run on their own, on an interval": [
+"Geschwindigkeits- und Festplattentests, die in einem festen Intervall von selbst laufen",
+"Pruebas de velocidad y de disco que se ejecutan solas a intervalos",
+"Tests de débit et de disque qui se lancent seuls à intervalle régulier",
+"Test di velocità e del disco che partono da soli a intervalli regolari",
+"速度テストとディスクテストを一定間隔で自動実行",
+"속도 테스트와 디스크 테스트를 일정 간격으로 자동 실행",
+"Testes de velocidade e de disco que rodam sozinhos, em intervalos",
+"按设定的时间间隔自动运行网速测试和磁盘测试"
+],
 "Stacked (compact)": [
 "Gestapelt (kompakt)",
 "Apilado (compacto)",
@@ -7639,6 +8419,16 @@
 "케이블 반대편 기기에서 `iperf3 -s`를 실행하세요. 공유기나 여분의 컴퓨터처럼 부하가 낮은 기기가 가장 좋습니다. 바쁜 NAS는 CPU가 먼저 한계에 도달해 결과가 제한될 수 있습니다.",
 "Inicie `iperf3 -s` em um dispositivo na outra ponta do cabo. O ideal é um com pouca carga, como um roteador ou um computador reserva: um NAS ocupado pode ficar sem CPU antes e limitar o resultado.",
 "在网线另一端的设备上运行 `iperf3 -s`。负载较轻的设备最合适，例如路由器或闲置电脑：繁忙的 NAS 可能先耗尽 CPU，从而限制测试结果。"
+],
+"Start the purchase first.": [
+"Starte zuerst den Kauf.",
+"Primero inicia la compra.",
+"Commencez d'abord l'achat.",
+"Avvia prima l'acquisto.",
+"先に購入を開始してください。",
+"먼저 구매를 시작하세요.",
+"Comece a compra primeiro.",
+"请先开始购买。"
 ],
 "Starting…": [
 "Wird gestartet…",
@@ -8140,6 +8930,16 @@
 "Temperaturas",
 "温度"
 ],
+"Terms of Use": [
+"Nutzungsbedingungen",
+"Términos de uso",
+"Conditions d’utilisation",
+"Termini di utilizzo",
+"利用規約",
+"이용 약관",
+"Termos de Uso",
+"使用条款"
+],
 "Test External Volume…": [
 "Externes Volume testen …",
 "Probar volumen externo…",
@@ -8250,6 +9050,46 @@
 "Testando via %@",
 "正在通过%@测试"
 ],
+"That license key has been revoked.": [
+"Dieser Lizenzschlüssel wurde widerrufen.",
+"Esa clave de licencia fue revocada.",
+"Cette clé de licence a été révoquée.",
+"Quella chiave di licenza è stata revocata.",
+"そのライセンスキーは取り消されました。",
+"해당 라이선스 키는 취소되었어요.",
+"Essa chave de licença foi revogada.",
+"该许可证密钥已被撤销。"
+],
+"That license key has expired.": [
+"Dieser Lizenzschlüssel ist abgelaufen.",
+"Esa clave de licencia ha caducado.",
+"Cette clé de licence a expiré.",
+"Questa chiave di licenza è scaduta.",
+"このライセンスキーは有効期限が切れています。",
+"이 라이선스 키는 만료되었습니다.",
+"Essa chave de licença expirou.",
+"该许可证密钥已过期。"
+],
+"That license key isn't valid for Blip.": [
+"Dieser Lizenzschlüssel ist für Blip nicht gültig.",
+"Esa clave de licencia no es válida para Blip.",
+"Cette clé de licence n’est pas valide pour Blip.",
+"Questa chiave di licenza non è valida per Blip.",
+"このライセンスキーはBlipでは無効です。",
+"이 라이선스 키는 Blip에서 유효하지 않습니다.",
+"Essa chave de licença não é válida para o Blip.",
+"该许可证密钥对 Blip 无效。"
+],
+"That license key was not accepted. Check that you copied all of it.": [
+"Dieser Lizenzschlüssel wurde nicht akzeptiert. Prüfe, ob du ihn vollständig kopiert hast.",
+"No se aceptó esa clave de licencia. Comprueba que la copiaste completa.",
+"Cette clé de licence n’a pas été acceptée. Vérifiez que vous l’avez copiée en entier.",
+"Questa chiave di licenza non è stata accettata. Controlla di averla copiata per intero.",
+"そのライセンスキーは受け付けられませんでした。すべてコピーされているか確認してください。",
+"해당 라이선스 키가 받아들여지지 않았습니다. 전체를 복사했는지 확인하세요.",
+"Essa chave de licença não foi aceita. Confira se você a copiou por inteiro.",
+"该许可证密钥未被接受。请确认已完整复制。"
+],
 "That metric doesn't exist.": [
 "Diese Metrik existiert nicht.",
 "Esa métrica no existe.",
@@ -8299,6 +9139,36 @@
 "부하 시 CPU가 스스로 속도를 낮추고 있습니다 — 발열 또는 전력 제한.",
 "A CPU está reduzindo a velocidade sob carga — limites térmicos ou de energia.",
 "CPU 在负载下自行降速 — 受温度或功耗限制。"
+],
+"The Cable Speed Test and its share card": [
+"Der Kabel-Speedtest und seine Teilen-Karte",
+"La prueba de velocidad de cable y su tarjeta para compartir",
+"Le test de débit câble et sa carte de partage",
+"Il test di velocità via cavo e la sua scheda da condividere",
+"ケーブル速度テストと共有カード",
+"케이블 속도 테스트와 공유 카드",
+"O Teste de Velocidade de Cabo e seu cartão de compartilhamento",
+"线缆速度测试及其分享卡片"
+],
+"The Cable Speed Test is part of Blip Pro.": [
+"Der Kabel-Speedtest gehört zu Blip Pro.",
+"La prueba de velocidad del cable forma parte de Blip Pro.",
+"Le test de débit du câble fait partie de Blip Pro.",
+"Il test di velocità del cavo fa parte di Blip Pro.",
+"ケーブル速度テストは Blip Pro に含まれます。",
+"케이블 속도 테스트는 Blip Pro에 포함되어 있습니다.",
+"O teste de velocidade do cabo faz parte do Blip Pro.",
+"线缆速度测试属于 Blip Pro。"
+],
+"The Microsoft Store isn't available right now.": [
+"Der Microsoft Store ist gerade nicht verfügbar.",
+"Microsoft Store no está disponible en este momento.",
+"Le Microsoft Store n’est pas disponible pour le moment.",
+"Il Microsoft Store non è al momento disponibile.",
+"Microsoft Store は現在利用できません。",
+"지금은 Microsoft Store를 사용할 수 없습니다.",
+"A Microsoft Store não está disponível no momento.",
+"Microsoft Store 目前不可用。"
 ],
 "The Network → Speed Test runs against this OpenSpeedTest server. Self-host one for free (no third parties, unlimited): `docker run --rm -p 3000:3000 openspeedtest/latest`, then enter its address (e.g. http://192.168.1.50:3000).": [
 "Der Speedtest unter „Netzwerk“ läuft gegen diesen OpenSpeedTest-Server. Selbst hosten ist kostenlos (keine Dritten, unbegrenzt): `docker run --rm -p 3000:3000 openspeedtest/latest`, danach dessen Adresse eingeben (z. B. http://192.168.1.50:3000).",
@@ -8560,6 +9430,16 @@
 "A velocidade negociada não está disponível para esta conexão (Wi-Fi ou adaptador virtual).",
 "此连接无法获取协商速率(Wi-Fi 或虚拟适配器)。"
 ],
+"The payment isn't confirmed yet. Try again in a moment.": [
+"Die Zahlung ist noch nicht bestätigt. Versuche es gleich noch einmal.",
+"El pago aún no está confirmado. Inténtalo de nuevo en un momento.",
+"Le paiement n'est pas encore confirmé. Réessayez dans un instant.",
+"Il pagamento non è ancora confermato. Riprova tra un momento.",
+"お支払いはまだ確認できていません。しばらくしてからもう一度お試しください。",
+"결제가 아직 확인되지 않았어요. 잠시 후 다시 시도하세요.",
+"O pagamento ainda não foi confirmado. Tente de novo daqui a pouco.",
+"付款尚未确认，请稍后再试。"
+],
 "The picture never includes addresses, hostnames or MACs.": [
 "Das Bild enthält nie Adressen, Hostnamen oder MAC-Adressen.",
 "La imagen nunca incluye direcciones, nombres de host ni MAC.",
@@ -8780,6 +9660,16 @@
 "A porta USB deste dispositivo chega no máximo a %@, então não consegue suportar %@, por melhor que seja o cabo.",
 "此设备的 USB 端口最高只有 %@，无论线缆多好都无法达到 %@。"
 ],
+"This download includes the free features. Blip Pro is part of the App Store version.": [
+"Dieser Download enthält die kostenlosen Funktionen. Blip Pro gehört zur App-Store-Version.",
+"Esta descarga incluye las funciones gratuitas. Blip Pro forma parte de la versión de la App Store.",
+"Ce téléchargement inclut les fonctions gratuites. Blip Pro fait partie de la version App Store.",
+"Questo download include le funzioni gratuite. Blip Pro fa parte della versione per App Store.",
+"このダウンロード版には無料機能が含まれています。Blip Pro は App Store 版に含まれます。",
+"이 다운로드에는 무료 기능이 포함되어 있습니다. Blip Pro는 App Store 버전에서 제공됩니다.",
+"Este download inclui os recursos gratuitos. O Blip Pro faz parte da versão da App Store.",
+"此下载版包含免费功能。Blip Pro 属于 App Store 版本。"
+],
 "This ran over Wi-Fi, so it says nothing about a cable run. Plug in by Ethernet.": [
 "Der Test lief über WLAN und sagt daher nichts über eine Kabelstrecke aus. Verbinde per Ethernet.",
 "Se ejecutó por Wi-Fi, así que no dice nada sobre un tramo de cable. Conecta por Ethernet.",
@@ -8799,6 +9689,16 @@
 "Blip과 시작 메뉴 항목, 설정이 제거됩니다.",
 "Isso remove o Blip, o atalho do menu Iniciar e os ajustes dele.",
 "这将移除 Blip、其“开始”菜单项及其设置。"
+],
+"This shortcut is part of Blip Pro, an optional one-time purchase. Open Blip › Settings › Pro to learn more.": [
+"Dieser Kurzbefehl gehört zu Blip Pro, einem optionalen Einmalkauf. Öffne Blip › Einstellungen › Pro, um mehr zu erfahren.",
+"Este atajo forma parte de Blip Pro, una compra única opcional. Abre Blip › Ajustes › Pro para saber más.",
+"Ce raccourci fait partie de Blip Pro, un achat unique facultatif. Ouvrez Blip › Réglages › Pro pour en savoir plus.",
+"Questo comando rapido fa parte di Blip Pro, un acquisto singolo facoltativo. Apri Blip › Impostazioni › Pro per saperne di più.",
+"このショートカットは、1回限りの任意購入である Blip Pro に含まれています。詳しくは Blip › 設定 › Pro をご覧ください。",
+"이 단축어는 일회성 선택 구입인 Blip Pro에 포함되어 있습니다. 자세한 내용은 Blip › 설정 › Pro에서 확인하세요.",
+"Este atalho faz parte do Blip Pro, uma compra única opcional. Abra Blip › Ajustes › Pro para saber mais.",
+"此快捷指令属于 Blip Pro（可选的一次性购买）。请打开 Blip › 设置 › Pro 了解详情。"
 ],
 "Throttling; charging may slow": [
 "Throttling; Laden ggf. langsamer",
@@ -9060,6 +9960,46 @@
 "Destino do Traceroute",
 "路由跟踪目标"
 ],
+"Traceroute and hop locations are part of Blip Pro": [
+"Traceroute und Hop-Standorte gehören zu Blip Pro",
+"Traceroute y las ubicaciones de los saltos forman parte de Blip Pro",
+"Le traceroute et l'emplacement des sauts font partie de Blip Pro",
+"Il traceroute e le posizioni degli hop fanno parte di Blip Pro",
+"トレースルートとホップの位置情報は Blip Pro に含まれます",
+"트레이스라우트와 홉 위치는 Blip Pro에 포함되어 있습니다",
+"O traceroute e as localizações dos saltos fazem parte do Blip Pro",
+"路由追踪和跳点位置属于 Blip Pro"
+],
+"Traceroute and map": [
+"Traceroute und Karte",
+"Traceroute y mapa",
+"Traceroute et carte",
+"Traceroute e mappa",
+"トレースルートとマップ",
+"트레이스루트와 지도",
+"Traceroute e mapa",
+"路由追踪和地图"
+],
+"Traceroute and the map are part of Blip Pro.": [
+"Traceroute und die Karte gehören zu Blip Pro.",
+"Traceroute y el mapa forman parte de Blip Pro.",
+"Le traceroute et la carte font partie de Blip Pro.",
+"Il traceroute e la mappa fanno parte di Blip Pro.",
+"トレースルートと地図は Blip Pro に含まれます。",
+"트레이스라우트와 지도는 Blip Pro에 포함되어 있습니다.",
+"O traceroute e o mapa fazem parte do Blip Pro.",
+"路由追踪与地图属于 Blip Pro。"
+],
+"Traceroute map": [
+"Traceroute-Karte",
+"Mapa de traceroute",
+"Carte du traceroute",
+"Mappa del traceroute",
+"トレースルートマップ",
+"트레이스루트 지도",
+"Mapa do traceroute",
+"路由追踪地图"
+],
 "Traceroute stopped.": [
 "Traceroute gestoppt.",
 "Traceroute detenido.",
@@ -9089,6 +10029,26 @@
 "트레이스라우트 대상 — 1.1.1.1",
 "Destino do traceroute — 1.1.1.1",
 "路由跟踪目标 — 1.1.1.1"
+],
+"Traceroute, the hop list, the map and hop locations are part of Blip Pro. Ping stays free.": [
+"Traceroute, die Hop-Liste, die Karte und Hop-Standorte gehören zu Blip Pro. Ping bleibt kostenlos.",
+"Traceroute, la lista de saltos, el mapa y las ubicaciones de los saltos forman parte de Blip Pro. Ping sigue siendo gratis.",
+"Le traceroute, la liste des sauts, la carte et l'emplacement des sauts font partie de Blip Pro. Le ping reste gratuit.",
+"Traceroute, l'elenco degli hop, la mappa e le posizioni degli hop fanno parte di Blip Pro. Il ping resta gratuito.",
+"トレースルート、ホップ一覧、地図、ホップの位置情報は Blip Pro に含まれます。Ping は引き続き無料です。",
+"트레이스라우트, 홉 목록, 지도, 홉 위치는 Blip Pro에 포함되어 있습니다. Ping은 계속 무료입니다.",
+"O traceroute, a lista de saltos, o mapa e as localizações dos saltos fazem parte do Blip Pro. O ping continua gratuito.",
+"路由追踪、跳点列表、地图和跳点位置属于 Blip Pro。Ping 仍然免费。"
+],
+"Traceroute, with city and country for every hop from an offline location database": [
+"Traceroute, mit Stadt und Land für jeden Hop aus einer Offline-Standortdatenbank",
+"Traceroute, con la ciudad y el país de cada salto desde una base de datos de ubicaciones sin conexión",
+"Traceroute, avec la ville et le pays de chaque saut grâce à une base de localisation hors ligne",
+"Traceroute, con città e paese di ogni hop da un database di posizioni offline",
+"トレースルート。各ホップの都市と国をオフライン位置データベースから表示",
+"트레이스라우트와 오프라인 위치 데이터베이스 기반의 홉별 도시·국가 표시",
+"Traceroute, com cidade e país de cada salto a partir de um banco de dados de localização offline",
+"路由追踪，并通过离线位置数据库显示每一跳的城市和国家"
 ],
 "Tray icons need a desktop with a system tray. On GNOME, turn on the AppIndicator extension; without a tray, Blip opens as a window.": [
 "Tray-Symbole brauchen eine Arbeitsumgebung mit Systemleiste. Unter GNOME die AppIndicator-Erweiterung aktivieren; ohne Systemleiste öffnet sich Blip als Fenster.",
@@ -9129,6 +10089,16 @@
 "끄기",
 "Desativar",
 "关闭"
+],
+"Turn Off Pro Features": [
+"Pro-Funktionen ausschalten",
+"Desactivar funciones Pro",
+"Désactiver les fonctions Pro",
+"Disattiva le funzioni Pro",
+"Pro 機能をオフにする",
+"Pro 기능 끄기",
+"Desativar recursos Pro",
+"关闭 Pro 功能"
 ],
 "Turns Keep Awake off so your Mac sleeps normally again.": [
 "Schaltet „Wach halten“ aus, damit dein Mac wieder normal in den Ruhezustand wechselt.",
@@ -9259,6 +10229,66 @@
 "알 수 없음",
 "Desconhecido",
 "未知"
+],
+"Unlimited speed tests": [
+"Unbegrenzte Geschwindigkeitstests",
+"Pruebas de velocidad ilimitadas",
+"Tests de débit illimités",
+"Test di velocità illimitati",
+"速度テストの回数無制限",
+"속도 테스트 무제한",
+"Testes de velocidade ilimitados",
+"不限次数的速度测试"
+],
+"Unlock Blip Pro": [
+"Blip Pro freischalten",
+"Desbloquear Blip Pro",
+"Débloquer Blip Pro",
+"Sblocca Blip Pro",
+"Blip Proをアンロック",
+"Blip Pro 잠금 해제",
+"Desbloquear o Blip Pro",
+"解锁 Blip Pro"
+],
+"Unlock Blip Pro for %@": [
+"Blip Pro für %@ freischalten",
+"Desbloquear Blip Pro por %@",
+"Débloquer Blip Pro pour %@",
+"Sblocca Blip Pro per %@",
+"Blip Pro を %@ で購入",
+"%@에 Blip Pro 잠금 해제",
+"Desbloquear o Blip Pro por %@",
+"以 %@ 解锁 Blip Pro"
+],
+"Unlocked by Miller Suite.": [
+"Durch Miller Suite freigeschaltet.",
+"Desbloqueado con Miller Suite.",
+"Débloqué par Miller Suite.",
+"Sbloccato da Miller Suite.",
+"Miller Suiteにより有効になっています。",
+"Miller Suite로 잠금 해제되었습니다.",
+"Desbloqueado pelo Miller Suite.",
+"已通过 Miller Suite 解锁。"
+],
+"Unlocked by your license key.": [
+"Durch Ihren Lizenzschlüssel freigeschaltet.",
+"Desbloqueado con tu clave de licencia.",
+"Débloqué par votre clé de licence.",
+"Sbloccato dalla tua chiave di licenza.",
+"ライセンスキーにより有効になっています。",
+"라이선스 키로 잠금 해제되었습니다.",
+"Desbloqueado pela sua chave de licença.",
+"已通过你的许可证密钥解锁。"
+],
+"Unlocked by your purchase.": [
+"Durch Ihren Kauf freigeschaltet.",
+"Desbloqueado con tu compra.",
+"Débloqué par votre achat.",
+"Sbloccato dal tuo acquisto.",
+"購入により有効になっています。",
+"구매로 잠금 해제되었습니다.",
+"Desbloqueado pela sua compra.",
+"已通过你的购买解锁。"
 ],
 "Unpin Panel": [
 "Bereich lösen",
@@ -9750,6 +10780,16 @@
 "Site",
 "网站"
 ],
+"What Blip Pro adds": [
+"Was Blip Pro bietet",
+"Qué añade Blip Pro",
+"Ce qu’apporte Blip Pro",
+"Cosa aggiunge Blip Pro",
+"Blip Proでできること",
+"Blip Pro로 할 수 있는 것",
+"O que o Blip Pro adiciona",
+"Blip Pro 的功能"
+],
 "What each state means": [
 "Was die Zustände bedeuten",
 "Qué significa cada estado",
@@ -9759,6 +10799,16 @@
 "각 상태의 의미",
 "O que cada estado significa",
 "各状态的含义"
+],
+"When you've paid, come back and press I've paid.": [
+"Komm nach der Zahlung zurück und tippe auf „Ich habe bezahlt“.",
+"Cuando hayas pagado, vuelve y pulsa «Ya pagué».",
+"Une fois le paiement effectué, revenez et appuyez sur « J'ai payé ».",
+"Dopo il pagamento torna qui e premi «Ho pagato».",
+"お支払い後にここへ戻り、「支払いました」を押してください。",
+"결제한 뒤 돌아와서 ‘결제했어요’를 누르세요.",
+"Depois de pagar, volte e toque em “Já paguei”.",
+"付款后请回到这里，点按“我已付款”。"
 ],
 "Why": [
 "Warum",
@@ -9909,6 +10959,76 @@
 "총 쓰기",
 "Gravado (total)",
 "写入总量"
+],
+"You have Blip Pro.": [
+"Sie haben Blip Pro.",
+"Tienes Blip Pro.",
+"Vous avez Blip Pro.",
+"Hai Blip Pro.",
+"Blip Proをご利用中です。",
+"Blip Pro를 사용 중입니다.",
+"Você tem o Blip Pro.",
+"你已拥有 Blip Pro。"
+],
+"You have used today's %lld free speed tests.": [
+"Du hast heute deine %lld kostenlosen Geschwindigkeitstests verbraucht.",
+"Hoy has usado tus %lld pruebas de velocidad gratuitas.",
+"Vous avez utilisé vos %lld tests de débit gratuits du jour.",
+"Hai usato i %lld test di velocità gratuiti di oggi.",
+"今日の無料の速度テスト（%lld回）を使い切りました。",
+"오늘의 무료 속도 테스트 %lld회를 모두 사용했습니다.",
+"Você usou os %lld testes de velocidade gratuitos de hoje.",
+"你今天的 %lld 次免费速度测试已用完。"
+],
+"You have used today's 2 free disk speed tests. Blip Pro removes the daily limit.": [
+"Du hast die 2 kostenlosen Festplattentests von heute verbraucht. Blip Pro hebt das Tageslimit auf.",
+"Has usado las 2 pruebas de velocidad de disco gratuitas de hoy. Blip Pro quita el límite diario.",
+"Vous avez utilisé les 2 tests de débit de disque gratuits du jour. Blip Pro supprime la limite quotidienne.",
+"Hai usato i 2 test di velocità del disco gratuiti di oggi. Blip Pro elimina il limite giornaliero.",
+"本日の無料ディスク速度テスト2回を使い切りました。Blip Pro なら1日の回数制限がなくなります。",
+"오늘의 무료 디스크 속도 테스트 2회를 모두 사용했습니다. Blip Pro는 일일 제한이 없습니다.",
+"Você usou os 2 testes de velocidade de disco gratuitos de hoje. O Blip Pro remove o limite diário.",
+"今天的 2 次免费磁盘速度测试已用完。Blip Pro 可取消每日限制。"
+],
+"You have used today's 2 free speed tests.": [
+"Du hast die 2 kostenlosen Geschwindigkeitstests von heute verbraucht.",
+"Has usado las 2 pruebas de velocidad gratuitas de hoy.",
+"Vous avez utilisé les 2 tests de débit gratuits du jour.",
+"Hai usato i 2 test di velocità gratuiti di oggi.",
+"本日の無料速度テスト2回を使い切りました。",
+"오늘의 무료 속도 테스트 2회를 모두 사용했습니다.",
+"Você usou os 2 testes de velocidade gratuitos de hoje.",
+"今天的 2 次免费速度测试已用完。"
+],
+"You have used today's 2 free speed tests. Blip Pro removes the daily limit.": [
+"Du hast die 2 kostenlosen Geschwindigkeitstests von heute verbraucht. Blip Pro hebt das Tageslimit auf.",
+"Has usado las 2 pruebas de velocidad gratuitas de hoy. Blip Pro quita el límite diario.",
+"Vous avez utilisé les 2 tests de débit gratuits du jour. Blip Pro supprime la limite quotidienne.",
+"Hai usato i 2 test di velocità gratuiti di oggi. Blip Pro elimina il limite giornaliero.",
+"本日の無料速度テスト2回を使い切りました。Blip Pro なら1日の回数制限がなくなります。",
+"오늘의 무료 속도 테스트 2회를 모두 사용했습니다. Blip Pro는 일일 제한이 없습니다.",
+"Você usou os 2 testes de velocidade gratuitos de hoje. O Blip Pro remove o limite diário.",
+"今天的 2 次免费速度测试已用完。Blip Pro 可取消每日限制。"
+],
+"You have used today's 2 free speed tests. Blip Pro removes the limit.": [
+"Du hast die 2 kostenlosen Speedtests von heute verbraucht. Blip Pro hebt das Limit auf.",
+"Has usado las 2 pruebas de velocidad gratuitas de hoy. Blip Pro elimina el límite.",
+"Vous avez utilisé vos 2 tests de débit gratuits du jour. Blip Pro supprime la limite.",
+"Hai usato i 2 test di velocità gratuiti di oggi. Blip Pro elimina il limite.",
+"今日の無料スピードテスト2回を使い切りました。Blip Proなら制限はありません。",
+"오늘의 무료 속도 테스트 2회를 모두 사용했습니다. Blip Pro는 횟수 제한이 없습니다.",
+"Você usou os 2 testes de velocidade gratuitos de hoje. O Blip Pro remove o limite.",
+"您今天的 2 次免费测速已用完。Blip Pro 不限次数。"
+],
+"You have used today's 2 free speed tests. Blip Pro removes the limit. Open Blip › Settings › Pro to learn more.": [
+"Du hast die 2 kostenlosen Geschwindigkeitstests von heute verbraucht. Blip Pro hebt das Limit auf. Öffne Blip › Einstellungen › Pro, um mehr zu erfahren.",
+"Has usado las 2 pruebas de velocidad gratuitas de hoy. Blip Pro quita el límite. Abre Blip › Ajustes › Pro para saber más.",
+"Vous avez utilisé les 2 tests de débit gratuits du jour. Blip Pro supprime la limite. Ouvrez Blip › Réglages › Pro pour en savoir plus.",
+"Hai usato i 2 test di velocità gratuiti di oggi. Blip Pro elimina il limite. Apri Blip › Impostazioni › Pro per saperne di più.",
+"本日の無料速度テスト2回を使い切りました。Blip Pro なら回数の制限がなくなります。詳しくは Blip › 設定 › Pro をご覧ください。",
+"오늘의 무료 속도 테스트 2회를 모두 사용했습니다. Blip Pro는 횟수 제한이 없습니다. 자세한 내용은 Blip › 설정 › Pro에서 확인하세요.",
+"Você usou os 2 testes de velocidade gratuitos de hoje. O Blip Pro remove o limite. Abra Blip › Ajustes › Pro para saber mais.",
+"今天的 2 次免费速度测试已用完。Blip Pro 可取消限制。请打开 Blip › 设置 › Pro 了解详情。"
 ],
 "You're on Wi-Fi. A cable run can only be judged over Ethernet: plug in a USB Ethernet adapter first.": [
 "Du bist per WLAN verbunden. Eine Kabelstrecke lässt sich nur über Ethernet beurteilen: Schließe zuerst einen USB-Ethernet-Adapter an.",
