@@ -22,7 +22,7 @@ path = "src/bin/blip-cli.rs"
 blip-core.workspace = true
 blip-platform.workspace = true
 serde_json.workspace = true
-eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts"] }
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts"] }
 tray-icon = { version = "0.28", default-features = false, features = ["ksni"] }
 png = { version = "0.18", default-features = false }
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
@@ -31,7 +31,7 @@ chrono = { version = "0.4", default-features = false, features = ["clock", "std"
 rfd = "0.18"
 
 [target.'cfg(target_os = "linux")'.dependencies]
-eframe = { version = "0.37", default-features = false, features = ["x11", "wayland"] }
+eframe = { version = "0.38", default-features = false, features = ["x11", "wayland"] }
 # Only for EventLoopBuilderExtX11 (prefer XWayland so the popover can sit by the tray).
 winit = { version = "0.30", default-features = false, features = ["x11"] }
 
@@ -44,4 +44,4 @@ windows = { version = "0.101", features = ["Win32_Foundation", "Win32_System_Con
 winresource = "0.1"
 
 [dev-dependencies]
-egui_kittest = { version = "0.37", features = ["wgpu", "snapshot"] }
+egui_kittest = { version = "0.38", features = ["wgpu", "snapshot"] }
