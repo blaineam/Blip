@@ -11,7 +11,7 @@ from cryptography.hazmat.primitives import serialization, hashes
 from cryptography.hazmat.primitives.asymmetric import ec, utils
 
 BUNDLE = "com.blainemiller.Blip"
-PROFILE_NAME = "Blip Stats App Store (CI)"
+PROFILE_NAME = "Blip Mac AppStore Suite"
 PROFILE_TYPE = "MAC_APP_STORE"
 
 kid = os.environ["ASC_API_KEY_ID"]; iss = os.environ["ASC_API_ISSUER_ID"]
