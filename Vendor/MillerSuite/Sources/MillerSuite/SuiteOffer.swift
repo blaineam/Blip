@@ -257,12 +257,12 @@ extension SuiteOwnership {
 
 extension SuiteOfferCenter {
     /// The usual wiring: any of `productIDs` on sale, and a clear screen (`screenIsClear` for an app whose panel is always up).
-    public convenience init(policy: SuiteOfferPolicy, productIDs: [String], isBusy: @escaping @MainActor () -> Bool = { false },
-                            screenIsClear: @escaping @MainActor () -> Bool = { SuiteScreen.isClear },
+    public convenience init(policy: SuiteOfferPolicy, productIDs: [String], isBusy: (@MainActor () -> Bool)? = nil,
+                            screenIsClear: (@MainActor () -> Bool)? = nil,
                             ownership: @escaping @MainActor () async -> SuiteOwnership) {
         self.init(policy: policy, ownership: ownership,
                   plansLoad: { ((try? await Product.products(for: productIDs)) ?? []).isEmpty == false },
-                  isBusy: { isBusy() || !screenIsClear() })
+                  isBusy: { isBusy?() == true || !(screenIsClear?() ?? SuiteScreen.isClear) })
     }
 }
 
