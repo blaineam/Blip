@@ -192,7 +192,7 @@ struct DiskDetailPanel: View {
         // SwiftUI \.requestReview environment action, so the system resolves
         // the host itself. All further throttling (launches, days, actions,
         // cooldown, once per version) is RatingManager's job.
-        .requestReviewAfterSuccess(rating, when: speedTester.completedBenchmarks > 0)
+        .requestReviewAfterSuccess(rating, when: speedTester.completedBenchmarks > 0 && PlansOffer.mayAskForReview)
     }
 
     @ViewBuilder

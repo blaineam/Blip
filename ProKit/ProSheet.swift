@@ -37,6 +37,7 @@ struct ProSheet: View {
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { ctaBar }
         .task { await store.refresh() }
+        .onAppear { PlansOffer.plansOpened() }
     }
 
     // MARK: Hero

@@ -1,4 +1,5 @@
 import SwiftUI
+import MillerSuite
 import WidgetKit
 
 // Blip for iOS / iPadOS — the honest subset (see DeviceStats) plus the things a phone
@@ -81,6 +82,12 @@ struct BlipMobileApp: App {
                 router.tab = Self.tab(for: url)
             }
             .sheet(isPresented: $showPro) { ProSheet(onDone: { showPro = false }) }
+            // A finished benchmark or speed test is what counts as use; a tab change after it is the calm moment.
+            .suiteOffer(PlansOffer.center) { ProSheet(onDone: { PlansOffer.center.isPresented = false }) }
+            .onChange(of: bench.lastResult?.id) { _, id in if id != nil { PlansOffer.finishedSomething() } }
+            .onChange(of: speed.lastResult?.date) { _, date in if date != nil { PlansOffer.finishedSomething() } }
+            .onChange(of: bench.isRunning || speed.isRunning) { _, running in if running { PlansOffer.startedSomething() } }
+            .onChange(of: router.tab) { if !bench.isRunning, !speed.isRunning { PlansOffer.calmMoment() } }
             .onReceive(NotificationCenter.default.publisher(for: ProAccess.showSheetNotification)) { _ in showPro = true }
             .task { ProStore.shared.start() }
             .uiTestAnimationsOff()

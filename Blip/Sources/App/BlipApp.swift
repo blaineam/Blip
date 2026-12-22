@@ -1035,6 +1035,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     func popoverDidClose(_ notification: Notification) {
         hideDetailPanel()
+        PlansOffer.panelClosed()
     }
 
     // MARK: - Keep Awake

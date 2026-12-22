@@ -12,6 +12,11 @@ public struct SuiteVerifier: Sendable {
         self.trust = trust; self.allowedBundleIDs = allowedBundleIDs; self.acceptedEnvironments = acceptedEnvironments
     }
 
+    /// Verifier for the running build: environments from `SuiteEnvironment.forThisBuild`. Prefer this over listing environments in the app.
+    public static func forThisBuild(trust: SuiteTrust, allowedBundleIDs: Set<String>) -> SuiteVerifier {
+        SuiteVerifier(trust: trust, allowedBundleIDs: allowedBundleIDs, acceptedEnvironments: SuiteEnvironment.forThisBuild)
+    }
+
     private struct TxPayload: Decodable {
         var bundleId: String, productId: String, originalTransactionId: String
         var expiresDate: Double?, revocationDate: Double?, environment: String?
@@ -30,11 +35,13 @@ public struct SuiteVerifier: Sendable {
         guard let env = SuiteEnvironment(rawValue: p.environment ?? ""), acceptedEnvironments.contains(env) else {
             throw SuiteError.wrongEnvironment(p.environment ?? "none")
         }
-        guard let exp = p.expiresDate else { throw SuiteError.malformed }
+        // A lifetime is a non-consumable: Apple gives it no expiry. Anything else must have one.
+        guard p.expiresDate != nil || product.isLifetime else { throw SuiteError.malformed }
+        guard p.expiresDate == nil || !product.isLifetime else { throw SuiteError.malformed }
 
         var renews = false
         var grace: Date?
-        if let renewalJWS {
+        if let renewalJWS, !product.isLifetime {
             let r = try CompactJWS(renewalJWS)
             try verifySignature(r, trust: trust, at: now)
             guard let rp = try? JSONDecoder().decode(RenewalPayload.self, from: r.payload),
@@ -44,7 +51,7 @@ public struct SuiteVerifier: Sendable {
         }
         let e = SuiteEntitlement(tier: product.tier, productID: p.productId, sourceBundleID: p.bundleId,
                                  originalTransactionID: p.originalTransactionId,
-                                 expiresAt: Date(timeIntervalSince1970: exp / 1000), willAutoRenew: renews,
+                                 expiresAt: p.expiresDate.map { Date(timeIntervalSince1970: $0 / 1000) } ?? SuiteEntitlement.neverExpires, willAutoRenew: renews,
                                  graceExpiresAt: grace, environment: env, transactionJWS: transactionJWS, renewalJWS: renewalJWS)
         guard e.isActive(at: now) else { throw SuiteError.expired }
         return e

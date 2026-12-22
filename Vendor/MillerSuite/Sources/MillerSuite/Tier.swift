@@ -1,6 +1,6 @@
 import Foundation
 
-/// A Miller Suite subscription tier. Subscription only; there is no lifetime tier.
+/// A Miller Suite tier. Tiers are subscriptions, except that Ultimate also has a one-time Lifetime (`SuitePeriod.lifetime`).
 public enum SuiteTier: String, Codable, CaseIterable, Sendable, Comparable {
     case suite, playerWon = "playerwon", ultimate
 
@@ -28,12 +28,15 @@ public enum SuiteBenefit: Sendable {
     public func isGranted(by tier: SuiteTier) -> Bool {
         switch self { case .neonClub: tier == .playerWon || tier == .ultimate }
     }
-    public var bundleID: String { switch self { case .neonClub: "com.blainemiller.parlor" } }
 }
 
 public enum AppFamily: String, Codable, Sendable { case utility, game, excluded }
 
-public enum SuitePeriod: String, Codable, Sendable { case monthly, yearly }
+public enum SuitePeriod: String, Codable, Sendable {
+    case monthly, yearly
+    /// One-time, never expires, Ultimate only (owner decision 2026-12-18; giftable via offer codes or an admin comp).
+    case lifetime
+}
 
 /// Maps bundle ids to families. Scripture Alone is excluded in code, always, whatever is injected.
 public struct SuiteCatalog: Sendable {
@@ -45,23 +48,20 @@ public struct SuiteCatalog: Sendable {
         bundleID.lowercased().filter { $0.isLetter || $0.isNumber }.contains("scripturealone")
     }
 
-    /// Player Won games (owner decision 2026-12-10). Parlor's Neon Club stays its own Parlor-only product.
-    public static let playerWonGames: [String: AppFamily] = [
-        "com.blainemiller.Tilebreak": .game, "com.blainemiller.zap": .game, "com.blainemiller.pinline": .game,
-        "com.blainemiller.Kern": .game, "com.cenode.Tri-Add": .game, "com.blainemiller.ridgeshot": .game,
-        "com.blainemiller.parlor": .game,
-    ]
-    /// Suite utility apps (owner list 2026-12-10). Haven's bundle id is com.blaineam.kith; Enter Space is ReSpace.
-    public static let suiteUtilities: [String: AppFamily] = [
-        "com.blainemiller.Deepsi": .utility, "com.blainemiller.Blip": .utility,
-        "com.blaineam.kith": .utility, "com.blainemiller.ReSpace": .utility,
-        "com.blaineam.Ari": .utility, "com.blaineam.Embr": .utility, "com.blainemiller.Luma": .utility,
-        "com.blaineam.Mi-Speaks": .utility, "com.blainemiller.OwlPano": .utility, "com.blaineam.revela": .utility,
-        "com.blainemiller.Sami": .utility, "com.blainemiller.SightQuick": .utility,
-        "com.cenode.TechyOwlFlyer": .utility, "com.wemiller.afterglow": .utility,
-    ]
-    /// Every app that sells a suite subscription today.
-    public static let seeded = SuiteCatalog(families: playerWonGames.merging(suiteUtilities) { a, _ in a })
+    /// Registry file shape: `{"games": ["<bundle id>", ...], "utilities": ["<bundle id>", ...]}`.
+    /// The real list is private to the owner and ships with each app, never in this public package.
+    public struct Registry: Codable, Sendable { public var games: [String]; public var utilities: [String] }
+
+    public init(registry: Registry) {
+        var f: [String: AppFamily] = [:]
+        for id in registry.utilities { f[id] = .utility }
+        for id in registry.games { f[id] = .game }
+        self.init(families: f)
+    }
+
+    public init(registryJSON data: Data) throws {
+        self.init(registry: try JSONDecoder().decode(Registry.self, from: data))
+    }
 
     public func family(of bundleID: String) -> AppFamily? {
         if Self.isForeverFree(bundleID) { return .excluded }
@@ -93,8 +93,12 @@ public struct SuiteProductID: Equatable, Sendable {
               let period = SuitePeriod(rawValue: parts[parts.count - 1]) else { return nil }
         let bundle = parts.dropLast(3).joined(separator: ".")
         guard !bundle.isEmpty, !parts.dropLast(3).contains("") else { return nil }
+        guard period != .lifetime || tier == .ultimate else { return nil } // Lifetime exists for Ultimate only
         return SuiteProductID(bundleID: bundle, tier: tier, period: period)
     }
+
+    /// Whether this product never expires.
+    public var isLifetime: Bool { period == .lifetime }
 
     /// Tiers an app of `family` offers for sale.
     public static func sellable(in family: AppFamily) -> [SuiteTier] {

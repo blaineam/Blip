@@ -198,6 +198,8 @@ struct PopoverView: View {
             }
             .padding(.bottom, 6)
 
+            PlansOfferLine()
+
             // Optimization suggestion at the BOTTOM: the popover is anchored at the top
             // and grows downward, so the banner's changing height never shifts the
             // hover rows above it. (Toggle in Settings.)

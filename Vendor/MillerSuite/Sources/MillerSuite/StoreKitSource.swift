@@ -27,8 +27,10 @@ public struct StoreKitSuiteSource: SuiteOwnSource {
 
     /// Products this app should offer for sale in a paywall.
     public static func productIDs(bundleID: String, family: AppFamily) -> [String] {
-        SuiteProductID.sellable(in: family).flatMap { tier in
-            [SuitePeriod.monthly, .yearly].map { SuiteProductID(bundleID: bundleID, tier: tier, period: $0).string }
+        SuiteProductID.sellable(in: family).flatMap { tier -> [String] in
+            // Lifetime is sold with Ultimate only.
+            let periods: [SuitePeriod] = tier == .ultimate ? [.monthly, .yearly, .lifetime] : [.monthly, .yearly]
+            return periods.map { SuiteProductID(bundleID: bundleID, tier: tier, period: $0).string }
         }
     }
 }
