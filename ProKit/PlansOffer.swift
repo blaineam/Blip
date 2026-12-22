@@ -25,7 +25,9 @@ enum PlansOffer {
     private static let rules = SuiteOfferRules.utility
     #endif
 
-    static let center: SuiteOfferCenter = {
+    static let center = makeCenter()
+
+    private static func makeCenter() -> SuiteOfferCenter {
         let center = SuiteOfferCenter(
             policy: SuiteOfferPolicy(appID: MillerSuiteFacts.bundleID, rules: rules),
             productIDs: [ProAccess.productID],
@@ -44,7 +46,7 @@ enum PlansOffer {
         center.isEnabled = !UITestMode.isActive
         #endif
         return center
-    }()
+    }
 
     static func finishedSomething() { center.finishedSomething() }
     static func calmMoment() { center.calmMoment() }
