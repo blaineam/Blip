@@ -26,6 +26,7 @@ struct ProSheet: View {
                     ProPreviewDeck(reduceMotion: reduceMotion)
                     featureGrid
                     footnotes
+                    lifetimeCard
                     if store.isPro || store.isFreeOnlyBuild || store.message != nil { status }
                 }
                 .padding(.horizontal, 22)
@@ -36,8 +37,22 @@ struct ProSheet: View {
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { ctaBar }
-        .task { await store.refresh() }
+        .task {
+            await store.refresh()
+            #if APPSTORE || os(iOS)
+            await LifetimeStore.shared.refresh()
+            #endif
+        }
         .onAppear { PlansOffer.plansOpened() }
+    }
+
+    /// The Miller Suite's one-time Ultimate Lifetime, in its own card. Only where the App Store sells it, and only once it has a price.
+    @ViewBuilder private var lifetimeCard: some View {
+        #if APPSTORE || os(iOS)
+        if !store.isFreeOnlyBuild {
+            LifetimeCardView(onBought: { await store.refresh() })
+        }
+        #endif
     }
 
     // MARK: Hero

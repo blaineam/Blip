@@ -1,5 +1,13 @@
 # Changelog
 
+## Ultimate Lifetime on the Pro screen (App Store: Mac, iPhone, iPad) — 2.1.3
+
+- **Pro screen:** the Miller Suite's one-time Ultimate Lifetime now has its own card under the feature list: one payment, no subscription, every app and game, with a note that paid features are optional and an Apple "Redeem offer code" button for gifts. Blip already honoured the Lifetime; now it also sells it.
+- **Price and visibility:** the price is whatever StoreKit returns, never a number in the app. The card stays hidden until the store returns the product, and disappears once the Lifetime is owned. Buying it unlocks Blip Pro through the existing Miller Suite entitlement, which nothing can take away from the one-time Pro purchase.
+- **Not in** the Mac direct download or Homebrew builds (they sell nothing). Strings are in all 9 languages.
+- **Tests:** `LifetimeCardTests` (Mac: product id and hidden-until-priced rule; iPhone: store behaviour with fake StoreKit facts, and the shared package reading the product as Ultimate Lifetime, never monthly).
+- **Version:** 2.1.3. The build number comes from Xcode Cloud, not the repo.
+
 ## Blip Pro is free for Miller Suite and Ultimate — 2026-12-15
 
 - **App Store (Mac, iPhone, iPad):** an active Miller Suite or Ultimate subscription unlocks Blip Pro, alongside the one-time purchase. Either one keeps Pro on its own; neither can take it away from the other.
