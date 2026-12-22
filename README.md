@@ -80,7 +80,7 @@ Blip runs on **Windows 10 and 11 (x64 and ARM64) without administrator rights**:
 
 **What Windows keeps behind admin rights or drivers:** fan RPM and CPU die temperature need a kernel driver, so Blip shows ACPI thermal zones, GPU and drive temperatures, and clock throttling instead. SATA drives report temperature and the SMART pass/fail prediction; their full attribute tables need admin. Windows has no OS-shipped ML model, so the benchmark's Neural leg drops out.
 
-**[Download Blip for Windows 2.1.0](https://github.com/blaineam/blip/releases/tag/windows-v2.1.0)** (x64 and ARM64). Unzip and run `Blip.exe`. It offers to install itself for your user (no admin): Start menu, Settings › Apps with an uninstaller, launch at login, `blip-cli` on your PATH, and updates from newer downloads. You can also choose No and run it portably. It isn't code-signed, so SmartScreen may ask: **More info › Run anyway**.
+**[Get Blip from the Microsoft Store](https://apps.microsoft.com/detail/9NQL1M5QNMPD)**, which keeps it up to date, or **[download Blip for Windows 2.1.6](https://github.com/blaineam/blip/releases/tag/windows-v2.1.6)** (x64 and ARM64). Unzip and run `Blip.exe`. It offers to install itself for your user (no admin): Start menu, Settings › Apps with an uninstaller, launch at login, `blip-cli` on your PATH, and updates from newer downloads. You can also choose No and run it portably. It isn't code-signed, so SmartScreen may ask: **More info › Run anyway**.
 
 ```powershell
 # Build from source (Rust stable)
