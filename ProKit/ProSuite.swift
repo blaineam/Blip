@@ -98,4 +98,23 @@ struct MillerSuiteFacts: ProSuiteFacts {
         return SuiteAccess(verifier: verifier, stores: stores, own: StoreKitSuiteSource(bundleID: bundleID), catalog: catalog)
     }
 }
+
+extension SuiteCatalog {
+    /// The apps whose Suite subscription Blip honours. The shared package used to carry this list and no longer does, so Blip keeps the
+    /// same one here: updating the package changes nothing about who has Pro.
+    static let seeded: SuiteCatalog = {
+        let games = [
+            "com.blainemiller.Tilebreak", "com.blainemiller.zap", "com.blainemiller.pinline", "com.blainemiller.Kern",
+            "com.cenode.Tri-Add", "com.blainemiller.ridgeshot", "com.blainemiller.parlor",
+        ]
+        let utilities = [
+            "com.blainemiller.Deepsi", "com.blainemiller.Blip", "com.blaineam.kith", "com.blainemiller.ReSpace",
+            "com.blaineam.Ari", "com.blaineam.Embr", "com.blainemiller.Luma", "com.blaineam.Mi-Speaks",
+            "com.blainemiller.OwlPano", "com.blaineam.revela", "com.blainemiller.Sami", "com.blainemiller.SightQuick",
+            "com.cenode.TechyOwlFlyer", "com.wemiller.afterglow",
+        ]
+        let families = games.map { ($0, AppFamily.game) } + utilities.map { ($0, AppFamily.utility) }
+        return SuiteCatalog(families: Dictionary(uniqueKeysWithValues: families))
+    }()
+}
 #endif
