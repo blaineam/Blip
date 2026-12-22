@@ -1,0 +1,40 @@
+name: tmp-paywall
+on:
+  push: { branches: [tmp/paywall-ci] }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { persist-credentials: false }
+      - run: best="$(ls -d /Applications/Xcode*.app | sort -V | tail -1)"; sudo xcode-select -s "$best/Contents/Developer"; brew install xcodegen
+      - run: swift Scripts/generate-icon.swift; xcodegen generate
+      - name: Blip macOS
+        if: always()
+        working-directory: .
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild -scheme Blip -configuration Debug -destination 'generic/platform=macOS' -derivedDataPath "$RUNNER_TEMP/dd0" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/b.log" | grep -E "error:|warning: .*PlansOffer|BUILD " | sort -u | head -60
+      - name: BlipAppStore macOS
+        if: always()
+        working-directory: .
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild -scheme BlipAppStore -configuration Debug -destination 'generic/platform=macOS' -derivedDataPath "$RUNNER_TEMP/dd0" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/b.log" | grep -E "error:|warning: .*PlansOffer|BUILD " | sort -u | head -60
+      - name: BlipMobile iOS Simulator
+        if: always()
+        working-directory: .
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild -scheme BlipMobile -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd0" CODE_SIGNING_ALLOWED=NO build 2>&1 | tee "$RUNNER_TEMP/b.log" | grep -E "error:|warning: .*PlansOffer|BUILD " | sort -u | head -60
+      - name: Unit tests
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild test -scheme Blip -destination 'platform=macOS,arch=arm64' -derivedDataPath .build/t 2>&1 | grep -E "error:|Executed|TEST " | tail -30
