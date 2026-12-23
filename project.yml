@@ -322,6 +322,10 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.blainemiller.BlipMobileUITests
+        # StoreKitTest's own header carries a deprecation warning that warnings-as-errors would turn into a failure.
+        SWIFT_TREAT_WARNINGS_AS_ERRORS: NO
+        GCC_TREAT_WARNINGS_AS_ERRORS: NO
+        OTHER_CFLAGS: "$(inherited) -Wno-error"
         TEST_TARGET_NAME: BlipMobile
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
