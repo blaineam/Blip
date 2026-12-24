@@ -6,7 +6,8 @@ import SwiftUI
 /// Renders the purchase screen off-screen for App Store Connect's in-app purchase review screenshot:
 /// 1440 x 900 points at 2x (2880 x 1800 px, an accepted Mac size), no window, no overlays. The display
 /// price is read at run time from /tmp/blip-shot-price in the QA guest (StoreKit cannot load the
-/// product there, and no price is kept in the repository); without that file the test is skipped.
+/// product there, and no price is kept in the repository). Without that file, as in the regular
+/// suite, every variant still renders with a placeholder price and no review screenshot is written.
 /// `soren run Blip pro-shot-render`.
 @MainActor
 final class ProShotRenderTests: XCTestCase {
@@ -20,16 +21,18 @@ final class ProShotRenderTests: XCTestCase {
     ]
 
     func testRenderPurchaseScreen() throws {
-        let raw = try XCTUnwrap(try? String(contentsOfFile: "/tmp/blip-shot-price", encoding: .utf8), "no price file")
-        let price = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        try XCTSkipIf(price.isEmpty, "no price supplied")
-        ProStore.shared.setDisplayPriceForScreenshot(price)
+        let supplied = (try? String(contentsOfFile: "/tmp/blip-shot-price", encoding: .utf8))?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        ProStore.shared.setDisplayPriceForScreenshot(supplied.isEmpty ? "$0.00" : supplied)
+        defer { ProStore.shared.setDisplayPriceForScreenshot(nil) }
         try FileManager.default.createDirectory(atPath: "/tmp/blip-shots", withIntermediateDirectories: true)
         for v in variants {
             let png = try render(v)
             try png.write(to: URL(fileURLWithPath: "/tmp/blip-shots/\(v.name).png"))
         }
         // The App Store Connect review screenshot: the Mac window at 2880 x 1800.
+        guard !supplied.isEmpty else { return }
+        try? FileManager.default.removeItem(atPath: "/tmp/blip-iap-review.png")
         try FileManager.default.copyItem(atPath: "/tmp/blip-shots/mac-light.png", toPath: "/tmp/blip-iap-review.png")
     }
 

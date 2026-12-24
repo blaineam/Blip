@@ -1,5 +1,9 @@
 # Changelog
 
+## QA: tests no longer spend the daily free speed tests
+
+- Two Mac tests depended on the machine they ran on: the panel render tests ran real speed tests against the live daily allowance, and the purchase-screen renderer failed without a price file. Both now run the same on any machine. No change to the app.
+
 ## Blip Pro is free for Miller Suite and Ultimate — 2026-12-15
 
 - **App Store (Mac, iPhone, iPad):** an active Miller Suite or Ultimate subscription unlocks Blip Pro, alongside the one-time purchase. Either one keeps Pro on its own; neither can take it away from the other.

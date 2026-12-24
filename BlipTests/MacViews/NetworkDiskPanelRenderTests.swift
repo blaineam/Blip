@@ -71,6 +71,7 @@ final class NetworkDiskPanelRenderTests: XCTestCase {
         let server = try LoopbackHTTPServer(mode: .speedTest(downloadBytes: 4_000_000))
         defer { server.stop() }
         let t = SpeedTester()
+        t.gate = .unlocked   // real runs: never spend the machine's daily free tests (the gate is BlipProTests')
         t.phaseDuration = 1.5; t.warmup = 0.3; t.latencyHost = "127.0.0.1"
         let target = SpeedTestServer.openSpeedTest(baseURL: "127.0.0.1:\(server.port)/")
         _ = try await t.runOnce(server: target, timeout: 60)
@@ -91,6 +92,7 @@ final class NetworkDiskPanelRenderTests: XCTestCase {
         let bad = try LoopbackHTTPServer(mode: .status(500))
         defer { bad.stop() }
         let f = SpeedTester()
+        f.gate = .unlocked
         f.phaseDuration = 1.0; f.warmup = 0.3; f.latencyHost = "127.0.0.1"
         _ = try? await f.runOnce(server: .openSpeedTest(baseURL: "http://127.0.0.1:\(bad.port)"), timeout: 60)
         if case .failed = f.phase {} else { XCTFail("expected failed, got \(f.phase)") }
@@ -144,7 +146,7 @@ final class NetworkDiskPanelRenderTests: XCTestCase {
     }
 
     func testDiskSpeedTestSectionStates() {
-        let t = DiskSpeedTester()
+        let t = DiskSpeedTester(gate: .unlocked)
         let prefs: [String: Any] = ["diskSpeedExpanded": true]
         let idle = diskPanel(disk(), tester: t, prefs: prefs)
         t.record(DiskSpeedResult(writeMBps: 2000, readMBps: 3000, randomReadIOPS: 150_000, timestamp: Date()))
