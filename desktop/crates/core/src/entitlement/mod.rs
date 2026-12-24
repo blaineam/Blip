@@ -213,7 +213,7 @@ pub fn locked_message(feature: Feature, what: &str) -> String {
 }
 
 /// The optional-support note shown on every paywall surface (docs/PRO.md). English is the i18n key.
-pub const SUPPORT_NOTE: &str = "Blip Pro is completely optional. Blip is one of more than 24 apps maintained by one person in his spare time, and they don't earn enough to live on. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the free app stays free either way.";
+pub const SUPPORT_NOTE: &str = "Blip Pro is completely optional. Blip is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the free app stays free either way.";
 
 /// What the settings file records about Blip Pro (flattened into `Settings`).
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]

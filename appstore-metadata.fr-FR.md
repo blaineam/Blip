@@ -44,7 +44,7 @@ Désormais sur iPhone et iPad : une app pour Mac, iPhone et iPad avec cartes en 
 Blip Pro (achat intégré facultatif) :
 Un achat unique et facultatif débloque : tests de vitesse illimités et planifiés, test de débit du câble, traceroute avec carte, Garder éveillé, santé du disque, disques externes, couleurs monochromes et personnalisées, historique et export, toutes les actions Shortcuts et la fermeture de processus. Toujours gratuits : la barre des menus et les panneaux CPU, mémoire, GPU, réseau, disque interne, batterie, températures, système et processus, dispositions, couleurs par catégorie, widgets, Blip Bench et 2 tests de vitesse par jour.
 
-Blip Pro est entièrement facultatif. Blip fait partie de plus de 24 apps entretenues par une seule personne sur son temps libre, et elles ne rapportent pas de quoi vivre. Votre soutien finance de nouvelles fonctions et les correctifs qu'exigent chaque nouvel appareil et chaque mise à jour logicielle. Si Blip vous est utile, c'est apprécié, et l'app gratuite reste gratuite dans tous les cas.
+Blip Pro est entièrement facultatif. Blip fait partie de plus de 24 apps qu’une seule personne développe comme un projet de loisir, et non comme un emploi à plein temps. Votre soutien finance de nouvelles fonctions et les correctifs qu'exigent chaque nouvel appareil et chaque mise à jour logicielle. Si Blip vous est utile, c'est apprécié, et l'app gratuite reste gratuite dans tous les cas.
 
 Conditions d’utilisation (CLUF): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Politique de confidentialité: https://wemiller.com/privacy/
@@ -77,7 +77,7 @@ Widgets — score de benchmark, stockage et dernier test de vitesse sur l'écran
 
 Blip Pro (achat intégré facultatif) :
 Un achat unique et facultatif débloque : tests de vitesse illimités et planifiés, test de débit du câble, traceroute et carte, volumes externes et santé du disque, historique et export, toutes les actions Raccourcis. Toujours gratuits : toutes les cartes en direct et leurs détails, ping, Blip Bench, widgets, tests du stockage interne et 2 tests de vitesse par jour.
-Blip Pro est entièrement facultatif. Blip fait partie de plus de 24 apps entretenues par une seule personne sur son temps libre, et elles ne rapportent pas de quoi vivre. Votre soutien finance de nouvelles fonctions et les correctifs qu'exigent chaque nouvel appareil et chaque mise à jour logicielle. Si Blip vous est utile, c'est apprécié, et l'app gratuite reste gratuite dans tous les cas.
+Blip Pro est entièrement facultatif. Blip fait partie de plus de 24 apps qu’une seule personne développe comme un projet de loisir, et non comme un emploi à plein temps. Votre soutien finance de nouvelles fonctions et les correctifs qu'exigent chaque nouvel appareil et chaque mise à jour logicielle. Si Blip vous est utile, c'est apprécié, et l'app gratuite reste gratuite dans tous les cas.
 
 Aucun compte, aucune publicité, aucun pistage. Tout ce que Blip affiche, iOS le met ouvertement à la disposition des apps qui respectent les règles.
 

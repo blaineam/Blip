@@ -44,7 +44,7 @@ Jetzt auch für iPhone und iPad: eine App für Mac, iPhone und iPad mit Live-Ger
 Blip Pro (optionaler In-App-Kauf):
 Ein einmaliger, optionaler Kauf schaltet frei: unbegrenzte und geplante Speedtests, Kabel-Speedtest, Traceroute mit Hop-Karte, Wach halten, Laufwerksgesundheit, externe Laufwerke, monochrome und eigene Farben, Verlauf und Export, jede Shortcuts-Aktion und das Beenden von Prozessen. Immer kostenlos: Menüleiste und Panels für CPU, Speicher, GPU, Netzwerk, interne Festplatte, Batterie, Temperaturen, System und Top-Prozesse, Layouts, Kategoriefarben, Widgets, Blip Bench und 2 Speedtests pro Tag.
 
-Blip Pro ist völlig optional. Blip ist eine von mehr als 24 Apps, die eine einzelne Person in ihrer Freizeit pflegt, und sie reichen nicht zum Leben. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordern. Wenn du Blip nützlich findest, freut es mich, und die kostenlose App bleibt in jedem Fall kostenlos.
+Blip Pro ist völlig optional. Blip ist eine von mehr als 24 Apps, die eine einzelne Person als Hobbyprojekt entwickelt, nicht als Vollzeitjob. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordern. Wenn du Blip nützlich findest, freut es mich, und die kostenlose App bleibt in jedem Fall kostenlos.
 
 Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Datenschutzerklärung: https://wemiller.com/privacy/
@@ -77,7 +77,7 @@ Widgets — Bench-Score, Speicherplatz und letzter Speedtest auf deinem Home-Bil
 
 Blip Pro (optionaler In-App-Kauf):
 Ein einmaliger, optionaler Kauf schaltet frei: unbegrenzte und geplante Speedtests, Kabel-Speedtest, Traceroute und Hop-Karte, externe Volumes und Laufwerksgesundheit, Verlauf und Export sowie jede Kurzbefehle-Aktion. Immer kostenlos: alle Live-Karten und Detailansichten, Ping, Blip Bench, Widgets, interne Speichertests und 2 Speedtests pro Tag. Nichts Grundlegendes steckt hinter Pro.
-Blip Pro ist völlig optional. Blip ist eine von mehr als 24 Apps, die eine einzelne Person in ihrer Freizeit pflegt, und sie reichen nicht zum Leben. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordern. Wenn du Blip nützlich findest, freut es mich, und die kostenlose App bleibt in jedem Fall kostenlos.
+Blip Pro ist völlig optional. Blip ist eine von mehr als 24 Apps, die eine einzelne Person als Hobbyprojekt entwickelt, nicht als Vollzeitjob. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordern. Wenn du Blip nützlich findest, freut es mich, und die kostenlose App bleibt in jedem Fall kostenlos.
 
 Keine Accounts, keine Werbung, kein Tracking. Blip zeigt genau das, was iOS einer regelkonformen App offen zur Verfügung stellt.
 
