@@ -128,6 +128,10 @@ final class ProStore: ObservableObject {
     /// Screenshot rendering only (BlipTests/ProShotRenderTests): StoreKit cannot load the product
     /// in the QA guest, so the display price is supplied at run time and never kept in a file.
     func setDisplayPriceForScreenshot(_ value: String?) { price = value }
+
+    /// Unit tests: put the shared store in a given entitlement state (and its cache with it), so
+    /// the unlocked views can be hosted. Callers restore the previous source.
+    func setSourceForTesting(_ value: ProSource?) { set(value) }
     #endif
 
     /// Tests and the future Suite entitlement.

@@ -48,13 +48,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     /// the same monitor the popover and the real Settings window use.
     private(set) static weak var shared: AppDelegate?
 
-    private var statusItem: NSStatusItem!
-    private var popover: NSPopover!
+    private(set) var statusItem: NSStatusItem!
+    private(set) var popover: NSPopover!
+    // Members below are internal rather than private where BlipTests drives the menu-bar
+    // lifecycle directly (`applicationDidFinishLaunching` returns early under XCTest).
     let monitor = SystemMonitor()
     // Persistent test engines so results/history survive a detail panel being
     // dismissed and reopened, and so interval runs continue while panels are closed.
-    private let netSpeedTester = SpeedTester()
-    private let diskSpeedTester = DiskSpeedTester()
+    let netSpeedTester = SpeedTester()
+    let diskSpeedTester = DiskSpeedTester()
     /// Blip Bench. The thermal box is refreshed from the monitor's own 2 s snapshot tick, so the
     /// sustained phase reads real SMC temps/fans without touching main-actor state off-thread.
     let benchThermalBox = LatestThermalBox()
@@ -71,27 +73,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
             return await self.benchEngine.runAwaiting(profile: profile)
         }
     }
-    private var hostingView: NSHostingView<StatusItemView>?
-    private var eventMonitor: Any?
-    private var detailPanel: NSPanel?
-    private var detailHostingView: NSHostingView<AnyView>?
-    private var currentSection: PopoverSection?
-    private var settingsWindow: NSWindow?
-    private var tracerouteWindow: NSWindow?
-    private var lineTestWindow: NSWindow?
+    private(set) var hostingView: NSHostingView<StatusItemView>?
+    private(set) var eventMonitor: Any?
+    private(set) var detailPanel: NSPanel?
+    private(set) var detailHostingView: NSHostingView<AnyView>?
+    private(set) var currentSection: PopoverSection?
+    private(set) var settingsWindow: NSWindow?
+    private(set) var tracerouteWindow: NSWindow?
+    private(set) var lineTestWindow: NSWindow?
     /// Shared by the Network panel section and the Cable Speed Test window.
-    private let lineTestModel = LineQualityModel()
-    private var screenshotWindow: NSWindow?
-    private var dismissWorkItem: DispatchWorkItem?
+    let lineTestModel = LineQualityModel()
+    private(set) var screenshotWindow: NSWindow?
+    private(set) var dismissWorkItem: DispatchWorkItem?
     private var appMenuObserver: NSObjectProtocol?
     private var cancellables = Set<AnyCancellable>()
     /// When true, the detail panel stops refreshing — used while the pointer is over
     /// the process list so rows don't reshuffle and the two-click kill state survives.
-    private var processListFrozen = false
+    private(set) var processListFrozen = false
     /// Detail panels torn off into their own floating windows, by section.
-    private var pinnedPanels: [PopoverSection: PinnedPanel] = [:]
+    private(set) var pinnedPanels: [PopoverSection: PinnedPanel] = [:]
 
-    private struct PinnedPanel {
+    struct PinnedPanel {
         let panel: NSPanel
         let host: NSHostingView<AnyView>
         let moveObserver: NSObjectProtocol
@@ -187,7 +189,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     }
 
     /// A locked control anywhere posts `ProAccess.showSheetNotification`; this opens Settings on the Pro tab.
-    private func installProSheetObserver() {
+    func installProSheetObserver() {
         guard proSheetObserver == nil else { return }
         proSheetObserver = NotificationCenter.default.addObserver(forName: ProAccess.showSheetNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
@@ -199,10 +201,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     }
 
     private var proSourceObserver: AnyCancellable?
-    private var migrationWindow: NSWindow?
+    private(set) var migrationWindow: NSWindow?
 
     /// Stops what the entitlement no longer covers: Keep Awake, and interval tests.
-    private func enforceEntitlement() {
+    func enforceEntitlement() {
         KeepAwake.shared.enforceEntitlement()
         if !ProCache.allows(.scheduledTests) {
             netSpeedTester.autoRun = false
@@ -211,7 +213,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     }
 
     /// Runs once per launch after `ProStore.refresh()`.
-    private func applyEntitlementAtLaunch() {
+    func applyEntitlementAtLaunch() {
         // Keep Awake running without the entitlement is released. The helper's lid-closed
         // recovery (setupKeepAwake) is unaffected.
         KeepAwake.shared.enforceEntitlement()
@@ -245,14 +247,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     // MARK: - Pro migration (someone is using a feature that is now Pro)
 
-    private func presentMigrationIfNeeded() {
+    func presentMigrationIfNeeded() {
         let migration = ProMigrationMac()
         guard let features = migration.promptFeatures(isPro: ProStore.shared.isPro,
                                                       keepAwakeActive: KeepAwake.shared.isActive) else { return }
         showMigrationWindow(features: features)
     }
 
-    private func showMigrationWindow(features: [ProFeature]) {
+    func showMigrationWindow(features: [ProFeature]) {
         if let existing = migrationWindow {
             existing.makeKeyAndOrderFront(nil)
             NSApp.activate(ignoringOtherApps: true)
@@ -288,7 +290,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     }
 
     /// "Turn Off Pro Features": the preferences change in `ProMigrationMac`; the live objects follow.
-    private func turnOffProFeatures(_ features: [ProFeature]) {
+    func turnOffProFeatures(_ features: [ProFeature]) {
         ProMigrationMac().turnOff(features)
         if features.contains(.scheduledTests) {
             netSpeedTester.autoRun = false
@@ -300,7 +302,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     /// Installs the real monitor/testers behind the App Intents seams so
     /// Shortcuts actions read live data and share results with the panels.
-    private func installAppIntentServices() {
+    func installAppIntentServices() {
         AppIntentsEnvironment.metricSource = monitor
         AppIntentsEnvironment.tracerouteControl = TracerouteControl(
             start: { [monitor] host in await monitor.startTraceroute(host: host) },
@@ -329,9 +331,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     /// popover) hosted in an ordinary titled window, because a transient NSPopover hanging
     /// off an LSUIElement status item is not something XCUITest can reach reliably. The
     /// status item + popover are still installed so they can be exercised too.
-    private var uiTestWindow: NSWindow?
+    private(set) var uiTestWindow: NSWindow?
 
-    private func startUITestMode() {
+    func startUITestMode() {
         BlipUITestFixtures.resetDefaults()
         BlipUITestFixtures.seedBench()
         BlipUITestFixtures.load(into: monitor)
@@ -361,7 +363,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     #endif
 
     /// Traceroute session seam: the in-process runner (or helper), or the canned UI-test route.
-    private func traceStart(_ host: String) async {
+    func traceStart(_ host: String) async {
         // Traceroute is Blip Pro (the monitor refuses too; this covers the UI-test stub).
         guard ProCache.allows(.traceroute) else { return }
         #if DEBUG
@@ -370,14 +372,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         await monitor.startTraceroute(host: host)
     }
 
-    private func traceStop() async {
+    func traceStop() async {
         #if DEBUG
         if UITestMode.isActive { UITestTraceStub.shared.stop(); return }
         #endif
         await monitor.stopTraceroute()
     }
 
-    private func tracePoll() async -> (hops: [HelperTraceHop], running: Bool) {
+    func tracePoll() async -> (hops: [HelperTraceHop], running: Bool) {
         #if DEBUG
         if UITestMode.isActive { return UITestTraceStub.shared.snapshot() }
         #endif
@@ -386,7 +388,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     /// Renders the requested scene (overview popover or a section detail panel)
     /// as a borderless card on a transparent window, sized to fit, for screenshots.
-    private func setupScreenshotWindow() {
+    func setupScreenshotWindow() {
         let cornerRadius: CGFloat = 20
         let inner: AnyView
         if let section = BlipScreenshotMode.section {
@@ -433,7 +435,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     // MARK: - Status Item
 
-    private func setupStatusItem() {
+    func setupStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
 
         let view = NSHostingView(rootView: StatusItemView(monitor: monitor))
@@ -457,7 +459,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     // MARK: - Popover
 
-    private func setupPopover() {
+    func setupPopover() {
         popover = NSPopover()
         popover.contentSize = NSSize(width: 260, height: 320)
         popover.behavior = isPinned ? .applicationDefined : .transient
@@ -507,7 +509,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         )
     }
 
-    @objc private func togglePopover() {
+    @objc func togglePopover() {
         guard let button = statusItem.button else { return }
 
         if popover.isShown {
@@ -521,7 +523,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     // MARK: - Detail Panel (separate window)
 
-    private func setupDetailPanel() {
+    func setupDetailPanel() {
         let panel = NSPanel(
             contentRect: NSRect(x: 0, y: 0, width: 230, height: 400),
             styleMask: [.borderless, .nonactivatingPanel],
@@ -543,7 +545,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     /// True while an NSSharingServicePicker spawned from a panel is in flight.
     private var shareHoldActive = false
 
-    private func handleSectionHover(_ section: PopoverSection?) {
+    func handleSectionHover(_ section: PopoverSection?) {
         // Inline mode shows details inside the popover instead.
         if DetailPanelStyle.current == .inline {
             if detailPanel?.isVisible == true { hideDetailPanel() }
@@ -624,12 +626,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     /// Freeze the panel while the pointer is over the process list (so rows don't
     /// reshuffle and the kill-confirm survives); clear any armed kill when leaving.
-    private func setProcessHover(_ hovering: Bool) {
+    func setProcessHover(_ hovering: Bool) {
         processListFrozen = hovering
         if !hovering { monitor.pendingKillPID = nil }
     }
 
-    private func hideDetailPanel() {
+    func hideDetailPanel() {
         detailPanel?.orderOut(nil)
         currentSection = nil
         monitor.pendingKillPID = nil
@@ -714,7 +716,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         }
     }
 
-    private func closeAll() {
+    func closeAll() {
         popover.performClose(nil)
         hideDetailPanel()
     }
@@ -734,7 +736,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     /// LSUIElement, where a `Window` scene materialises at launch and never
     /// leaves the window list — the 1.7.1/1.8.0 phantom window. The `Settings`
     /// scene is on-demand and safe to keep; we just never open it.
-    private func installSettingsMenuOverride(attemptsLeft: Int = 10) {
+    func installSettingsMenuOverride(attemptsLeft: Int = 10) {
         if retargetSettingsMenuItem() {
             observeAppMenuRebuilds()
             return
@@ -762,7 +764,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     }
 
     /// Returns true once the app menu's Settings item points at `openSettings()`.
-    private func retargetSettingsMenuItem() -> Bool {
+    func retargetSettingsMenuItem() -> Bool {
         guard let appMenu = NSApp.mainMenu?.item(at: 0)?.submenu else { return false }
         var found = false
         for item in appMenu.items where isSettingsMenuItem(item) {
@@ -795,7 +797,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     private var proSheetObserver: NSObjectProtocol?
 
-    private func openSettings() {
+    func openSettings() {
         closeAll()
 
         // Reuse the cached window even when it's closed. `isReleasedWhenClosed`
@@ -927,13 +929,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
     /// still hides it.
     private var isPinned: Bool { UserDefaults.standard.bool(forKey: "popoverPinned") }
 
-    private func setPinned(_ pinned: Bool) {
+    func setPinned(_ pinned: Bool) {
         UserDefaults.standard.set(pinned, forKey: "popoverPinned")
         popover.behavior = pinned ? .applicationDefined : .transient
         if !pinned, popover.isDetached { closeAll() }
     }
 
-    private func restorePinnedPopover() {
+    func restorePinnedPopover() {
         guard isPinned else { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
             guard let self, !self.popover.isShown, let button = self.statusItem.button else { return }
@@ -1039,7 +1041,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     // MARK: - Keep Awake
 
-    private func setupKeepAwake() {
+    func setupKeepAwake() {
         let keepAwake = KeepAwake.shared
         #if APPSTORE
         keepAwake.extrasBackend = HelperKeepAwakeExtras(client: monitor.helperClient)
@@ -1060,7 +1062,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     // MARK: - Live Refresh
 
-    private func setupLiveRefresh() {
+    func setupLiveRefresh() {
         monitor.$snapshot
             .receive(on: RunLoop.main)
             .sink { [weak self] _ in
@@ -1127,7 +1129,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     private static let pinnedPanelsKey = "pinnedDetailPanels"
 
-    private func togglePanelPin(_ section: PopoverSection) {
+    func togglePanelPin(_ section: PopoverSection) {
         if pinnedPanels[section] != nil {
             unpinPanel(section)
         } else {
@@ -1137,7 +1139,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     /// Tears a section's panel off into a floating window that live-refreshes,
     /// can be dragged anywhere, and survives the popover closing and relaunch.
-    private func pinPanel(_ section: PopoverSection, topLeft: NSPoint?) {
+    func pinPanel(_ section: PopoverSection, topLeft: NSPoint?) {
         guard pinnedPanels[section] == nil else { return }
 
         // Appear exactly where the hover panel was, else beside the popover,
@@ -1223,7 +1225,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         UserDefaults.standard.set(saved, forKey: Self.pinnedPanelsKey)
     }
 
-    private func restorePinnedPanels() {
+    func restorePinnedPanels() {
         guard let saved = UserDefaults.standard.dictionary(forKey: Self.pinnedPanelsKey) as? [String: String] else { return }
         for (raw, position) in saved.sorted(by: { $0.key < $1.key }) {
             guard let section = PopoverSection(rawValue: raw) else { continue }
@@ -1242,7 +1244,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
     // MARK: - Event Monitor
 
-    private func setupEventMonitor() {
+    func setupEventMonitor() {
         eventMonitor = NSEvent.addGlobalMonitorForEvents(
             matching: [.leftMouseDown, .rightMouseDown]
         ) { [weak self] _ in
