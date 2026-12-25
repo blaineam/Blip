@@ -117,7 +117,7 @@ impl HopAccumulator {
                     0.0
                 },
                 last_ms: s.last,
-                avg_ms: (s.recv > 0).then(|| s.total / s.recv as f64),
+                avg_ms: (s.recv > 0).then_some(s.total / s.recv as f64),
                 best_ms: s.best,
                 worst_ms: s.worst,
             })
