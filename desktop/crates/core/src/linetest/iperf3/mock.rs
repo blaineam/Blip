@@ -45,12 +45,11 @@ pub struct Mock {
 
 impl Mock {
     pub fn start(cfg: MockCfg) -> Mock {
-        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-        let port = listener.local_addr().unwrap().port();
+        let (listener, udp, port) = bind_pair();
         let seen = Arc::new(Mutex::new(Seen::default()));
         let s2 = seen.clone();
         let handle = thread::spawn(move || {
-            let _ = serve(listener, port, cfg, &s2);
+            let _ = serve(listener, udp, cfg, &s2);
         });
         Mock { port, seen, handle }
     }
@@ -80,8 +79,7 @@ fn write_json(s: &mut TcpStream, v: &Value) -> Option<()> {
 /// Serves `tests` real test connections one after another; connections that hang up before
 /// sending a cookie (latency probes) don't count.
 pub fn serve_many(cfg: MockCfg, tests: usize) -> (u16, JoinHandle<()>) {
-    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
-    let port = listener.local_addr().unwrap().port();
+    let (listener, udp, port) = bind_pair();
     let h = thread::spawn(move || {
         let seen = Arc::new(Mutex::new(Seen::default()));
         let mut done = 0;
@@ -94,11 +92,11 @@ pub fn serve_many(cfg: MockCfg, tests: usize) -> (u16, JoinHandle<()>) {
                     first_byte: Some(0xFF),
                     ..cfg.clone()
                 };
-                let _ = handle(ctl, &listener, port, &busy, &seen);
+                let _ = handle(ctl, &listener, &udp, &busy, &seen);
                 denied = seen.lock().unwrap().cookie_len > 0;
                 continue;
             }
-            let _ = handle(ctl, &listener, port, &cfg, &seen);
+            let _ = handle(ctl, &listener, &udp, &cfg, &seen);
             if seen.lock().unwrap().cookie_len > 0 {
                 done += 1;
                 denied = false;
@@ -108,15 +106,28 @@ pub fn serve_many(cfg: MockCfg, tests: usize) -> (u16, JoinHandle<()>) {
     (port, h)
 }
 
-fn serve(listener: TcpListener, port: u16, cfg: MockCfg, seen: &Arc<Mutex<Seen>>) -> Option<()> {
+/// One port number for both protocols, reserved up front. A free TCP port is not necessarily free
+/// for UDP (Windows excludes ranges, and parallel tests hold ephemeral UDP ports), so retry.
+fn bind_pair() -> (TcpListener, UdpSocket, u16) {
+    for _ in 0..100 {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        if let Ok(udp) = UdpSocket::bind(("127.0.0.1", port)) {
+            return (listener, udp, port);
+        }
+    }
+    panic!("no port free for both TCP and UDP");
+}
+
+fn serve(listener: TcpListener, udp: UdpSocket, cfg: MockCfg, seen: &Arc<Mutex<Seen>>) -> Option<()> {
     let (ctl, _) = listener.accept().ok()?;
-    handle(ctl, &listener, port, &cfg, seen)
+    handle(ctl, &listener, &udp, &cfg, seen)
 }
 
 fn handle(
     mut ctl: TcpStream,
     listener: &TcpListener,
-    port: u16,
+    udp_port: &UdpSocket,
     cfg: &MockCfg,
     seen: &Arc<Mutex<Seen>>,
 ) -> Option<()> {
@@ -140,10 +151,16 @@ fn handle(
     let udp = params.get("udp").is_some();
     let reverse = params.get("reverse").is_some();
     let n = params["parallel"].as_u64()? as usize;
-    // Bind the UDP port BEFORE announcing CREATE_STREAMS: a hello that lands on an unbound port
-    // draws an ICMP unreachable, which Windows turns into WSAECONNRESET on the client's recv.
+    // The UDP port is bound before the listener is announced (see `bind_pair`): a hello that lands
+    // on an unbound port draws an ICMP unreachable, which Windows turns into WSAECONNRESET.
     let udp_sock = if udp {
-        Some(UdpSocket::bind(("127.0.0.1", port)).ok()?)
+        let sock = udp_port.try_clone().ok()?;
+        // Drop datagrams left over from an earlier test on the same port.
+        sock.set_nonblocking(true).ok()?;
+        let mut stale = [0u8; 2048];
+        while sock.recv_from(&mut stale).is_ok() {}
+        sock.set_nonblocking(false).ok()?;
+        Some(sock)
     } else {
         None
     };
