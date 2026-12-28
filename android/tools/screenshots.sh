@@ -114,6 +114,8 @@ tap "$(label "Network")" last
 tap "Ping" last
 wait_for "$(label "Average")" 40
 sleep 14
+# play/shots has no 04-ping until it is retaken: the old one showed a Traceroute button, which the
+# Google Play edition doesn't have. Add it back there, and to tools/play.test.mjs, once framed.
 shot 04-ping
 tap "$(label "Overview")"
 tap "$(label "Memory")"

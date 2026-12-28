@@ -88,10 +88,10 @@ async function copyOfPlay() {
   return dir;
 }
 
-test('every language has an icon, a feature graphic and five screenshots Play accepts', async () => {
+test('every language has an icon, a feature graphic and four screenshots Play accepts', async () => {
   const sets = await readImages(playDir, await languages());
   assert.equal(sets.length, 9);
-  for (const { images } of sets) assert.equal(images.phoneScreenshots.length, 5);
+  for (const { images } of sets) assert.equal(images.phoneScreenshots.length, 4);
   assert.deepEqual(imageInfo(sets[0].images.phoneScreenshots[0].bytes), { type: 'image/jpeg', width: 1440, height: 2560, rgb: true, rgba: false });
 });
 
@@ -115,12 +115,12 @@ test('images replace each set in file name order, and are only validated unless 
   assert.equal(result.committed, false);
   const german = g.calls.filter((c) => c.call.includes('/listings/de-DE/phoneScreenshots'));
   assert.equal(german[0].call, 'DELETE /androidpublisher/v3/applications/com.blainemiller.blip/edits/E1/listings/de-DE/phoneScreenshots');
-  assert.deepEqual(german.slice(1).map((c) => c.call), Array(5).fill('POST /upload/androidpublisher/v3/applications/com.blainemiller.blip/edits/E1/listings/de-DE/phoneScreenshots?uploadType=media'));
-  const names = ['01-overview', '02-bench', '03-storage', '04-ping', '05-memory'];
+  assert.deepEqual(german.slice(1).map((c) => c.call), Array(4).fill('POST /upload/androidpublisher/v3/applications/com.blainemiller.blip/edits/E1/listings/de-DE/phoneScreenshots?uploadType=media'));
+  const names = ['01-overview', '02-bench', '03-storage', '05-memory'];
   for (const [i, name] of names.entries()) assert.ok(german[i + 1].body.equals(await readFile(join(playDir, 'shots', 'de-DE', `${name}.jpg`))), name);
   assert.equal(german[1].headers['content-type'], 'image/jpeg');
-  // 9 languages × (icon + feature graphic + 5 screenshots)
-  assert.equal(g.names().filter((c) => c.startsWith('POST /upload')).length, 63);
+  // 9 languages × (icon + feature graphic + 4 screenshots)
+  assert.equal(g.names().filter((c) => c.startsWith('POST /upload')).length, 54);
   assert.ok(g.names().some((c) => c.endsWith(':validate')));
   assert.ok(!g.names().some((c) => c.endsWith(':commit')));
   assert.ok(g.names().at(-1).startsWith('DELETE'));
