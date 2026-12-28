@@ -10,6 +10,10 @@ publish.workspace = true
 name = "blip_android"
 crate-type = ["cdylib", "rlib"]
 
+[features]
+# The Google Play edition: see blip-core.
+free-only = ["blip-core/free-only"]
+
 [dependencies]
 blip-core.workspace = true
 blip-platform.workspace = true

@@ -34,8 +34,9 @@ import com.blainemiller.blip.core.GeoStatus
 import com.blainemiller.blip.core.Native
 import com.blainemiller.blip.core.TraceState
 import com.blainemiller.blip.pro.Feature
-import com.blainemiller.blip.pro.ProLocked
+import com.blainemiller.blip.pro.LockedTraceroute
 import com.blainemiller.blip.pro.allowsPro
+import com.blainemiller.blip.pro.offersPro
 import com.blainemiller.blip.stats.Fmt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -58,10 +59,14 @@ fun NetworkToolsScreen(
     var host by remember { mutableStateOf(defaultHost) }
     var error by remember { mutableStateOf<String?>(null) }
     // Traceroute (start, hops, hop locations) is Pro; ping stays free.
+    // The Google Play edition has ping only, so nothing to choose between.
     val traceAllowed = allowsPro(Feature.Traceroute)
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-        listOf(t("Ping"), t("Traceroute")).forEachIndexed { i, label ->
-            SegmentedButton(selected = mode == i, onClick = { mode = i }, shape = SegmentedButtonDefaults.itemShape(i, 2)) { Text(label) }
+    val traceOffered = offersPro(Feature.Traceroute)
+    if (traceOffered) {
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+            listOf(t("Ping"), t("Traceroute")).forEachIndexed { i, label ->
+                SegmentedButton(selected = mode == i, onClick = { mode = i }, shape = SegmentedButtonDefaults.itemShape(i, 2)) { Text(label) }
+            }
         }
     }
     OutlinedTextField(
@@ -73,15 +78,18 @@ fun NetworkToolsScreen(
         modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
     )
     if (!Native.icmpAvailable()) {
-        Caption(t("This device blocks unprivileged ICMP, so ping and traceroute can't run here."))
+        Caption(
+            if (traceOffered) {
+                t("This device blocks unprivileged ICMP, so ping and traceroute can't run here.")
+            } else {
+                t("This device blocks unprivileged ICMP, so ping can't run here.")
+            },
+        )
     }
     if (mode == 0) {
         PingPanel(host)
     } else if (!traceAllowed) {
-        ProLocked(
-            t("Traceroute"),
-            t("Live traceroute with loss and latency for every hop, and a city and country for each one. Traceroute is part of Blip Pro; ping stays free."),
-        )
+        LockedTraceroute()
     } else {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (trace.running) {

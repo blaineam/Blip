@@ -14,13 +14,10 @@ PONLO A PRUEBA
 • Blip Bench: puntuaciones de CPU, memoria y gráficos, y una prueba sostenida que muestra cuánta velocidad resta el calor
 • Test de velocidad del almacenamiento
 • Test de velocidad con tu propio servidor OpenSpeedTest, con gráfica en la app. La página pública de OpenSpeedTest se abre en el navegador
-• Ping y traceroute, con una base de datos opcional sin conexión que ubica cada salto
-• Prueba de velocidad del cable: califica un tendido Ethernet de hasta 10 Gbit/s frente a un servidor iperf3 propio y muestra si la carencia es del cable o solo de un equipo saturado
+• Ping a cualquier host, con pérdida y tiempos
 
 EXTRAS ÚTILES
 • Widgets con tu puntuación, el almacenamiento y el último test con tu servidor
-• Accesos directos desde el lanzador
-• Una instantánea de tu dispositivo en un solo archivo para compartir
 
 PRIVADA Y GRATUITA
 • Sin cuenta, sin anuncios, sin analíticas
@@ -30,5 +27,3 @@ PRIVADA Y GRATUITA
 
 LO QUE ANDROID NO PERMITE
 Android no deja que las apps sepan cuánto tiempo de procesador usan las demás, así que Blip muestra frecuencias en lugar de un porcentaje de uso. Tampoco muestra el nombre de la red wifi, porque requiere acceso a la ubicación, que Blip no pide. El resto de lecturas depende de tu dispositivo.
-
-La ubicación de los saltos usa datos DB-IP Lite de db-ip.com.

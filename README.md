@@ -125,7 +125,7 @@ A native Android app (Android 10 or newer; arm64, 32-bit ARM and x86_64) modelle
 - **Overview and detail screens:** CPU clock against maximum per core cluster, memory and zram, storage, network and Wi-Fi signal, battery health and current, thermal status and headroom, and device details. Suggestions appear only when Android reports a real signal.
 - **Tools:** Blip Bench, speed tests (OpenSpeedTest public or self-hosted), a disk speed test, ping, and traceroute with offline hop locations *(Blip Pro)*.
 - **Cable Speed Test (Line Test)** *(Blip Pro)*: a Line tab that qualifies an Ethernet run at 1, 2.5, 5 or 10 Gbit/s against your own iperf3 server: one big Start once a server is set, recent servers, live download/upload gauges and graph, then a verdict with latency, jitter and loss tiles and readable reasons, plus a share-sheet card (PNG, no addresses) and a plain-text report. With a USB Ethernet adapter the test is bound to the wired interface even while Wi-Fi is on, and an adapter or port limited to USB 2.0 (about 480 Mbit/s) reads as a host limit, never a bad cable. Android hides the negotiated link speed from most apps, so when it can't be read the verdict says so and leans on throughput, retransmits and loss.
-- **Blip Pro on Android:** traceroute and the hop map, the Cable Speed Test, unlimited and scheduled speed tests, drive health, external disks, history and export are [Blip Pro](#-blip-pro-optional) (the Google Play build is the free features only; the direct APK takes a license key). The basic monitor, Blip Bench and 2 speed tests a day are free.
+- **Blip Pro on Android:** traceroute and the hop map, the Cable Speed Test, unlimited and scheduled speed tests, drive health, external disks, history and export are [Blip Pro](#-blip-pro-optional) (the Google Play build has the free features only and leaves these out; the direct APK takes a license key). The basic monitor, Blip Bench and 2 speed tests a day are free.
 - **Android extras:** home-screen widgets for the bench score, storage and last speed test, launcher shortcuts, and a Markdown snapshot you can share.
 - **Localized** in the same nine languages as the Mac.
 
@@ -143,7 +143,7 @@ Android is a closed beta on Google Play, for people in the Apps By Blaine Tester
 2. [Opt in on Google Play](https://play.google.com/apps/testing/com.blainemiller.blip) with the same account. Choose **Become a tester**. If it says the app isn't available, check that you're using the same account, or try again later.
 3. Install Blip from Google Play, and please stay opted in for at least 14 days. Google requires a closed test to run that long before Blip can be released to everyone.
 
-On Google Play, Blip is listed as **Blip System Monitor**, and its public speed test opens in your browser.
+On Google Play, Blip is listed as **Blip System Monitor**. It has the free features only (no Line tab, traceroute, launcher shortcuts or snapshot file), and its public speed test opens in your browser.
 
 ### Google Play uploads (maintainer)
 

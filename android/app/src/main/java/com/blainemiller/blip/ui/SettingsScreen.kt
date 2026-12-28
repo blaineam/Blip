@@ -27,7 +27,10 @@ import com.blainemiller.blip.core.GeoStatus
 import com.blainemiller.blip.pro.Feature
 import com.blainemiller.blip.pro.Pro
 import com.blainemiller.blip.pro.ProBadge
+import com.blainemiller.blip.pro.ProSettings
+import com.blainemiller.blip.pro.SupportBlip
 import com.blainemiller.blip.pro.allowsPro
+import com.blainemiller.blip.pro.offersPro
 
 @Composable
 fun SettingsScreen(store: Store, geo: GeoStatus, downloadGeo: () -> Unit, removeGeo: () -> Unit) = DetailColumn {
@@ -38,8 +41,7 @@ fun SettingsScreen(store: Store, geo: GeoStatus, downloadGeo: () -> Unit, remove
 
     val geoAllowed = allowsPro(Feature.Traceroute)
 
-    SectionTitle(t("Blip Pro"))
-    TextButton(onClick = Pro::showSheet, modifier = Modifier.padding(0.dp)) { Text(t("What Blip Pro adds")) }
+    ProSettings()
 
     SectionTitle(t("Speed test server"))
     // The whole row picks the server, label included.
@@ -78,34 +80,34 @@ fun SettingsScreen(store: Store, geo: GeoStatus, downloadGeo: () -> Unit, remove
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            when (geo.state) {
-                "ready" -> t("Hop locations: installed")
-                "downloading" -> t("Downloading…")
-                else -> t("Hop locations: not installed")
-            },
-            Modifier.weight(1f),
-        )
-        if (geo.state == "ready") {
-            TextButton(onClick = removeGeo) { Text(t("Remove")) }
-        } else if (geo.state != "downloading") {
-            // The offline location database is Pro (traceroute); one already installed stays.
-            TextButton(onClick = { if (geoAllowed) downloadGeo() else Pro.showSheet() }) {
-                Text(t("Download"))
-                if (!geoAllowed) ProBadge(Modifier.padding(start = 6.dp))
+    // Hop locations belong to traceroute. Where it isn't offered (Google Play), the row is there only
+    // to remove a database an earlier version downloaded.
+    if (offersPro(Feature.Traceroute) || geo.state == "ready") {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                when (geo.state) {
+                    "ready" -> t("Hop locations: installed")
+                    "downloading" -> t("Downloading…")
+                    else -> t("Hop locations: not installed")
+                },
+                Modifier.weight(1f),
+            )
+            if (geo.state == "ready") {
+                TextButton(onClick = removeGeo) { Text(t("Remove")) }
+            } else if (geo.state != "downloading") {
+                // The offline location database is Pro (traceroute); one already installed stays.
+                TextButton(onClick = { if (geoAllowed) downloadGeo() else Pro.showSheet() }) {
+                    Text(t("Download"))
+                    if (!geoAllowed) ProBadge(Modifier.padding(start = 6.dp))
+                }
             }
         }
     }
 
     SectionTitle(t("About"))
     Text("Blip ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyMedium)
-    if (BuildConfig.SUPPORT_LINKS) Caption(t("Blip is free and open source. If it's useful to you, you can chip in."))
-    val support = listOf(
-        "GitHub Sponsors" to "https://github.com/sponsors/blaineam",
-        "Ko-fi" to "https://ko-fi.com/blaineam",
-    ).takeIf { BuildConfig.SUPPORT_LINKS }.orEmpty()
-    for ((label, link) in support + listOf(
+    SupportBlip()
+    for ((label, link) in listOf(
         t("Source code") to "https://github.com/blaineam/blip",
         t("Report an issue") to "https://github.com/blaineam/blip/issues",
     )) {

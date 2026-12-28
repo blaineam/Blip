@@ -46,7 +46,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.util.Locale
 
-/** The Pro sheet's body, and the gate on a locked control, rendered on the JVM. */
+/** The Pro sheet's body, and the gate on a locked control, rendered on the JVM. Direct build only. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(qualifiers = "w412dp-h2400dp")
@@ -102,11 +102,11 @@ class ProSheetTest {
     }
 
     @Test
-    fun playBuildIsFreeOnlyWithNothingToBuy() {
+    fun withoutLicensingThereIsNothingToBuy() {
         sheet(freeOnly = true)
         see("What Blip Pro adds")
         for (absent in listOf("License key", "Activate", "Buy for", "Restore purchase", "Price loading")) {
-            check(compose.onAllNodesWithText(absent, substring = true).fetchSemanticsNodes().isEmpty()) { "offered in the Play build: $absent" }
+            check(compose.onAllNodesWithText(absent, substring = true).fetchSemanticsNodes().isEmpty()) { "offered without licensing: $absent" }
         }
         compose.onNodeWithTag(ProCopy.SUPPORT_NOTE_TAG).assertExists()
     }

@@ -32,6 +32,7 @@ import com.blainemiller.blip.pro.ProBadge
 import com.blainemiller.blip.pro.SpeedKind
 import com.blainemiller.blip.pro.SpeedLimitNotice
 import com.blainemiller.blip.pro.allowsPro
+import com.blainemiller.blip.pro.offersPro
 import com.blainemiller.blip.stats.DeviceSnapshot
 import com.blainemiller.blip.stats.Fmt
 import java.util.Locale
@@ -99,11 +100,12 @@ fun StorageDetail(
     var size by remember { mutableIntStateOf(512) }
     var target by remember { mutableIntStateOf(0) }
     // Free: the internal storage only. SD cards and USB drives (targets after the first) are
-    // Pro (externalDisks); a locked chip shows the badge and opens the Pro sheet.
+    // Pro (externalDisks); a locked chip shows the badge and opens the Pro sheet. The Google Play
+    // edition tests the internal storage only, so it has no chips to pick from.
     val externalAllowed = allowsPro(Feature.ExternalDisks)
     val pro = allowsPro(Feature.SpeedTests)
     var spent by remember { mutableStateOf(!Pro.allowance.canStart(SpeedKind.Disk)) }
-    if (targets.size > 1) {
+    if (targets.size > 1 && offersPro(Feature.ExternalDisks)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             targets.forEachIndexed { i, (_, label) ->
                 val locked = i > 0 && !externalAllowed

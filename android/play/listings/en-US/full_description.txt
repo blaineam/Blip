@@ -14,13 +14,10 @@ TEST IT
 • Blip Bench: scores for CPU, memory and graphics, plus a sustained run that shows how much speed heat takes away
 • Disk speed test
 • Speed test against your own OpenSpeedTest server, graphed in the app. The public OpenSpeedTest page opens in your browser
-• Ping and traceroute, with an optional offline database that adds locations to each hop
-• Cable speed test: qualify an Ethernet run at up to 10 Gbit/s against your own iperf3 server, and see whether a shortfall is the cable or just a busy device
+• Ping any host, with loss and timing
 
 HANDY EXTRAS
 • Home screen widgets for your benchmark score, storage and last self-hosted speed test
-• Launcher shortcuts
-• A one-file snapshot of your device that you can share
 
 PRIVATE AND FREE
 • No account, no ads, no analytics
@@ -30,5 +27,3 @@ PRIVATE AND FREE
 
 WHAT ANDROID DOESN'T ALLOW
 Android doesn't let apps read how much processor time other apps use, so Blip shows clock speeds rather than a usage figure. It also doesn't show the Wi-Fi network name, because that needs location access, which Blip doesn't ask for. What other readings show depends on your device.
-
-Hop locations use DB-IP Lite data from db-ip.com.

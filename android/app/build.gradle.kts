@@ -4,6 +4,13 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// No Google Play Billing anywhere. The Play bundle (`-PblipStore=play`) is the free features only:
+// no purchase, no licence key, no payment link, and no mention that a paid version exists. Paid
+// features live in the direct build (F-Droid-style repo / GitHub), which unlocks with a licence key.
+val playStore = providers.gradleProperty("blipStore").orNull == "play"
+// Leaves the paid features' wording out of the native core's string table.
+val coreFeatures = if (playStore) listOf("--features", "free-only") else emptyList()
+
 // The native core (../../desktop/crates/android): BenchKit, speed/disk tests, ping/traceroute,
 // GeoIP and the export, shared with Windows and Linux. Built with cargo-ndk before every build.
 // `-PblipAbis=arm64-v8a` builds one ABI for a quick device run; `-PskipRust` reuses the
@@ -18,7 +25,7 @@ val cargoNdk = tasks.register<Exec>("cargoNdk") {
     workingDir = desktop
     commandLine(
         listOf("cargo", "ndk") + abis.flatMap { listOf("-t", it) } +
-            listOf("-P", "29", "-o", rustLibs.absolutePath, "build", "--release", "--locked", "-p", "blip-android"),
+            listOf("-P", "29", "-o", rustLibs.absolutePath, "build", "--release", "--locked", "-p", "blip-android") + coreFeatures,
     )
     inputs.dir(File(desktop, "crates"))
     inputs.file(File(desktop, "Cargo.lock"))
@@ -37,7 +44,7 @@ val cargoHost = tasks.register<Exec>("cargoHost") {
     group = "build"
     description = "Builds the native core for the unit tests' JVM."
     workingDir = desktopDir
-    commandLine("cargo", "build", "--locked", "-p", "blip-android")
+    commandLine(listOf("cargo", "build", "--locked", "-p", "blip-android") + coreFeatures)
 }
 // Robolectric's Android runtime, fetched by Gradle (cached, retried) and handed over as a file:
 // left alone, Robolectric downloads it while the tests run, which failed on CI.
@@ -66,11 +73,6 @@ tasks.withType<Test>().configureEach {
     }
 }
 
-// No Google Play Billing anywhere. The Play bundle (`-PblipStore=play`) is the free features only:
-// no purchase, no licence key, no payment link. Paid features live in the direct build (F-Droid-style
-// repo / GitHub), which unlocks with a licence key.
-val playStore = providers.gradleProperty("blipStore").orNull == "play"
-
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
@@ -86,10 +88,19 @@ android {
     }
 
     sourceSets.getByName("main").jniLibs.directories.add(rustLibs.absolutePath)
-    // The licensing client (licence verification, purchase, refresh) exists only in the direct build.
-    // The Play build compiles src/play instead, a stub with no unlock path and no Google Play Billing.
+    // The licensing client (licence verification, purchase, refresh), the Pro sheet and every locked
+    // or donation surface exist only in the direct build. The Play build compiles src/play instead:
+    // stand-ins that draw nothing, with no unlock path and no Google Play Billing.
     sourceSets.getByName("main").kotlin.directories.add(if (playStore) "src/play/java" else "src/direct/java")
     sourceSets.getByName("test").kotlin.directories.add(if (playStore) "src/testPlay/java" else "src/testDirect/java")
+    // A build type's files replace src/main's of the same name: the Play edition's string catalog
+    // has no paid wording (tools/gen_strings.py writes both), and it has no launcher shortcuts.
+    if (playStore) {
+        for (type in listOf("debug", "release")) {
+            sourceSets.getByName(type).assets.directories.add("src/play/assets")
+            sourceSets.getByName(type).res.directories.add("src/play/res")
+        }
+    }
 
     defaultConfig {
         applicationId = "com.blainemiller.blip"
@@ -99,14 +110,12 @@ android {
         versionCode = providers.gradleProperty("blipVersionCode").orNull?.toInt() ?: 1
         versionName = providers.gradleProperty("blipVersionName").orNull ?: "2.1.0"
         ndk { abiFilters += abis }
-        // Google Play doesn't allow asking for money outside its billing: `-PblipStore=play`
-        // (the store bundle) leaves the donation links out.
-        buildConfigField("boolean", "SUPPORT_LINKS", (providers.gradleProperty("blipStore").orNull != "play").toString())
+        // The Play bundle is free-only and says nothing of a paid version; the direct build unlocks
+        // Blip Pro with a licence key.
+        buildConfigField("boolean", "FREE_ONLY", playStore.toString())
         // OpenSpeedTest's public page carries ads and Google's tags. The Play build never loads it
         // out of sight inside the app: it opens in the user's browser instead.
-        // Blip Pro: the Play bundle is free-only; the direct build unlocks with a licence key.
-        buildConfigField("boolean", "FREE_ONLY", playStore.toString())
-        buildConfigField("boolean", "PUBLIC_SPEED_IN_APP", (providers.gradleProperty("blipStore").orNull != "play").toString())
+        buildConfigField("boolean", "PUBLIC_SPEED_IN_APP", (!playStore).toString())
     }
 
     // Release signing comes from the environment (CI secrets) — never from the repository. Without

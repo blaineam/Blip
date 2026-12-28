@@ -9130,6 +9130,16 @@
 "Esse valor não é válido: %@.",
 "该值无效：%@。"
 ],
+"That's today's 2 speed tests. You can run more tomorrow.": [
+"Das waren die 2 Speedtests für heute. Morgen kannst du weitere starten.",
+"Esas son las 2 pruebas de velocidad de hoy. Mañana puedes hacer más.",
+"Vous avez fait les 2 tests de débit d’aujourd’hui. Vous pourrez en relancer demain.",
+"Hai fatto i 2 test di velocità di oggi. Domani potrai farne altri.",
+"今日のスピードテスト2回は終了しました。明日また実行できます。",
+"오늘의 속도 테스트 2회를 모두 실행했습니다. 내일 다시 실행할 수 있습니다.",
+"Você já fez os 2 testes de velocidade de hoje. Amanhã você pode fazer mais.",
+"今天的 2 次测速已完成。明天可以继续测速。"
+],
 "The CPU is slowing itself down under load — heat or power limits.": [
 "Die CPU drosselt sich unter Last – wegen Hitze- oder Leistungsgrenzen.",
 "La CPU se ralentiza bajo carga por límites de temperatura o de energía.",
@@ -9649,6 +9659,16 @@
 "이 기기는 권한 없는 ICMP를 차단하므로 ping과 트레이스라우트를 실행할 수 없습니다.",
 "Este dispositivo bloqueia ICMP sem privilégios, então ping e traceroute não funcionam aqui.",
 "此设备阻止非特权 ICMP，因此无法在此运行 Ping 和路由跟踪。"
+],
+"This device blocks unprivileged ICMP, so ping can't run here.": [
+"Dieses Gerät blockiert ICMP ohne Sonderrechte, daher ist Ping hier nicht möglich.",
+"Este dispositivo bloquea ICMP sin privilegios, así que ping no puede funcionar aquí.",
+"Cet appareil bloque l’ICMP non privilégié : ping ne peut pas fonctionner ici.",
+"Questo dispositivo blocca l’ICMP non privilegiato, quindi ping non può funzionare qui.",
+"このデバイスは非特権 ICMP をブロックしているため、ping は使えません。",
+"이 기기는 권한 없는 ICMP를 차단하므로 ping을 실행할 수 없습니다.",
+"Este dispositivo bloqueia ICMP sem privilégios, então o ping não funciona aqui.",
+"此设备阻止非特权 ICMP，因此无法在此运行 Ping。"
 ],
 "This device's USB port tops out at %@, so it can't carry %@ however good the cable is.": [
 "Der USB-Anschluss dieses Geräts schafft höchstens %@, daher kann es %@ nicht übertragen, egal wie gut das Kabel ist.",

@@ -50,6 +50,12 @@ object Pro {
 
     private val _sheet = MutableStateFlow(false)
 
+    /**
+     * True when this edition shows a feature it has locked, with the way to unlock it. The Google Play
+     * edition has no way to unlock anything, so it leaves such features out and never opens the sheet.
+     */
+    val showsLocked: Boolean = !BuildConfig.FREE_ONLY
+
     /** True while the Pro sheet is open. */
     val sheet: StateFlow<Boolean> = _sheet
 
@@ -84,7 +90,7 @@ object Pro {
     fun allows(feature: Feature): Boolean = current.allows(feature)
 
     fun showSheet() {
-        _sheet.value = true
+        if (showsLocked) _sheet.value = true
     }
 
     fun hideSheet() {

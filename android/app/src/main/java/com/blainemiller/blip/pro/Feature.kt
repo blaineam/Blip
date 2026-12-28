@@ -6,6 +6,10 @@ package com.blainemiller.blip.pro
  * [Entitlement.allows] with one of these, so moving a feature between free and paid is a one-line
  * change here.
  *
+ * "Locked" below is the direct build. The Google Play edition shows none of these features at all
+ * ([offersPro], [Pro.showsLocked]); only the daily speed-test limit can stop someone there, with one
+ * plain line.
+ *
  * Audit of the Android app, feature by feature ([onAndroid] says whether the app has it at all):
  *  - [SpeedTests]: the internet speed test (Speed tab, Settings server, the in-browser public
  *    test) and the disk speed test (Storage detail). Free is [SpeedAllowance.FREE_PER_DAY] runs a

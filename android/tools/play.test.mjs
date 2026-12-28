@@ -30,6 +30,14 @@ test('the store text is complete, in nine languages, within Play’s limits', as
   assert.equal(listings.length, 9);
 });
 
+test('the store text names no paid version and nothing the Play edition leaves out', async () => {
+  const absent = /\bPro\b|licen[cs]e key|purchase|upgrade|unlock|traceroute|트레이스라우트|路由追踪|iperf3|DB-IP|shortcut|snapshot/i;
+  for (const { language, title, shortDescription, fullDescription } of await readListings(listingsDir)) {
+    const hit = [title, shortDescription, fullDescription].join('\n').match(absent);
+    assert.equal(hit, null, `${language}: "${hit}"`);
+  }
+});
+
 test('over-long or missing text is refused', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'listing-'));
   await mkdir(join(dir, 'en-US'));

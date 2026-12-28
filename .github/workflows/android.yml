@@ -63,7 +63,14 @@ jobs:
 
       - name: Strings are current
         working-directory: android
-        run: python3 tools/gen_strings.py && git diff --exit-code -- app/src/main/assets/strings.json
+        run: |
+          python3 tools/gen_strings.py
+          (cd ../desktop && python3 tools/gen_strings.py)
+          git diff --exit-code -- app/src/main/assets/strings.json app/src/play/assets/strings.json ../desktop/crates/core/src/strings.rs
+
+      - name: Google Play text and tool (no network)
+        working-directory: android
+        run: node --test tools/play.test.mjs
 
       - name: Native core (format, clippy for Android, tests)
         working-directory: desktop
@@ -71,6 +78,8 @@ jobs:
           cargo fmt --all --check
           cargo ndk -t arm64-v8a -P 29 clippy --locked -p blip-android -- -D warnings
           cargo test --locked -p blip-android
+          # What the Google Play edition builds: the string table without the paid wording.
+          cargo test --locked -p blip-core --lib --features free-only i18n
 
       # The coverage report task runs the unit tests (screens included, against the native core
       # built for this runner).
@@ -78,10 +87,17 @@ jobs:
         working-directory: android
         run: ./gradlew --no-daemon -PdebugSignedRelease :app:createDebugUnitTestCoverageReport :app:lintDebug :app:assembleRelease
 
-      # A second invocation: the store bundle leaves out the donation links.
-      - name: Store bundle
+      # A second invocation: the Google Play edition compiles other sources (src/play), leaves out
+      # what it doesn't have, and never mentions a paid version. Its own unit tests run with it.
+      - name: Store bundle and the Play edition's unit tests
         working-directory: android
-        run: ./gradlew --no-daemon -PdebugSignedRelease -PblipStore=play :app:bundleRelease
+        run: ./gradlew --no-daemon -PdebugSignedRelease -PblipStore=play :app:testDebugUnitTest :app:bundleRelease
+
+      - name: The store bundle never mentions a paid version
+        working-directory: android
+        run: |
+          tools/check-play-purity.sh --expect-paid app/build/outputs/apk/release/app-release.apk
+          tools/check-play-purity.sh app/build/outputs/bundle/release/app-release.aab
 
       - name: Coverage floor
         working-directory: android
@@ -262,6 +278,7 @@ jobs:
             exit 1
           fi
           android/tools/check-page-size.sh "$aab"
+          android/tools/check-play-purity.sh "$aab"
           mkdir -p dist play
           cp "$aab" "play/Blip-$VERSION_NAME-android.aab"
           cp "$apk" "dist/Blip-$VERSION_NAME-android.apk"
