@@ -44,10 +44,19 @@ Every feature is checked through one function (`Entitlement.allows(feature)`), a
 |---|---|
 | Mac App Store, iPhone/iPad | StoreKit 2 purchase `com.blainemiller.Blip.pro` (universal purchase: one buy covers Mac and iOS) |
 | **Mac direct download and the Homebrew cask** | **Free features, no purchase.** Pro is sold only in the App Store version (locked controls link to it). A Miller Suite or Ultimate subscriber can paste a license key from the licensing service to unlock Pro here (`ProKit/ProLicence.swift`: offline Ed25519 check against pinned keys, background refresh, revocation list) |
-| Android, Google Play | **Free features only.** No purchase, no key field, no payment link inside the Play build (Play's payments policy would require Play Billing; Blip uses none, in any app) |
+| Android, Google Play | **Free features only, and no mention that a paid version exists**, in the app or on its Play listing. See [The Google Play edition](#the-google-play-edition) |
 | Android, direct build (GitHub / F-Droid-style repo) | License key (sold on the web by the shared licensing service, outside this app) |
 | Windows, Microsoft Store | License key (the Store sells no add-on) |
 | Windows and Linux direct downloads | License key |
+
+### The Google Play edition
+
+`-PblipStore=play` builds it. Owner decision, December 2026: the Play version stays free and says nothing of a paid version, in the app or on Play. Paid features come only with the direct build, and no paid feature is given away on any platform to make up for it. (Play's payments policy would require Play Billing for a purchase; Blip uses none, in any app.)
+
+- **What it doesn't have is not on screen**, rather than shown locked: no Line tab, no Traceroute mode or hop locations, no SD card or USB target for the disk test, no Share snapshot button, no launcher shortcuts, no Blip Pro section, badge or sheet, and no donation links. The one exception is a *Remove* row in Settings for someone whose earlier version downloaded the hop-location database.
+- **The limits are the same.** The internet and the disk speed test each run 2 times a day. After the second, one plain line takes the Run button's place: "That's today's 2 speed tests. You can run more tomorrow." It names no paid version.
+- **How:** `Pro.showsLocked` is false, so `offersPro(feature)` hides what `allowsPro(feature)` doesn't allow. The Pro sheet and every locked or donation surface are in `src/direct`, with stand-ins that draw nothing in `src/play`, so none of their wording is compiled in. The string catalog (`src/play/assets/strings.json`) and the native core's table (`--features free-only`) leave out every row that speaks of a paid version, chosen by `android/tools/paid_strings.py`.
+- **Checked in CI:** the Play edition's own unit tests (`src/testPlay`), and `android/tools/check-play-purity.sh`, which fails the build if the bundle contains the paid version's name, a licence key, the licensing service or a donation link. The store text in `android/play/listings` is checked by `android/tools/play.test.mjs`.
 
 ## Price and ids (proposed)
 
@@ -71,7 +80,7 @@ An active Suite or Ultimate subscription unlocks Blip Pro, and the own purchase 
 - **App Store Mac and iPhone/iPad:** `SuiteProvider` (`ProKit/ProSuite.swift`) asks the shared `MillerSuite` package (vendored library-only copy in `Vendor/MillerSuite`, refresh with `Scripts/sync-millersuite.sh`) whether the verified, Apple-signed entitlement covers `com.blainemiller.Blip`. A Suite bought inside Blip always counts; one bought in another of the owner's apps needs the shared keychain access group and CloudKit container in this build's entitlements, and is skipped quietly while they are absent.
 - **Windows, Linux, direct Android:** nothing in the client. The licensing service mints the app's own `BLP1` licence (feature `pro`) for an account with an active Suite or Ultimate subscription (catalog `includes`), so the same licence key flow applies and a lapsed Suite revokes only the licence it minted.
 - **Mac direct download and Homebrew:** `LicenceProvider` (`ProKit/ProLicence.swift`) checks a pasted `BLP1` key from the same service, offline, and keeps it fresh in the background. There is no purchase and no checkout in these builds; the key is only for Suite and Ultimate subscribers. An own purchase is never possible here, so the union is key OR nothing.
-- **Google Play:** free features only, unchanged: no purchase path, no key field, no Suite unlock, no Play Billing.
+- **Google Play:** free features only: no purchase path, no key field, no Suite unlock, no Play Billing, and no mention of any of them.
 
 ### Licences (Windows and Linux direct, sideloaded Android, and the Mac direct build for Suite and Ultimate; never Google Play or the App Store builds)
 
@@ -81,7 +90,7 @@ Licences are short (the service mints 14 days). The app refreshes one within 7 d
 
 ## Using a feature that is now Pro
 
-On launch (after the entitlement check) and whenever it is switched on: if the person does not hold Pro but has a Pro feature configured or running (scheduled tests, a monochrome/custom colour, external disks, Keep Awake settings and the like), Blip shows **one** sheet: "These features are part of Blip Pro", listing them, with two buttons: **Unlock Blip Pro** and **Turn Off Pro Features**. The second button switches every listed feature off in one click and the sheet does not return. Locked controls everywhere else show a small Pro badge and open the Pro screen.
+On launch (after the entitlement check) and whenever it is switched on: if the person does not hold Pro but has a Pro feature configured or running (scheduled tests, a monochrome/custom colour, external disks, Keep Awake settings and the like), Blip shows **one** sheet: "These features are part of Blip Pro", listing them, with two buttons: **Unlock Blip Pro** and **Turn Off Pro Features**. The second button switches every listed feature off in one click and the sheet does not return. Locked controls everywhere else show a small Pro badge and open the Pro screen (except in the Google Play edition, which shows no locked controls).
 
 ## The paywall
 

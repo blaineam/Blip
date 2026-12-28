@@ -1,1 +1,1 @@
-Status, benchmark, testes de velocidade, ping e traceroute. Grátis e aberto.
+Status, benchmark, testes de velocidade e ping. Grátis e aberto.

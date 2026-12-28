@@ -1,1 +1,1 @@
-État, benchmark, tests de débit, ping et traceroute. Gratuit et open source.
+État, benchmark, tests de débit et ping. Gratuit et open source.

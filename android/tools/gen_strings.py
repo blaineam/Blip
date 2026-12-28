@@ -10,10 +10,15 @@ Sources, later ones winning where a key repeats:
   tools/android_strings.json                        (Android-only wording)
 Keys are the English text, as in the Apple catalogs. Run from android/:
     python3 tools/gen_strings.py
+
+It also writes app/src/play/assets/strings.json, which replaces that file in the Google Play
+edition: the same strings without the ones that speak of a paid version (tools/paid_strings.py).
 """
 import json
 import pathlib
 import sys
+
+from paid_strings import is_paid
 
 LANGS = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans"]
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -59,10 +64,17 @@ table.update(catalog(REPO / "BlipMobile/Resources/Localizable.xcstrings"))
 table.update(flat(REPO / "desktop/tools/desktop_strings.json", required=False))
 table.update(flat(ROOT / "tools/android_strings.json", required=True))
 
-out = ROOT / "app/src/main/assets/strings.json"
-out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(
-    json.dumps({"langs": LANGS, "strings": dict(sorted(table.items()))}, ensure_ascii=False, indent=0) + "\n",
-    encoding="utf-8",
-)
-print(f"{len(table)} strings")
+
+def write(path, strings):
+    out = ROOT / path
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
+        json.dumps({"langs": LANGS, "strings": dict(sorted(strings.items()))}, ensure_ascii=False, indent=0) + "\n",
+        encoding="utf-8",
+    )
+
+
+play = {key: row for key, row in table.items() if not is_paid(key, row)}
+write("app/src/main/assets/strings.json", table)
+write("app/src/play/assets/strings.json", play)
+print(f"{len(table)} strings, {len(play)} in the Google Play edition")

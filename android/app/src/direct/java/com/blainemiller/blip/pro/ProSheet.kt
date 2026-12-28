@@ -53,13 +53,6 @@ object ProCopy {
     const val CLAIM_TAG = "proClaim"
 }
 
-/** True when [feature] is unlocked; recomposes when a purchase, restore or key changes that. */
-@Composable
-fun allowsPro(feature: Feature): Boolean {
-    val source by Pro.entitlement.source.collectAsState()
-    return source != null && Pro.allows(feature)
-}
-
 /** The small "Pro" label on a locked control. */
 @Composable
 fun ProBadge(modifier: Modifier = Modifier) {
@@ -160,7 +153,7 @@ fun ProSheetContent(
         }
         Caption(t(ProCopy.FREE_NOTE))
 
-        // The Play build is the free features only: no key field, no price, no link to buy.
+        // Without licensing: no key field, no price, no link to buy.
         if (source == null && !freeOnly) {
             Button(onClick = onBuy, modifier = Modifier.fillMaxWidth().testTag(ProCopy.BUY_TAG)) { Text(t("Buy Blip Pro")) }
             if (canClaim) {

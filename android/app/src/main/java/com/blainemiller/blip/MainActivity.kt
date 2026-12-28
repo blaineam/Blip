@@ -43,11 +43,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.blainemiller.blip.pro.Feature
+import com.blainemiller.blip.pro.LockedCableSpeedTest
 import com.blainemiller.blip.pro.Pro
 import com.blainemiller.blip.pro.ProBadge
 import com.blainemiller.blip.pro.ProHost
-import com.blainemiller.blip.pro.ProLocked
 import com.blainemiller.blip.pro.allowsPro
+import com.blainemiller.blip.pro.offersPro
 import com.blainemiller.blip.speed.PublicSpeedTestHost
 import com.blainemiller.blip.speed.openPublicSpeedTest
 import com.blainemiller.blip.stats.SnapshotExport
@@ -123,21 +124,25 @@ private fun App(model: BlipModel, action: String?, consumed: () -> Unit) {
     val context = LocalContext.current
     val device by model.device.collectAsState()
     val publicRun by model.publicRun.collectAsState()
-    val tabs = listOf(
+    val lineOffered = offersPro(Feature.CableSpeedTest)
+    val tabs = listOfNotNull(
         Tab("overview", t("Overview"), Icons.Filled.Dashboard),
         Tab("bench", t("Bench"), Icons.Filled.Timer),
         Tab("speed", t("Speed"), Icons.Filled.Speed),
-        Tab("line", t("Line"), Icons.Filled.Cable),
+        if (lineOffered) Tab("line", t("Line"), Icons.Filled.Cable) else null,
         Tab("network", t("Network"), Icons.Filled.Hub),
     )
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route ?: "overview"
     val isTab = tabs.any { it.route == route }
     val snapshotAllowed = allowsPro(Feature.HistoryExport)
+    val snapshotOffered = offersPro(Feature.HistoryExport)
 
     // Launcher shortcuts are Pro (automation): the Android counterpart of the Shortcuts actions.
     // Locked, a shortcut still opens its tab but runs nothing, and the Pro sheet explains why.
     // A Pro run needs no allowance: Pro has no daily limit.
+    // The Google Play edition ships no shortcuts (src/play/res/xml/shortcuts.xml); one pinned from
+    // an earlier version only opens its tab.
     LaunchedEffect(action) {
         val automation = Pro.allows(Feature.Automation)
         when (action) {
@@ -173,8 +178,10 @@ private fun App(model: BlipModel, action: String?, consumed: () -> Unit) {
                 },
                 actions = {
                     if (route == "overview") {
-                        IconButton(onClick = { if (snapshotAllowed) shareSnapshot(context, model) else Pro.showSheet() }) {
-                            BadgedBox(badge = { if (!snapshotAllowed) ProBadge() }) { Icon(Icons.Filled.IosShare, t("Share snapshot")) }
+                        if (snapshotOffered) {
+                            IconButton(onClick = { if (snapshotAllowed) shareSnapshot(context, model) else Pro.showSheet() }) {
+                                BadgedBox(badge = { if (!snapshotAllowed) ProBadge() }) { Icon(Icons.Filled.IosShare, t("Share snapshot")) }
+                            }
                         }
                         IconButton(onClick = { nav.navigate("settings") }) { Icon(Icons.Filled.Settings, t("Settings")) }
                     }
@@ -216,14 +223,10 @@ private fun App(model: BlipModel, action: String?, consumed: () -> Unit) {
                     )
                 }
                 composable("line") {
-                    // The Cable Speed Test is Pro (cableSpeedTest): the tab stays, locked.
+                    // The Cable Speed Test is Pro (cableSpeedTest): the tab stays, locked
+                    // (the Google Play edition has no such tab).
                     if (!allowsPro(Feature.CableSpeedTest)) {
-                        DetailColumn {
-                            ProLocked(
-                                t("Cable Speed Test"),
-                                t("Qualify a wired link against any iperf3 server and share the result card. The Cable Speed Test is part of Blip Pro."),
-                            )
-                        }
+                        DetailColumn { LockedCableSpeedTest() }
                     } else {
                         val line by model.line.collectAsState()
                         val link by model.lineLink.collectAsState()

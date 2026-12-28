@@ -182,4 +182,15 @@ mod tests {
     fn table_is_sorted_for_binary_search() {
         assert!(TABLE.windows(2).all(|w| w[0].0 < w[1].0));
     }
+
+    /// Blip for Android's Google Play edition never mentions a paid version; every other build does.
+    #[test]
+    fn only_a_free_only_build_leaves_the_paid_wording_out() {
+        let paid = TABLE
+            .iter()
+            .filter(|(key, row)| key.contains("Blip Pro") || row.iter().any(|text| text.contains("Blip Pro")))
+            .count();
+        assert_eq!(paid == 0, cfg!(feature = "free-only"), "{paid} paid rows");
+        assert!(TABLE.iter().any(|(key, _)| *key == "Memory"));
+    }
 }

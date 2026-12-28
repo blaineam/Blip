@@ -3,7 +3,8 @@
 languages.
 
 Every translated key in the Mac string catalog (Blip/Resources/Localizable.xcstrings) is carried
-over verbatim, so both apps say the same thing. Desktop-only strings live in
+over verbatim, so both apps say the same thing. Rows that speak of a paid version are left out of a
+build with the `free-only` feature (Blip for Android on Google Play). Desktop-only strings live in
 tools/desktop_strings.json as {"English key": {"de": ..., "es": ..., ...}}. Run from desktop/:
     python3 tools/gen_strings.py
 """
@@ -13,6 +14,9 @@ import sys
 
 LANGS = ["de", "es", "fr", "it", "ja", "ko", "pt-BR", "zh-Hans"]
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT.parent / "android/tools"))
+from paid_strings import is_paid  # noqa: E402
+
 MAC = json.loads((ROOT.parent / "Blip/Resources/Localizable.xcstrings").read_text(encoding="utf-8"))["strings"]
 OWN = json.loads((ROOT / "tools/desktop_strings.json").read_text(encoding="utf-8"))
 
@@ -52,9 +56,11 @@ out = [
     "",
     f"pub const LANGS: [&str; {len(LANGS)}] = [{', '.join(lit(l) for l in LANGS)}];",
     "",
-    f"pub static TABLE: [(&str, [&str; {len(LANGS)}]); {len(keys)}] = [",
+    f"pub static TABLE: &[(&str, [&str; {len(LANGS)}])] = &[",
 ]
 for k in keys:
+    if is_paid(k, table[k]):
+        out.append('    #[cfg(not(feature = "free-only"))]')
     out.append(f"    ({lit(k)}, [{', '.join(lit(v) for v in table[k])}]),")
 out.append("];")
 (ROOT / "crates/core/src/strings.rs").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")

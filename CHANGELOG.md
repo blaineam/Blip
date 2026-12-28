@@ -1,5 +1,12 @@
 # Changelog
 
+## Android: the Google Play edition no longer mentions Blip Pro
+
+- **Google Play:** features the Play edition doesn't have are gone from its screens instead of shown locked: the Line tab, Traceroute and hop locations, SD card and USB targets in the disk test, Share snapshot, the launcher shortcuts, the Blip Pro section in Settings, and the Pro badges and sheet. The network tab is ping only. Nothing is unlocked and every limit stays; after the day's second speed test one plain line says "That's today's 2 speed tests. You can run more tomorrow.", in all nine languages.
+- **Direct APK:** no change. Blip Pro, its sheet and the license key work as before.
+- **Google Play listing:** the store text in nine languages no longer describes traceroute, the Cable Speed Test, launcher shortcuts or the snapshot file, which that edition doesn't have.
+- **Under the hood:** the Pro surfaces moved to `src/direct`; the Play edition ships its own string catalog and native string table without the paid wording (`android/tools/paid_strings.py`). CI now runs the Play edition's unit tests and scans the built bundle (`android/tools/check-play-purity.sh`). Design: `docs/PRO.md`, "The Google Play edition".
+
 ## QA: tests no longer spend the daily free speed tests
 
 - Two Mac tests depended on the machine they ran on: the panel render tests ran real speed tests against the live daily allowance, and the purchase-screen renderer failed without a price file. Both now run the same on any machine. No change to the app.
