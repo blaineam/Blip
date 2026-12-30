@@ -1,0 +1,53 @@
+# Release QA for the exact 2.1.7 code, on GitHub's Macs. Same schemes and flags as soren.config.mjs.
+name: Release QA
+on:
+  push:
+    branches: ['ci/release-qa-*']
+permissions:
+  contents: read
+jobs:
+  mac:
+    name: ${{ matrix.suite }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [coverage, unit, appstore-unit, pro-unit, ui-macos, pro-ui-macos]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - run: brew install xcodegen && swift Scripts/generate-icon.swift && xcodegen generate
+      - name: Run
+        run: |
+          mac=(-project Blip.xcodeproj -destination 'platform=macOS' -derivedDataPath .build/dd -parallel-testing-enabled NO)
+          sign=(CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=-)
+          case "${{ matrix.suite }}" in
+            coverage) ./Scripts/coverage-check.sh ;;
+            unit) xcodebuild test -scheme Blip "${mac[@]}" ;;
+            appstore-unit) xcodebuild test -scheme Blip "${mac[@]}" 'SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG APPSTORE' ;;
+            pro-unit) xcodebuild test -scheme Blip "${mac[@]}" -only-testing:BlipTests/BlipProTests -only-testing:BlipTests/SettingIntentTests -only-testing:BlipTests/TracerouteIntentTests ;;
+            ui-macos) xcodebuild test -scheme BlipUITests "${mac[@]}" "${sign[@]}" ;;
+            pro-ui-macos) xcodebuild test -scheme BlipUITests "${mac[@]}" "${sign[@]}" -only-testing:BlipUITests/BlipProUITests ;;
+          esac
+  ios:
+    name: ${{ matrix.suite }}
+    runs-on: macos-26
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [mobile, pro-unit-ios, ui-ios, ui-ipad, pro-ui-ios]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - run: brew install xcodegen && swift Scripts/generate-icon.swift && xcodegen generate
+      - name: Run
+        run: |
+          kind="iPhone 17 Pro"; [ "${{ matrix.suite }}" = ui-ipad ] && kind="iPad Pro 13-inch (M5)"
+          id=$(xcrun simctl create "Blip QA" "$kind")
+          a=(-project Blip.xcodeproj -destination "platform=iOS Simulator,id=$id" -derivedDataPath .build/dd -parallel-testing-enabled NO)
+          case "${{ matrix.suite }}" in
+            mobile) xcodebuild test -scheme BlipMobile "${a[@]}" ;;
+            pro-unit-ios) xcodebuild test -scheme BlipMobile "${a[@]}" -only-testing:BlipMobileTests/MobileProTests ;;
+            ui-ios|ui-ipad) xcodebuild test -scheme BlipMobileUITests "${a[@]}" ;;
+            pro-ui-ios) xcodebuild test -scheme BlipMobileUITests "${a[@]}" -only-testing:BlipMobileUITests/BlipProUITests ;;
+          esac
