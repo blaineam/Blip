@@ -1789,15 +1789,15 @@
     "pt-BR": "Comprar o Blip Pro",
     "zh-Hans": "购买 Blip Pro"
   },
-  "That's today's 2 speed tests. You can run more tomorrow.": {
-    "de": "Das waren die 2 Speedtests für heute. Morgen kannst du weitere starten.",
-    "es": "Esas son las 2 pruebas de velocidad de hoy. Mañana puedes hacer más.",
-    "fr": "Vous avez fait les 2 tests de débit d’aujourd’hui. Vous pourrez en relancer demain.",
-    "it": "Hai fatto i 2 test di velocità di oggi. Domani potrai farne altri.",
-    "ja": "今日のスピードテスト2回は終了しました。明日また実行できます。",
-    "ko": "오늘의 속도 테스트 2회를 모두 실행했습니다. 내일 다시 실행할 수 있습니다.",
-    "pt-BR": "Você já fez os 2 testes de velocidade de hoje. Amanhã você pode fazer mais.",
-    "zh-Hans": "今天的 2 次测速已完成。明天可以继续测速。"
+  "You can run this test again tomorrow.": {
+    "de": "Du kannst diesen Test morgen wieder starten.",
+    "es": "Puedes volver a hacer esta prueba mañana.",
+    "fr": "Vous pourrez relancer ce test demain.",
+    "it": "Puoi ripetere questo test domani.",
+    "ja": "このテストは明日また実行できます。",
+    "ko": "이 테스트는 내일 다시 실행할 수 있습니다.",
+    "pt-BR": "Você pode fazer este teste de novo amanhã.",
+    "zh-Hans": "明天可以再次运行此测试。"
   },
   "This device blocks unprivileged ICMP, so ping can't run here.": {
     "de": "Dieses Gerät blockiert ICMP ohne Sonderrechte, daher ist Ping hier nicht möglich.",

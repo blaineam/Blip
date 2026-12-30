@@ -64,7 +64,7 @@ class PlayEditionTest {
     @get:Rule val compose = createComposeRule()
 
     private val app: BlipApplication get() = ApplicationProvider.getApplicationContext()
-    private val limit = "That's today's 2 speed tests. You can run more tomorrow."
+    private val limit = "You can run this test again tomorrow."
 
     @Before
     fun aFreshDay() {

@@ -14,6 +14,12 @@
 
 One build runs on any distribution with glibc 2.28 or newer: Ubuntu, Debian and Raspberry Pi OS, Fedora, Rocky/Alma/RHEL 8+, Arch and SteamOS. CI runs each build inside Rocky Linux 8, Ubuntu, Debian, Fedora and Arch containers.
 
+## Free and Blip Pro
+
+The system monitor, its detail panels, Blip Bench, router and internet ping, and 2 speed tests of each kind a day are free. **Blip Pro** is one optional purchase, paid once. It unlocks traceroute with hop locations, the Cable Speed Test, more and scheduled speed tests, Keep Awake, drive health, external disks, monochrome and custom colors, saved history and export, ending a process, and `blip-cli`. You pay on a Stripe page in your browser and paste the license key into the app. Earlier betas could not sell it, because they asked the test version of the license service.
+
+## Good to know
+
 **Tray:** works out of the box on KDE Plasma (and SteamOS desktop mode), Ubuntu's GNOME, Xfce, Cinnamon, MATE, LXQt and Raspberry Pi OS. Stock GNOME (Fedora, Rocky) needs the *AppIndicator and KStatusNotifierItem Support* extension. Without a tray, Blip opens as a regular window instead.
 
 **What Linux adds over Windows:** real fan RPM and CPU die temperatures (hwmon), drive S.M.A.R.T. through UDisks2, real load averages and memory-pressure stall info, and since-boot disk totals.
@@ -23,9 +29,9 @@ These can't be covered by CI runners:
 - Left-click the tray icon: the popover should open by the icon and close when you click elsewhere. Right-click for Blip / Settings / Quit.
 - Hover rows for the detail panels; open Settings and change the tray style.
 - Thermal: CPU temperature and fan speeds on your machine.
-- Disk › drive health on NVMe/SATA drives (needs UDisks2, which every desktop install has).
-- Network: Wi-Fi name and signal (NetworkManager), router ping, traceroute.
-- Keep Awake, including lid-closed on a laptop, and the mouse jiggle (X11 sessions only; Wayland doesn't let apps move the pointer).
+- Disk › drive health (Blip Pro) on NVMe/SATA drives (needs UDisks2, which every desktop install has).
+- Network: Wi-Fi name and signal (NetworkManager), router ping, and traceroute (Blip Pro).
+- Keep Awake (Blip Pro), including lid-closed on a laptop, and the mouse jiggle (X11 sessions only; Wayland doesn't let apps move the pointer).
 - Blip Bench's GPU leg (Vulkan) on a real GPU, including the Raspberry Pi 4/5.
 - Launch at login, then sign out and back in.
 

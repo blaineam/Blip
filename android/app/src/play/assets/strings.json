@@ -8560,16 +8560,6 @@
 "Esse valor não é válido: %@.",
 "该值无效：%@。"
 ],
-"That's today's 2 speed tests. You can run more tomorrow.": [
-"Das waren die 2 Speedtests für heute. Morgen kannst du weitere starten.",
-"Esas son las 2 pruebas de velocidad de hoy. Mañana puedes hacer más.",
-"Vous avez fait les 2 tests de débit d’aujourd’hui. Vous pourrez en relancer demain.",
-"Hai fatto i 2 test di velocità di oggi. Domani potrai farne altri.",
-"今日のスピードテスト2回は終了しました。明日また実行できます。",
-"오늘의 속도 테스트 2회를 모두 실행했습니다. 내일 다시 실행할 수 있습니다.",
-"Você já fez os 2 testes de velocidade de hoje. Amanhã você pode fazer mais.",
-"今天的 2 次测速已完成。明天可以继续测速。"
-],
 "The CPU is slowing itself down under load — heat or power limits.": [
 "Die CPU drosselt sich unter Last – wegen Hitze- oder Leistungsgrenzen.",
 "La CPU se ralentiza bajo carga por límites de temperatura o de energía.",
@@ -10249,6 +10239,16 @@
 "총 쓰기",
 "Gravado (total)",
 "写入总量"
+],
+"You can run this test again tomorrow.": [
+"Du kannst diesen Test morgen wieder starten.",
+"Puedes volver a hacer esta prueba mañana.",
+"Vous pourrez relancer ce test demain.",
+"Puoi ripetere questo test domani.",
+"このテストは明日また実行できます。",
+"이 테스트는 내일 다시 실행할 수 있습니다.",
+"Você pode fazer este teste de novo amanhã.",
+"明天可以再次运行此测试。"
 ],
 "You're on Wi-Fi. A cable run can only be judged over Ethernet: plug in a USB Ethernet adapter first.": [
 "Du bist per WLAN verbunden. Eine Kabelstrecke lässt sich nur über Ethernet beurteilen: Schließe zuerst einen USB-Ethernet-Adapter an.",

@@ -35,7 +35,7 @@ fun SupportBlip() = Unit
 @Composable
 fun SpeedLimitNotice() {
     Text(
-        t("That's today's 2 speed tests. You can run more tomorrow."),
+        t("You can run this test again tomorrow."),
         Modifier.fillMaxWidth().testTag(ProGateTags.SPEED_LIMIT),
         style = MaterialTheme.typography.bodyMedium,
     )

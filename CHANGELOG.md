@@ -1,5 +1,11 @@
 # Changelog
 
+## Release texts say what is free and what is Blip Pro
+
+- **Windows and Linux release notes, Microsoft Store text (nine languages):** they called every feature free. They now list what is free and what the optional Blip Pro purchase unlocks.
+- **Google Play edition:** after the day's last speed test the line says only "You can run this test again tomorrow." It no longer names a number.
+- **Android release notes:** traceroute has hop locations on Android, not a map.
+
 ## Android: the Google Play edition no longer mentions Blip Pro
 
 - **Google Play:** features the Play edition doesn't have are gone from its screens instead of shown locked: the Line tab, Traceroute and hop locations, SD card and USB targets in the disk test, Share snapshot, the launcher shortcuts, the Blip Pro section in Settings, and the Pro badges and sheet. The network tab is ping only. Nothing is unlocked and every limit stays; after the day's second speed test one plain line says "That's today's 2 speed tests. You can run more tomorrow.", in all nine languages.
