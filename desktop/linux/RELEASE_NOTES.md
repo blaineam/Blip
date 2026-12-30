@@ -16,7 +16,7 @@ One build runs on any distribution with glibc 2.28 or newer: Ubuntu, Debian and 
 
 ## Free and Blip Pro
 
-The system monitor, its detail panels, Blip Bench, router and internet ping, and 2 speed tests of each kind a day are free. **Blip Pro** is one optional purchase, paid once. It unlocks traceroute with hop locations, the Cable Speed Test, more and scheduled speed tests, Keep Awake, drive health, external disks, monochrome and custom colors, saved history and export, ending a process, and `blip-cli`. You pay on a Stripe page in your browser and paste the license key into the app. Earlier betas could not sell it, because they asked the test version of the license service.
+The system monitor, its detail panels, Blip Bench, router and internet ping, and 2 speed tests of each kind a day are free. **Blip Pro** is one optional purchase, paid once. It unlocks traceroute with hop locations, the Cable Speed Test, more and scheduled speed tests, Keep Awake, drive health, external disks, monochrome and custom colors, saved history and export, ending a process, and `blip-cli`. Press Buy in Settings and pay on a Stripe page in your browser. The app then unlocks by itself. Earlier betas could not sell it, because they asked the test version of the license service.
 
 ## Good to know
 

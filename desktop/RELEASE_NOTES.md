@@ -13,7 +13,7 @@ Unzip and run `Blip.exe`. It offers to **install itself for your user**: Start m
 **SmartScreen:** Blip for Windows isn't code-signed, so Windows may say "Windows protected your PC". Choose **More info › Run anyway**. You can check your download against `SHA256SUMS.txt`.
 
 ### Free and Blip Pro
-The system monitor, its detail panels, Blip Bench, router and internet ping, and 2 speed tests of each kind a day are free. **Blip Pro** is one optional purchase, paid once. It unlocks traceroute with hop locations, the Cable Speed Test, more and scheduled speed tests, Keep Awake, drive health, external disks, monochrome and custom colors, saved history and export, ending a process, and `blip-cli`. You pay on a Stripe page in your browser and paste the license key into the app.
+The system monitor, its detail panels, Blip Bench, router and internet ping, and 2 speed tests of each kind a day are free. **Blip Pro** is one optional purchase, paid once. It unlocks traceroute with hop locations, the Cable Speed Test, more and scheduled speed tests, Keep Awake, drive health, external disks, monochrome and custom colors, saved history and export, ending a process, and `blip-cli`. Press Buy in Settings and pay on a Stripe page in your browser. The app then unlocks by itself.
 
 ### Cable Speed Test (Blip Pro)
 Is a cable run good for 1, 2.5, 5 or 10 Gbit/s? Point Blip at any `iperf3 -s` server (port 5201) from the Network panel or with `blip-cli line-test`. It measures TCP throughput both ways, retransmits, UDP loss and jitter, latency and the negotiated link speed, then gives a verdict that keeps cable faults apart from a server that is simply too busy.
