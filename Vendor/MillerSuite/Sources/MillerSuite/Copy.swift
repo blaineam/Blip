@@ -3,7 +3,7 @@ import Foundation
 /// Paywall wording every suite surface must carry (owner rule, 2026-12-10).
 /// English source here; the nine store locales come from the shared translation pass.
 public enum SuiteCopy {
-    public static let supportNote = "Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the free app stays free either way."
+    public static let supportNote = "Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the app keeps working either way."
     public static let subscriptionOnly = "A subscription. Cancel any time in your Apple Account settings; a one-time unlock inside each app remains available."
     public static let lifetimeNote = "One payment, no subscription and nothing to cancel. It unlocks every app and game in the Miller Suite and Player Won, including ones added later. Gifts arrive as an offer code you can redeem here."
     public static let accessibilityID = "SuiteSupportNote"

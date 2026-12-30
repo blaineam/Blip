@@ -292,7 +292,7 @@ Miller Suite and Ultimate subscribers get Blip Pro free (App Store builds read t
 
 ## ❤️ Support future development
 
-Blip is free to use — no ads, no tracking, no subscription. Blip Pro is optional and the free app stays free either way. If it earns a place on your Mac, you can help fund what comes next.
+Blip is free to use — no ads, no tracking, no subscription. Blip Pro is optional and the app keeps working either way. If it earns a place on your Mac, you can help fund what comes next.
 
 [**Sponsor on GitHub**](https://github.com/sponsors/blaineam) · [**Buy me a coffee on Ko-fi**](https://ko-fi.com/wemiller)
 
