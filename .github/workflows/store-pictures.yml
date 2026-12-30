@@ -1,0 +1,17 @@
+# Blip's store pictures: made for every release candidate, shown on the store-pictures branch, uploaded nowhere.
+# The setup is shared by every app: blaineam/ark, screenshots/ci/README.md.
+name: store pictures
+on:
+  push: { tags: ['v*-rc.*', 'apple-v*-rc.*'] }
+  workflow_dispatch: { inputs: { version: { required: true, description: 1.2.3 } } }
+permissions: { contents: write, actions: read }   # write: only for the job that puts the page on its branch
+jobs:
+  pictures:
+    uses: blaineam/ark/.github/workflows/store-pictures.yml@ad18c28ac44579fe0027676d90a33d5379a0ad07
+    with:
+      app: Blip
+      ark-ref: ad18c28ac44579fe0027676d90a33d5379a0ad07
+      version: ${{ inputs.version }}
+      reuse: false
+      legs: '["iphone-6.9 ipad-13"]'
+      timeout: 240
