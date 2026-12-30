@@ -3,6 +3,7 @@
 ## Miller Suite plans screen (App Store: Mac, iPhone, iPad) — 2.1.5
 
 - The optional-support note now ends "the app keeps working either way", in all nine languages.
+- Website FAQ: the old "in his spare time" line now says Blip is a hobby project, not a full-time job.
 - **Where:** the Blip Pro screen (Settings › Blip Pro on iPhone and iPad, Settings › Pro on Mac) has a **Miller Suite plans** card that opens the new screen. It appears only once the store returns a plan, or when something is already owned.
 - **What it sells:** Miller Suite monthly and yearly, Ultimate monthly and yearly, and the one-time Ultimate Lifetime, with Restore Purchase, Redeem offer code, Terms of Use, Privacy Policy and the optional-support note. Prices come only from StoreKit. All new strings are in the 9 app languages.
 - **Unlock:** any of the five unlocks Blip Pro. The vendored MillerSuite package now recognises the Lifetime, and the shared keychain item is read from its full access group, so a plan bought in another app is found.
