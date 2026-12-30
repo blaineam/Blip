@@ -1,17 +1,19 @@
 # Cut a release from the Actions dialog (ported from Haven).
-#   version: X.Y.Z → full release: notarized DMG on GH + Mac App Store submit
-#   rc: N          → vX.Y.Z-rc.N: testers only (prerelease DMG, TestFlight)
+#   kind: release → vX.Y.Z: notarized DMG on GH + Mac App Store submit
+#   kind: rc      → vX.Y.Z-rc.N: testers only (prerelease DMG, TestFlight)
 # The tag is pushed with the default token (which never auto-triggers workflows), then each
 # pipeline is dispatched AT THE TAG REF so ref_type=='tag' logic behaves as a hand-pushed tag.
 name: cut-release
 on:
   workflow_dispatch:
     inputs:
+      kind:
+        description: "rc for testers, release for everyone"
+        type: choice
+        options: [rc, release]
+        default: rc
       version:
-        description: "X.Y.Z (stamped into both Info.plists if not already)"
-        required: true
-      rc:
-        description: "RC number — leave empty for a full release"
+        description: "X.Y.Z, only to overrule the changelog (fixes: patch, something new: minor, BREAKING: major)"
         required: false
         default: ""
       platforms:
@@ -29,11 +31,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with: { fetch-depth: 0 }
+      # The number: from the changelog, never below what the project already says, and the next free rc.
+      - id: pick
+        uses: blaineam/ark/release/cut@3544e916508da947d5d74025fa80f7341bc4aabf # release-tags
+        with:
+          kind: ${{ inputs.kind }}
+          version: ${{ inputs.version }}
+          dry-run: 'true'
       - name: Validate + stamp + tag
         id: cut
         env:
-          V: ${{ inputs.version }}
-          RC: ${{ inputs.rc }}
+          V: ${{ steps.pick.outputs.version }}
+          RC: ${{ steps.pick.outputs.rc }}
           PLATFORMS: ${{ inputs.platforms }}
         run: |
           set -euo pipefail
@@ -76,8 +85,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.cut.outputs.tag }}
-          RC: ${{ inputs.rc }}
-          V: ${{ inputs.version }}
+          RC: ${{ steps.pick.outputs.rc }}
+          V: ${{ steps.pick.outputs.version }}
           PLATFORMS: ${{ inputs.platforms }}
         run: |
           set -euo pipefail

@@ -41,6 +41,7 @@ concurrency:
 jobs:
   meta:
     runs-on: ubuntu-latest
+    permissions: { contents: read, actions: write }   # reads the test runs of the tagged commit, and starts the ones it lacks
     outputs:
       version: ${{ steps.channel.outputs.core }}
       is_rc: ${{ steps.channel.outputs.testers }}
@@ -68,10 +69,11 @@ jobs:
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
       # Refuses anything but vX.Y.Z and vX.Y.Z-rc.N, and a tag that isn't for the version in Info.plist.
       - id: channel
-        uses: blaineam/ark/release@2928728f403962702b1f021f1ba82784c17119c5 # release-tags
+        uses: blaineam/ark/release@3544e916508da947d5d74025fa80f7341bc4aabf # release-tags
         with:
           ref: refs/tags/${{ steps.v.outputs.tag }}
           version: ${{ steps.v.outputs.project }}
+          stages: ${{ !inputs.dry_run }}
 
   submit-mac:
     needs: meta
@@ -197,30 +199,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with: { fetch-depth: 0 }
       - name: Move main to the next patch version
-        env:
-          V: ${{ needs.meta.outputs.version }}
-          COMMIT: ${{ needs.meta.outputs.commit }}
-        run: |
-          set -euo pipefail
-          git fetch -q origin main
-          TIP=$(git rev-parse origin/main)
-          if [ "$TIP" != "$COMMIT" ]; then
-            echo "::notice title=version bump skipped::main moved past the released commit (${TIP:0:10} vs ${COMMIT:0:10}) — bump it by hand if it's still on $V"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -q -B main origin/main
-          NEXT="${V%.*}.$(( ${V##*.} + 1 ))"
-          python3 - <<PY
-          import plistlib
-          for p in ('Blip/Resources/Info.plist', 'BlipHelper/Resources/Info.plist',
-                    'BlipMobile/Resources/Info.plist', 'BlipMobileWidgets/Resources/Info.plist'):
-              d = plistlib.load(open(p, 'rb'))
-              d['CFBundleShortVersionString'] = "$NEXT"
-              plistlib.dump(d, open(p, 'wb'))
-          print("main ->", "$NEXT")
-          PY
-          git add -A && git commit -q -m "back to development: $NEXT (the $V train closes on approval)" && git push origin HEAD:main
-          echo "::notice title=version bump::main is now $NEXT"
-          echo "- 🔁 main moved to $NEXT (the $V train closes on approval)" >> "$GITHUB_STEP_SUMMARY"
+        uses: blaineam/ark/release/next@3544e916508da947d5d74025fa80f7341bc4aabf # release-tags
+        with:
+          version: ${{ needs.meta.outputs.version }}
+          production: 'true'

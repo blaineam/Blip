@@ -26,12 +26,13 @@ jobs:
   channel:
     name: Who gets this version
     runs-on: ubuntu-latest
+    permissions: { contents: read, actions: write }   # reads the test runs of the tagged commit, and starts the ones it lacks
     outputs:
       production: ${{ steps.c.outputs.production }}
       version: ${{ steps.c.outputs.version }}
     steps:
       - id: c
-        uses: blaineam/ark/release@2928728f403962702b1f021f1ba82784c17119c5 # release-tags
+        uses: blaineam/ark/release@3544e916508da947d5d74025fa80f7341bc4aabf # release-tags
         with:
           prefix: windows-v
 
@@ -245,7 +246,7 @@ jobs:
 
   release:
     if: startsWith(github.ref, 'refs/tags/windows-v')
-    needs: [channel, build]
+    needs: [channel, build, coverage]
     runs-on: ubuntu-latest
     permissions:
       contents: write

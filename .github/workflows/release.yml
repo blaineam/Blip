@@ -15,13 +15,16 @@ jobs:
   channel:
     name: Who gets this version
     runs-on: ubuntu-latest
+    permissions: { contents: read, actions: write }   # reads the test runs of the tagged commit, and starts the ones it lacks
     outputs:
       release: ${{ steps.c.outputs.release }}
       prerelease: ${{ steps.c.outputs.prerelease }}
       latest: ${{ steps.c.outputs.latest }}
+      core: ${{ steps.c.outputs.core }}
+      testers: ${{ steps.c.outputs.testers }}
     steps:
       - id: c
-        uses: blaineam/ark/release@2928728f403962702b1f021f1ba82784c17119c5 # release-tags
+        uses: blaineam/ark/release@3544e916508da947d5d74025fa80f7341bc4aabf # release-tags
 
   build:
     name: Build, Notarize & Release
@@ -287,6 +290,12 @@ jobs:
             --wait
           xcrun stapler staple dist/BlipHelper.dmg
 
+      - uses: blaineam/ark/release/notes@3544e916508da947d5d74025fa80f7341bc4aabf # release-tags
+        with:
+          version: ${{ needs.channel.outputs.core }}
+          testers: ${{ needs.channel.outputs.testers }}
+          prefix: v
+
       - name: Create GitHub Release
         if: needs.channel.outputs.release == 'true'
         uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5  # v3
@@ -294,6 +303,7 @@ jobs:
           files: |
             dist/Blip.dmg
             dist/BlipHelper.dmg
+          body_path: release-notes.md
           generate_release_notes: true
           prerelease: ${{ needs.channel.outputs.prerelease == 'true' }}
           make_latest: ${{ needs.channel.outputs.latest }}

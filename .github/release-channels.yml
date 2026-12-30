@@ -14,12 +14,12 @@ tags:
   - prefix: v                 # the Mac app from GitHub, and the App Store on Mac and iPhone
     version: { file: Blip/Resources/Info.plist, match: 'CFBundleShortVersionString</key>\s*<string>([\d.]+)' }
     destinations:
+      - { name: next version on main, who: everyone, match: '^git -C \S+/main .*push -q origin HEAD:main' }
       - { name: GitHub pre-release, who: testers, match: '^uses softprops/action-gh-release .*prerelease=true make_latest=false' }
       - { name: GitHub release, who: everyone, match: '^uses softprops/action-gh-release .*prerelease=false make_latest=true' }
       - { name: TestFlight, who: testers, match: 'asc-autosubmit\.mjs .*--testflight-only' }
       - { name: App Review on the Mac, who: everyone, match: 'asc-autosubmit\.mjs .*--platforms MAC_OS' }
       - { name: App Review on iPhone, who: everyone, match: 'asc-autosubmit\.mjs .*--platforms IOS' }
-      - { name: next version on main, who: everyone, match: '^git push origin HEAD:main' }
   - prefix: windows-v         # the Microsoft Store package is sent by hand, from a plain version only
     destinations:
       - { name: GitHub pre-release, who: testers, match: '^gh release create .*--prerelease --latest=false' }
