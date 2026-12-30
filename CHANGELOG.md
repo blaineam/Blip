@@ -1,5 +1,13 @@
 # Changelog
 
+## Miller Suite plans screen (App Store: Mac, iPhone, iPad) — 2.1.5
+
+- **Where:** the Blip Pro screen (Settings › Blip Pro on iPhone and iPad, Settings › Pro on Mac) has a **Miller Suite plans** card that opens the new screen. It appears only once the store returns a plan, or when something is already owned.
+- **What it sells:** Miller Suite monthly and yearly, Ultimate monthly and yearly, and the one-time Ultimate Lifetime, with Restore Purchase, Redeem offer code, Terms of Use, Privacy Policy and the optional-support note. Prices come only from StoreKit. All new strings are in the 9 app languages.
+- **Unlock:** any of the five unlocks Blip Pro. The vendored MillerSuite package now recognises the Lifetime, and the shared keychain item is read from its full access group, so a plan bought in another app is found.
+- **Not in** the Mac direct download or Homebrew builds (they sell nothing).
+- **Tests:** `SuitePlansTests` (both platforms), `SuiteGatingTests` (iPhone), `SuiteScreenUITests.testSuiteScreenShowsAllPlans` against a StoreKit configuration with sample prices.
+
 ## Android: the Google Play edition no longer mentions Blip Pro
 
 - **Google Play:** features the Play edition doesn't have are gone from its screens instead of shown locked: the Line tab, Traceroute and hop locations, SD card and USB targets in the disk test, Share snapshot, the launcher shortcuts, the Blip Pro section in Settings, and the Pro badges and sheet. The network tab is ping only. Nothing is unlocked and every limit stays; after the day's second speed test one plain line says "That's today's 2 speed tests. You can run more tomorrow.", in all nine languages.

@@ -1,0 +1,602 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "suite.renewal.trialYear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld-day free trial, then %@ per year. Renews automatically until you cancel in your Apple Account settings."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Tage kostenlos testen, danach %@ pro Jahr. Verlängert sich automatisch, bis Sie in den Einstellungen Ihres Apple-Kontos kündigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba gratuita de %lld días y después %@ al año. Se renueva automáticamente hasta que canceles en los ajustes de tu cuenta de Apple."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essai gratuit de %lld jours, puis %@ par an. Renouvellement automatique jusqu'à ce que vous résiliiez dans les réglages de votre compte Apple."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova gratuita di %lld giorni, poi %@ all'anno. Si rinnova automaticamente finché non annulli nelle impostazioni del tuo account Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld日間無料トライアル、その後は年額%@。Apple Accountの設定で解約するまで自動的に更新されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld일 무료 체험 후 연 %@. Apple 계정 설정에서 해지할 때까지 자동으로 갱신됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teste grátis de %lld dias, depois %@ por ano. Renova automaticamente até você cancelar nos ajustes da sua conta Apple."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 天免费试用,之后每年 %@。在 Apple 账户设置中取消之前会自动续订。"
+          }
+        }
+      }
+    },
+    "suite.renewal.trialMonth": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld-day free trial, then %@ per month. Renews automatically until you cancel in your Apple Account settings."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Tage kostenlos testen, danach %@ pro Monat. Verlängert sich automatisch, bis Sie in den Einstellungen Ihres Apple-Kontos kündigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prueba gratuita de %lld días y después %@ al mes. Se renueva automáticamente hasta que canceles en los ajustes de tu cuenta de Apple."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essai gratuit de %lld jours, puis %@ par mois. Renouvellement automatique jusqu'à ce que vous résiliiez dans les réglages de votre compte Apple."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova gratuita di %lld giorni, poi %@ al mese. Si rinnova automaticamente finché non annulli nelle impostazioni del tuo account Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld日間無料トライアル、その後は月額%@。Apple Accountの設定で解約するまで自動的に更新されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld일 무료 체험 후 월 %@. Apple 계정 설정에서 해지할 때까지 자동으로 갱신됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teste grátis de %lld dias, depois %@ por mês. Renova automaticamente até você cancelar nos ajustes da sua conta Apple."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 天免费试用,之后每月 %@。在 Apple 账户设置中取消之前会自动续订。"
+          }
+        }
+      }
+    },
+    "suite.renewal.year": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ per year. Renews automatically until you cancel in your Apple Account settings."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pro Jahr. Verlängert sich automatisch, bis Sie in den Einstellungen Ihres Apple-Kontos kündigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ al año. Se renueva automáticamente hasta que canceles en los ajustes de tu cuenta de Apple."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ par an. Renouvellement automatique jusqu'à ce que vous résiliiez dans les réglages de votre compte Apple."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ all'anno. Si rinnova automaticamente finché non annulli nelle impostazioni del tuo account Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "年額%@。Apple Accountの設定で解約するまで自動的に更新されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연 %@. Apple 계정 설정에서 해지할 때까지 자동으로 갱신됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ por ano. Renova automaticamente até você cancelar nos ajustes da sua conta Apple."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每年 %@。在 Apple 账户设置中取消之前会自动续订。"
+          }
+        }
+      }
+    },
+    "suite.renewal.month": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ per month. Renews automatically until you cancel in your Apple Account settings."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ pro Monat. Verlängert sich automatisch, bis Sie in den Einstellungen Ihres Apple-Kontos kündigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ al mes. Se renueva automáticamente hasta que canceles en los ajustes de tu cuenta de Apple."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ par mois. Renouvellement automatique jusqu'à ce que vous résiliiez dans les réglages de votre compte Apple."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ al mese. Si rinnova automaticamente finché non annulli nelle impostazioni del tuo account Apple."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月額%@。Apple Accountの設定で解約するまで自動的に更新されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "월 %@. Apple 계정 설정에서 해지할 때까지 자동으로 갱신됩니다."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ por mês. Renova automaticamente até você cancelar nos ajustes da sua conta Apple."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每月 %@。在 Apple 账户设置中取消之前会自动续订。"
+          }
+        }
+      }
+    },
+    "suite.discover.settingsDetail": {
+      "extractionState": "manual",
+      "comment": "Machine-written translations, not native-reviewed.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional extras. Everything else stays free."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Optionale Extras. Alles andere bleibt kostenlos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Extras opcionales. Todo lo demás sigue siendo gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Des extras optionnels. Tout le reste reste gratuit."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Extra opzionali. Tutto il resto resta gratuito."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Extras opcionais. Todo o resto continua grátis."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "任意の追加機能です。それ以外は引き続き無料です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "선택 사항인 추가 기능입니다. 나머지는 계속 무료입니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "可选的附加功能。其余功能仍然免费。"
+          }
+        }
+      }
+    },
+    "suite.discover.nudge": {
+      "extractionState": "manual",
+      "comment": "Machine-written translations, not native-reviewed.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enjoying %1$@? %2$@ adds optional extras whenever you want them."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gefällt dir %1$@? Mit %2$@ gibt es optionale Extras, wann immer du sie willst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "¿Te gusta %1$@? %2$@ añade extras opcionales cuando los quieras."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@ vous plaît ? %2$@ ajoute des extras optionnels quand vous le souhaitez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ti piace %1$@? %2$@ aggiunge extra opzionali quando vuoi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Gostando de %1$@? O %2$@ adiciona extras opcionais quando você quiser."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@を気に入っていただけましたか？%2$@なら、必要なときに任意の追加機能を使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%1$@이(가) 마음에 드시나요? %2$@(으)로 원할 때 선택 기능을 더할 수 있어요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "喜欢 %1$@ 吗？%2$@ 提供可选的附加功能，随时可用。"
+          }
+        }
+      }
+    },
+    "suite.discover.learnMore": {
+      "extractionState": "manual",
+      "comment": "Machine-written translations, not native-reviewed.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ ansehen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ver %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Découvrir %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Scopri %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Ver %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@を見る"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@ 보기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "查看 %@"
+          }
+        }
+      }
+    },
+    "suite.discover.dismiss": {
+      "extractionState": "manual",
+      "comment": "Machine-written translations, not native-reviewed.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dismiss"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Schließen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Cerrar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fermer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Chiudi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Dispensar"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "閉じる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "닫기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "suite.discover.lockedHint": {
+      "extractionState": "manual",
+      "comment": "Machine-written translations, not native-reviewed.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Part of %@. Double-tap to learn more."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Teil von %@. Doppeltippen für mehr."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Parte de %@. Toca dos veces para saber más."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fait partie de %@. Touchez deux fois pour en savoir plus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Fa parte di %@. Tocca due volte per saperne di più."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Faz parte do %@. Toque duas vezes para saber mais."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@に含まれます。ダブルタップで詳細を表示します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "%@에 포함되어 있어요. 두 번 탭하면 자세히 볼 수 있어요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "属于 %@。双击了解更多。"
+          }
+        }
+      }
+    },
+    "suite.discover.plans": {
+      "extractionState": "manual",
+      "comment": "Machine-written translations, not native-reviewed.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plans"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Tarife"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Planes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Offres"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Piani"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "Planos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "プラン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "플랜"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "needs_review",
+            "value": "方案"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

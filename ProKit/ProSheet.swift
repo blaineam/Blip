@@ -26,6 +26,7 @@ struct ProSheet: View {
                     ProPreviewDeck(reduceMotion: reduceMotion)
                     featureGrid
                     footnotes
+                    suiteEntry
                     if store.isPro || store.isFreeOnlyBuild || store.message != nil { status }
                 }
                 .padding(.horizontal, 22)
@@ -36,7 +37,19 @@ struct ProSheet: View {
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) { ctaBar }
-        .task { await store.refresh() }
+        .task {
+            await store.refresh()
+            #if APPSTORE || os(iOS)
+            await SuitePlansStore.shared.refresh()
+            #endif
+        }
+    }
+
+    /// The Miller Suite plans, next to the one-time purchase. Only where the App Store sells them.
+    @ViewBuilder private var suiteEntry: some View {
+        #if APPSTORE || os(iOS)
+        if !store.isFreeOnlyBuild { SuitePlansEntry() }
+        #endif
     }
 
     // MARK: Hero

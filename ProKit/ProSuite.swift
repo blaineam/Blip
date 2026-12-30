@@ -58,6 +58,9 @@ enum ProRuntimeEntitlements {
 
 struct MillerSuiteFacts: ProSuiteFacts {
     static let bundleID = "com.blainemiller.Blip"
+    /// The keychain group and service every Suite app shares.
+    static let keychainGroup = "8ZVSPZYSVF.com.blainemiller.suite"
+    static let keychainService = "com.blainemiller.suite.entitlement"
     private let suite: SuiteAccess?
 
     init(suite: SuiteAccess? = MillerSuiteFacts.makeSuite()) { self.suite = suite }
@@ -88,11 +91,9 @@ struct MillerSuiteFacts: ProSuiteFacts {
             trust: AppleChainTrust(rootCertificateDER: der),
             allowedBundleIDs: catalog.sellingBundleIDs,
             acceptedEnvironments: acceptedEnvironments())
-        let teamPrefix = Bundle.main.object(forInfoDictionaryKey: "AppIdentifierPrefix") as? String
-        let group = ProRuntimeEntitlements.hasSuiteKeychainGroup ? teamPrefix.map { "\($0)com.blainemiller.suite" } : nil
         var stores: [any SuiteEntitlementStore] = []
-        if group != nil {
-            stores.append(KeychainEntitlementStore(accessGroup: group, service: "com.blainemiller.suite.entitlement"))
+        if ProRuntimeEntitlements.hasSuiteKeychainGroup {
+            stores.append(KeychainEntitlementStore(accessGroup: keychainGroup, service: keychainService))
         }
         if ProRuntimeEntitlements.hasCloudKit { stores.append(CloudKitEntitlementStore(containerID: "iCloud.com.blainemiller.suite")) }
         return SuiteAccess(verifier: verifier, stores: stores, own: StoreKitSuiteSource(bundleID: bundleID), catalog: catalog)

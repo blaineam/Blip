@@ -100,6 +100,8 @@ final class ProStore: ObservableObject {
         self.facts = facts
         self.canBuyInApp = true
         self.providers = [StorePurchaseProvider(facts: facts)]
+        // A Suite or Ultimate plan bought in Blip itself (SuitePlans.swift).
+        self.providers.append(SuitePurchaseProvider(facts: StoreKitSuitePlanFacts()))
         #if canImport(MillerSuite)
         // Free for Miller Suite and Ultimate subscribers. A union with the own purchase: never subtracts.
         self.providers.append(SuiteProvider(facts: MillerSuiteFacts()))
@@ -114,13 +116,14 @@ final class ProStore: ObservableObject {
 
     #if APPSTORE || os(iOS)
     /// Tests: a store with fake StoreKit facts.
-    init(defaults: UserDefaults, facts: ProStoreFacts, suite: ProSuiteFacts? = nil) {
+    init(defaults: UserDefaults, facts: ProStoreFacts, suite: ProSuiteFacts? = nil, plans: SuiteStoreFacts? = nil) {
         self.defaults = defaults
         self.licenceStore = ProLicenceStore(defaults: defaults)
         self.facts = facts
         self.canBuyInApp = true
         self.source = ProCache.source(defaults)
         self.providers = [StorePurchaseProvider(facts: facts)] + (suite.map { [SuiteProvider(facts: $0)] } ?? [])
+            + (plans.map { [SuitePurchaseProvider(facts: $0)] } ?? [])
     }
     #endif
 

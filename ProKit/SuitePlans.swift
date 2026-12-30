@@ -1,0 +1,199 @@
+//
+//  SuitePlans.swift
+//  Blip
+//
+//  The Miller Suite plans Blip sells: Suite and Ultimate subscriptions and the one-time Ultimate
+//  Lifetime. Every one of them unlocks Blip Pro (Blip is a utility app). Names of the products and
+//  the pure rules live here; prices only ever come from StoreKit. Used by the App Store builds.
+//
+
+import Foundation
+#if APPSTORE || os(iOS)
+import StoreKit
+#endif
+
+enum SuitePlans {
+    static let bundleID = "com.blainemiller.Blip"
+
+    enum Plan: String, CaseIterable, Sendable {
+        case suiteMonthly = "suite.monthly"
+        case suiteYearly = "suite.yearly"
+        case ultimateMonthly = "ultimate.monthly"
+        case ultimateYearly = "ultimate.yearly"
+        case lifetime = "ultimate.lifetime"
+
+        /// `<bundle>.suite.<tier>.<period>`
+        var productID: String { "\(SuitePlans.bundleID).suite.\(rawValue)" }
+        var isSubscription: Bool { self != .lifetime }
+        var isYearly: Bool { self == .suiteYearly || self == .ultimateYearly }
+
+        init?(productID: String) {
+            guard let plan = Plan.allCases.first(where: { $0.productID == productID }) else { return nil }
+            self = plan
+        }
+    }
+
+    static var productIDs: [String] { Plan.allCases.map(\.productID) }
+
+    /// Owning any one of the plans unlocks Blip Pro.
+    static func unlocks(_ ownedIDs: Set<String>) -> Bool { !ownedIDs.isDisjoint(with: productIDs) }
+
+    /// The entry is shown only when the store returned something to sell, or something is already owned.
+    static func showsEntry(loaded: Int, ownedIDs: Set<String>, member: Bool) -> Bool {
+        loaded > 0 || unlocks(ownedIDs) || member
+    }
+
+    /// A plan already owned cannot be bought again, and the lifetime leaves nothing else to sell.
+    static func canBuy(_ plan: Plan, ownedIDs: Set<String>) -> Bool {
+        !ownedIDs.contains(plan.productID) && !ownedIDs.contains(Plan.lifetime.productID)
+    }
+}
+
+#if APPSTORE || os(iOS)
+/// One plan as the store returned it.
+struct SuiteListing: Equatable, Sendable, Identifiable {
+    let plan: SuitePlans.Plan
+    let displayPrice: String
+    /// Length of the free trial this person would get, or nil.
+    var trialDays: Int?
+    var id: String { plan.productID }
+}
+
+enum SuitePurchaseOutcome: Sendable { case purchased, pending, unverified, cancelled }
+
+/// StoreKit facts for the plans, behind a protocol so tests drive the screen and the gate.
+protocol SuiteStoreFacts: Sendable {
+    /// The plans the store returns, in the order of `SuitePlans.Plan`.
+    func listings() async -> [SuiteListing]
+    /// Plan product ids with a verified, unrevoked entitlement in this app.
+    func ownedIDs() async -> Set<String>
+    func purchase(_ plan: SuitePlans.Plan) async throws -> SuitePurchaseOutcome
+    func sync() async
+}
+
+struct StoreKitSuitePlanFacts: SuiteStoreFacts {
+    func listings() async -> [SuiteListing] {
+        let products = (try? await Product.products(for: SuitePlans.productIDs)) ?? []
+        var out: [SuiteListing] = []
+        for plan in SuitePlans.Plan.allCases {
+            guard let product = products.first(where: { $0.id == plan.productID }) else { continue }
+            out.append(SuiteListing(plan: plan, displayPrice: product.displayPrice, trialDays: await Self.trialDays(of: product)))
+        }
+        return out
+    }
+
+    /// Only a free trial this person is still eligible for.
+    private static func trialDays(of product: Product) async -> Int? {
+        guard let sub = product.subscription, let offer = sub.introductoryOffer, offer.paymentMode == .freeTrial,
+              await sub.isEligibleForIntroOffer else { return nil }
+        let value = offer.period.value
+        switch offer.period.unit {
+        case .day: return value
+        case .week: return value * 7
+        case .month: return value * 30
+        case .year: return value * 365
+        @unknown default: return nil
+        }
+    }
+
+    func ownedIDs() async -> Set<String> {
+        var out: Set<String> = []
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let tx) = result, tx.revocationDate == nil, SuitePlans.Plan(productID: tx.productID) != nil {
+                out.insert(tx.productID)
+            }
+        }
+        return out
+    }
+
+    func purchase(_ plan: SuitePlans.Plan) async throws -> SuitePurchaseOutcome {
+        guard let product = try await Product.products(for: [plan.productID]).first else { return .unverified }
+        switch try await product.purchase() {
+        case .success(.verified(let tx)):
+            await tx.finish()
+            return .purchased
+        case .success(.unverified): return .unverified
+        case .pending: return .pending
+        case .userCancelled: return .cancelled
+        @unknown default: return .cancelled
+        }
+    }
+
+    func sync() async { try? await AppStore.sync() }
+}
+
+/// The app's own Suite purchases as one more way to hold Pro. A union member: it never takes anything away.
+struct SuitePurchaseProvider: ProProvider {
+    let facts: SuiteStoreFacts
+    func grant() async -> ProSource? { SuitePlans.unlocks(await facts.ownedIDs()) ? .suite : nil }
+}
+
+@MainActor
+final class SuitePlansStore: ObservableObject {
+    static let shared = SuitePlansStore(facts: StoreKitSuitePlanFacts(), membership: SuitePlansStore.liveMembership())
+
+    @Published private(set) var listings: [SuiteListing] = []
+    @Published private(set) var ownedIDs: Set<String> = []
+    /// A Suite or Ultimate membership bought anywhere covers Blip.
+    @Published private(set) var isMember = false
+    @Published private(set) var isWorking = false
+    @Published var message: String?
+
+    private let facts: SuiteStoreFacts
+    private let membership: ProSuiteFacts?
+
+    init(facts: SuiteStoreFacts, membership: ProSuiteFacts? = nil) {
+        self.facts = facts
+        self.membership = membership
+    }
+
+    private static func liveMembership() -> ProSuiteFacts? {
+        #if canImport(MillerSuite)
+        return MillerSuiteFacts()
+        #else
+        return nil
+        #endif
+    }
+
+    var showsEntry: Bool { SuitePlans.showsEntry(loaded: listings.count, ownedIDs: ownedIDs, member: isMember) }
+    /// Anything that unlocks Pro through the Suite.
+    var isUnlocked: Bool { isMember || SuitePlans.unlocks(ownedIDs) }
+    func canBuy(_ plan: SuitePlans.Plan) -> Bool { SuitePlans.canBuy(plan, ownedIDs: ownedIDs) }
+
+    func refresh() async {
+        ownedIDs = await facts.ownedIDs()
+        let loaded = await facts.listings()
+        // A later failed load keeps what was already shown.
+        if !loaded.isEmpty { listings = loaded }
+        isMember = await membership?.covers() ?? false
+    }
+
+    /// Buys a plan; `onChange` lets the Pro store re-read what unlocks.
+    func buy(_ plan: SuitePlans.Plan, onChange: @MainActor () async -> Void) async {
+        guard canBuy(plan) else { return }
+        isWorking = true
+        defer { isWorking = false }
+        message = nil
+        do {
+            switch try await facts.purchase(plan) {
+            case .purchased:
+                await refresh()
+                await onChange()
+            case .pending: message = String(localized: "The purchase is waiting for approval.")
+            case .unverified: message = String(localized: "The purchase could not be verified.")
+            case .cancelled: break
+            }
+        } catch { message = error.localizedDescription }
+    }
+
+    func restore(onChange: @MainActor () async -> Void) async {
+        isWorking = true
+        defer { isWorking = false }
+        message = nil
+        await facts.sync()
+        await refresh()
+        await onChange()
+        if !isUnlocked { message = String(localized: "No earlier purchase was found for this Apple Account.") }
+    }
+}
+#endif

@@ -3,9 +3,10 @@ import PackageDescription
 
 let package = Package(
     name: "MillerSuite",
+    defaultLocalization: "en",
     platforms: [.iOS(.v17), .macOS(.v14), .tvOS(.v17), .watchOS(.v10), .visionOS(.v1)],
     products: [.library(name: "MillerSuite", targets: ["MillerSuite"])],
     targets: [
-        .target(name: "MillerSuite"),
+        .target(name: "MillerSuite", resources: [.process("Resources")]),
     ]
 )
