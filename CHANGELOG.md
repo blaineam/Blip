@@ -1,6 +1,6 @@
 # Changelog
 
-## Release texts say what is free and what is Blip Pro
+## Windows 2.1.7, Linux 2.1.7 beta 1, Android 2.1.7 rc 1: release texts say what is free and what is Blip Pro
 
 - **Windows and Linux release notes, Microsoft Store text (nine languages):** they called every feature free. They now list what is free and what the optional Blip Pro purchase unlocks.
 - **Google Play edition:** after the day's last speed test the line says only "You can run this test again tomorrow." It no longer names a number.
