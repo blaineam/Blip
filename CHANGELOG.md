@@ -1,5 +1,12 @@
 # Changelog
 
+## Earlier buyers have Blip Pro for life (App Store: Mac, iPhone, iPad) — 2.1.5
+
+- Anyone who paid for Blip on the Mac App Store before it became free (first purchase before 2026-08-22) now has Blip Pro, with nothing to buy and nothing to press. People who got Blip free are unchanged.
+- Decided by the date in the App Store's signed app transaction. TestFlight, App Review and Xcode builds never qualify.
+- **Docs:** docs/PRO.md, README and the site FAQ (nine languages) no longer say there is no free upgrade for existing users.
+- **Tests:** earlier buyer, free user, sandbox and no-answer cases in `BlipProTests`; store integration in `MobileProTests`.
+
 ## Miller Suite plans screen (App Store: Mac, iPhone, iPad) — 2.1.5
 
 - The optional-support note now ends "the app keeps working either way", in all nine languages.

@@ -7,7 +7,8 @@ import os
 /// speed-test allowance, the "you are using something that is now Pro" decision and its
 /// turn-off, and that every gate (the models, the intents) agrees with the cached entitlement.
 /// No StoreKit, no network, and nothing here touches the user's preferences: every store is a
-/// scratch suite. There is no grandfathering and no license key anywhere to test.
+/// scratch suite. Earlier buyers (people who paid for Blip
+/// before it was free) are covered below with faked app transactions.
 @MainActor
 final class BlipProTests: XCTestCase {
 
@@ -54,13 +55,72 @@ final class BlipProTests: XCTestCase {
     func testEveryFeatureNeedsASourceAndAnySourceUnlocksIt() {
         for f in ProFeature.allCases {
             XCTAssertFalse(ProEntitlement.allows(f, source: nil), "\(f)")
-            for s in [ProSource.store, .suite] { XCTAssertTrue(ProEntitlement.allows(f, source: s), "\(f) \(s)") }
+            for s in [ProSource.store, .earlierBuyer, .suite] { XCTAssertTrue(ProEntitlement.allows(f, source: s), "\(f) \(s)") }
         }
     }
 
-    func testThereIsNoGrandfatherSource() {
-        XCTAssertEqual(ProEntitlement.priority, [.store, .license, .suite])
-        XCTAssertNil(ProSource(rawValue: "grandfathered"))
+    // MARK: - Earlier buyers
+
+    private struct Original: ProOriginalPurchaseFacts {
+        let purchase: OriginalPurchase?
+        func originalPurchase() async -> OriginalPurchase? { purchase }
+    }
+
+    private func original(_ offset: TimeInterval, production: Bool = true) -> OriginalPurchase {
+        OriginalPurchase(date: EarlierBuyer.freeSince.addingTimeInterval(offset), isProduction: production)
+    }
+
+    private func grant(_ purchase: OriginalPurchase?, _ d: UserDefaults) async -> ProSource? {
+        await EarlierBuyerProvider(facts: Original(purchase: purchase), defaults: DefaultsBox(d)).grant()
+    }
+
+    func testBlipBecameFreeOnAugust22() {
+        XCTAssertEqual(EarlierBuyer.freeSince, utc.date(from: DateComponents(year: 2026, month: 8, day: 22)))
+    }
+
+    func testAnEarlierPayerGetsEverything() async {
+        let d = scratch()
+        let source = await grant(original(-1), d)
+        XCTAssertEqual(source, .earlierBuyer)
+        for f in ProFeature.allCases { XCTAssertTrue(ProEntitlement.allows(f, source: source), "\(f)") }
+    }
+
+    func testANewFreeUserDoesNot() async {
+        for offset in [0, 86_400.0] {
+            let source = await grant(original(offset), scratch())
+            XCTAssertNil(source, "\(offset)")
+        }
+    }
+
+    func testTestFlightAndSandboxNeverQualify() async {
+        let source = await grant(original(-86_400, production: false), scratch())
+        XCTAssertNil(source)
+    }
+
+    func testAVerifiedAnswerIsRememberedWhenTheStoreIsSilent() async {
+        let d = scratch()
+        let unknown = await grant(nil, d)
+        XCTAssertNil(unknown, "no answer and nothing remembered: locked")
+
+        _ = await grant(original(-1), d)
+        let offline = await grant(nil, d)
+        XCTAssertEqual(offline, .earlierBuyer)
+
+        _ = await grant(original(1, production: false), d)
+        let afterSandbox = await grant(nil, d)
+        XCTAssertEqual(afterSandbox, .earlierBuyer, "a TestFlight run does not erase it")
+
+        _ = await grant(original(1), d)
+        let afterFree = await grant(nil, d)
+        XCTAssertNil(afterFree, "a verified free account (another Apple Account) clears it")
+    }
+
+    func testEarlierBuyerSourceMergesAndIsCached() {
+        XCTAssertEqual(ProEntitlement.priority, [.store, .earlierBuyer, .license, .suite])
+        XCTAssertEqual(ProEntitlement.merge([.suite, .earlierBuyer]), .earlierBuyer)
+        let d = scratch()
+        ProCache.write(.earlierBuyer, defaults: d)
+        XCTAssertEqual(ProCache.source(d), .earlierBuyer)
     }
 
     func testSourcesMergeByPriority() {

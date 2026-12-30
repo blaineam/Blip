@@ -4,8 +4,8 @@
 //
 //  Someone who had Blip before Pro existed may have a feature switched on that is now Pro
 //  (a scheduled test, a monochrome or custom menu-bar colour, an external drive chosen for
-//  disk tests, Keep Awake's lid and mouse options). There is no grandfathering: Blip tells
-//  them once and offers two buttons, "Unlock" or "Turn Off Pro Features". This type is the
+//  disk tests, Keep Awake's lid and mouse options). Unless they bought Blip while it was
+//  paid (they hold Pro already), Blip tells them once and offers two buttons, "Unlock" or "Turn Off Pro Features". This type is the
 //  detection and the turn-off, with the preferences store injected so it is unit-tested
 //  against scratch defaults. The window that hosts `ProMigrationView` lives in BlipApp.
 //

@@ -3,7 +3,7 @@ import SwiftUI
 @testable import BlipMobile
 
 /// Blip Pro on iPhone/iPad (docs/PRO.md): free is the basic monitor, everything else is Pro,
-/// no grandfathering. StoreKit facts are faked, so purchase, restore and the cached answer are
+/// and people who bought Blip while it was paid have Pro. StoreKit facts are faked, so purchase, restore and the cached answer are
 /// exercised without the App Store. Gates read `MobilePro.defaults`, which tests point at an
 /// isolated suite through `ProTestEnv`.
 private actor FakeFacts: ProStoreFacts {
@@ -19,6 +19,11 @@ private actor FakeFacts: ProStoreFacts {
     }
     func sync() async {}
     func set(purchased value: Bool) { purchased = value }
+}
+
+private struct FakeOriginal: ProOriginalPurchaseFacts {
+    let date: Date
+    func originalPurchase() async -> OriginalPurchase? { OriginalPurchase(date: date, isProduction: true) }
 }
 
 private actor FakeSuite: ProSuiteFacts {
@@ -131,9 +136,19 @@ final class MobileProTests: XCTestCase {
         XCTAssertNil(ProCache.source(d))
     }
 
-    func testThereIsNoGrandfathering() async {
-        // An old install is just a free install: only a purchase (or the Suite) unlocks.
-        let store = ProStore(defaults: defaults("old"), facts: FakeFacts())
+    func testSomeoneWhoBoughtThePaidAppHasPro() async {
+        let d = defaults("earlier")
+        let store = ProStore(defaults: d, facts: FakeFacts(),
+                             original: FakeOriginal(date: EarlierBuyer.freeSince.addingTimeInterval(-1)))
+        await store.refresh()
+        XCTAssertEqual(store.source, .earlierBuyer)
+        for feature in ProFeature.allCases { XCTAssertTrue(store.allows(feature), "\(feature)") }
+        XCTAssertEqual(ProCache.source(d), .earlierBuyer)
+    }
+
+    func testAFreeInstallIsLocked() async {
+        let store = ProStore(defaults: defaults("free"), facts: FakeFacts(),
+                             original: FakeOriginal(date: EarlierBuyer.freeSince))
         await store.refresh()
         XCTAssertFalse(store.isPro)
     }

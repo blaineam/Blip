@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Blip Pro on iPhone/iPad (docs/PRO.md: free is the basic monitor, everything else is Pro, no
-/// grandfathering). Screenshot demo mode shows the full app; everyone else asks the cached
+/// Blip Pro on iPhone/iPad (docs/PRO.md: free is the basic monitor, everything else is Pro, earlier
+/// buyers hold it). Screenshot demo mode shows the full app; everyone else asks the cached
 /// entitlement (kept fresh by ProStore at launch).
 @MainActor
 enum MobilePro {

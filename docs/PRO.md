@@ -2,7 +2,7 @@
 
 Blip is free and MIT-licensed. The free app is the basic monitor. **Blip Pro** is one optional, one-time purchase that unlocks everything else. It exists to fund new features and the fixes each new device and OS release needs. It is never required to look at your system.
 
-There is **no grandfathering**: people who had Blip before Pro got it for nothing and are owed nothing. If someone is using a feature that is now Pro, Blip tells them once, plainly, and offers two buttons: unlock Pro, or turn those features off.
+**Earlier buyers have Pro for life.** Anyone who paid for Blip on the Mac App Store while it was a paid app (first purchase before 2026-08-22) holds Blip Pro at no extra cost. People who got it free do not. If someone is using a feature that is now Pro, Blip tells them once, plainly, and offers two buttons: unlock Pro, or turn those features off.
 
 ## Honest by design
 
@@ -66,12 +66,16 @@ One-time price (set in the store and on the licensing service's checkout page, n
 
 ```
 Feature      = the table above
-Source       = none | store | license | suite          (why you have it)
+Source       = none | store | earlierBuyer | license | suite          (why you have it)
 Provider     = answers "does this device hold Blip Pro, and from which source?"
 Entitlement  = the union of providers; allows(feature) is true when any provider grants Pro
 ```
 
-The Miller Suite is one more `Provider`, no gate changes. There is no grandfather provider.
+The Miller Suite is one more `Provider`, no gate changes.
+
+### Earlier buyers
+
+`EarlierBuyerProvider` (`ProKit/BlipPro.swift`, App Store builds) reads `AppTransaction.originalPurchaseDate` and grants Pro when it is before `EarlierBuyer.freeSince`. It goes by date, not `originalAppVersion`, because 1.8.0 was on sale both before and after the app became free. Only a verified **production** transaction counts: TestFlight, App Review and Xcode builds never qualify, so they show the normal Pro screen. A verified answer is remembered for launches where the App Store does not answer.
 
 ### Miller Suite and Ultimate (free Pro)
 
