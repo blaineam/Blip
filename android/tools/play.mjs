@@ -5,18 +5,21 @@
 //   node tools/play.mjs listings [--commit]        the store text in play/listings/<language>/
 //   node tools/play.mjs images [--commit]          the icon, feature graphics and phone screenshots
 //   node tools/play.mjs bundle <file.aab> [--commit]   upload to the closed-testing track, as a draft
+//        [--release --track alpha [--track production]]   what a release tag does (android.yml): live on those tracks
 //
 // PLAY_SERVICE_ACCOUNT_JSON holds the service account's key (JSON). Every change is made inside
-// one Play "edit". Without --commit the edit is validated and thrown away. Nothing here can
-// release to production.
+// one Play "edit". Without --commit the edit is validated and thrown away. Production is reached
+// only when --track production is named together with --release, which android.yml does for a plain
+// version tag and never for an -rc.N one.
 import { createHash, createSign } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const PACKAGE = 'com.blainemiller.blip';
 // Closed testing, Play's default "Alpha" track. Its testers are the Google group set in Play Console
-// (android/PLAY_CLOSED_TESTING.md); production and internal testing are never touched.
+// (android/PLAY_CLOSED_TESTING.md); internal testing is never touched.
 const TRACK = 'alpha';
+const TRACKS = [TRACK, 'production'];
 const API = 'https://androidpublisher.googleapis.com/androidpublisher/v3';
 const UPLOAD = 'https://androidpublisher.googleapis.com/upload/androidpublisher/v3';
 const FIELDS = [['title', 'title.txt', 30], ['shortDescription', 'short_description.txt', 80], ['fullDescription', 'full_description.txt', 4000]];
@@ -120,8 +123,10 @@ async function token(account, request) {
  * Runs one command inside an edit. The edit is committed only when `commit` is true and the
  * command changes something; otherwise it is deleted, including after a failure.
  */
-export async function run({ command, commit = false, aab, listingsDir, playDir, account, request = fetch, log = console.log }) {
+export async function run({ command, commit = false, release = false, tracks = [TRACK], aab, listingsDir, playDir, account, request = fetch, log = console.log }) {
   if (!['check', 'listings', 'images', 'bundle'].includes(command)) throw new Error('use: check | listings | images | bundle <file.aab>');
+  if (tracks.some((t) => !TRACKS.includes(t))) throw new Error(`tracks: ${TRACKS.join(', ')}`);
+  if (tracks.includes('production') && !release) throw new Error('production needs --release');
   // Everything local is read first: bad input must not open an edit.
   const listings = command === 'listings' ? await readListings(listingsDir) : null;
   const bytes = command === 'bundle' ? await readFile(aab) : null;
@@ -175,8 +180,12 @@ export async function run({ command, commit = false, aab, listingsDir, playDir, 
     } else {
       const { versionCode } = await call('POST', `${UPLOAD}/applications/${PACKAGE}/edits/${id}/bundles?uploadType=media`, bytes, 'application/octet-stream');
       log(`uploaded version code ${versionCode}`);
-      // A draft: someone presses the release button in Play Console.
-      await call('PUT', `${edit}/tracks/${TRACK}`, { track: TRACK, releases: [{ status: 'draft', versionCodes: [String(versionCode)] }] });
+      // By hand it stays a draft: someone presses the release button in Play Console. A release tag makes it live.
+      const status = release ? 'completed' : 'draft';
+      for (const track of tracks) {
+        await call('PUT', `${edit}/tracks/${track}`, { track, releases: [{ status, versionCodes: [String(versionCode)] }] });
+        log(`${track}: ${status}`);
+      }
     }
     if (commit) {
       await call('POST', `${edit}:commit`);
@@ -195,14 +204,16 @@ export async function run({ command, commit = false, aab, listingsDir, playDir, 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const args = process.argv.slice(2);
   const commit = args.includes('--commit');
-  const [command, aab] = args.filter((a) => a !== '--commit');
+  const release = args.includes('--release');
+  const tracks = args.flatMap((a, i) => (args[i - 1] === '--track' ? [a] : []));
+  const [command, aab] = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--track');
   try {
     const raw = process.env.PLAY_SERVICE_ACCOUNT_JSON;
     if (!raw) throw new Error('set PLAY_SERVICE_ACCOUNT_JSON to the service account key');
     let account;
     try { account = JSON.parse(raw); } catch { throw new Error('PLAY_SERVICE_ACCOUNT_JSON is not JSON'); }
     const playDir = fileURLToPath(new URL('../play', import.meta.url));
-    await run({ command, commit, aab, account, playDir, listingsDir: `${playDir}/listings` });
+    await run({ command, commit, release, ...(tracks.length ? { tracks } : {}), aab, account, playDir, listingsDir: `${playDir}/listings` });
   } catch (error) {
     console.error(`play: ${error.message}`);
     process.exit(1);

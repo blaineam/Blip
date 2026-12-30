@@ -1,0 +1,37 @@
+# Where each release tag of this repository may go. The rule: a plain tag is for everyone, an rc is for testers only.
+# .github/workflows/release-rule.yml plays both kinds against the real workflows and fails when a tester tag reaches
+# anything marked "everyone", when a plain tag misses one, or when something is sent to a place not listed here.
+repository: blaineam/Blip
+files:
+  "*/release": [dist/Blip-windows-x86_64-pc-windows-msvc/Blip.exe, dist/Blip-linux-x64.tar.gz]
+  "android/publish": [dist/Blip-android.apk]
+  "android/play": [bundle/Blip-android.aab]
+build_steps:
+  - "android/release: Build the signed APK*"
+  - "android/release: Check the signature*"
+  - "linux/build: Package"
+tags:
+  - prefix: v                 # the Mac app from GitHub, and the App Store on Mac and iPhone
+    version: { file: Blip/Resources/Info.plist, match: 'CFBundleShortVersionString</key>\s*<string>([\d.]+)' }
+    destinations:
+      - { name: GitHub pre-release, who: testers, match: '^uses softprops/action-gh-release .*prerelease=true make_latest=false' }
+      - { name: GitHub release, who: everyone, match: '^uses softprops/action-gh-release .*prerelease=false make_latest=true' }
+      - { name: TestFlight, who: testers, match: 'asc-autosubmit\.mjs .*--testflight-only' }
+      - { name: App Review on the Mac, who: everyone, match: 'asc-autosubmit\.mjs .*--platforms MAC_OS' }
+      - { name: App Review on iPhone, who: everyone, match: 'asc-autosubmit\.mjs .*--platforms IOS' }
+      - { name: next version on main, who: everyone, match: '^git push origin HEAD:main' }
+  - prefix: windows-v         # the Microsoft Store package is sent by hand, from a plain version only
+    destinations:
+      - { name: GitHub pre-release, who: testers, match: '^gh release create .*--prerelease --latest=false' }
+      - { name: GitHub release, who: everyone, match: '^gh release create .*--latest=false' }
+  - prefix: linux-v
+    destinations:
+      - { name: GitHub pre-release, who: testers, match: '^gh release create .*--prerelease --latest=false' }
+      - { name: GitHub release, who: everyone, match: '^gh release create .*--latest=false' }
+  - prefix: android-v
+    variables: [{ BLIP_PLAY_PRODUCTION: 'true' }]
+    destinations:
+      - { name: GitHub pre-release, who: testers, match: '^gh release create .*--prerelease --latest=false' }
+      - { name: GitHub release, who: everyone, match: '^gh release create .*--latest=false' }
+      - { name: Google Play production, who: everyone, match: 'play\.mjs bundle .*--track production' }
+      - { name: Google Play closed test, who: testers, match: 'play\.mjs bundle .*--track alpha --commit' }

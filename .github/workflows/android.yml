@@ -33,6 +33,20 @@ permissions:
   contents: read
 
 jobs:
+  # The tag decides who gets a version (blaineam/ark, release/): X.Y.Z everyone, X.Y.Z-rc.N testers only.
+  # Any other release tag is refused here, before anything goes out.
+  channel:
+    name: Who gets this version
+    runs-on: ubuntu-latest
+    outputs:
+      production: ${{ steps.c.outputs.production }}
+      version: ${{ steps.c.outputs.version }}
+    steps:
+      - id: c
+        uses: blaineam/ark/release@2928728f403962702b1f021f1ba82784c17119c5 # release-tags
+        with:
+          prefix: android-v
+
   build:
     runs-on: ubuntu-24.04
     env:
@@ -176,7 +190,7 @@ jobs:
           retention-days: 7
 
   release:
-    needs: [build, smoke]
+    needs: [channel, build, smoke]
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/android-v')
     runs-on: ubuntu-24.04
     steps:
@@ -306,8 +320,8 @@ jobs:
           path: dist/
           retention-days: 5
 
-  draft:
-    needs: release
+  publish:
+    needs: [channel, release]
     if: startsWith(github.ref, 'refs/tags/android-v')
     runs-on: ubuntu-24.04
     permissions:
@@ -320,16 +334,56 @@ jobs:
           name: android-release-files
           path: dist
 
-      # A draft, and never "Latest" (that is the Mac app): publishing is a person's decision.
-      - name: Draft the GitHub prerelease
+      # A plain version is a full release, an rc or a beta a prerelease. Never "Latest": that is the Mac app.
+      - name: Publish the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          PRODUCTION: ${{ needs.channel.outputs.production }}
+          VERSION: ${{ needs.channel.outputs.version }}
         run: |
+          kind=(); [ "$PRODUCTION" = true ] || kind=(--prerelease)
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" dist/* --clobber
           else
             gh release create "$GITHUB_REF_NAME" dist/* \
-              --draft --prerelease --latest=false --verify-tag \
-              --title "Blip for Android ${GITHUB_REF_NAME#android-v}" \
+              "${kind[@]}" --latest=false --verify-tag \
+              --title "Blip for Android $VERSION" \
               --notes-file android/RELEASE_NOTES.md
           fi
+
+  # The free Google Play edition (checked by check-play-purity.sh above). Both kinds of tag go to the closed test.
+  # A plain version goes to production too, once Google has opened production for Blip and the repository variable
+  # BLIP_PLAY_PRODUCTION is 'true'.
+  play:
+    needs: [channel, publish]
+    if: startsWith(github.ref, 'refs/tags/android-v')
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: play # Play allows one open edit per app
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
+        with:
+          node-version: '22'
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8
+        with:
+          name: Blip-android-play-bundle
+          path: bundle
+
+      - name: Google Play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          PRODUCTION: ${{ needs.channel.outputs.production }}
+          PRODUCTION_OPEN: ${{ vars.BLIP_PLAY_PRODUCTION }}
+        run: |
+          set -euo pipefail
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then echo "::notice title=Google Play skipped::PLAY_SERVICE_ACCOUNT_JSON is not set"; exit 0; fi
+          args=(--track alpha)
+          if [ "$PRODUCTION" = true ]; then
+            if [ "$PRODUCTION_OPEN" = true ]; then args+=(--track production)
+            else echo "::notice title=Google Play production skipped::BLIP_PLAY_PRODUCTION is not 'true'; this version went to the closed test only"; fi
+          fi
+          node android/tools/play.mjs bundle bundle/*.aab --release "${args[@]}" --commit

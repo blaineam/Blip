@@ -5,7 +5,8 @@ name: apple-store
 # iOS (also com.blainemiller.Blip / IOS) — ONE universal-purchase app record for both.
 #   vX.Y.Z      → find/start the Xcode Cloud build of this commit, wait, create the ASC version,
 #                 set What's New from appstore-metadata*.md (all locales), attach, submit.
-#   vX.Y.Z-rc.N → nothing (TestFlight already gets every push).
+#   vX.Y.Z-rc.N → TestFlight only: the tagged commit's build is found or started, and testers have it.
+# The tag is read by the rule every app shares (blaineam/ark, release/).
 # Gated on the ASC API secrets; skips green with a notice until they exist.
 #   ASC_API_KEY_ID / ASC_API_ISSUER_ID / ASC_API_KEY_P8   (App Manager key)
 # Optional variable: APPLE_STORE_SUBMIT="false" → attach but don't press submit.
@@ -41,8 +42,8 @@ jobs:
   meta:
     runs-on: ubuntu-latest
     outputs:
-      version: ${{ steps.v.outputs.version }}
-      is_rc: ${{ steps.v.outputs.is_rc }}
+      version: ${{ steps.channel.outputs.core }}
+      is_rc: ${{ steps.channel.outputs.testers }}
       commit: ${{ steps.v.outputs.commit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -60,16 +61,17 @@ jobs:
             [ "$REF_TYPE" = "tag" ] || { echo "::error::run this from a v* tag, or pass a version"; exit 1; }
             raw="$REF_NAME"
           fi
-          version="${raw#v}"
-          core="${version%%-rc.*}"
-          is_rc=false; [ "$core" != "$version" ] && is_rc=true
-          printf '%s' "$core" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::'$raw' is not X.Y.Z (optionally -rc.N)"; exit 1; }
-          [ "$core" = "$asc" ] || { echo "::error::Version drift: tag says '$core' but Info.plist says '$asc'."; exit 1; }
           commit="${INPUT_COMMIT:-}"
           if [ -z "$commit" ]; then commit="$(git rev-parse "${GITHUB_SHA}^{commit}")"; fi
-          echo "version=$core" >> "$GITHUB_OUTPUT"
-          echo "is_rc=$is_rc" >> "$GITHUB_OUTPUT"
+          echo "tag=v${raw#v}" >> "$GITHUB_OUTPUT"
+          echo "project=$asc" >> "$GITHUB_OUTPUT"
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      # Refuses anything but vX.Y.Z and vX.Y.Z-rc.N, and a tag that isn't for the version in Info.plist.
+      - id: channel
+        uses: blaineam/ark/release@2928728f403962702b1f021f1ba82784c17119c5 # release-tags
+        with:
+          ref: refs/tags/${{ steps.v.outputs.tag }}
+          version: ${{ steps.v.outputs.project }}
 
   submit-mac:
     needs: meta

@@ -1,6 +1,7 @@
 # Google Play, by hand only: nothing here runs on a push or a pull request, so the publishing
 # key is never available to proposed code. The service account can reach only Blip, and
-# android/tools/play.mjs cannot release to production. Bundles go to the closed-testing track (Alpha),
+# this workflow cannot release to production (a plain android-vX.Y.Z tag can: see android.yml).
+# Bundles go to the closed-testing track (Alpha),
 # whose testers are the Apps By Blaine Testers Google group: see android/PLAY_CLOSED_TESTING.md.
 name: Play
 

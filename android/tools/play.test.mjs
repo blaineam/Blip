@@ -74,6 +74,21 @@ test('a bundle goes to closed testing as a draft, never to production or interna
   assert.ok(!g.names().some((c) => c.includes('production')));
 });
 
+test('a release tag makes the bundle live, and reaches production only when it is named', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'aab-'));
+  await writeFile(join(dir, 'a.aab'), 'bytes');
+  const go = async (opts) => { const g = google(); await run({ command: 'bundle', aab: join(dir, 'a.aab'), commit: true, account, request: g.request, log: quiet, ...opts }); return g.calls.filter((c) => c.call.includes('/tracks/')); };
+  const rc = await go({ release: true, tracks: ['alpha'] });
+  assert.deepEqual(rc.map((c) => c.call.split('/').at(-1)), ['alpha']);
+  assert.equal(JSON.parse(rc[0].body).releases[0].status, 'completed');
+  const plain = await go({ release: true, tracks: ['alpha', 'production'] });
+  assert.deepEqual(plain.map((c) => c.call.split('/').at(-1)), ['alpha', 'production']);
+  const none = google();
+  await assert.rejects(run({ command: 'bundle', aab: join(dir, 'a.aab'), tracks: ['production'], account, request: none.request, log: quiet }), /needs --release/);
+  await assert.rejects(run({ command: 'bundle', aab: join(dir, 'a.aab'), release: true, tracks: ['internal'], account, request: none.request, log: quiet }), /tracks:/);
+  assert.equal(none.calls.length, 0);
+});
+
 test('a failed change is never committed and its edit is deleted', async () => {
   const g = google('/listings/fr-FR');
   await assert.rejects(run({ command: 'listings', listingsDir, commit: true, account, request: g.request, log: quiet }), /403 no/);

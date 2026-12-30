@@ -1,6 +1,6 @@
 # Cut a release from the Actions dialog (ported from Haven).
 #   version: X.Y.Z → full release: notarized DMG on GH + Mac App Store submit
-#   rc: N          → vX.Y.Z-rc.N: prerelease DMG only (TestFlight already has every push)
+#   rc: N          → vX.Y.Z-rc.N: testers only (prerelease DMG, TestFlight)
 # The tag is pushed with the default token (which never auto-triggers workflows), then each
 # pipeline is dispatched AT THE TAG REF so ref_type=='tag' logic behaves as a hand-pushed tag.
 name: cut-release
@@ -38,7 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::version must be X.Y.Z"; exit 1; }
-          [[ -z "$RC" || "$RC" =~ ^[0-9]+$ ]] || { echo "::error::rc must be a number"; exit 1; }
+          [[ -z "$RC" || "$RC" =~ ^[1-9][0-9]*$ ]] || { echo "::error::rc must be a number from 1"; exit 1; }
           TAG="v$V"; [ -n "$RC" ] && TAG="v$V-rc.$RC"
           git rev-parse -q --verify "refs/tags/$TAG" >/dev/null && { echo "::error::$TAG already exists"; exit 1; }
           if [ -z "$RC" ]; then
