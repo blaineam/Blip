@@ -324,6 +324,7 @@ targets:
     settings:
       base:
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) BLIP_WIDGET_TESTS"
+        GENERATE_INFOPLIST_FILE: YES
 
   # ---------- iOS/iPadOS UI tests (XCUITest against BlipMobile in -UITestMode) ----------
   BlipMobileUITests:

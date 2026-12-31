@@ -305,6 +305,8 @@ struct ProBadge: View {
     }
 }
 
+// The locked rows and the upgrade notice are Mac views.
+#if os(macOS)
 /// A compact "this is part of Blip Pro" row for the narrow detail panels. Tapping it opens
 /// the Pro tab in Settings (the panels are transient and cannot host a sheet).
 struct ProLockedRow: View {
@@ -381,6 +383,7 @@ enum ProMigrationCopy {
         }
     }
 }
+#endif
 
 // MARK: - Design pieces
 

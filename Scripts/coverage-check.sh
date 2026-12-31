@@ -12,6 +12,7 @@
 # Exclusions are explicit by design — never silent:
 #   - the test bundle (BlipTests.xctest)
 #   - Vendor/: the vendored MillerSuite package, not Blip's code
+#   - SourcePackages/: dependency checkouts (MillerKit), tested in their own repos
 #   - Views/ + App/: SwiftUI view bodies and the menu-bar app shell
 #     (NSStatusItem/popover/panel plumbing) — only ever exercised by a live
 #     UI session, not unit-testable logic
@@ -88,6 +89,7 @@ d = json.load(open(sys.argv[2]))
 EXCLUDE = [
     "*/BlipTests/*",
     "*/Vendor/*",
+    "*/SourcePackages/*",
     "*/Blip/Sources/Views/*",
     "*/Blip/Sources/App/*",
     "*/Blip/Sources/Services/*",
