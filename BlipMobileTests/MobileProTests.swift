@@ -13,9 +13,9 @@ private actor FakeFacts: ProStoreFacts {
     init(purchased: Bool = false) { self.purchased = purchased }
     func hasVerifiedPurchase() async -> Bool { purchased }
     func displayPrice() async -> String? { price }
-    func purchase() async throws -> Bool {
+    func purchase() async throws -> SuitePurchaseOutcome {
         if buyWorks { purchased = true }
-        return buyWorks
+        return buyWorks ? .purchased : .cancelled
     }
     func sync() async {}
     func set(purchased value: Bool) { purchased = value }

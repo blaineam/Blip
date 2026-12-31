@@ -74,7 +74,21 @@ struct SuiteListing: Equatable, Sendable, Identifiable {
     var id: String { plan.productID }
 }
 
-enum SuitePurchaseOutcome: Sendable { case purchased, pending, unverified, cancelled }
+enum SuitePurchaseOutcome: Sendable {
+    case purchased, pending, unverified, cancelled
+    /// The store returned no such product, so nothing was asked of the person.
+    case unavailable
+
+    /// What to tell the person, or nil when there is nothing to say.
+    var message: String? {
+        switch self {
+        case .pending: return String(localized: "The purchase is waiting for approval.")
+        case .unverified: return String(localized: "The purchase could not be verified.")
+        case .unavailable: return String(localized: "This purchase is not available right now. Try again in a moment.")
+        case .purchased, .cancelled: return nil
+        }
+    }
+}
 
 /// StoreKit facts for the plans, behind a protocol so tests drive the screen and the gate.
 protocol SuiteStoreFacts: Sendable {
@@ -122,7 +136,7 @@ struct StoreKitSuitePlanFacts: SuiteStoreFacts {
     }
 
     func purchase(_ plan: SuitePlans.Plan) async throws -> SuitePurchaseOutcome {
-        guard let product = try await Product.products(for: [plan.productID]).first else { return .unverified }
+        guard let product = try await Product.products(for: [plan.productID]).first else { return .unavailable }
         switch try await product.purchase() {
         case .success(.verified(let tx)):
             await tx.finish()
@@ -157,6 +171,9 @@ final class SuitePlansStore: ObservableObject {
 
     private let facts: SuiteStoreFacts
     private let membership: ProSuiteFacts?
+    /// Refreshes numbered in the order they were asked for, and the newest one applied.
+    private var started = 0
+    private var applied = 0
 
     init(facts: SuiteStoreFacts, membership: ProSuiteFacts? = nil) {
         self.facts = facts
@@ -177,32 +194,40 @@ final class SuitePlansStore: ObservableObject {
         SuitePlans.canBuy(plan, ownedIDs: ownedIDs, member: isMember, memberPlan: memberPlan)
     }
 
+    /// Nothing is published until the membership has answered too: a plan shown before that
+    /// could be one the person already has.
     func refresh() async {
-        ownedIDs = await facts.ownedIDs()
+        started += 1
+        let mine = started
+        let owned = await facts.ownedIDs()
         let loaded = await facts.listings()
+        let member = await membership?.covers() ?? false
+        let plan = member ? await membership?.plan() : nil
+        guard mine > applied else { return }
+        applied = mine
+        ownedIDs = owned
+        isMember = member
+        memberPlan = plan
         // A later failed load keeps what was already shown.
         if !loaded.isEmpty { listings = loaded }
-        isMember = await membership?.covers() ?? false
-        memberPlan = isMember ? await membership?.plan() : nil
     }
 
     /// Buys a plan; `onChange` lets the Pro store re-read what unlocks.
     @discardableResult
     func buy(_ plan: SuitePlans.Plan, onChange: @MainActor () async -> Void) async -> SuitePurchaseOutcome? {
-        guard canBuy(plan) else { return nil }
         isWorking = true
         defer { isWorking = false }
+        // Never decide what may be sold before knowing what is already held.
+        if applied == 0 { await refresh() }
+        guard canBuy(plan) else { return nil }
         message = nil
         do {
             let outcome = try await facts.purchase(plan)
-            switch outcome {
-            case .purchased:
+            if outcome == .purchased {
                 await refresh()
                 await onChange()
-            case .pending: message = String(localized: "The purchase is waiting for approval.")
-            case .unverified: message = String(localized: "The purchase could not be verified.")
-            case .cancelled: break
             }
+            message = outcome.message
             return outcome
         } catch {
             message = error.localizedDescription

@@ -20402,6 +20402,58 @@
         }
       }
     },
+    "This purchase is not available right now. Try again in a moment." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Kauf ist gerade nicht verfügbar. Versuche es gleich noch einmal."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta compra no está disponible ahora mismo. Inténtalo de nuevo en un momento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cet achat n’est pas disponible pour le moment. Réessayez dans un instant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo acquisto non è disponibile al momento. Riprova tra poco."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "現在この購入はご利用いただけません。しばらくしてからもう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "지금은 이 구입을 할 수 없습니다. 잠시 후 다시 시도해 주세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta compra não está disponível agora. Tente novamente em instantes."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "此项目暂时无法购买。请稍后再试。"
+          }
+        }
+      }
+    },
     "Time" : {
       "localizations" : {
         "de" : {
@@ -23573,6 +23625,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已写入"
+          }
+        }
+      }
+    },
+    "Your current subscription was bought in another app. Ultimate here does not replace it: it keeps renewing until you cancel it in your Apple Account settings." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dein aktuelles Abo wurde in einer anderen App gekauft. Ultimate hier ersetzt es nicht: Es verlängert sich weiter, bis du es in den Einstellungen deines Apple Accounts kündigst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu suscripción actual se compró en otra app. Ultimate comprado aquí no la sustituye: se sigue renovando hasta que la canceles en los ajustes de tu cuenta de Apple."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre abonnement actuel a été souscrit dans une autre app. Ultimate pris ici ne le remplace pas : il continue de se renouveler jusqu’à ce que vous le résiliiez dans les réglages de votre compte Apple."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L’abbonamento attuale è stato acquistato in un’altra app. Ultimate acquistato qui non lo sostituisce: continua a rinnovarsi finché non lo annulli nelle impostazioni dell’account Apple."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "現在のサブスクリプションは別のアプリで購入されたものです。ここで Ultimate を購入しても置き換わらず、Apple アカウント設定で解約するまで更新されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "현재 구독은 다른 앱에서 구입한 것입니다. 여기서 Ultimate를 구입해도 대체되지 않으며, Apple 계정 설정에서 취소할 때까지 계속 갱신됩니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua assinatura atual foi feita em outro app. O Ultimate comprado aqui não a substitui: ela continua sendo renovada até você cancelá-la nos ajustes da Conta Apple."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "你当前的订阅是在另一个 App 中购买的。在此购买 Ultimate 不会替换它：它会继续续订，直到你在 Apple 账户设置中取消。"
           }
         }
       }

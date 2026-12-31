@@ -9,7 +9,7 @@ Blip Stats
 System Stats & Bench
 
 ## description
-Blip is a featherlight system monitor that lives in your menu bar. One click shows everything happening inside your Mac — CPU load, memory pressure, disk activity, network speeds, and more. No clutter, no subscriptions, no bloat. It uses about 42 MB of memory.
+Blip is a featherlight system monitor that lives in your menu bar. One click shows everything happening inside your Mac — CPU load, memory pressure, disk activity, network speeds, and more. No clutter, no bloat. It uses about 42 MB of memory.
 
 What you get:
 

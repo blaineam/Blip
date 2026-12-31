@@ -23,7 +23,7 @@ import StoreKit
 protocol ProStoreFacts: Sendable {
     func hasVerifiedPurchase() async -> Bool
     func displayPrice() async -> String?
-    func purchase() async throws -> Bool
+    func purchase() async throws -> SuitePurchaseOutcome
     func sync() async
 }
 
@@ -37,13 +37,17 @@ struct StoreKitFacts: ProStoreFacts {
     func displayPrice() async -> String? {
         try? await Product.products(for: [ProAccess.productID]).first?.displayPrice
     }
-    func purchase() async throws -> Bool {
-        guard let product = try await Product.products(for: [ProAccess.productID]).first else { return false }
-        if case .success(.verified(let tx)) = try await product.purchase() {
+    func purchase() async throws -> SuitePurchaseOutcome {
+        guard let product = try await Product.products(for: [ProAccess.productID]).first else { return .unavailable }
+        switch try await product.purchase() {
+        case .success(.verified(let tx)):
             await tx.finish()
-            return true
+            return .purchased
+        case .success(.unverified): return .unverified
+        case .pending: return .pending
+        case .userCancelled: return .cancelled
+        @unknown default: return .cancelled
         }
-        return false
     }
     func sync() async { try? await AppStore.sync() }
 }
@@ -222,14 +226,26 @@ final class ProStore: ObservableObject {
         #endif
     }
 
-    func buy() async {
-        #if APPSTORE || os(iOS)
-        guard let facts else { return }
+    #if APPSTORE || os(iOS)
+    /// Buys Blip Pro. Anything but a purchase or a cancel leaves a `message`; nil means it
+    /// failed with an error, which is the message.
+    @discardableResult
+    func buy() async -> SuitePurchaseOutcome? {
+        guard let facts else { return nil }
         isWorking = true
         defer { isWorking = false }
-        do { if try await facts.purchase() { await refresh() } } catch { message = error.localizedDescription }
-        #endif
+        message = nil
+        do {
+            let outcome = try await facts.purchase()
+            if outcome == .purchased { await refresh() }
+            message = outcome.message
+            return outcome
+        } catch {
+            message = error.localizedDescription
+            return nil
+        }
     }
+    #endif
 
     func restore() async {
         isWorking = true

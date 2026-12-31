@@ -11,7 +11,7 @@ Blip Stats
 Statistiche di sistema e bench
 
 ## description
-Blip è un monitor di sistema leggerissimo che vive nella barra dei menu. Un clic mostra tutto ciò che accade dentro il tuo Mac: carico della CPU, pressione della memoria, attività del disco, velocità di rete e altro ancora. Nessun disordine, nessun abbonamento, nessun peso inutile.
+Blip è un monitor di sistema leggerissimo che vive nella barra dei menu. Un clic mostra tutto ciò che accade dentro il tuo Mac: carico della CPU, pressione della memoria, attività del disco, velocità di rete e altro ancora. Nessun disordine, nessun peso inutile.
 
 Cosa include:
 

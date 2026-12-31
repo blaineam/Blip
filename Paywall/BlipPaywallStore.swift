@@ -75,8 +75,25 @@ final class BlipPaywallStore: SuiteShowcaseStore {
         return out
     }
 
+    /// Each app sells its own subscriptions, so Ultimate bought here does not replace a plan
+    /// that renews through another app. Said wherever such an Ultimate subscription is for sale.
+    private var otherSubscriptionNote: String? {
+        guard isMember, memberPlan?.isLifetime == false,
+              !ownedIDs.contains(where: { SuitePlans.Plan(productID: $0)?.isSubscription == true }),
+              offers.contains(where: { !$0.owned && $0.bundle == .ultimate && $0.term != .once })
+        else { return nil }
+        return String(localized: "Your current subscription was bought in another app. Ultimate here does not replace it: it keeps renewing until you cancel it in your Apple Account settings.")
+    }
+
     var busy: Bool { proWorking || plansWorking }
-    var message: String? { restoreMessage ?? proMessage ?? plansMessage }
+    var message: String? { restoreMessage ?? proMessage ?? plansMessage ?? otherSubscriptionNote }
+
+    /// The stores outlive the screen; what they last said does not belong to its next visit.
+    func forgetMessages() {
+        restoreMessage = nil
+        pro.message = nil
+        plans.message = nil
+    }
 
     func load() async {
         await pro.refresh()
@@ -85,29 +102,30 @@ final class BlipPaywallStore: SuiteShowcaseStore {
     }
 
     func buy(_ id: String) async -> SuiteShowcaseOutcome {
-        restoreMessage = nil
-        pro.message = nil
-        if id == ProAccess.productID {
-            await pro.buy()
-            if pro.isPro { return .bought }
-            return pro.message == nil ? .cancelled : .failed
-        }
+        forgetMessages()
+        if id == ProAccess.productID { return Self.outcome(await pro.buy()) }
         guard let plan = SuitePlans.Plan(productID: id) else { return .failed }
-        switch await plans.buy(plan, onChange: { [pro] in await pro.refresh() }) {
+        return Self.outcome(await plans.buy(plan, onChange: { [pro] in await pro.refresh() }))
+    }
+
+    private static func outcome(_ purchase: SuitePurchaseOutcome?) -> SuiteShowcaseOutcome {
+        switch purchase {
         case .purchased: return .bought
         case .pending: return .pending
         case .cancelled: return .cancelled
-        case .unverified, nil: return .failed
+        case .unverified, .unavailable, nil: return .failed
         }
     }
 
     /// One App Store sync, which covers Blip Pro and the plans.
     func restore() async {
-        pro.message = nil
-        restoreMessage = nil
+        forgetMessages()
         await plans.restore(onChange: { [pro] in await pro.refresh() })
         // The plans alone would report "nothing found" to someone who holds Blip Pro.
-        if pro.isPro { restoreMessage = String(localized: "Purchases restored.") }
+        if pro.isPro {
+            plans.message = nil
+            restoreMessage = String(localized: "Purchases restored.")
+        }
     }
 }
 #endif

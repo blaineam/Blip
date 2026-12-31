@@ -11,7 +11,7 @@ Blip Stats
 Systemwerte & Bench
 
 ## description
-Blip ist ein federleichter Systemmonitor, der in deiner Menüleiste lebt. Ein Klick zeigt alles, was in deinem Mac passiert – CPU-Last, Speicherauslastung, Festplattenaktivität, Netzwerkgeschwindigkeit und mehr. Kein Ballast, keine Abos.
+Blip ist ein federleichter Systemmonitor, der in deiner Menüleiste lebt. Ein Klick zeigt alles, was in deinem Mac passiert – CPU-Last, Speicherauslastung, Festplattenaktivität, Netzwerkgeschwindigkeit und mehr. Kein Ballast, kein Schnickschnack.
 
 Das steckt drin:
 

@@ -27,6 +27,7 @@ struct BlipPlansView: View {
             accountBar
         }
         .background(Color(red: 0.031, green: 0.071, blue: 0.188).ignoresSafeArea())
+        .onAppear { store.forgetMessages() }
         // An offer code or a purchase approved later arrives here.
         .task {
             for await result in Transaction.updates {

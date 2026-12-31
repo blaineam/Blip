@@ -198,7 +198,7 @@
   "android-is-a-closed.c10b01": "Android 是封闭测试版",
   "join-the-apps-by.c10b02": "要从 Google Play 在 Android 上安装 Blip：<br>1. 使用你手机上 Google Play 所用的 Google 账号<a href=\"https://groups.google.com/g/appsbyblaine-testers\">加入 Apps By Blaine Testers 群组</a>。<br>2. 用同一账号<a href=\"https://play.google.com/apps/testing/com.blainemiller.blip\">在 Google Play 上加入测试</a>。<br>3. 从 Google Play 安装 Blip。<br>请保持参与 14 天，这是 Google 对封闭测试的要求。不想使用 Google Play？<a href=\"https://github.com/blaineam/blip/releases/tag/android-v2.1.0-rc.3\">GitHub 上的 APK</a>仍可使用。",
   "a-featherlight-system-monitor.10f114": "住在 Mac 菜单栏里的轻量系统监视器，现在也来到了 iPhone 和 iPad。开源、小巧，基础功能免费。",
-  "blip-s-basic-monitor.c8329e": "Blip 的基本监视器免费——没有广告、没有跟踪、没有订阅。如果它在你的 Mac 上赢得了一席之地，欢迎资助接下来的开发。",
+  "blip-s-basic-monitor.c8329e": "Blip 的基本监视器免费——没有广告、没有跟踪，也永远不需要订阅。如果它在你的 Mac 上赢得了一席之地，欢迎资助接下来的开发。",
   "blip-pro-an-optional.50c083": "Blip Pro 是可选的一次性购买，解锁基本监视器之外的全部功能，并支持接下来的开发。基础功能保持免费，源码公开，任何人都可以自行构建。",
   "blip-pro-is-an.5d1a65": "Blip Pro 是可选的一次性购买：在 App Store 中为 App 内购买，Windows 和 Linux 版以及自行安装的 Android APK 则使用许可证密钥。它包含不限次数与定时的速度测试、网线测速、路由追踪与跳点地图、保持唤醒、磁盘健康、外置磁盘、单色与自定义颜色、历史记录与导出、全部快捷指令操作与 CLI 命令，以及结束进程。Mac 直接下载版和 Homebrew cask 没有 Pro。如果你在 Blip 改为免费之前已在 Mac App Store 购买，Blip Pro 将永久归你所有。其他用户：如果你在使用现已属于 Pro 的功能，Blip 会询问一次是解锁还是关闭。Blip 是一个人作为业余爱好（而非全职工作）开发的 24 多款 App 之一，你的支持将用于开发新功能，以及应对每款新设备和每次系统更新所需的修复。无论如何，App 都会照常可用。",
   "free-basics-open-source.07b7ce": "基础免费，开源",

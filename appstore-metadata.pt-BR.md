@@ -11,7 +11,7 @@ Blip Stats
 Estatísticas e Bench
 
 ## description
-O Blip é um monitor de sistema ultraleve que vive na sua barra de menus. Um clique mostra tudo o que acontece dentro do seu Mac — CPU, memória, disco, rede e muito mais. Sem bagunça, sem assinaturas, sem excessos.
+O Blip é um monitor de sistema ultraleve que vive na sua barra de menus. Um clique mostra tudo o que acontece dentro do seu Mac — CPU, memória, disco, rede e muito mais. Sem bagunça, sem excessos.
 
 O que você recebe:
 

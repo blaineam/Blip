@@ -13,6 +13,10 @@
 - **Building:** `Scripts/sync-paywall-art.sh` (run by xcodegen) copies the private bundle pictures and app list into the git-ignored `Paywall/Private/`. Store archives need them.
 - **Fixed (Mac): sections closing themselves on smaller screens.** Opening Speed Test or Traceroute could make the panel tall enough to scroll, which rebuilt it and collapsed the section again. The panel now keeps one scroll view, so what you open stays open.
 - **Fixed: a slow purchase check could overwrite a newer one** and lock Blip Pro again until the next check.
+- **Fixed: a member could be offered a plan they already had** while the membership was still being read. Plans now appear only once it has answered.
+- **Fixed: Blip Pro waiting for approval, unverified or unavailable** now says so instead of doing nothing.
+- A Suite subscriber whose plan renews through another app is told that Ultimate bought in Blip does not replace it. Old messages no longer reappear when the plans screen is opened again.
+- The App Store descriptions and website no longer say there are no subscriptions.
 - The direct download and Homebrew builds are unchanged: they sell nothing.
 
 ## Windows 2.1.7, Linux 2.1.7 beta 1, Android 2.1.7 rc 1: release texts say what is free and what is Blip Pro
