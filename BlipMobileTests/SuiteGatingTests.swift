@@ -111,8 +111,10 @@ final class SuiteGatingTests: XCTestCase {
     // MARK: The plans screen's store
 
     private func paywall(_ name: String, owned: Set<String> = [], original: ProOriginalPurchaseFacts? = nil) -> BlipPaywallStore {
-        BlipPaywallStore(pro: ProStore(defaults: defaults(name), facts: PricedPro(), original: original),
-                         plans: SuitePlansStore(facts: FakePlans(owned: owned, loaded: listings)))
+        // Both read the same plans, as they do in the app: a plan bought here unlocks Blip Pro.
+        let facts = FakePlans(owned: owned, loaded: listings)
+        return BlipPaywallStore(pro: ProStore(defaults: defaults(name), facts: PricedPro(), plans: facts, original: original),
+                                plans: SuitePlansStore(facts: facts))
     }
 
     func testThePlansScreenSellsBlipProAndTheFivePlans() async {
