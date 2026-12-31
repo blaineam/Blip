@@ -11,6 +11,7 @@
 # deduplicated per source file, MINUS the explicit exclusions below.
 # Exclusions are explicit by design — never silent:
 #   - the test bundle (BlipTests.xctest)
+#   - Vendor/: the vendored MillerSuite package, not Blip's code
 #   - Views/ + App/: SwiftUI view bodies and the menu-bar app shell
 #     (NSStatusItem/popover/panel plumbing) — only ever exercised by a live
 #     UI session, not unit-testable logic
@@ -86,6 +87,7 @@ min_cov = float(sys.argv[1])
 d = json.load(open(sys.argv[2]))
 EXCLUDE = [
     "*/BlipTests/*",
+    "*/Vendor/*",
     "*/Blip/Sources/Views/*",
     "*/Blip/Sources/App/*",
     "*/Blip/Sources/Services/*",

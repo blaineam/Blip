@@ -117,6 +117,8 @@ struct ProSheet: View {
     }
     #endif
 
+    // iPhone and iPad show BlipPlansView instead of everything below.
+    #if os(macOS)
     // MARK: Hero
 
     private var hero: some View {
@@ -260,6 +262,7 @@ struct ProSheet: View {
             .shadow(color: ProPalette.blue.opacity(scheme == .dark ? 0.35 : 0.30), radius: 14, y: 6)
             .contentShape(Rectangle())
     }
+    #endif
 
     static var supportNote: LocalizedStringKey {
         "Blip Pro is completely optional. Blip is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the app keeps working either way."
@@ -394,6 +397,7 @@ enum ProPalette {
     static func tint(_ i: Int) -> Color { tints[i % tints.count] }
 }
 
+#if os(macOS)
 private struct ProBackdrop: View {
     let reduceMotion: Bool
     @Environment(\.colorScheme) private var scheme
@@ -584,3 +588,4 @@ private struct MenuBarPreview: View {
         }
     }
 }
+#endif

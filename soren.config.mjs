@@ -48,6 +48,7 @@ export default {
       xcodegen: true,
       description: 'BlipTests unit suite (Blip scheme, macOS, direct build)',
       coverageFloor: 80, // ratchet up, never down; measured 82.1% 2026-10-13 gate pass (368 tests)
+      coverageExclude: ['MillerSuite'], // the vendored package (Vendor/MillerSuite), not Blip's code
       tags: ['regression'],
     },
 
@@ -66,6 +67,7 @@ export default {
       extraArgs: ['SWIFT_ACTIVE_COMPILATION_CONDITIONS=DEBUG APPSTORE'],
       description: 'BlipTests compiled with APPSTORE (App Store code paths, macOS)',
       coverageFloor: 80, // ratchet up, never down; measured 82.5% 2026-10-13 gate pass (329 tests)
+      coverageExclude: ['MillerSuite'], // the vendored package (Vendor/MillerSuite), not Blip's code
       tags: ['regression'],
     },
 
