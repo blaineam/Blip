@@ -12,6 +12,7 @@
 - **Miller Suite:** the vendored package is updated; plans bought in other apps are found through the standard shared keychain groups and iCloud, without reading entitlements through private calls.
 - **Building:** `Scripts/sync-paywall-art.sh` (run by xcodegen) copies the private bundle pictures and app list into the git-ignored `Paywall/Private/`. Store archives need them.
 - **Fixed (Mac): sections closing themselves on smaller screens.** Opening Speed Test or Traceroute could make the panel tall enough to scroll, which rebuilt it and collapsed the section again. The panel now keeps one scroll view, so what you open stays open.
+- **Fixed: a slow purchase check could overwrite a newer one** and lock Blip Pro again until the next check.
 - The direct download and Homebrew builds are unchanged: they sell nothing.
 
 ## Windows 2.1.7, Linux 2.1.7 beta 1, Android 2.1.7 rc 1: release texts say what is free and what is Blip Pro

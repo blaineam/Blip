@@ -26,6 +26,21 @@ private struct FakeOriginal: ProOriginalPurchaseFacts {
     func originalPurchase() async -> OriginalPurchase? { OriginalPurchase(date: date, isProduction: true) }
 }
 
+/// Answers "nothing" the first time, and only when told to; "bought" every time after.
+private actor SlowThenOwned: ProProvider {
+    private(set) var calls = 0
+    private var waiting: CheckedContinuation<Void, Never>?
+
+    func grant() async -> ProSource? {
+        calls += 1
+        guard calls == 1 else { return .store }
+        await withCheckedContinuation { waiting = $0 }
+        return nil
+    }
+
+    func releaseFirst() { waiting?.resume() }
+}
+
 private actor FakeSuite: ProSuiteFacts {
     var covered: Bool
     init(covered: Bool) { self.covered = covered }
@@ -68,6 +83,20 @@ final class MobileProTests: XCTestCase {
     }
 
     // MARK: The store
+
+    /// A slow refresh that finishes after a newer one must not relock what the newer one found.
+    func testAnOlderRefreshNeverOverwritesANewerOne() async {
+        let store = ProStore(defaults: defaults("stale"), facts: FakeFacts())
+        let provider = SlowThenOwned()
+        store.register(provider)
+        let older = Task { await store.refresh() }
+        while await provider.calls == 0 { await Task.yield() }
+        await store.refresh()
+        XCTAssertEqual(store.source, .store)
+        await provider.releaseFirst()
+        await older.value
+        XCTAssertEqual(store.source, .store)
+    }
 
     func testNewInstallWithoutPurchaseIsLocked() async {
         let store = ProStore(defaults: defaults("new"), facts: FakeFacts())

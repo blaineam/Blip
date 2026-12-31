@@ -49,6 +49,12 @@ struct ProSheet: View {
                             .foregroundStyle(ProPalette.green)
                             .accessibilityIdentifier("ProUnlocked")
                     }
+                    if store.source == .license {
+                        Button("Remove license key") { Task { await store.removeLicence() } }
+                            .buttonStyle(.plain)
+                            .font(.footnote)
+                            .accessibilityIdentifier("ProLicenceRemove")
+                    }
                     Button { showsPlans = true } label: { ctaLabel(Text("See Blip Pro and plans")) }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("ProPlansButton")

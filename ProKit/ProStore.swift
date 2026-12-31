@@ -89,6 +89,9 @@ final class ProStore: ObservableObject {
     var isFreeOnlyBuild: Bool { ProBuild.isFreeOnlyBuild }
 
     private var providers: [ProProvider]
+    /// Refreshes numbered in the order they were asked for, and the newest one applied.
+    private var started = 0
+    private var applied = 0
     private let defaults: UserDefaults
     /// The stored licence key and revocation list (the Mac direct and Homebrew builds only use them).
     let licenceStore: ProLicenceStore
@@ -146,7 +149,11 @@ final class ProStore: ObservableObject {
 
     /// Unit tests: put the shared store in a given entitlement state (and its cache with it), so
     /// the unlocked views can be hosted. Callers restore the previous source.
-    func setSourceForTesting(_ value: ProSource?) { set(value) }
+    func setSourceForTesting(_ value: ProSource?) {
+        started += 1
+        applied = started
+        set(value)
+    }
     #endif
 
     /// Tests and the future Suite entitlement.
@@ -195,9 +202,16 @@ final class ProStore: ObservableObject {
         // fully unlocked or as the plain free app (-BlipUITestFree 1), never by the providers.
         if UITestMode.isActive { set(ProHermetic.isUnlocked ? .store : nil); return }
         #endif
+        started += 1
+        let mine = started
         var grants: [ProSource?] = []
         for p in providers { grants.append(await p.grant()) }
-        set(ProEntitlement.merge(grants))
+        // Providers can be slow. An answer asked for before one already applied is out of date:
+        // applying it could relock a purchase made in the meantime.
+        if mine > applied {
+            applied = mine
+            set(ProEntitlement.merge(grants))
+        }
         await loadPrice()
     }
 
