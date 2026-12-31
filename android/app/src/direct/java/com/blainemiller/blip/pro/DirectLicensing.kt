@@ -51,8 +51,11 @@ class PrefsLicenceStorage(private val prefs: SharedPreferences) : LicenceStorage
     override var revocations: String?
         get() = prefs.getString("revocations", null)
         set(v) = prefs.edit().putString("revocations", v).apply()
-    // Kept in memory only: a checkout is claimed in the run that started it.
-    override var session: String? = null
+    // Kept on disk: Android may close Blip while the person pays in the browser, and the payment
+    // must still be claimable after that.
+    override var session: String?
+        get() = prefs.getString("session", null)
+        set(v) = prefs.edit().putString("session", v).apply()
 }
 
 fun createLicensing(prefs: SharedPreferences): Licensing? = DirectLicensing(PrefsLicenceStorage(prefs))
@@ -153,7 +156,8 @@ class DirectLicensing(
             val (status, text) = net.post("${ep.baseUrl}/v1/licence/refresh", token.trim(), JSONObject().put("app", License.APP).toString())
             if (status == 200) {
                 val fresh = JSONObject(text).optString("licence")
-                if (verify(fresh) is License.Result.Valid) storage.licence = fresh.trim()
+                // The answer can take a while. A key entered or removed meanwhile is the newer choice.
+                if (storage.licence == token && verify(fresh) is License.Result.Valid) storage.licence = fresh.trim()
             }
         } catch (_: Exception) {
         }

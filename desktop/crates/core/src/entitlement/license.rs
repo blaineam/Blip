@@ -210,3 +210,48 @@ pub fn save_key(token: &str) -> std::io::Result<()> {
 pub fn remove_key() {
     let _ = std::fs::remove_file(key_file());
 }
+
+/// The checkout that was opened and not claimed yet, so a payment made after Blip was closed can
+/// still be claimed. Its own file: it is no key and unlocks nothing.
+fn session_file() -> std::path::PathBuf {
+    crate::paths::data_dir().join("checkout.session")
+}
+
+pub fn load_session() -> Option<String> {
+    read_session(&session_file())
+}
+
+pub fn save_session(session: Option<&str>) {
+    write_session(&session_file(), session);
+}
+
+fn read_session(file: &std::path::Path) -> Option<String> {
+    let s = std::fs::read_to_string(file).ok()?;
+    let s = s.trim();
+    (!s.is_empty()).then(|| s.to_string())
+}
+
+fn write_session(file: &std::path::Path, session: Option<&str>) {
+    let _ = match session {
+        Some(s) => crate::paths::write_atomic(file, s.trim().as_bytes()),
+        None => std::fs::remove_file(file),
+    };
+}
+
+#[cfg(test)]
+mod session_tests {
+    use super::*;
+
+    #[test]
+    fn an_open_checkout_outlives_the_app_until_it_is_claimed() {
+        let dir = std::env::temp_dir().join(format!("blip-session-{}", std::process::id()));
+        let file = dir.join("checkout.session");
+        std::fs::create_dir_all(&dir).unwrap();
+        assert_eq!(read_session(&file), None);
+        write_session(&file, Some("cs_1"));
+        assert_eq!(read_session(&file).as_deref(), Some("cs_1"));
+        write_session(&file, None);
+        assert_eq!(read_session(&file), None);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

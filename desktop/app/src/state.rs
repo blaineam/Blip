@@ -101,7 +101,7 @@ struct MigrationState {
 pub struct LicenseInfo {
     pub busy: bool,
     pub message: Option<String>,
-    /// The checkout session to claim; kept for this run only.
+    /// The checkout session to claim. Also on disk, for a payment made after Blip was closed.
     pub session: Option<String>,
 }
 
@@ -153,7 +153,10 @@ impl Shared {
             awake_session: Mutex::new(None),
             wan_ip: Mutex::new(None),
             pro,
-            license_info: Mutex::new(LicenseInfo::default()),
+            license_info: Mutex::new(LicenseInfo {
+                session: blip_core::entitlement::license::load_session(),
+                ..Default::default()
+            }),
             allowance: Mutex::new(SpeedAllowance::load()),
             migration: Mutex::new(MigrationState::default()),
             repaint: Mutex::new(None),
@@ -216,6 +219,7 @@ impl Shared {
                 &ep,
                 Self::LICENSE_RETURN_URL,
             )?;
+            blip_core::entitlement::license::save_session(Some(&c.session_id));
             me.license_info.lock().unwrap().session = Some(c.session_id);
             blip_platform::open(&c.url);
             Ok("When you've paid, come back and press I've paid.".to_string())
@@ -234,6 +238,7 @@ impl Shared {
                 Claim::Pending => Ok("The payment isn't confirmed yet. Try again in a moment.".to_string()),
                 Claim::Licence(token) => match me.pro.enter_license(&token) {
                     Ok(_) => {
+                        blip_core::entitlement::license::save_session(None);
                         me.license_info.lock().unwrap().session = None;
                         Ok("License key accepted. Thank you!".to_string())
                     }

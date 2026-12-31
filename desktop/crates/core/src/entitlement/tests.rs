@@ -812,6 +812,21 @@ fn sync_refreshes_only_near_expiry_and_never_removes_on_failure() {
 }
 
 #[test]
+fn a_slow_refresh_does_not_replace_a_newer_key() {
+    let l = LicenseProvider::with_keys(Some("old".into()), vec![pubkey()]);
+    let asked = l.token();
+    l.set_token(Some("entered meanwhile".into()));
+    assert!(!l.replace_token(asked.as_deref(), "late answer"));
+    assert_eq!(l.token().as_deref(), Some("entered meanwhile"));
+    l.set_token(None);
+    assert!(!l.replace_token(asked.as_deref(), "late answer"));
+    assert_eq!(l.token(), None, "a removed key stays removed");
+    l.set_token(asked.clone());
+    assert!(l.replace_token(asked.as_deref(), "fresh"));
+    assert_eq!(l.token().as_deref(), Some("fresh"));
+}
+
+#[test]
 fn checkout_and_claim_speak_the_workers_protocol() {
     let http = Fake {
         refresh_to: None,

@@ -148,9 +148,12 @@ impl Entitlement {
     pub fn sync_license(&self, http: &dyn service::Http) {
         let Some(l) = &self.license else { return };
         let ep = endpoints::active();
-        if let Some(fresh) = service::sync(http, &ep, l.token().as_deref(), license::now_secs()) {
-            let _ = license::save_key(&fresh);
-            l.set_token(Some(fresh));
+        let asked = l.token();
+        if let Some(fresh) = service::sync(http, &ep, asked.as_deref(), license::now_secs()) {
+            // The answer can take a while. A key entered or removed meanwhile is the newer choice.
+            if l.replace_token(asked.as_deref(), &fresh) {
+                let _ = license::save_key(&fresh);
+            }
         }
         l.set_revoked(revocation::load().ids);
         self.refresh();
@@ -262,6 +265,16 @@ impl LicenseProvider {
 
     pub fn set_token(&self, token: Option<String>) {
         *self.token.write().unwrap_or_else(|e| e.into_inner()) = token;
+    }
+
+    /// Puts `fresh` in place of `old`, unless another key took its place since; true when it did.
+    pub fn replace_token(&self, old: Option<&str>, fresh: &str) -> bool {
+        let mut token = self.token.write().unwrap_or_else(|e| e.into_inner());
+        let same = token.as_deref() == old;
+        if same {
+            *token = Some(fresh.to_string());
+        }
+        same
     }
 
     pub fn token(&self) -> Option<String> {

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Windows, Linux and Android (direct):** "I've paid" still works after Blip was closed while you paid in the browser. Before, the app forgot the checkout when it closed.
+- **Windows, Linux and Android (direct):** a slow license check can no longer replace a key you entered in the meantime, the same fix the Apple apps have for purchases.
+
 ## Windows 2.1.7, Linux 2.1.7 beta 1, Android 2.1.7 rc 1: release texts say what is free and what is Blip Pro
 
 - **Windows and Linux release notes, Microsoft Store text (nine languages):** they called every feature free. They now list what is free and what the optional Blip Pro purchase unlocks.

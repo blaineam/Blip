@@ -184,6 +184,13 @@ class LicenceTest {
             licensing(s, FakeNet(answer)).sync()
             assertEquals(near, s.licence)
         }
+        // A key entered or removed while the service was answering is the newer choice.
+        val entered = mint(claims(id = "lic_new", exp = now + 300 * 24 * 3600))
+        for (newer in listOf(entered, null)) {
+            val s = Storage(licence = near)
+            licensing(s, FakeNet { m, _ -> if (m == "POST") { s.licence = newer; 200 to """{"licence":"$fresh"}""" } else 500 to "" }).sync()
+            assertEquals(newer, s.licence)
+        }
         // The signed list is fetched and kept when valid.
         val s = Storage(licence = near)
         val listText = list(7, "lic_other")
