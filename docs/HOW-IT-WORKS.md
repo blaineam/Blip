@@ -72,7 +72,7 @@ Blip/
 ├── docs/                                # GitHub Pages site
 ├── project.yml                          # XcodeGen project definition
 ├── CHANGELOG.md
-└── LICENSE                              # MIT
+└── LICENSE                              # AGPL-3.0-or-later
 ```
 
 ## Requirements

@@ -11,7 +11,7 @@ Existing system monitors are either bloated, expensive, or missing key features.
 - **Pretty** — clean layout, smooth charts, hover detail panels
 - **Focused** — system metrics only, no weather or clock widgets
 - **Localized** — English plus German, Spanish, French, Italian, Japanese, Korean, Brazilian Portuguese, and Simplified Chinese, on Mac, iPhone, iPad and in the Home Screen widgets
-- **Free to use** — open source under MIT, notarized releases on GitHub. The basic monitor is free: every panel, Blip Bench, widgets and 2 internet speed tests a day. Everything beyond that is an optional one-time [Blip Pro](#blip-pro-optional) unlock, and the free version never nags
+- **Free to use** — open source under the GNU AGPL, notarized releases on GitHub. The basic monitor is free: every panel, Blip Bench, widgets and 2 internet speed tests a day. Everything beyond that is an optional one-time [Blip Pro](#blip-pro-optional) unlock, and the free version never nags
 
 ## Features
 
@@ -149,7 +149,7 @@ Grab the latest notarized [**Blip.dmg**](https://github.com/blaineam/blip/releas
 
 ## Blip Pro (optional)
 
-Blip is free and MIT-licensed. The free app is the basic monitor. **Blip Pro** is one optional, one-time purchase that unlocks everything else. It funds new features and the fixes each new device and OS release needs, and it is never required to look at your system. The full split lives in [PRO.md](PRO.md).
+Blip is free and open source, under the GNU AGPL. The free app is the basic monitor. **Blip Pro** is one optional, one-time purchase that unlocks everything else. It funds new features and the fixes each new device and OS release needs, and it is never required to look at your system. The full split lives in [PRO.md](PRO.md).
 
 **Free:**
 

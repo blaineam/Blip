@@ -24,7 +24,7 @@ fn embed() {
     res.set("ProductName", "Blip");
     res.set("FileDescription", "Blip: system monitor");
     res.set("CompanyName", "Blaine Miller");
-    res.set("LegalCopyright", "MIT License");
+    res.set("LegalCopyright", "GNU AGPL v3 or later");
     res.set("ProductVersion", &version);
     res.set("FileVersion", &version);
     res.compile().expect("embedding Windows resources failed");
