@@ -53,11 +53,38 @@ final class AppDelegateWiringTests: XCTestCase {
         delegate.windowWillClose(Notification(name: NSWindow.willCloseNotification))
     }
 
-    func testScrollIfNeededOnlyWrapsTallContent() {
+    func testScrollIfNeededCapsTallContent() {
         let short = ViewHost.smoke(Color.red.frame(width: 100, height: 40).modifier(ScrollIfNeeded(maxHeight: 200)))
         let tall = ViewHost.smoke(Color.red.frame(width: 100, height: 800).modifier(ScrollIfNeeded(maxHeight: 200)))
-        XCTAssertLessThanOrEqual(short.height, 200)
-        XCTAssertGreaterThan(tall.height, 0)
+        XCTAssertEqual(short.height, 40, accuracy: 1)
+        XCTAssertEqual(tall.height, 200, accuracy: 1)
+    }
+
+    /// A panel that opens a section and grows past the cap keeps the section open.
+    func testScrollIfNeededKeepsStateWhenContentOutgrowsTheCap() async {
+        AX.enable()
+        defer { AX.enable(false) }
+        let r = await ViewHost.live(Grower().modifier(ScrollIfNeeded(maxHeight: 120)), width: 200, height: 300)
+        defer { r.close() }
+        AX.press("grow", in: r.host)
+        await settle()
+        r.host.layoutSubtreeIfNeeded()
+        await settle()
+        XCTAssertTrue(AX.identifiers(r.host).contains("grown"), "\(AX.identifiers(r.host))")
+    }
+
+    private struct Grower: View {
+        @State private var tall = false
+
+        var body: some View {
+            VStack {
+                Button("Grow") { tall = true }.accessibilityIdentifier("grow")
+                if tall {
+                    Text("Open").accessibilityIdentifier("grown")
+                    Color.red.frame(width: 100, height: 400)
+                }
+            }
+        }
     }
 
     func testVisualEffectViewConfiguresMaterialAndRoundedMask() {

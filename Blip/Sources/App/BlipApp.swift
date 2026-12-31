@@ -1282,37 +1282,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
 // MARK: - Scroll-if-needed
 
-private struct ContentHeightKey: PreferenceKey {
-    static let defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-        value = max(value, nextValue())
+/// Shows content at its natural height up to `maxHeight`, and scrolls it past that.
+///
+/// The content always sits in the same ScrollView. Swapping one in only once the content
+/// grew too tall gave the content a new identity, which threw away its `@State`: on a
+/// small screen, opening Speed Test or Traceroute closed itself again.
+struct ScrollIfNeeded: ViewModifier {
+    let maxHeight: CGFloat
+
+    func body(content: Content) -> some View {
+        CappedHeight(maxHeight: maxHeight) {
+            ScrollView(.vertical) { content }
+                .scrollBounceBehavior(.basedOnSize)
+        }
     }
 }
 
-/// Wraps content in a vertical ScrollView **only when** its natural height exceeds
-/// `maxHeight`; otherwise renders it at its natural height. This keeps short panels
-/// un-scrolled (and correctly sized) while letting tall ones scroll, without the
-/// content ever being clipped or shifted by an always-on scroll view.
-struct ScrollIfNeeded: ViewModifier {
+/// Its one child's ideal height, capped. A ScrollView's ideal height is its content's.
+private struct CappedHeight: Layout {
     let maxHeight: CGFloat
-    @State private var contentHeight: CGFloat = 0
 
-    func body(content: Content) -> some View {
-        let measured = content.background(
-            GeometryReader { geo in
-                Color.clear.preference(key: ContentHeightKey.self, value: geo.size.height)
-            }
-        )
-        Group {
-            if contentHeight > maxHeight + 0.5 {
-                ScrollView(.vertical) { measured }
-                    .frame(height: maxHeight)
-                    .scrollIndicators(.visible)
-            } else {
-                measured
-            }
-        }
-        .onPreferenceChange(ContentHeightKey.self) { contentHeight = $0 }
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let child = subviews.first else { return .zero }
+        let ideal = child.sizeThatFits(ProposedViewSize(width: proposal.width, height: nil))
+        return CGSize(width: ideal.width, height: min(ideal.height, maxHeight))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
     }
 }
 
