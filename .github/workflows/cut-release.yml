@@ -33,7 +33,7 @@ jobs:
         with: { fetch-depth: 0 }
       # The number: from the changelog, never below what the project already says, and the next free rc.
       - id: pick
-        uses: blaineam/ark/release/cut@cb2c02467cbaa81522fa9689d54d8cbef1cb8a65 # release-tags
+        uses: blaineam/ark/release/cut@fd33d924a71820aa5d0eb32feec3cf45dea3f5f6 # release-tags
         with:
           kind: ${{ inputs.kind }}
           version: ${{ inputs.version }}

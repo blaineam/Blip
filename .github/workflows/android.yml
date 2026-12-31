@@ -44,7 +44,7 @@ jobs:
       version: ${{ steps.c.outputs.version }}
     steps:
       - id: c
-        uses: blaineam/ark/release@cb2c02467cbaa81522fa9689d54d8cbef1cb8a65 # release-tags
+        uses: blaineam/ark/release@fd33d924a71820aa5d0eb32feec3cf45dea3f5f6 # release-tags
         with:
           prefix: android-v
 

@@ -69,7 +69,7 @@ jobs:
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
       # Refuses anything but vX.Y.Z and vX.Y.Z-rc.N, and a tag that isn't for the version in Info.plist.
       - id: channel
-        uses: blaineam/ark/release@cb2c02467cbaa81522fa9689d54d8cbef1cb8a65 # release-tags
+        uses: blaineam/ark/release@fd33d924a71820aa5d0eb32feec3cf45dea3f5f6 # release-tags
         with:
           ref: refs/tags/${{ steps.v.outputs.tag }}
           version: ${{ steps.v.outputs.project }}
@@ -199,7 +199,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with: { fetch-depth: 0 }
       - name: Move main to the next patch version
-        uses: blaineam/ark/release/next@cb2c02467cbaa81522fa9689d54d8cbef1cb8a65 # release-tags
+        uses: blaineam/ark/release/next@fd33d924a71820aa5d0eb32feec3cf45dea3f5f6 # release-tags
         with:
           version: ${{ needs.meta.outputs.version }}
           production: 'true'
