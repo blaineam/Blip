@@ -75,7 +75,10 @@ struct BlipMobileApp: App {
             .onChange(of: scenePhase) { _, phase in
                 // Foregrounding is when widget facts go stale-adjacent (a bench may have
                 // landed via Shortcuts, storage moved) — one cheap reload keeps them honest.
-                if phase == .active { WidgetCenter.shared.reloadAllTimelines() }
+                if phase == .active {
+                    WidgetCenter.shared.reloadAllTimelines()
+                    Task { await ProStore.shared.refreshOnReturn() }
+                }
             }
             .onOpenURL { url in
                 router.tab = Self.tab(for: url)

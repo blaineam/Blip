@@ -521,6 +521,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
             // Pin may have been flipped from Shortcuts since the last show.
             popover.behavior = isPinned ? .applicationDefined : .transient
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+            // The menu bar app runs for weeks: opening it is when a plan bought elsewhere shows up.
+            Task { await ProStore.shared.refreshOnReturn() }
         }
     }
 

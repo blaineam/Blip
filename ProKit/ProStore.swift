@@ -105,6 +105,9 @@ final class ProStore: ObservableObject {
     private let facts: ProStoreFacts?
     #endif
     private var updates: Task<Void, Never>?
+    /// When Blip last looked because it came forward.
+    private var returned: Date?
+    static let returnInterval: TimeInterval = 60
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -197,6 +200,15 @@ final class ProStore: ObservableObject {
 
     func removeLicence() async {
         licenceStore.token = nil
+        await refresh()
+    }
+
+    /// A plan bought in another of the apps, or on another device, arrives through the shared
+    /// keychain group or iCloud, and no StoreKit update announces it. So Blip looks again when it
+    /// comes forward, at most once a minute.
+    func refreshOnReturn(now: Date = Date()) async {
+        if let returned, (0..<Self.returnInterval).contains(now.timeIntervalSince(returned)) { return }
+        returned = now
         await refresh()
     }
 

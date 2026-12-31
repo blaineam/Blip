@@ -158,6 +158,25 @@ final class BlipProTests: XCTestCase {
         func grant() async -> ProSource? { await flag.covers() ? .store : nil }
     }
 
+    func testComingForwardFindsAPlanBoughtElsewhereAtMostOnceAMinute() async {
+        let store = ProStore(defaults: scratch())
+        let member = Switch(false)
+        store.register(SuiteProvider(facts: member))
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        await store.refreshOnReturn(now: start)
+        XCTAssertFalse(store.isPro)
+
+        member.set(true) // bought in another app, or on another device
+        await store.refreshOnReturn(now: start.addingTimeInterval(ProStore.returnInterval - 1))
+        XCTAssertFalse(store.isPro, "too soon to look again")
+        await store.refreshOnReturn(now: start.addingTimeInterval(ProStore.returnInterval))
+        XCTAssertEqual(store.source, .suite)
+
+        member.set(false)
+        await store.refreshOnReturn(now: start) // the clock was set back
+        XCTAssertFalse(store.isPro)
+    }
+
     func testSuiteProviderGrantsOnlyWhileCovered() async {
         let flag = Switch(true)
         let provider = SuiteProvider(facts: flag)
