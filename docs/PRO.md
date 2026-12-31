@@ -1,6 +1,6 @@
 # Blip Pro: the optional paid unlock
 
-Blip is free and MIT-licensed. The free app is the basic monitor. **Blip Pro** is one optional, one-time purchase that unlocks everything else. It exists to fund new features and the fixes each new device and OS release needs. It is never required to look at your system.
+Blip is free and open source, under the GNU AGPL. The free app is the basic monitor. **Blip Pro** is one optional, one-time purchase that unlocks everything else. It exists to fund new features and the fixes each new device and OS release needs. It is never required to look at your system.
 
 **Earlier buyers have Pro for life.** Anyone who paid for Blip on the Mac App Store while it was a paid app (first purchase before 2026-08-22) holds Blip Pro at no extra cost. People who got it free do not. If someone is using a feature that is now Pro, Blip tells them once, plainly, and offers two buttons: unlock Pro, or turn those features off.
 

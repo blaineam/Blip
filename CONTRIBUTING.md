@@ -22,7 +22,7 @@ xcodebuild test -scheme BlipMobile -destination 'platform=iOS Simulator,name=iPh
 **Windows and Linux** (Rust, in `desktop/`): `cargo build --release -p blip-desktop` and `cargo test --workspace`.
 **Android** (in `android/`): `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug`.
 
-The README has the full list, including the UI tests and the coverage check. Please test on real hardware where you can: simulators cannot read SMC or IOKit sensors.
+[Building and testing Blip](docs/BUILDING.md) has the full list, including the UI tests and the coverage check. Please test on real hardware where you can: simulators cannot read SMC or IOKit sensors.
 
 ## Style
 
@@ -36,7 +36,9 @@ Keep Blip tiny and free of outside dependencies. Match the code around yours: Sw
 
 ## License of your contribution
 
-Contributions are accepted under the project's [MIT License](LICENSE). By opening a pull request you confirm that you wrote the change, or have the right to submit it, and that it may be distributed under that license.
+Blip is licensed under the [GNU AGPL, version 3 or later](LICENSE). Outside contributions also need the [contributor agreement](CLA.md), so the app can stay on the app stores. Tick its box in your pull request.
+
+The name, icon and artwork are not licensed: see [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Reporting a bug
 
