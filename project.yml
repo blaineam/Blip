@@ -346,6 +346,7 @@ targets:
         # Swift warnings stay errors.
         GCC_TREAT_WARNINGS_AS_ERRORS: NO
         OTHER_CFLAGS: "$(inherited) -Wno-error=deprecated-declarations"
+        OTHER_SWIFT_FLAGS: "$(inherited) -Xcc -Wno-error=deprecated-declarations"
         TEST_TARGET_NAME: BlipMobile
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
