@@ -24,7 +24,7 @@ jobs:
       testers: ${{ steps.c.outputs.testers }}
     steps:
       - id: c
-        uses: blaineam/ark/release@3544e916508da947d5d74025fa80f7341bc4aabf # release-tags
+        uses: blaineam/ark/release@cb2c02467cbaa81522fa9689d54d8cbef1cb8a65 # release-tags
 
   build:
     name: Build, Notarize & Release
@@ -290,7 +290,7 @@ jobs:
             --wait
           xcrun stapler staple dist/BlipHelper.dmg
 
-      - uses: blaineam/ark/release/notes@3544e916508da947d5d74025fa80f7341bc4aabf # release-tags
+      - uses: blaineam/ark/release/notes@cb2c02467cbaa81522fa9689d54d8cbef1cb8a65 # release-tags
         with:
           version: ${{ needs.channel.outputs.core }}
           testers: ${{ needs.channel.outputs.testers }}

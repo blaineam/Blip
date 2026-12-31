@@ -19,12 +19,12 @@
     }
   ],
   "workflows": ["release.yml", "apple-store.yml"],
-  "storeText": { "apple": ["appstore-metadata*.md"] },
+  "storeText": {"apple": ["appstore-metadata*.md"]},
   "stages": {
-    "lint": [{ "workflow": "linetest-i18n.yml", "jobs": "*", "always": true }],
-    "build": [{ "workflow": "ci.yml", "jobs": "Build & QA", "always": true }],
-    "unit": [{ "workflow": "ci.yml", "jobs": "Build & QA", "always": true }],
-    "qa": [{ "workflow": "ci.yml", "jobs": "Build & QA", "always": true }],
+    "lint": [{"workflow": "linetest-i18n.yml", "jobs": "*", "always": true}],
+    "build": [{"workflow": "ci.yml", "jobs": "Build & QA", "always": true}],
+    "unit": [{"workflow": "ci.yml", "jobs": "Build & QA", "always": true}],
+    "qa": [{"workflow": "ci.yml", "jobs": "Build & QA", "always": true}],
     "e2e": "No GitHub run yet: soren runs it on the Mac.",
     "cross-device": "Blip runs on one device at a time."
   },
@@ -33,11 +33,11 @@
       "versions": [],
       "workflows": ["android.yml"],
       "stages": {
-        "lint": [{ "inside": "android/build" }],
-        "build": [{ "inside": "android/build" }],
-        "unit": [{ "inside": "android/build" }],
-        "qa": [{ "inside": "android/smoke" }],
-        "e2e": [{ "workflow": "hermetic-qa.yml", "jobs": "line-test", "always": true }],
+        "lint": [{"inside": "android/build"}],
+        "build": [{"inside": "android/build"}],
+        "unit": [{"inside": "android/build"}],
+        "qa": [{"inside": "android/smoke"}],
+        "e2e": [{"workflow": "hermetic-qa.yml", "jobs": "line-test", "always": true}],
         "cross-device": "Blip runs on one device at a time."
       }
     },
@@ -45,11 +45,11 @@
       "versions": [],
       "workflows": ["linux.yml"],
       "stages": {
-        "lint": [{ "inside": "linux/build" }],
-        "build": [{ "inside": "linux/build" }],
-        "unit": [{ "inside": "linux/coverage" }],
-        "qa": [{ "workflow": "desktop-qa.yml", "jobs": "*", "always": true }],
-        "e2e": [{ "workflow": "hermetic-qa.yml", "jobs": "line-test", "always": true }],
+        "lint": [{"inside": "linux/build"}],
+        "build": [{"inside": "linux/build"}],
+        "unit": [{"inside": "linux/coverage"}],
+        "qa": [{"workflow": "desktop-qa.yml", "jobs": "*", "always": true}],
+        "e2e": [{"workflow": "hermetic-qa.yml", "jobs": "line-test", "always": true}],
         "cross-device": "Blip runs on one device at a time."
       }
     },
@@ -57,13 +57,19 @@
       "versions": [],
       "workflows": ["windows.yml"],
       "stages": {
-        "lint": [{ "inside": "windows/build" }],
-        "build": [{ "inside": "windows/build" }],
-        "unit": [{ "inside": "windows/coverage" }],
-        "qa": [{ "workflow": "desktop-qa.yml", "jobs": "*", "always": true }],
-        "e2e": [{ "workflow": "hermetic-qa.yml", "jobs": "line-test", "always": true }],
+        "lint": [{"inside": "windows/build"}],
+        "build": [{"inside": "windows/build"}],
+        "unit": [{"inside": "windows/coverage"}],
+        "qa": [{"workflow": "desktop-qa.yml", "jobs": "*", "always": true}],
+        "e2e": [{"workflow": "hermetic-qa.yml", "jobs": "line-test", "always": true}],
         "cross-device": "Blip runs on one device at a time."
       }
     }
+  },
+  "apple": {
+    "bundleId": "com.blainemiller.Blip",
+    "platforms": ["IOS", "MAC_OS"],
+    "project": "Blip.xcodeproj",
+    "scheme": { "IOS": "BlipMobile", "MAC_OS": "Blip" }
   }
 }
