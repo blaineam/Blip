@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: the plans are one tap from the main screens
+
+- **iPhone and iPad:** a blue sparkles button (named **Plans** for VoiceOver) in the top bar of the Overview screen opens the plans screen.
+- **Mac App Store:** the same button sits beside the Mac, macOS and uptime lines of the menu bar panel.
+- The shared Miller Suite package is refreshed: the plans screen stops waiting when the App Store does not answer, and each app uses the best active plan that covers it.
+- Once Blip Pro is unlocked (own purchase, earlier buyer, Miller Suite or Ultimate) it becomes a small quiet icon in the same place, for managing plans. It never shows the loud style before the purchase state is known. The direct download and Homebrew builds sell nothing and have no button.
+
 ## App Store 2.1.7 (Mac, iPhone, iPad): new plans screen, earlier buyers, Miller Suite
 
 **Free for everyone:** the live monitors, Blip Bench, ping, widgets, category colors, the internal disk, and two internet and two disk speed tests a day.

@@ -70,7 +70,9 @@ public final class SuitePaywallModel {
         if let l = lifetimeProductID { ids.append(l) }
         ids.append(contentsOf: ownSubscriptionIDs)
         do {
-            let products = try await Product.products(for: ids)
+            // StoreKit can leave a request unanswered; without a limit the screen would wait on it forever.
+            let wanted = ids
+            let products = try await SuiteDeadline.run(Self.patience) { try await Product.products(for: wanted) }
             var built: [Plan] = []
             for p in products {
                 if p.id == lifetimeProductID { built.append(Plan(id: p.id, tier: nil, kind: .lifetime, displayPrice: p.displayPrice, price: p.price, trialDays: nil, product: p)); continue }
@@ -80,7 +82,7 @@ public final class SuitePaywallModel {
                 if !own, let shape = Self.suiteShape(of: p.id), shape.kind == .lifetime {
                     built.append(Plan(id: p.id, tier: shape.tier, kind: .lifetime, displayPrice: p.displayPrice, price: p.price, trialDays: nil, product: p)); continue
                 }
-                let days = await Self.freeTrialDays(of: p)
+                let days = (try? await SuiteDeadline.run(Self.patience) { await Self.freeTrialDays(of: p) }) ?? nil
                 let yearly = own ? p.subscription?.subscriptionPeriod.unit == .year : SuiteProductID.parse(p.id)?.period == .yearly
                 built.append(Plan(id: p.id, tier: own ? nil : SuiteProductID.parse(p.id)?.tier, kind: yearly ? .yearly : .monthly, displayPrice: p.displayPrice, price: p.price, trialDays: days, product: p))
             }
@@ -89,6 +91,9 @@ public final class SuitePaywallModel {
             message = plans.isEmpty ? "Purchases are not available right now." : nil
         } catch { message = "Could not reach the App Store. Try again later." }
     }
+
+    /// How long one App Store question may take before the screen says it could not reach the store.
+    nonisolated static let patience: Duration = .seconds(10)
 
     /// Length in days of the free trial this person would actually get on `product`, or nil. Every plan with a trial is described the same
     /// way: the offer is read for any period unit (days, weeks, months, years), and it is shown only when the person is still eligible for

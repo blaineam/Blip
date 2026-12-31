@@ -105,7 +105,7 @@ public struct SuiteShowcaseSelection: Equatable, Sendable {
 /// Everything the buy panel says about an offer. Kept out of the view so the App Review wording is tested.
 public enum SuiteShowcaseCopy {
     static let keys: [String: String] = [
-        "close": "Close", "restore": "Restore", "restoreLong": "Restore purchases", "redeem": "Redeem code", "terms": "Terms", "privacy": "Privacy",
+        "close": "Close", "tryAgain": "Try again", "plansButton": "Packs and plans", "slow": "Prices haven’t loaded from the App Store.", "restore": "Restore", "restoreLong": "Restore purchases", "redeem": "Redeem code", "terms": "Terms", "privacy": "Privacy",
         "termsLong": "Terms of Use", "privacyLong": "Privacy Policy",
         "monthly": "Monthly", "yearly": "Yearly", "lifetime": "Lifetime",
         "eachMonth": "Each month", "eachYear": "Each year", "oneTime": "One time", "payOnce": "Pay once", "save": "Save %lld%%", "trial": "%lld days free",

@@ -75,6 +75,8 @@ final class ProStore: ObservableObject {
     static let shared = ProStore()
 
     @Published private(set) var source: ProSource?
+    /// The providers have answered in this launch; before that, `source` is only the cached answer.
+    @Published private(set) var isResolved = false
     @Published private(set) var price: String?
     @Published private(set) var isWorking = false
     @Published var message: String?
@@ -156,10 +158,11 @@ final class ProStore: ObservableObject {
 
     /// Unit tests: put the shared store in a given entitlement state (and its cache with it), so
     /// the unlocked views can be hosted. Callers restore the previous source.
-    func setSourceForTesting(_ value: ProSource?) {
+    func setSourceForTesting(_ value: ProSource?, resolved: Bool = true) {
         started += 1
         applied = started
         set(value)
+        isResolved = resolved
     }
     #endif
 
@@ -216,7 +219,7 @@ final class ProStore: ObservableObject {
         #if DEBUG
         // The hermetic UI-test modes have no App Store and seeded preferences: they run either
         // fully unlocked or as the plain free app (-BlipUITestFree 1), never by the providers.
-        if UITestMode.isActive { set(ProHermetic.isUnlocked ? .store : nil); return }
+        if UITestMode.isActive { set(ProHermetic.isUnlocked ? .store : nil); isResolved = true; return }
         #endif
         started += 1
         let mine = started
@@ -228,6 +231,7 @@ final class ProStore: ObservableObject {
             applied = mine
             set(ProEntitlement.merge(grants))
         }
+        isResolved = true
         await loadPrice()
     }
 

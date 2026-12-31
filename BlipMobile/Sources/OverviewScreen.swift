@@ -34,6 +34,7 @@ struct OverviewScreen: View {
             }
             .navigationTitle("Blip")
             .toolbar {
+                plansToolbarItem
                 ToolbarItem(placement: .topBarTrailing) {
                     // Snapshot export is part of Blip Pro; locked, the button opens the Pro sheet.
                     if MobilePro.allows(.historyExport) {
@@ -57,6 +58,17 @@ struct OverviewScreen: View {
                 }
             }
             .refreshable { stats.sample() }
+        }
+    }
+
+    /// The plans button draws its own capsule, so the system's glass behind it is turned off.
+    @ToolbarContentBuilder
+    private var plansToolbarItem: some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            ToolbarItem(placement: .topBarLeading) { PlansButton() }
+                .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .topBarLeading) { PlansButton() }
         }
     }
 

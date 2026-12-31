@@ -347,6 +347,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         setupDetailPanel()
         installSettingsMenuOverride()
         installProSheetObserver()
+        // Settles the entitlement (the hermetic answer) so the panel's plans button shows its real state.
+        Task { await ProStore.shared.refresh() }
 
         let hosting = NSHostingController(rootView: AnyView(
             makePopoverView(onHoverSection: nil)

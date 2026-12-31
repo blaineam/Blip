@@ -16,6 +16,10 @@ public struct SuiteShowcaseView: View {
     @State private var scrolled = false
     @State private var boughtCount = 0
     @State private var claiming: String?
+    /// The person's own purchase or restore is running. Loading does not count: Restore stays usable during it.
+    @State private var acting = false
+    @State private var waited = false
+    @State private var attempt = 0
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -51,6 +55,30 @@ public struct SuiteShowcaseView: View {
     private var current: SuiteShowcaseOffer? { store.offers.first { $0.id == choice.selected } }
     private func offer(_ id: String) -> SuiteShowcaseOffer? { store.offers.first { $0.id == id } }
 
+    /// Something this screen sells still has no price.
+    private var unpriced: Bool {
+        let packs = content.sections.flatMap { section -> [SuiteShowcaseContent.Pack] in
+            switch section {
+            case .shelf(_, _, let packs, _, _): packs
+            case .grid(_, _, let packs, _): packs
+            default: []
+            }
+        }
+        return store.offers.isEmpty || packs.contains { !$0.included && offer($0.productID) == nil }
+            || (!content.bundles.isEmpty && !store.offers.contains { $0.bundle != nil })
+    }
+    /// The App Store has had its time and prices are still missing: say so and offer to ask again.
+    private var stuck: Bool { waited && unpriced }
+    private var waiting: Bool { acting || (store.busy && !stuck) }
+
+    private func reload() async {
+        waited = false
+        let load = Task { await store.load(); settle() }
+        // Not awaited: an app's store may never come back.
+        try? await Task.sleep(for: .seconds(12))
+        if Task.isCancelled { load.cancel() } else { waited = true }
+    }
+
     // MARK: Layout
 
     public var body: some View {
@@ -69,7 +97,7 @@ public struct SuiteShowcaseView: View {
         .sensoryFeedback(.selection, trigger: choice.selected) { old, new in theme.haptics && old != nil && old != new }
         .sensoryFeedback(.success, trigger: boughtCount) { _, _ in theme.haptics }
         #endif
-        .task { await store.load(); settle() }
+        .task(id: attempt) { await reload() }
         .onChange(of: store.offers) { settle() }
     }
 
@@ -425,20 +453,27 @@ public struct SuiteShowcaseView: View {
     }
 
     private var buyButton: some View {
-        Button {
+        let retry = stuck && current == nil
+        return Button {
+            if retry { attempt += 1; return }
             guard let id = current?.id else { return }
-            Task { if await store.buy(id) == .bought { boughtCount += 1; if let onBought { onBought(id) } else { dismiss() } } }
+            Task {
+                acting = true
+                let outcome = await store.buy(id)
+                acting = false
+                if outcome == .bought { boughtCount += 1; if let onBought { onBought(id) } else { dismiss() } }
+            }
         } label: {
             ZStack {
-                Text(buyTitle).opacity(store.busy ? 0 : 1)
-                if store.busy { ProgressView().tint(Color(suiteHex: theme.onAccent)) }
+                Text(retry ? SuiteShowcaseCopy.text("tryAgain") : buyTitle).opacity(waiting ? 0 : 1)
+                if waiting { ProgressView().tint(Color(suiteHex: theme.onAccent)) }
             }
             .font(title(17, .headline)).lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.center).foregroundStyle(Color(suiteHex: theme.onAccent))
             .padding(.horizontal, 12).padding(.vertical, 6).frame(maxWidth: .infinity, minHeight: 52)
             .background(accent, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
-            .shadow(color: tint.opacity(current == nil ? 0 : 0.4), radius: 12, y: 5)
+            .shadow(color: tint.opacity(current == nil && !retry ? 0 : 0.4), radius: 12, y: 5)
         }
-        .buttonStyle(PressStyle(on: moves)).disabled(store.busy || current == nil).opacity(current == nil ? 0.5 : 1)
+        .buttonStyle(PressStyle(on: moves)).disabled(waiting || (current == nil && !retry)).opacity(current == nil && !retry ? 0.5 : 1)
         .accessibilityIdentifier("SuiteShowcaseBuy")
     }
 
@@ -460,7 +495,7 @@ public struct SuiteShowcaseView: View {
                     .overlay { RoundedRectangle(cornerRadius: 15, style: .continuous).strokeBorder(ink.opacity(0.35), lineWidth: 1.5) }
                     .contentShape(Rectangle())
             }
-            .buttonStyle(PressStyle(on: moves)).disabled(store.busy).accessibilityIdentifier("SuiteShowcaseFreePick")
+            .buttonStyle(PressStyle(on: moves)).disabled(acting).accessibilityIdentifier("SuiteShowcaseFreePick")
             .confirmationDialog(pick.button(id), isPresented: Binding(get: { claiming != nil }, set: { if !$0 { claiming = nil } }), titleVisibility: .visible) {
                 Button(pick.button(id)) { if let c = claiming { pick.claim(c); boughtCount += 1 }; claiming = nil }.accessibilityIdentifier("SuiteShowcaseFreePickConfirm")
             } message: { Text(pick.confirmation) }
@@ -480,7 +515,16 @@ public struct SuiteShowcaseView: View {
     }
 
     @ViewBuilder private var message: some View {
-        if let m = store.message { Text(m).font(words(.footnote)).foregroundStyle(soft).multilineTextAlignment(.center).frame(maxWidth: .infinity).accessibilityIdentifier("SuiteShowcaseMessage") }
+        if let m = stuck ? SuiteShowcaseCopy.text("slow") : store.message {
+            VStack(spacing: 4) {
+                Text(m).font(words(.footnote)).foregroundStyle(soft).multilineTextAlignment(.center).frame(maxWidth: .infinity).accessibilityIdentifier("SuiteShowcaseMessage")
+                // With nothing to buy the main button asks again; otherwise the question is asked from here.
+                if stuck, current != nil {
+                    Button { attempt += 1 } label: { Text(SuiteShowcaseCopy.text("tryAgain")).font(words(.footnote, .semibold)).underline().frame(minHeight: 28).contentShape(Rectangle()) }
+                        .buttonStyle(.plain).accessibilityIdentifier("SuiteShowcaseRetry")
+                }
+            }
+        }
     }
 
     private var links: some View {
@@ -496,7 +540,7 @@ public struct SuiteShowcaseView: View {
     }
 
     private var restoreLink: some View {
-        Button { Task { await store.restore(); settle() } } label: { linkLabel("restore") }.disabled(store.busy)
+        Button { Task { acting = true; await store.restore(); acting = false; settle() } } label: { linkLabel("restore") }.disabled(acting)
             .accessibilityLabel(SuiteShowcaseCopy.text("restoreLong")).accessibilityIdentifier("SuiteShowcaseRestore")
     }
     @ViewBuilder private var redeemLink: some View {

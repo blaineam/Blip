@@ -395,7 +395,8 @@ enum ProPalette {
     static let green = Color(red: 0.16, green: 0.72, blue: 0.46)
     static let pink = Color(red: 0.93, green: 0.32, blue: 0.58)
     static let heroGradient = LinearGradient(colors: [blue, indigo], startPoint: .leading, endPoint: .trailing)
-    static let ctaGradient = LinearGradient(colors: [Color(red: 0.16, green: 0.46, blue: 0.98), Color(red: 0.38, green: 0.34, blue: 0.94)], startPoint: .topLeading, endPoint: .bottomTrailing)
+    static let ctaColors = [Color(red: 0.16, green: 0.46, blue: 0.98), Color(red: 0.38, green: 0.34, blue: 0.94)]
+    static let ctaGradient = LinearGradient(colors: ctaColors, startPoint: .topLeading, endPoint: .bottomTrailing)
     private static let tints = [teal, blue, indigo, pink, green, blue, teal, indigo]
     static func tint(_ i: Int) -> Color { tints[i % tints.count] }
 }

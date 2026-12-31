@@ -66,46 +66,54 @@ struct PopoverView: View {
 
             // System info footer
             VStack(spacing: 3) {
-                if !monitor.snapshot.system.macModel.isEmpty {
-                    HStack(spacing: 6) {
-                        Image(systemName: "laptopcomputer")
-                            .font(.system(size: 8))
-                            .foregroundStyle(.secondary)
-                        Text(monitor.snapshot.system.macModel)
-                            .font(.system(size: 9))
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                            .accessibilityIdentifier("popover.footer.model")
-                        Spacer()
-                    }
-                    .padding(.horizontal, 8)
+                // The plans button sits beside the system lines, which are about its height, so the
+                // panel does not grow for it. A build that sells nothing draws nothing there.
+                HStack(spacing: 0) {
+                    VStack(spacing: 3) {
+                        if !monitor.snapshot.system.macModel.isEmpty {
+                            HStack(spacing: 6) {
+                                Image(systemName: "laptopcomputer")
+                                    .font(.system(size: 8))
+                                    .foregroundStyle(.secondary)
+                                Text(monitor.snapshot.system.macModel)
+                                    .font(.system(size: 9))
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                                    .accessibilityIdentifier("popover.footer.model")
+                                Spacer()
+                            }
+                            .padding(.horizontal, 8)
 
-                    HStack(spacing: 6) {
-                        Image(systemName: "apple.logo")
-                            .font(.system(size: 8))
-                            .foregroundStyle(.secondary)
-                        Text(monitor.snapshot.system.macOSVersion)
-                            .font(.system(size: 9))
-                            .foregroundStyle(.tertiary)
-                            .accessibilityIdentifier("popover.footer.os")
-                        Spacer()
-                    }
-                    .padding(.horizontal, 8)
-                }
+                            HStack(spacing: 6) {
+                                Image(systemName: "apple.logo")
+                                    .font(.system(size: 8))
+                                    .foregroundStyle(.secondary)
+                                Text(monitor.snapshot.system.macOSVersion)
+                                    .font(.system(size: 9))
+                                    .foregroundStyle(.tertiary)
+                                    .accessibilityIdentifier("popover.footer.os")
+                                Spacer()
+                            }
+                            .padding(.horizontal, 8)
+                        }
 
-                HStack(spacing: 12) {
-                    HStack(spacing: 3) {
-                        Image(systemName: "clock")
-                            .font(.system(size: 8))
-                            .foregroundStyle(.secondary)
-                        Text(Fmt.uptime(monitor.snapshot.system.uptime))
-                            .font(.system(size: 9, design: .monospaced))
-                            .foregroundStyle(.secondary)
-                            .accessibilityIdentifier("popover.footer.uptime")
+                        HStack(spacing: 12) {
+                            HStack(spacing: 3) {
+                                Image(systemName: "clock")
+                                    .font(.system(size: 8))
+                                    .foregroundStyle(.secondary)
+                                Text(Fmt.uptime(monitor.snapshot.system.uptime))
+                                    .font(.system(size: 9, design: .monospaced))
+                                    .foregroundStyle(.secondary)
+                                    .accessibilityIdentifier("popover.footer.uptime")
+                            }
+                            Spacer()
+                        }
+                        .padding(.horizontal, 8)
                     }
-                    Spacer()
+                    PlansButton()
+                        .padding(.trailing, 8)
                 }
-                .padding(.horizontal, 8)
 
                 // Support row: opens Settings, which is where the support and
                 // feedback rows live. It can't be a sheet — this popover is
