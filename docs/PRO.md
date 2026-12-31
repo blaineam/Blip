@@ -2,7 +2,7 @@
 
 Blip is free and MIT-licensed. The free app is the basic monitor. **Blip Pro** is one optional, one-time purchase that unlocks everything else. It exists to fund new features and the fixes each new device and OS release needs. It is never required to look at your system.
 
-There is **no grandfathering**: people who had Blip before Pro got it for nothing and are owed nothing. If someone is using a feature that is now Pro, Blip tells them once, plainly, and offers two buttons: unlock Pro, or turn those features off.
+**Earlier buyers have Pro for life.** Anyone who paid for Blip on the Mac App Store while it was a paid app (first purchase before 2026-08-22) holds Blip Pro at no extra cost. People who got it free do not. If someone is using a feature that is now Pro, Blip tells them once, plainly, and offers two buttons: unlock Pro, or turn those features off.
 
 ## Honest by design
 
@@ -66,18 +66,23 @@ One-time price (set in the store and on the licensing service's checkout page, n
 
 ```
 Feature      = the table above
-Source       = none | store | license | suite          (why you have it)
+Source       = none | store | earlierBuyer | license | suite          (why you have it)
 Provider     = answers "does this device hold Blip Pro, and from which source?"
 Entitlement  = the union of providers; allows(feature) is true when any provider grants Pro
 ```
 
-The Miller Suite is one more `Provider`, no gate changes. There is no grandfather provider.
+The Miller Suite is one more `Provider`, no gate changes.
+
+### Earlier buyers
+
+`EarlierBuyerProvider` (`ProKit/BlipPro.swift`, App Store builds) reads `AppTransaction.originalPurchaseDate` and grants Pro when it is before `EarlierBuyer.freeSince`. It goes by date, not `originalAppVersion`, because 1.8.0 was on sale both before and after the app became free. Only a verified **production** transaction counts: TestFlight, App Review and Xcode builds never qualify, so they show the normal Pro screen. A verified answer is remembered for launches where the App Store does not answer.
 
 ### Miller Suite and Ultimate (free Pro)
 
 An active Suite or Ultimate subscription unlocks Blip Pro, and the own purchase unlocks it too; the two are only ever unioned, so one lapsing, being refunded or never existing never touches the other.
 
 - **App Store Mac and iPhone/iPad:** `SuiteProvider` (`ProKit/ProSuite.swift`) asks the shared `MillerSuite` package (vendored library-only copy in `Vendor/MillerSuite`, refresh with `Scripts/sync-millersuite.sh`) whether the verified, Apple-signed entitlement covers `com.blainemiller.Blip`. A Suite bought inside Blip always counts; one bought in another of the owner's apps needs the shared keychain access group and CloudKit container in this build's entitlements, and is skipped quietly while they are absent.
+- **Plans screen (App Store Mac and iPhone/iPad):** `Paywall/BlipPlansView.swift` is the shared `SuiteShowcaseView` over `BlipPaywallStore` (Blip Pro from `ProStore`, the Suite and Ultimate products from `SuitePlansStore`). Its words live in `Paywall/PaywallContent.swift` and must match the gates per platform. `Scripts/sync-paywall-art.sh` (run by xcodegen) copies the private bundle pictures and app registry into the git-ignored `Paywall/Private/`; `--require` (used for store archives) fails without them. Xcode Cloud needs `PAYWALL_HANDOFF_GIT` and `MILLER_SUITE_REGISTRY_B64`.
 - **Windows, Linux, direct Android:** nothing in the client. The licensing service mints the app's own `BLP1` licence (feature `pro`) for an account with an active Suite or Ultimate subscription (catalog `includes`), so the same licence key flow applies and a lapsed Suite revokes only the licence it minted.
 - **Mac direct download and Homebrew:** `LicenceProvider` (`ProKit/ProLicence.swift`) checks a pasted `BLP1` key from the same service, offline, and keeps it fresh in the background. There is no purchase and no checkout in these builds; the key is only for Suite and Ultimate subscribers. An own purchase is never possible here, so the union is key OR nothing.
 - **Google Play:** free features only: no purchase path, no key field, no Suite unlock, no Play Billing, and no mention of any of them.
@@ -96,7 +101,7 @@ On launch (after the entitlement check) and whenever it is switched on: if the p
 
 Every paywall surface shows the optional-support note, translated into all nine app languages:
 
-> Blip Pro is completely optional. Blip is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the free app stays free either way.
+> Blip Pro is completely optional. Blip is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the app keeps working either way.
 
 Store descriptions label each paid feature as an in-app purchase beside the mention (guideline 2.3.2) and never mention other platforms in App Store notes.
 

@@ -23,7 +23,7 @@ GPU — Utilizzo della GPU Apple Silicon, nome del renderer e numero di core.*
 Batteria — Carica, salute, cicli, temperatura, autonomia residua e stato di ricarica.*
 Ventole e temperature — RPM per ventola con intervalli min/max, più temperature di CPU e GPU.*
 Processi principali — I 5 processi che consumano più CPU e memoria, con icone. Chiusura dei processi (Pro, acquisto in-app).*
-Le metriche con * richiedono accesso hardware. Installa l'app gratuita Blip Helper per sbloccarle, su github.com/blaineam/blip.
+Le metriche con * richiedono accesso hardware. Installa l'app gratuita Blip Helper per sbloccarle, su github.com/blaineam/blip. Serve anche per il traceroute.
 
 Test e automazione:
 
@@ -42,9 +42,9 @@ Blip Bench valuta CPU (single e multi-core), banda e latenza della memoria, GPU 
 Ora anche su iPhone e iPad: un'app per Mac, iPhone e iPad con schede live, Blip Bench, speed test, ping e widget. Traceroute con mappa GeoIP, Shortcuts e istantanee (Pro, acquisto in-app).
 
 Blip Pro (acquisto in-app facoltativo):
-Un acquisto unico e facoltativo sblocca: speed test illimitati e programmati, test di velocità del cavo, traceroute con mappa, Mantieni attivo, salute dei dischi, dischi esterni, colori monocromatici e personalizzati, cronologia ed esportazione, ogni azione di Shortcuts e la chiusura dei processi. Sempre gratis: la barra dei menu e i pannelli di CPU, memoria, GPU, rete, disco interno, batteria, temperature, sistema e processi, layout, colori per categoria, widget, Blip Bench e 2 speed test al giorno.
+Un acquisto unico e facoltativo sblocca ciò che sopra è indicato come Pro. Gratis: i monitor live, i colori per categoria, i widget, Blip Bench e 2 speed test al giorno. Miller Suite e Ultimate (abbonamenti facoltativi o Ultimate A vita) includono Blip Pro e le funzioni a pagamento di altre app dello stesso sviluppatore.
 
-Blip Pro è del tutto facoltativo. Blip è una delle oltre 24 app che una sola persona realizza come progetto per passione, non come lavoro a tempo pieno. Il tuo supporto finanzia nuove funzioni e le correzioni che ogni nuovo dispositivo e aggiornamento software richiede. Se trovi utile Blip, è apprezzato, e l'app gratuita resta gratuita in ogni caso.
+Blip Pro è del tutto facoltativo. Blip è una delle oltre 24 app che una sola persona realizza come progetto per passione, non come lavoro a tempo pieno. Il tuo supporto finanzia nuove funzioni e le correzioni che ogni nuovo dispositivo e aggiornamento software richiede. Se trovi utile Blip, è apprezzato, e l'app continua a funzionare in ogni caso.
 
 Termini di utilizzo (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Informativa sulla privacy: https://wemiller.com/privacy/
@@ -56,9 +56,11 @@ monitor sistema,cpu,ram,memoria,batteria,ventole,gpu,barra menu,temperatura,moni
 Ora anche su iPhone e iPad. Blip Bench, speed test con voto: un'app per Mac e iOS. Extra come il traceroute: Blip Pro facoltativo (acquisto in-app).
 
 ## whats_new
-2.1.2 — Blip Pro è incluso in Miller Suite e Ultimate.
+2.1.7: una nuova schermata dei piani.
 
-* Se sei abbonato a Miller Suite o Ultimate, Blip Pro è sbloccato senza costi aggiuntivi. Per tutti gli altri Blip Pro resta un acquisto singolo facoltativo in-app. Il monitor di base, Blip Bench e 2 test di velocità al giorno restano gratuiti.
+* Blip Pro, Miller Suite e Ultimate sono ora in un'unica schermata che mostra cosa fa ogni funzione sul tuo dispositivo.
+* Chi ha pagato Blip sul Mac App Store prima che diventasse gratuito ha Blip Pro, senza comprare nulla.
+* Ciò che è gratis resta gratis: i monitor live, Blip Bench e 2 speed test al giorno. Le funzioni a pagamento sono facoltative.
 
 ## description_ios
 Blip porta su iPhone e iPad statistiche affidabili sul dispositivo, un vero benchmark e strumenti di rete professionali — con la stessa filosofia ultraleggera di Blip per Mac, gratis da usare e in un'unica app, con sblocco Pro facoltativo.
@@ -67,32 +69,38 @@ Panoramica — schede aggiornate in tempo reale per CPU, memoria, archiviazione,
 
 Blip Bench — throughput di CPU, memoria, GPU e Neural Engine nelle unità di riferimento fisse di Blip, confrontabili tra tutti i dispositivi che usano Blip. Il profilo completo aggiunge una fase prolungata che misura il throttling termico, con i risultati che compaiono passo dopo passo.
 
-Velocità — misura la tua connessione tramite il servizio pubblico OpenSpeedTest o con il tuo server self-hosted; 2 test al giorno sono gratuiti, quelli illimitati e programmati sono Pro (acquisto in-app). Download e upload vengono tracciati come curve separate, la latenza è misurata a riposo e sotto carico (bufferbloat) e ogni risultato viene valutato per tipo di attività: navigazione, streaming HD e 4K, videochiamate, cloud gaming, upload di grandi dimensioni. Il test di velocità del cavo per Ethernet è Pro (acquisto in-app).
+Velocità — misura la tua connessione tramite il servizio pubblico OpenSpeedTest o con il tuo server self-hosted; 2 test al giorno sono gratuiti, quelli illimitati sono Pro (acquisto in-app). Download e upload vengono tracciati come curve separate, la latenza è misurata a riposo e sotto carico (bufferbloat) e ogni risultato viene valutato per tipo di attività: navigazione, streaming HD e 4K, videochiamate, cloud gaming, upload di grandi dimensioni. Il test di velocità del cavo per Ethernet è Pro (acquisto in-app).
 
 Rete — ping con latenza per hop e rilevamento dei timeout. Il traceroute dal vivo e la mappa GeoIP del percorso, consultabile offline, sono Pro (acquisto in-app); il database delle località si scarica una volta sola e le ricerche non lasciano mai il dispositivo.
 
-Archiviazione — test di velocità sequenziale sullo spazio interno, con cache disattivata e flush incluso. Gli altri volumi dell'app File e la salute del disco sono Pro (acquisto in-app).
+Archiviazione — test di velocità sequenziale sullo spazio interno, con cache disattivata e flush incluso. I test degli altri volumi dell'app File sono Pro (acquisto in-app).
 
 Widget — punteggio del benchmark, spazio di archiviazione e ultimo test di velocità nella schermata Home, ognuno con l'indicazione di quanto è recente il dato. Comandi rapidi — esegui benchmark e test di velocità o salva un'istantanea completa delle statistiche dalle Automazioni (Pro, acquisto in-app). Cronologia ed esportazione (Pro, acquisto in-app).
 
 Blip Pro (acquisto in-app facoltativo):
-Un acquisto unico e facoltativo sblocca: speed test illimitati e programmati, test di velocità del cavo, traceroute e mappa, volumi esterni e salute del disco, cronologia ed esportazione, ogni azione dei Comandi rapidi. Sempre gratis: tutte le schede live e i dettagli, ping, Blip Bench, widget, test del disco interno e 2 speed test al giorno.
-Blip Pro è del tutto facoltativo. Blip è una delle oltre 24 app che una sola persona realizza come progetto per passione, non come lavoro a tempo pieno. Il tuo supporto finanzia nuove funzioni e le correzioni che ogni nuovo dispositivo e aggiornamento software richiede. Se trovi utile Blip, è apprezzato, e l'app gratuita resta gratuita in ogni caso.
+Un acquisto unico e facoltativo sblocca: speed test illimitati, test di velocità del cavo, traceroute e mappa, test dei volumi esterni, cronologia ed esportazione, ogni azione dei Comandi rapidi. Sempre gratis: tutte le schede live e i dettagli, ping, Blip Bench, widget, test del disco interno e 2 speed test al giorno.
+Blip Pro è del tutto facoltativo. Blip è una delle oltre 24 app che una sola persona realizza come progetto per passione, non come lavoro a tempo pieno. Il tuo supporto finanzia nuove funzioni e le correzioni che ogni nuovo dispositivo e aggiornamento software richiede. Se trovi utile Blip, è apprezzato, e l'app continua a funzionare in ogni caso.
 
 Nessun account, nessuna pubblicità, nessun tracciamento. Tutto ciò che Blip mostra è ciò che iOS mette apertamente a disposizione delle app che rispettano le regole.
+
+Miller Suite e Ultimate (abbonamenti facoltativi, oppure Ultimate A vita con un solo pagamento) includono Blip Pro e le funzioni a pagamento di altre app dello stesso sviluppatore. Le funzioni a pagamento sono del tutto facoltative.
 
 Termini di utilizzo (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 Informativa sulla privacy: https://wemiller.com/privacy/
 
 ## whats_new_ios
-2.1.2 — Blip Pro è incluso in Miller Suite e Ultimate.
+2.1.7: una nuova schermata dei piani.
 
-* Se sei abbonato a Miller Suite o Ultimate, Blip Pro è sbloccato senza costi aggiuntivi. Per tutti gli altri Blip Pro resta un acquisto singolo facoltativo in-app. Il monitor di base, Blip Bench e 2 test di velocità al giorno restano gratuiti.
+* Blip Pro, Miller Suite e Ultimate sono ora in un'unica schermata che mostra cosa fa ogni funzione sul tuo dispositivo.
+* Chi ha pagato Blip sul Mac App Store prima che diventasse gratuito ha Blip Pro, senza comprare nulla.
+* Ciò che è gratis resta gratis: i monitor live, Blip Bench e 2 speed test al giorno. Le funzioni a pagamento sono facoltative.
 
 ## whats_new_macos
-2.1.2 — Blip Pro è incluso in Miller Suite e Ultimate.
+2.1.7: una nuova schermata dei piani.
 
-* Se sei abbonato a Miller Suite o Ultimate, Blip Pro è sbloccato senza costi aggiuntivi. Per tutti gli altri Blip Pro resta un acquisto singolo facoltativo in-app. Il monitor di base, Blip Bench e 2 test di velocità al giorno restano gratuiti.
+* Blip Pro, Miller Suite e Ultimate sono ora in un'unica schermata che mostra cosa fa ogni funzione sul tuo dispositivo.
+* Chi ha pagato Blip sul Mac App Store prima che diventasse gratuito ha Blip Pro, senza comprare nulla.
+* Ciò che è gratis resta gratis: i monitor live, Blip Bench e 2 speed test al giorno. Le funzioni a pagamento sono facoltative.
 
 ## marketing_url
 https://wemiller.com/apps/blip/
@@ -101,4 +109,4 @@ https://wemiller.com/apps/blip/
 https://wemiller.com
 
 ## privacy_policy_url
-https://wemiller.com/privacy
+https://wemiller.com/privacy/

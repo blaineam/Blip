@@ -48,6 +48,14 @@ struct StoreKitFacts: ProStoreFacts {
     func sync() async { try? await AppStore.sync() }
 }
 
+/// The signed record of how this Apple Account first got Blip.
+struct StoreKitOriginalPurchaseFacts: ProOriginalPurchaseFacts {
+    func originalPurchase() async -> OriginalPurchase? {
+        guard case .verified(let tx)? = try? await AppTransaction.shared else { return nil }
+        return OriginalPurchase(date: tx.originalPurchaseDate, isProduction: tx.environment == .production)
+    }
+}
+
 struct StorePurchaseProvider: ProProvider {
     let facts: ProStoreFacts
     func grant() async -> ProSource? { await facts.hasVerifiedPurchase() ? .store : nil }
@@ -100,6 +108,10 @@ final class ProStore: ObservableObject {
         self.facts = facts
         self.canBuyInApp = true
         self.providers = [StorePurchaseProvider(facts: facts)]
+        // Bought Blip when it was a paid app: Pro for life.
+        self.providers.append(EarlierBuyerProvider(facts: StoreKitOriginalPurchaseFacts(), defaults: DefaultsBox(defaults)))
+        // A Suite or Ultimate plan bought in Blip itself (SuitePlans.swift).
+        self.providers.append(SuitePurchaseProvider(facts: StoreKitSuitePlanFacts()))
         #if canImport(MillerSuite)
         // Free for Miller Suite and Ultimate subscribers. A union with the own purchase: never subtracts.
         self.providers.append(SuiteProvider(facts: MillerSuiteFacts()))
@@ -114,13 +126,16 @@ final class ProStore: ObservableObject {
 
     #if APPSTORE || os(iOS)
     /// Tests: a store with fake StoreKit facts.
-    init(defaults: UserDefaults, facts: ProStoreFacts, suite: ProSuiteFacts? = nil) {
+    init(defaults: UserDefaults, facts: ProStoreFacts, suite: ProSuiteFacts? = nil, plans: SuiteStoreFacts? = nil,
+         original: ProOriginalPurchaseFacts? = nil) {
         self.defaults = defaults
         self.licenceStore = ProLicenceStore(defaults: defaults)
         self.facts = facts
         self.canBuyInApp = true
         self.source = ProCache.source(defaults)
         self.providers = [StorePurchaseProvider(facts: facts)] + (suite.map { [SuiteProvider(facts: $0)] } ?? [])
+            + (plans.map { [SuitePurchaseProvider(facts: $0)] } ?? [])
+            + (original.map { [EarlierBuyerProvider(facts: $0, defaults: DefaultsBox(defaults))] } ?? [])
     }
     #endif
 
@@ -183,6 +198,11 @@ final class ProStore: ObservableObject {
         var grants: [ProSource?] = []
         for p in providers { grants.append(await p.grant()) }
         set(ProEntitlement.merge(grants))
+        await loadPrice()
+    }
+
+    /// Blip Pro's price from the App Store, asked for until it answers.
+    func loadPrice() async {
         #if APPSTORE || os(iOS)
         if price == nil { price = await facts?.displayPrice() }
         #endif

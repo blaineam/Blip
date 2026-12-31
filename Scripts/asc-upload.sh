@@ -46,6 +46,8 @@ AUTH=(
 )
 
 print "▶ regenerating project"
+# A store build must carry the plans screen's private icons and the app list.
+./Scripts/sync-paywall-art.sh --require
 xcodegen generate >/dev/null
 
 print "▶ archiving $SCHEME (Release, automatic signing via ASC API)"

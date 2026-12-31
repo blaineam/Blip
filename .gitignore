@@ -58,3 +58,8 @@ soren-artifacts/
 
 # Python
 __pycache__/
+
+# Private files of the plans screen (they name other apps) and the generated StoreKit test
+# configuration, both written by Scripts/sync-paywall-art.sh. Never committed.
+Paywall/Private/
+BlipMobileUITests/Generated/

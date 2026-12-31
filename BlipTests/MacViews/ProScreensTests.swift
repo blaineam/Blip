@@ -44,7 +44,7 @@ final class ProScreensTests: XCTestCase {
             XCTAssertTrue(ids.isSuperset(of: ["ProAppStoreLink", "ProLicenceField", "ProLicenceActivate"]), "\(ids)")
             XCTAssertFalse(ids.contains("ProBuyButton"), "the direct download sells nothing")
         } else {
-            XCTAssertTrue(ids.isSuperset(of: ["ProBuyButton", "ProRestoreButton", "ProTermsLink", "ProPrivacyLink"]), "\(ids)")
+            XCTAssertTrue(ids.isSuperset(of: ["ProPlansButton", "ProRestoreButton"]), "\(ids)")
             XCTAssertFalse(ids.contains("ProLicenceField"), "Apple builds take no license keys")
         }
     }
@@ -69,6 +69,17 @@ final class ProScreensTests: XCTestCase {
         defer { r.close() }
         XCTAssertTrue(AX.identifiers(r.host).contains("ProLicenceRemove"))
     }
+
+    #if APPSTORE
+    func testThePlansScreenKeepsTheTermsAndRestoreInView() async {
+        pro.set(nil)
+        let r = await ViewHost.live(BlipPlansView(), width: 1000, height: 760)
+        defer { r.close() }
+        let ids = AX.identifiers(r.host)
+        XCTAssertTrue(ids.isSuperset(of: ["SuiteShowcaseHeadline", "SuiteShowcaseRestore", "SuiteShowcaseTerms", "SuiteShowcasePrivacy",
+                                          "SuiteShowcaseBuy", "ProManageSubscription"]), "\(ids)")
+    }
+    #endif
 
     func testLockedControlsAskForTheSheet() async {
         pro.set(nil)

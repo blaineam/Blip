@@ -50,9 +50,11 @@ enum ProFeature: String, CaseIterable, Sendable {
     var isPaid: Bool { Self.paid.contains(self) }
 }
 
-/// Why a device holds Blip Pro. There is no grandfathering: nobody gets Pro for free.
+/// Why a device holds Blip Pro. Nobody who got Blip for free gets Pro for free; anyone who paid for it keeps it.
 enum ProSource: String, Sendable, Equatable {
     case store
+    /// Bought Blip on the App Store while it was a paid app (EarlierBuyer).
+    case earlierBuyer
     /// A signed licence key from the licensing service (the Mac direct and Homebrew builds only).
     case license
     case suite
@@ -68,7 +70,7 @@ protocol ProProvider: Sendable {
 
 enum ProEntitlement {
     /// The strongest reason wins when several providers grant.
-    static let priority: [ProSource] = [.store, .license, .suite]
+    static let priority: [ProSource] = [.store, .earlierBuyer, .license, .suite]
 
     static func merge(_ grants: [ProSource?]) -> ProSource? {
         let present = Set(grants.compactMap { $0 })
@@ -77,6 +79,55 @@ enum ProEntitlement {
 
     static func allows(_ feature: ProFeature, source: ProSource?) -> Bool {
         feature.isPaid ? source != nil : true
+    }
+}
+
+// MARK: - Earlier buyers
+
+/// What the App Store's signed app transaction says about how this person first got Blip.
+struct OriginalPurchase: Sendable, Equatable {
+    /// `AppTransaction.originalPurchaseDate`.
+    let date: Date
+    /// False for TestFlight, App Review (sandbox) and Xcode, whose original purchase is a placeholder.
+    let isProduction: Bool
+}
+
+/// Anyone who ever paid for Blip has Blip Pro for life: the people who bought it on the Mac App Store
+/// before it became a free app.
+///
+/// The rule goes by the date of the first purchase, not `originalAppVersion`: version 1.8.0 was on
+/// sale both before and after the app became free, so no version number separates the two, and the
+/// version's format differs between macOS and iOS.
+enum EarlierBuyer {
+    /// 2026-08-22 00:00 UTC, when Blip became free. A first purchase before this was a paid one.
+    static let freeSince = Date(timeIntervalSince1970: 1_787_356_800)
+    static let cacheKey = "blip.pro.earlierBuyer"
+
+    static func qualifies(_ purchase: OriginalPurchase) -> Bool {
+        purchase.isProduction && purchase.date < freeSince
+    }
+}
+
+/// Behind a protocol so tests drive the provider without StoreKit.
+protocol ProOriginalPurchaseFacts: Sendable {
+    /// nil when the App Store gave no verified answer.
+    func originalPurchase() async -> OriginalPurchase?
+}
+
+struct EarlierBuyerProvider: ProProvider {
+    let facts: ProOriginalPurchaseFacts
+    let defaults: DefaultsBox
+
+    /// A verified production answer is remembered, so a later launch where the App Store does not
+    /// answer keeps Pro. A sandbox answer (TestFlight over the same preferences) grants nothing and
+    /// leaves that memory alone.
+    func grant() async -> ProSource? {
+        guard let purchase = await facts.originalPurchase() else {
+            return defaults.value.bool(forKey: EarlierBuyer.cacheKey) ? .earlierBuyer : nil
+        }
+        let qualifies = EarlierBuyer.qualifies(purchase)
+        if purchase.isProduction { defaults.value.set(qualifies, forKey: EarlierBuyer.cacheKey) }
+        return qualifies ? .earlierBuyer : nil
     }
 }
 

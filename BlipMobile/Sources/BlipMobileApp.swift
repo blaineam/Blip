@@ -80,7 +80,7 @@ struct BlipMobileApp: App {
             .onOpenURL { url in
                 router.tab = Self.tab(for: url)
             }
-            .sheet(isPresented: $showPro) { ProSheet(onDone: { showPro = false }) }
+            .sheet(isPresented: $showPro) { ProSheet() }
             .onReceive(NotificationCenter.default.publisher(for: ProAccess.showSheetNotification)) { _ in showPro = true }
             .task { ProStore.shared.start() }
             .uiTestAnimationsOff()

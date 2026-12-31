@@ -35,7 +35,7 @@ final class BlipProUITests: XCTestCase {
         tap(app.el("overview.settings"), expecting: app.navigationBars["Settings"])
         app.scrollTo(app.el("settings.pro"))
         app.el("settings.pro").tap()
-        let note = wait(app.el("ProSupportNote"))
+        let note = wait(app.el("SuiteSupportNote"))
         XCTAssertTrue(note.label.contains("completely optional"), note.label)
     }
 

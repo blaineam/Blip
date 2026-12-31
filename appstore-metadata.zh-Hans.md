@@ -28,7 +28,7 @@ GPU——Apple Silicon GPU 利用率、渲染器名称、核心数与历史图�
 风扇与温度——每个风扇的转速及最小/最大范围，以及直接读取自 SMC 的 CPU 与 GPU 温度。在 MacBook Air 上会妥善显示"无风扇 Mac"。*
 进程排行——CPU 与内存占用前 5 的进程，附应用图标，采用基于增量的测量，与活动监视器一致。结束进程（Pro，App 内购买）。*
 系统——Mac 机型、macOS 版本、运行时间、散热状态，以及 Blip 自身的内存占用，方便你随时验证它有多轻。
-标有 * 的数据需要硬件级访问权限。安装免费的配套程序 Blip Helper 即可解锁：github.com/blaineam/blip。
+标有 * 的数据需要硬件级访问权限。安装免费的配套程序 Blip Helper 即可解锁：github.com/blaineam/blip。路由追踪也需要它。
 
 测试与自动化：
 
@@ -55,7 +55,9 @@ Blip Bench：
 Blip Pro（可选的 App 内购买）：
 一次性的可选购买，可解锁：不限次数与定时速度测试、网线测速、路由追踪与跳点地图、保持唤醒、磁盘健康、外置磁盘、单色与自定义颜色、历史记录与导出、全部 Shortcuts 操作，以及结束进程。始终免费：菜单栏，以及 CPU、内存、GPU、网络、内置磁盘、电池、温度、系统信息和进程排行面板，布局、分类色、小组件、Blip Bench，以及每天 2 次速度测试。核心功能不在 Pro 之后。
 
-Blip Pro 完全可选。Blip 是一个人作为业余爱好（而非全职工作）开发的 24 多款应用之一。你的支持将用于开发新功能，以及应对每款新设备和每次软件更新所需的修复。如果你觉得 Blip 有用，我会很感激，而且无论如何，免费版都将继续免费。
+Blip Pro 完全可选。Blip 是一个人作为业余爱好（而非全职工作）开发的 24 多款应用之一。你的支持将用于开发新功能，以及应对每款新设备和每次软件更新所需的修复。如果你觉得 Blip 有用，我会很感激，而且无论如何，App 都会照常可用。
+
+Miller Suite 与 Ultimate（可选订阅，或一次性购买的 Ultimate 终身版）包含 Blip Pro，以及同一开发者其他 App 的付费功能。付费功能完全可选。
 
 使用条款 (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 隐私政策: https://wemiller.com/privacy/
@@ -67,9 +69,11 @@ Blip Pro 完全可选。Blip 是一个人作为业余爱好（而非全职工作
 现已同时登陆 iPhone 与 iPad。实时数据、Blip Bench、分级速度测试——Mac 与 iOS 通用的一款 App。路由追踪等更多功能来自可选的 Blip Pro（App 内购买）。
 
 ## whats_new
-2.1.2 — Miller Suite 和 Ultimate 已包含 Blip Pro。
+2.1.7：全新的方案页面。
 
-* 如果你订阅了 Miller Suite 或 Ultimate，无需额外付费即可解锁 Blip Pro。其他用户仍可选择一次性应用内购买 Blip Pro。基础监测、Blip Bench 以及每天 2 次测速仍然免费。
+* Blip Pro、Miller Suite 和 Ultimate 现在集中在一个页面上，展示每项功能在你的设备上能做什么。
+* 在 Blip 免费之前通过 Mac App Store 付费购买过的用户，无需再购买即拥有 Blip Pro。
+* 免费内容保持免费：实时监控、Blip Bench 和每天 2 次速度测试。付费功能为可选。
 
 ## description_ios
 Blip 为你的 iPhone 和 iPad 带来可靠的设备数据、真正的性能跑分和实用的网络工具。延续 Mac 版 Blip 一贯的轻巧设计，免费使用，全部集成在一个 App 中，并可选择解锁 Pro。
@@ -78,32 +82,38 @@ Blip 为你的 iPhone 和 iPad 带来可靠的设备数据、真正的性能跑�
 
 Blip Bench——以 Blip 统一的固定参考单位衡量 CPU、内存、GPU 和神经网络引擎的吞吐性能，所有运行 Blip 的设备都能用同一标准比较。完整测试还包括持续负载阶段，用来测量过热降频的影响，各阶段结果会依次显示。
 
-速度——使用公共 OpenSpeedTest 服务或你自建的服务器测速。每天 2 次免费，不限次数与定时测试（Pro，App 内购买）。下载和上传分别以两条曲线显示，延迟会在空闲和满载两种状态下测量（缓冲膨胀），每次结果都会按使用场景评级：网页浏览、高清和 4K 视频流、视频通话、云游戏、大文件上传。网线测速（Pro，App 内购买）。
+速度——使用公共 OpenSpeedTest 服务或你自建的服务器测速。每天 2 次免费，不限次数测试（Pro，App 内购买）。下载和上传分别以两条曲线显示，延迟会在空闲和满载两种状态下测量（缓冲膨胀），每次结果都会按使用场景评级：网页浏览、高清和 4K 视频流、视频通话、云游戏、大文件上传。网线测速（Pro，App 内购买）。
 
 网络——ping，显示每一跳的延迟。实时路由追踪，以及可离线使用的 GeoIP 路线地图（Pro，App 内购买）。位置数据库只需下载一次，所有查询都在设备上完成。
 
-存储——测试内置存储的顺序读写速度，测试时关闭缓存，并确保数据真正写入磁盘。「文件」App 中的其他宗卷与磁盘健康（Pro，App 内购买）。
+存储——测试内置存储的顺序读写速度，测试时关闭缓存，并确保数据真正写入磁盘。测试「文件」App 中的其他宗卷（Pro，App 内购买）。
 
 小组件——在主屏幕上查看跑分、存储空间和最近一次测速结果，每项都会注明距测量已过去多久。快捷指令——在「自动化」中运行跑分和测速，或保存一份完整的设备状态快照（Pro，App 内购买）。历史记录与导出（Pro，App 内购买）。
 
 Blip Pro（可选的 App 内购买）：
-一次性的可选购买，可解锁：不限次数与定时速度测试、网线测速、路由追踪与跳点地图、外部宗卷与磁盘健康、历史记录与导出、全部快捷指令操作。始终免费：所有实时卡片与详情页、ping、Blip Bench、小组件、内置存储测试，以及每天 2 次速度测试。核心功能不在 Pro 之后。
-Blip Pro 完全可选。Blip 是一个人作为业余爱好（而非全职工作）开发的 24 多款应用之一。你的支持将用于开发新功能，以及应对每款新设备和每次软件更新所需的修复。如果你觉得 Blip 有用，我会很感激，而且无论如何，免费版都将继续免费。
+一次性的可选购买，可解锁：不限次数的速度测试、网线测速、路由追踪与跳点地图、外部宗卷测试、历史记录与导出、全部快捷指令操作。始终免费：所有实时卡片与详情页、ping、Blip Bench、小组件、内置存储测试，以及每天 2 次速度测试。核心功能不在 Pro 之后。
+Blip Pro 完全可选。Blip 是一个人作为业余爱好（而非全职工作）开发的 24 多款应用之一。你的支持将用于开发新功能，以及应对每款新设备和每次软件更新所需的修复。如果你觉得 Blip 有用，我会很感激，而且无论如何，App 都会照常可用。
 
 无需账户，没有广告，不做追踪。Blip 显示的一切，都是 iOS 向合规 App 如实开放的信息。
+
+Miller Suite 与 Ultimate（可选订阅，或一次性购买的 Ultimate 终身版）包含 Blip Pro，以及同一开发者其他 App 的付费功能。付费功能完全可选。
 
 使用条款 (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 隐私政策: https://wemiller.com/privacy/
 
 ## whats_new_ios
-2.1.2 — Miller Suite 和 Ultimate 已包含 Blip Pro。
+2.1.7：全新的方案页面。
 
-* 如果你订阅了 Miller Suite 或 Ultimate，无需额外付费即可解锁 Blip Pro。其他用户仍可选择一次性应用内购买 Blip Pro。基础监测、Blip Bench 以及每天 2 次测速仍然免费。
+* Blip Pro、Miller Suite 和 Ultimate 现在集中在一个页面上，展示每项功能在你的设备上能做什么。
+* 在 Blip 免费之前通过 Mac App Store 付费购买过的用户，无需再购买即拥有 Blip Pro。
+* 免费内容保持免费：实时监控、Blip Bench 和每天 2 次速度测试。付费功能为可选。
 
 ## whats_new_macos
-2.1.2 — Miller Suite 和 Ultimate 已包含 Blip Pro。
+2.1.7：全新的方案页面。
 
-* 如果你订阅了 Miller Suite 或 Ultimate，无需额外付费即可解锁 Blip Pro。其他用户仍可选择一次性应用内购买 Blip Pro。基础监测、Blip Bench 以及每天 2 次测速仍然免费。
+* Blip Pro、Miller Suite 和 Ultimate 现在集中在一个页面上，展示每项功能在你的设备上能做什么。
+* 在 Blip 免费之前通过 Mac App Store 付费购买过的用户，无需再购买即拥有 Blip Pro。
+* 免费内容保持免费：实时监控、Blip Bench 和每天 2 次速度测试。付费功能为可选。
 
 ## marketing_url
 https://wemiller.com/apps/blip/
@@ -112,4 +122,4 @@ https://wemiller.com/apps/blip/
 https://wemiller.com
 
 ## privacy_policy_url
-https://wemiller.com/privacy
+https://wemiller.com/privacy/

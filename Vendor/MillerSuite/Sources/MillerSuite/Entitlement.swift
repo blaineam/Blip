@@ -1,6 +1,60 @@
 import Foundation
+#if canImport(StoreKit)
+import StoreKit
+#endif
 
-public enum SuiteEnvironment: String, Codable, Sendable { case production = "Production", sandbox = "Sandbox", xcode = "Xcode" }
+public enum SuiteEnvironment: String, Codable, Sendable { case production = "Production", sandbox = "Sandbox", xcode = "Xcode" 
+    /// The environments a build should accept, so apps stop carrying their own copy of this list.
+    /// Debug builds accept everything. A Release build accepts `.production`, and `.sandbox` only when it was installed with a sandbox receipt
+    /// (TestFlight and App Review installs carry `sandboxReceipt`; App Store installs carry `receipt`). Only Apple's sandbox can sign a sandbox
+    /// transaction, so a paying customer's build never relaxes.
+    public static func accepted(isDebug: Bool, receiptFileName: String?) -> Set<SuiteEnvironment> {
+        if isDebug { return [.production, .sandbox, .xcode] }
+        return receiptFileName == "sandboxReceipt" ? [.production, .sandbox] : [.production]
+    }
+
+    /// The same, also counting what Apple's verified AppTransaction says about the install. On a Mac the TestFlight and
+    /// App Review receipt is not named `sandboxReceipt`, so the file name alone would refuse a reviewer's purchase.
+    public static func accepted(isDebug: Bool, receiptFileName: String?, install: SuiteEnvironment?) -> Set<SuiteEnvironment> {
+        var accepted = accepted(isDebug: isDebug, receiptFileName: receiptFileName)
+        if install == .sandbox { accepted.insert(.sandbox) }
+        return accepted
+    }
+
+    /// The environment of this install from the verified AppTransaction; nil when it could not be read.
+    static func ofThisInstall() async -> SuiteEnvironment? {
+        #if canImport(StoreKit)
+        guard case .verified(let app)? = try? await AppTransaction.shared else { return nil }
+        switch app.environment {
+        case .production: return .production
+        case .sandbox: return .sandbox
+        default: return .xcode
+        }
+        #else
+        return nil
+        #endif
+    }
+
+    /// The environments to accept in this build and install. Use this wherever `forThisBuild` was passed on by hand.
+    public static func current() async -> Set<SuiteEnvironment> {
+        var accepted = forThisBuild
+        if !accepted.contains(.sandbox), await ofThisInstall() == .sandbox { accepted.insert(.sandbox) }
+        return accepted
+    }
+
+    /// `accepted(...)` for the running build, from what can be read without waiting. A `SuiteVerifier.forThisBuild` verifier
+    /// also asks about the install when `SuiteAccess` refreshes.
+    public static var forThisBuild: Set<SuiteEnvironment> {
+        #if DEBUG
+        let debug = true
+        #else
+        let debug = false
+        #endif
+        // KVC: the typed property is deprecated in iOS 18 and apps build with warnings as errors.
+        let receipt = (Bundle.main.value(forKey: "appStoreReceiptURL") as? URL)?.lastPathComponent
+        return accepted(isDebug: debug, receiptFileName: receipt)
+    }
+}
 
 /// The portable entitlement. Its authority is the Apple JWS it carries, not these derived fields:
 /// `SuiteVerifier` rebuilds them from the JWS before anything is trusted.
@@ -33,8 +87,15 @@ public struct SuiteEntitlement: Codable, Equatable, Sendable {
     /// Within this many days of the end, the paywall should suggest refreshing.
     public static let refreshHintDays = 3
 
+    /// True for the one-time Ultimate Lifetime: no expiry, no renewal, no grace.
+    public var isLifetime: Bool { SuiteProductID.parse(productID)?.isLifetime ?? false }
+
+    /// `expiresAt` of a lifetime entitlement (it has none from Apple).
+    public static let neverExpires = Date(timeIntervalSince1970: 253_402_300_799) // 9999-12-31
+
     /// The moment access really ends.
     public var accessEndsAt: Date {
+        if isLifetime { return Self.neverExpires }
         if let grace = graceExpiresAt, grace > expiresAt { return grace }
         return willAutoRenew ? expiresAt.addingTimeInterval(TimeInterval(Self.renewingGraceDays * 86_400)) : expiresAt
     }
@@ -43,10 +104,12 @@ public struct SuiteEntitlement: Codable, Equatable, Sendable {
 
     /// True once the paid period is over or near its end, so the paywall can say "open <source app> to refresh".
     public func needsRefreshHint(at now: Date) -> Bool {
-        now >= expiresAt.addingTimeInterval(-TimeInterval(Self.refreshHintDays * 86_400))
+        if isLifetime { return false }
+        return now >= expiresAt.addingTimeInterval(-TimeInterval(Self.refreshHintDays * 86_400))
     }
 
-    /// Which of two verified entitlements to keep: later end first, then higher tier.
+    /// Which of two verified entitlements to keep: later end first, then higher tier. It does not look at what they cover,
+    /// so only compare two that cover the same family.
     public func isBetter(than other: SuiteEntitlement) -> Bool {
         if accessEndsAt != other.accessEndsAt { return accessEndsAt > other.accessEndsAt }
         return tier > other.tier

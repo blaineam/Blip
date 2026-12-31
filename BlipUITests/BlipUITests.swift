@@ -381,15 +381,10 @@ final class BlipProShotTests: XCTestCase {
     func testCapturePurchaseScreen() throws {
         let app = launchBlip(["-BlipUITestFree", "1", "-UITestSettingsTab", "pro"])
         let settings = app.openSettings()
-        try XCTSkipUnless(settings.el("ProBuyButton").waitForExistence(timeout: 15), "not the App Store variant")
+        try XCTSkipUnless(settings.el("ProPlansButton").waitForExistence(timeout: 15), "not the App Store variant")
         wait(settings.el("ProSupportNote"))
-        // The Buy button sits below the feature list: scroll until it is on screen.
-        let buy = settings.el("ProBuyButton")
-        var tries = 0
-        while !buy.isHittable && tries < 8 {
-            settings.scrollViews.firstMatch.scroll(byDeltaX: 0, deltaY: -300)
-            tries += 1
-        }
+        settings.el("ProPlansButton").click()
+        wait(settings.el("SuiteShowcaseBuy"))
         let shot = XCTAttachment(screenshot: settings.screenshot())
         shot.name = "pro-purchase-screen"
         shot.lifetime = .keepAlways

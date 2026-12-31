@@ -1,5 +1,18 @@
 # Changelog
 
+## App Store 2.1.7 (Mac, iPhone, iPad): new plans screen, earlier buyers, Miller Suite
+
+**Free for everyone:** the live monitors, Blip Bench, ping, widgets, category colors, the internal disk, and two internet and two disk speed tests a day.
+**Blip Pro** (one optional in-app purchase) unlocks the rest. **Miller Suite** and **Ultimate** include Blip Pro. Paid features are completely optional.
+
+- **New plans screen** (iPhone, iPad, and a sheet from Settings > Pro on the Mac App Store build): Blip Pro first, then Miller Suite (monthly, yearly) and Ultimate (monthly, yearly, one-time Lifetime), with Restore, Redeem code, Terms, Privacy, Manage Subscription and the optional-support note. Prices come only from the App Store. It replaces the Pro sheet and the separate Miller Suite plans card. The pictures are drawn in the app: no screenshots and no readings.
+- **Says only what is true on your device:** iPhone and iPad no longer list Keep Awake, scheduled tests, menu bar colors or drive health. The Mac App Store build says which features need the free Blip Helper (traceroute, drive health, the closed lid, ending processes).
+- **Nobody is sold what they have:** an owner, an earlier buyer or a member sees Blip Pro as theirs; a Suite member is offered only Ultimate, an Ultimate subscriber only the Lifetime, and a running subscription is mentioned beside a one-time purchase.
+- **Anyone who paid for Blip on the Mac App Store before it became free** (first purchase before 2026-08-22) has Blip Pro, with nothing to buy. TestFlight, App Review and Xcode builds never qualify. docs/PRO.md, README and the site FAQ (nine languages) say so.
+- **Miller Suite:** the vendored package is updated; plans bought in other apps are found through the standard shared keychain groups and iCloud, without reading entitlements through private calls.
+- **Building:** `Scripts/sync-paywall-art.sh` (run by xcodegen) copies the private bundle pictures and app list into the git-ignored `Paywall/Private/`. Store archives need them.
+- The direct download and Homebrew builds are unchanged: they sell nothing.
+
 ## Windows 2.1.7, Linux 2.1.7 beta 1, Android 2.1.7 rc 1: release texts say what is free and what is Blip Pro
 
 - **Windows and Linux release notes, Microsoft Store text (nine languages):** they called every feature free. They now list what is free and what the optional Blip Pro purchase unlocks.

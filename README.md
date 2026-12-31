@@ -273,7 +273,7 @@ Blip is free and MIT-licensed. The free app is the basic monitor. **Blip Pro** i
 - every Shortcuts action, and every `blip-cli` command on desktop
 - ending a process from the list
 
-**No grandfathering.** People who had Blip before Pro get no free unlock. If you are using something that is now Pro, Blip tells you once and offers two buttons: unlock Pro, or turn those features off in one click.
+**Bought Blip before it was free?** Blip Pro is yours for life: if you paid for Blip on the Mac App Store, the App Store version unlocks it by itself. People who got Blip free are not included. If you are using something that is now Pro, Blip tells you once and offers two buttons: unlock Pro, or turn those features off in one click.
 
 **Honest by design.** Blip is open source, so anyone can build it with the checks removed, and we do not try to stop that: no obfuscation, no server round-trips, no anti-tamper. The checks are the supported way to pay for the official build. What the purchase buys is the official, signed, updated build and the maintainer's time.
 
@@ -292,7 +292,7 @@ Miller Suite and Ultimate subscribers get Blip Pro free (App Store builds read t
 
 ## ❤️ Support future development
 
-Blip is free to use — no ads, no tracking, no subscription. Blip Pro is optional and the free app stays free either way. If it earns a place on your Mac, you can help fund what comes next.
+Blip is free to use — no ads, no tracking, no subscription. Blip Pro is optional and the app keeps working either way. If it earns a place on your Mac, you can help fund what comes next.
 
 [**Sponsor on GitHub**](https://github.com/sponsors/blaineam) · [**Buy me a coffee on Ko-fi**](https://ko-fi.com/wemiller)
 

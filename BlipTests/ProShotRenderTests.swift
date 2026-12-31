@@ -39,7 +39,7 @@ final class ProShotRenderTests: XCTestCase {
     private func render(_ v: Variant) throws -> Data {
         // ImageRenderer skips AppKit-backed views such as ScrollView, so host the view in an
         // off-screen window and draw it into a 2x bitmap.
-        let view = ProSheet()
+        let view = BlipPlansView()
             .frame(width: v.content, height: v.h)
             .frame(width: v.w, height: v.h)
             .background(Color(nsColor: .windowBackgroundColor))

@@ -172,7 +172,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
 
         // Blip Pro: once the entitlement is known (not on a stale cache), release what is now
         // locked, resume the interval tests when scheduled tests are allowed, and tell anyone
-        // still using a Pro feature once. There is no grandfathering.
+        // still using a Pro feature once. Someone who bought Blip while it was paid already holds Pro.
         ProStore.shared.start()
         Task { @MainActor in
             await ProStore.shared.refresh()
@@ -194,6 +194,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSPo
         proSheetObserver = NotificationCenter.default.addObserver(forName: ProAccess.showSheetNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
                 SettingsView.pendingTab = SettingsView.proTab
+                #if APPSTORE
+                ProSheet.plansRequested = true
+                #endif
                 self?.openSettings()
                 NotificationCenter.default.post(name: SettingsView.selectProTabNotification, object: nil)
             }

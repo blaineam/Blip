@@ -25,10 +25,19 @@ public struct StoreKitSuiteSource: SuiteOwnSource {
         return out
     }
 
+    /// StoreKit drops a refunded purchase from `currentEntitlements`, but its latest transaction carries the revocation.
+    public func revokedTransactions() async -> [String] {
+        let lifetime = SuiteProductID(bundleID: bundleID, tier: .ultimate, period: .lifetime).string
+        guard let latest = await Transaction.latest(for: lifetime), latest.unsafePayloadValue.revocationDate != nil else { return [] }
+        return [latest.jwsRepresentation]
+    }
+
     /// Products this app should offer for sale in a paywall.
     public static func productIDs(bundleID: String, family: AppFamily) -> [String] {
-        SuiteProductID.sellable(in: family).flatMap { tier in
-            [SuitePeriod.monthly, .yearly].map { SuiteProductID(bundleID: bundleID, tier: tier, period: $0).string }
+        SuiteProductID.sellable(in: family).flatMap { tier -> [String] in
+            // Lifetime is sold with Ultimate only.
+            let periods: [SuitePeriod] = tier == .ultimate ? [.monthly, .yearly, .lifetime] : [.monthly, .yearly]
+            return periods.map { SuiteProductID(bundleID: bundleID, tier: tier, period: $0).string }
         }
     }
 }

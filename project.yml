@@ -7,6 +7,9 @@ options:
   # In-app localization: en is the development language; translations live in
   # Blip/Resources/Localizable.xcstrings.
   developmentLanguage: en
+  # Copies the plans screen's private files into Paywall/Private/ (git-ignored), or writes
+  # stand-ins when they are not available, and writes the UI tests' StoreKit configuration.
+  preGenCommand: Scripts/sync-paywall-art.sh
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -43,6 +46,10 @@ targets:
       - path: Blip/Sources
       - path: Shared
       - path: ProKit
+      - path: Paywall
+        excludes:
+          - "Private/Bundle icons.xcassets"
+          - "Private/*.json"
       - path: Blip/Resources/Assets.xcassets
       - path: Blip/Resources/Blip.icon
       - path: Blip/Resources/Localizable.xcstrings
@@ -67,6 +74,7 @@ targets:
       - sdk: IOKit.framework
     dependencies:
       - package: MillerKit
+      - package: MillerSuite
 
   # ---------- Unit Tests (hosted by the direct app) ----------
   BlipTests:
@@ -100,6 +108,10 @@ targets:
       - path: Blip/Sources
       - path: Shared
       - path: ProKit
+      - path: Paywall
+        excludes:
+          - "Private/Bundle icons.xcassets"
+          - "Private/*.json"
       - path: Blip/Resources/Assets.xcassets
       - path: Blip/Resources/Blip.icon
       - path: Blip/Resources/Localizable.xcstrings
@@ -120,6 +132,7 @@ targets:
       - sdk: IOKit.framework
     dependencies:
       - package: MillerKit
+      - package: MillerSuite
 
   # ---------- macOS UI tests (XCUITest against BlipUITestHost in -UITestMode) ----------
   BlipUITests:
@@ -146,6 +159,7 @@ targets:
       - path: Blip/Sources
       - path: Shared
       - path: ProKit
+      - path: Paywall
       - path: Blip/Resources/Assets.xcassets
       - path: Blip/Resources/Blip.icon
       - path: Blip/Resources/Localizable.xcstrings
@@ -218,6 +232,7 @@ targets:
       - path: Shared/UI
       - path: Shared/UITestMode.swift
       - path: ProKit
+      - path: Paywall
       - path: Shared/ConnectionGrades.swift
       # GeoIP: the Mac app's Foundation-only MMDB reader + DB-IP downloader, shared verbatim.
       - path: Blip/Sources/Services/MMDB.swift
@@ -304,6 +319,8 @@ targets:
       - path: BlipMobileWidgets/BlipWidgets.swift
     dependencies:
       - target: BlipMobile
+      - package: MillerSuite
+        link: false
     settings:
       base:
         SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) BLIP_WIDGET_TESTS"
@@ -315,11 +332,20 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: BlipMobileUITests
+        excludes:
+          - "Generated"
+      # StoreKit test configuration written by Scripts/sync-paywall-art.sh, for the plans screen test.
+      - path: BlipMobileUITests/Generated/Suite.storekit
+        buildPhase: resources
     dependencies:
       - target: BlipMobile
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.blainemiller.BlipMobileUITests
+        # StoreKitTest's own header carries a deprecation warning that would fail the module build.
+        # Swift warnings stay errors.
+        GCC_TREAT_WARNINGS_AS_ERRORS: NO
+        OTHER_CFLAGS: "$(inherited) -Wno-error=deprecated-declarations"
         TEST_TARGET_NAME: BlipMobile
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES

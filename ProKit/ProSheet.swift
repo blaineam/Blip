@@ -2,8 +2,9 @@
 //  ProSheet.swift
 //  Blip
 //
-//  The one place Blip asks for money: what Pro adds, one price, restore, and a plain note
-//  that it is optional. Also the one-time sheet for people who were using something that is
+//  The one place Blip asks for money. iPhone and iPad show the graphic plans screen (Paywall/),
+//  the Mac App Store build opens it from the Settings tab, and the direct download lists what Pro
+//  adds and takes a license key. Also the one-time sheet for people who were using something that is
 //  now Pro. Used by the Mac settings window and the iOS app.
 //
 
@@ -18,6 +19,76 @@ struct ProSheet: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        #if os(iOS)
+        // The graphic plans screen, closed by its own button.
+        BlipPlansView()
+            .toolbar(.hidden, for: .navigationBar)
+        #elseif APPSTORE
+        summary
+        #else
+        directDownload
+        #endif
+    }
+
+    #if os(macOS) && APPSTORE
+    /// Set by a locked control before Settings opens, so the plans open with the tab.
+    static var plansRequested = false
+    @State private var showsPlans = false
+
+    /// The Settings tab: the state, and the door to the plans screen, which needs more room than
+    /// this window has.
+    private var summary: some View {
+        ZStack {
+            ProBackdrop(reduceMotion: reduceMotion)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    hero
+                    if store.isPro {
+                        Label("Blip Pro is unlocked", systemImage: "checkmark.seal.fill")
+                            .font(.headline)
+                            .foregroundStyle(ProPalette.green)
+                            .accessibilityIdentifier("ProUnlocked")
+                    }
+                    Button { showsPlans = true } label: { ctaLabel(Text("See Blip Pro and plans")) }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("ProPlansButton")
+                    Button("Restore Purchase") { Task { await store.restore() } }
+                        .buttonStyle(.plain)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.secondary)
+                        .disabled(store.isWorking)
+                        .accessibilityIdentifier("ProRestoreButton")
+                    if let message = store.message {
+                        Text(message).font(.footnote).foregroundStyle(.secondary)
+                    }
+                    Text(ProSheet.supportNote)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("ProSupportNote")
+                    if let onDone {
+                        Button("Done", action: onDone)
+                            .accessibilityIdentifier("ProDoneButton")
+                    }
+                }
+                .padding(22)
+                .frame(maxWidth: 560)
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .task { await store.refresh() }
+        .sheet(isPresented: $showsPlans) { BlipPlansView() }
+        .onAppear { openRequestedPlans() }
+        .onReceive(NotificationCenter.default.publisher(for: ProAccess.showSheetNotification)) { _ in openRequestedPlans() }
+    }
+
+    private func openRequestedPlans() {
+        if ProSheet.plansRequested { showsPlans = true; ProSheet.plansRequested = false }
+    }
+    #endif
+
+    #if os(macOS) && !APPSTORE
+    private var directDownload: some View {
         ZStack {
             ProBackdrop(reduceMotion: reduceMotion)
             ScrollView {
@@ -38,6 +109,7 @@ struct ProSheet: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { ctaBar }
         .task { await store.refresh() }
     }
+    #endif
 
     // MARK: Hero
 
@@ -65,6 +137,7 @@ struct ProSheet: View {
         }
     }
 
+    #if os(macOS) && !APPSTORE
     // MARK: Features
 
     private var featureGrid: some View {
@@ -129,31 +202,6 @@ struct ProSheet: View {
                         }
                         .accessibilityIdentifier("ProAppStoreLink")
                         licenceEntry
-                    } else {
-                        Button {
-                            Task { await store.buy() }
-                        } label: {
-                            ctaLabel(Text(buyTitle))
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(store.isWorking || store.price == nil)
-                        .opacity(store.price == nil ? 0.6 : 1)
-                        .accessibilityIdentifier("ProBuyButton")
-                        Button("Restore Purchase") { Task { await store.restore() } }
-                            .buttonStyle(.plain)
-                            .font(.subheadline.weight(.medium))
-                            .foregroundStyle(.secondary)
-                            .padding(.vertical, 2)
-                            .disabled(store.isWorking)
-                            .accessibilityIdentifier("ProRestoreButton")
-                        HStack(spacing: 14) {
-                            Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
-                                .accessibilityIdentifier("ProTermsLink")
-                            Link("Privacy Policy", destination: URL(string: "https://wemiller.com/privacy/")!)
-                                .accessibilityIdentifier("ProPrivacyLink")
-                        }
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
                     }
                 }
                 if let onDone {
@@ -192,6 +240,8 @@ struct ProSheet: View {
         }
     }
 
+    #endif
+
     private func ctaLabel(_ text: Text) -> some View {
         text
             .font(.headline)
@@ -206,12 +256,7 @@ struct ProSheet: View {
     }
 
     static var supportNote: LocalizedStringKey {
-        "Blip Pro is completely optional. Blip is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the free app stays free either way."
-    }
-
-    private var buyTitle: String {
-        if let price = store.price { return String(localized: "Unlock Blip Pro for \(price)") }
-        return String(localized: "Unlock Blip Pro")
+        "Blip Pro is completely optional. Blip is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find Blip useful, it is appreciated, and the app keeps working either way."
     }
 }
 

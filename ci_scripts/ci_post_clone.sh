@@ -41,6 +41,12 @@ echo "=== Blip: Xcode Cloud Post-Clone ==="
 echo "Installing XcodeGen..."
 brew install xcodegen
 
+# The plans screen's private files (secret environment variables PAYWALL_HANDOFF_GIT and
+# MILLER_SUITE_REGISTRY_B64). An archive goes to the store, so it must have them.
+if [ "${CI_XCODEBUILD_ACTION:-}" = "archive" ]; then
+  "$CI_PRIMARY_REPOSITORY_PATH/Scripts/sync-paywall-art.sh" --require
+fi
+
 # Generate the Xcode project
 echo "Generating Xcode project..."
 cd "$CI_PRIMARY_REPOSITORY_PATH"

@@ -5,17 +5,49 @@ import Foundation
 public struct SuiteVerifier: Sendable {
     public let trust: SuiteTrust
     public let allowedBundleIDs: Set<String>
-    public let acceptedEnvironments: Set<SuiteEnvironment>
+    public internal(set) var acceptedEnvironments: Set<SuiteEnvironment>
+    /// Set by `forThisBuild`: `SuiteAccess` may add sandbox once Apple says this install is a sandbox one.
+    var followsInstall = false
 
     /// `acceptedEnvironments`: production builds pass `[.production]`; debug builds may add sandbox/Xcode.
     public init(trust: SuiteTrust, allowedBundleIDs: Set<String>, acceptedEnvironments: Set<SuiteEnvironment> = [.production]) {
         self.trust = trust; self.allowedBundleIDs = allowedBundleIDs; self.acceptedEnvironments = acceptedEnvironments
     }
 
+    /// Verifier for the running build: environments from `SuiteEnvironment.forThisBuild`. Prefer this over listing environments in the app.
+    public static func forThisBuild(trust: SuiteTrust, allowedBundleIDs: Set<String>) -> SuiteVerifier {
+        var verifier = SuiteVerifier(trust: trust, allowedBundleIDs: allowedBundleIDs, acceptedEnvironments: SuiteEnvironment.forThisBuild)
+        verifier.followsInstall = true
+        return verifier
+    }
+
     private struct TxPayload: Decodable {
         var bundleId: String, productId: String, originalTransactionId: String
         var expiresDate: Double?, revocationDate: Double?, environment: String?
     }
+    private struct DatesPayload: Decodable {
+        var productId: String, originalTransactionId: String
+        var signedDate: Double?, revocationDate: Double?
+    }
+
+    /// The refunded one-time purchase an Apple-signed transaction proves, and when; nil for anything else. Subscriptions
+    /// are left to expire: their renewals share one original transaction id.
+    func revocation(_ transactionJWS: String, at now: Date) -> (original: String, date: Date)? {
+        guard let tx = try? CompactJWS(transactionJWS), (try? verifySignature(tx, trust: trust, at: now)) != nil,
+              let p = try? JSONDecoder().decode(DatesPayload.self, from: tx.payload),
+              SuiteProductID.parse(p.productId)?.isLifetime == true, let revoked = p.revocationDate else { return nil }
+        return (p.originalTransactionId, Date(timeIntervalSince1970: revoked / 1000))
+    }
+
+    /// Whether a verified transaction was signed before its purchase was revoked, i.e. is a stale copy. One Apple signs
+    /// afterwards (a reversed refund) counts again.
+    func isStale(_ entitlement: SuiteEntitlement, revoked: [String: Date]) -> Bool {
+        guard let date = revoked[entitlement.originalTransactionID] else { return false }
+        guard let tx = try? CompactJWS(entitlement.transactionJWS),
+              let signed = (try? JSONDecoder().decode(DatesPayload.self, from: tx.payload))?.signedDate else { return true }
+        return Date(timeIntervalSince1970: signed / 1000) <= date
+    }
+
     private struct RenewalPayload: Decodable {
         var originalTransactionId: String?, autoRenewStatus: Int?, gracePeriodExpiresDate: Double?
     }
@@ -30,11 +62,13 @@ public struct SuiteVerifier: Sendable {
         guard let env = SuiteEnvironment(rawValue: p.environment ?? ""), acceptedEnvironments.contains(env) else {
             throw SuiteError.wrongEnvironment(p.environment ?? "none")
         }
-        guard let exp = p.expiresDate else { throw SuiteError.malformed }
+        // A lifetime is a non-consumable: Apple gives it no expiry. Anything else must have one.
+        guard p.expiresDate != nil || product.isLifetime else { throw SuiteError.malformed }
+        guard p.expiresDate == nil || !product.isLifetime else { throw SuiteError.malformed }
 
         var renews = false
         var grace: Date?
-        if let renewalJWS {
+        if let renewalJWS, !product.isLifetime {
             let r = try CompactJWS(renewalJWS)
             try verifySignature(r, trust: trust, at: now)
             guard let rp = try? JSONDecoder().decode(RenewalPayload.self, from: r.payload),
@@ -44,7 +78,7 @@ public struct SuiteVerifier: Sendable {
         }
         let e = SuiteEntitlement(tier: product.tier, productID: p.productId, sourceBundleID: p.bundleId,
                                  originalTransactionID: p.originalTransactionId,
-                                 expiresAt: Date(timeIntervalSince1970: exp / 1000), willAutoRenew: renews,
+                                 expiresAt: p.expiresDate.map { Date(timeIntervalSince1970: $0 / 1000) } ?? SuiteEntitlement.neverExpires, willAutoRenew: renews,
                                  graceExpiresAt: grace, environment: env, transactionJWS: transactionJWS, renewalJWS: renewalJWS)
         guard e.isActive(at: now) else { throw SuiteError.expired }
         return e
