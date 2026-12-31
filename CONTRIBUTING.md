@@ -22,7 +22,7 @@ xcodebuild test -scheme BlipMobile -destination 'platform=iOS Simulator,name=iPh
 **Windows and Linux** (Rust, in `desktop/`): `cargo build --release -p blip-desktop` and `cargo test --workspace`.
 **Android** (in `android/`): `./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug`.
 
-The README has the full list, including the UI tests and the coverage check. Please test on real hardware where you can: simulators cannot read SMC or IOKit sensors.
+[Building and testing Blip](docs/BUILDING.md) has the full list, including the UI tests and the coverage check. Please test on real hardware where you can: simulators cannot read SMC or IOKit sensors.
 
 ## Style
 
