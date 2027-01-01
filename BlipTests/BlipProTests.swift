@@ -272,6 +272,39 @@ final class BlipProTests: XCTestCase {
         XCTAssertEqual(store.revoked.ids, ["a", "c"])
     }
 
+    /// Counts what is asked of the service.
+    private actor CountingNet: ProLicenceNetwork {
+        let fresh: String
+        private(set) var calls = 0
+        init(fresh: String) { self.fresh = fresh }
+        func refresh(token: String) async -> String? { calls += 1; return fresh }
+        func revocations() async -> String? { calls += 1; return nil }
+    }
+
+    func testSyncRefreshesPastTheGraceForAsLongAsTheServiceDoes() async {
+        let day: Int64 = 24 * 3600
+        let fresh = Mint.token(id: "lic_new", exp: now + 14 * day)
+        for days: Int64 in [1, 8, 29] {
+            let store = ProLicenceStore(defaults: scratch())
+            store.token = Mint.token(exp: now - days * day)
+            let renewed = await ProLicenceSync.run(store: store, network: FakeNet(fresh: fresh), verifier: Mint.verifier, now: now)
+            XCTAssertTrue(renewed, "\(days) days past its date")
+            XCTAssertEqual(store.token, fresh)
+        }
+    }
+
+    func testSyncAsksNothingWithoutALicenceItCouldRefresh() async {
+        let store = ProLicenceStore(defaults: scratch())
+        let net = CountingNet(fresh: Mint.token(exp: now + 1000))
+        for token in [nil, "junk", Mint.token(exp: now - 31 * 24 * 3600)] {
+            store.token = token
+            let renewed = await ProLicenceSync.run(store: store, network: net, verifier: Mint.verifier, now: now)
+            XCTAssertFalse(renewed)
+        }
+        let calls = await net.calls
+        XCTAssertEqual(calls, 0)
+    }
+
     private struct FakeNet: ProLicenceNetwork {
         var fresh: String?
         var list: String?

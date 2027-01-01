@@ -181,7 +181,12 @@ final class ProStore: ObservableObject {
         }
         #endif
         Task {
-            if isFreeOnlyBuild { await ProLicenceSync.run(store: licenceStore, network: licenceNetwork) }
+            // The Mac direct and Homebrew builds: now, and again every six hours while Blip runs.
+            while isFreeOnlyBuild {
+                await ProLicenceSync.run(store: licenceStore, network: licenceNetwork)
+                await refresh()
+                do { try await Task.sleep(for: ProLicenceConfig.syncEvery) } catch { return }
+            }
             await refresh()
         }
     }

@@ -24,6 +24,10 @@ enum ProLicenceConfig {
     static let app = "blip-desktop"
     static let offlineGraceSeconds: Int64 = 7 * 24 * 3600
     static let refreshWindowSeconds: Int64 = 7 * 24 * 3600
+    /// For how long after expiry the service still trades a licence for a fresh one.
+    static let refreshUntilSeconds: Int64 = 30 * 24 * 3600
+    /// How often a running Blip repeats the background pass.
+    static let syncEvery: Duration = .seconds(6 * 3600)
     /// The service answering refresh and revocation requests, and the public keys pinned for it
     /// (Ed25519, base64url; public by nature). A copy of the Licensing repo's clients/endpoints.json.
     static let baseURL = URL(string: "https://licensed.wemiller.com")!
@@ -178,20 +182,18 @@ struct LiveProLicenceNetwork: ProLicenceNetwork {
 
 enum ProLicenceSync {
     /// Takes the newest revocation list, then trades the stored licence for a fresh one when it is within a week of
-    /// expiry. The fresh one must verify before it replaces the old; nothing here ever removes a licence.
+    /// expiry, or up to 30 days past it. The fresh one must verify before it replaces the old; nothing here ever
+    /// removes a licence. No licence (or one too old to refresh) means no call.
     @discardableResult
     static func run(store: ProLicenceStore, network: ProLicenceNetwork, verifier: ProLicenceVerifier = ProLicenceVerifier(), now: Int64 = Int64(Date().timeIntervalSince1970)) async -> Bool {
+        // Read as of time 0: what the licence says matters here, not whether it still unlocks.
+        guard let token = store.token, case .active(let claims) = verifier.verify(token, now: 0),
+              claims.expires == 0 || now <= claims.expires + ProLicenceConfig.refreshUntilSeconds else { return false }
         if let list = await network.revocations() { _ = store.acceptRevocations(list) }
-        guard let token = store.token,
-              case .active(let claims) = verifier.verify(token, now: now, revoked: store.revoked.ids) else {
-            // In grace: try to refresh too, so a briefly offline person recovers.
-            guard let token = store.token, case .grace = verifier.verify(token, now: now, revoked: store.revoked.ids),
-                  let fresh = await network.refresh(token: token), verifier.verify(fresh, now: now, revoked: store.revoked.ids).unlocked else { return false }
-            store.token = fresh
-            return true
-        }
-        guard claims.expires != 0, now + ProLicenceConfig.refreshWindowSeconds >= claims.expires,
-              let fresh = await network.refresh(token: token),
+        // Stored only in place of the licence it was traded for: another may have been entered meanwhile.
+        guard !store.revoked.ids.contains(claims.id),
+              claims.expires != 0, now + ProLicenceConfig.refreshWindowSeconds >= claims.expires,
+              let fresh = await network.refresh(token: token), store.token == token,
               verifier.verify(fresh, now: now, revoked: store.revoked.ids).unlocked else { return false }
         store.token = fresh
         return true
