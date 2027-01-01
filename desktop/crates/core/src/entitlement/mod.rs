@@ -6,6 +6,7 @@
 //! to pay for the official build", not DRM. Nothing here phones home.
 
 pub mod allowance;
+pub mod checkouts;
 pub mod endpoints;
 pub mod features;
 pub mod license;
@@ -66,6 +67,8 @@ pub struct Entitlement {
     cached: RwLock<Source>,
     license: Option<Arc<LicenseProvider>>,
     store: Option<Arc<StoreProvider>>,
+    /// Purchases started here and not picked up yet.
+    pub checkouts: checkouts::Checkouts,
 }
 
 impl Entitlement {
@@ -75,6 +78,7 @@ impl Entitlement {
             cached: RwLock::new(Source::None),
             license: None,
             store: None,
+            checkouts: checkouts::Checkouts::standard(),
         };
         e.refresh();
         e
@@ -143,10 +147,27 @@ impl Entitlement {
         self.license.as_ref().and_then(|l| l.claims())
     }
 
-    /// One background pass against the licensing Worker: newest revocation list, then refresh the
-    /// stored licence when it is near expiry. Silent on failure; never removes a licence.
+    /// Claims the checkouts started here. True when one became a licence, which is then stored and
+    /// applied; the list is cleared only once the licence is on disk.
+    pub fn claim_checkouts(&self, http: &dyn service::Http) -> bool {
+        let token = self
+            .checkouts
+            .claim(http, &endpoints::active(), license::now_secs());
+        let Some(token) = token.filter(|t| self.enter_license(t).is_ok()) else {
+            return false;
+        };
+        if license::load_key().as_deref() == Some(token.trim()) {
+            self.checkouts.clear();
+        }
+        true
+    }
+
+    /// One background pass against the licensing Worker: claim a purchase paid meanwhile, take the
+    /// newest revocation list, then refresh the stored licence when it is near expiry or past it.
+    /// Silent on failure; never removes a licence. Nothing stored and nothing bought: no call.
     pub fn sync_license(&self, http: &dyn service::Http) {
         let Some(l) = &self.license else { return };
+        self.claim_checkouts(http);
         let ep = endpoints::active();
         let asked = l.token();
         if let Some(fresh) = service::sync(http, &ep, asked.as_deref(), license::now_secs()) {

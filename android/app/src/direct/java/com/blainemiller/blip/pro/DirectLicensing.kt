@@ -1,6 +1,10 @@
 package com.blainemiller.blip.pro
 
+import android.annotation.SuppressLint
 import android.content.SharedPreferences
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONException
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
@@ -37,11 +41,11 @@ object UrlNet : LicenceNet {
     }
 }
 
-/** Where the licence, the stored revocation list and the claimable checkout live. */
+/** Where the licence, the stored revocation list and the checkouts not claimed yet (oldest first) live. */
 interface LicenceStorage {
     var licence: String?
     var revocations: String?
-    var session: String?
+    var sessions: List<String>
 }
 
 class PrefsLicenceStorage(private val prefs: SharedPreferences) : LicenceStorage {
@@ -51,11 +55,13 @@ class PrefsLicenceStorage(private val prefs: SharedPreferences) : LicenceStorage
     override var revocations: String?
         get() = prefs.getString("revocations", null)
         set(v) = prefs.edit().putString("revocations", v).apply()
-    // Kept on disk: Android may close Blip while the person pays in the browser, and the payment
-    // must still be claimable after that.
-    override var session: String?
-        get() = prefs.getString("session", null)
-        set(v) = prefs.edit().putString("session", v).apply()
+    // One id per line. Written at once: it has to be on disk before the browser opens.
+    override var sessions: List<String>
+        get() = prefs.getString("sessions", null).orEmpty().lines().filter { it.isNotBlank() }
+        @SuppressLint("ApplySharedPref")
+        set(v) {
+            prefs.edit().putString("sessions", v.joinToString("\n")).commit()
+        }
 }
 
 fun createLicensing(prefs: SharedPreferences): Licensing? = DirectLicensing(PrefsLicenceStorage(prefs))
@@ -75,7 +81,17 @@ class DirectLicensing(
     override fun cachedGrant(): Source? = check()
     override suspend fun grant(): Source? = check()
 
-    override val canClaim: Boolean get() = storage.session != null
+    override val canClaim: Boolean get() = storage.sessions.isNotEmpty()
+
+    @Synchronized
+    private fun remember(session: String) {
+        storage.sessions = (storage.sessions - session + session).takeLast(KEEP_SESSIONS)
+    }
+
+    @Synchronized
+    private fun forget(session: String) {
+        storage.sessions = storage.sessions - session
+    }
 
     private fun revocations(): Revocations =
         storage.revocations?.let { Revocations.parse(it, endpoint().keys) } ?: Revocations.EMPTY
@@ -98,16 +114,23 @@ class DirectLicensing(
         else -> Activation.Invalid
     }
 
-    override suspend fun startPurchase(): PurchaseStep = try {
+    override suspend fun startPurchase(): PurchaseStep = withContext(Dispatchers.IO) {
+        // An earlier checkout may have been paid by now: pick that up instead of starting another.
+        if (canClaim && claimWaiting() == ClaimStep.Accepted) PurchaseStep.AlreadyPaid else openCheckout()
+    }
+
+    private fun openCheckout(): PurchaseStep = try {
         val ep = endpoint()
         val body = JSONObject()
             .put("product", License.PRODUCT).put("plan", "pro")
             .put("success_url", returnUrl).put("cancel_url", returnUrl)
         val (status, text) = net.post("${ep.baseUrl}/v1/checkout", null, body.toString())
         val json = JSONObject(text)
-        if (status == 200 && json.has("url") && json.has("session_id")) {
-            storage.session = json.getString("session_id")
-            PurchaseStep.Open(json.getString("url"))
+        val url = json.optString("url")
+        val session = json.optString("session_id")
+        if (status == 200 && isCheckoutPage(url) && session.isNotEmpty()) {
+            remember(session)
+            PurchaseStep.Open(url)
         } else {
             PurchaseStep.Failed("Couldn't start the purchase. Try again in a moment.")
         }
@@ -115,31 +138,50 @@ class DirectLicensing(
         PurchaseStep.Failed("Couldn't start the purchase. Try again in a moment.")
     }
 
-    override suspend fun claimPurchase(): ClaimStep {
-        val session = storage.session ?: return ClaimStep.Failed("Start the purchase first.")
-        return try {
-            val body = JSONObject().put("session_id", session).put("app", License.APP)
-            val (status, text) = net.post("${endpoint().baseUrl}/v1/claim", null, body.toString())
-            when (status) {
-                202 -> ClaimStep.Pending
-                200 -> {
-                    val token = JSONObject(text).optString("licence")
-                    if (activate(token) == Activation.Accepted) {
-                        storage.session = null
-                        ClaimStep.Accepted
-                    } else {
-                        ClaimStep.Failed("That license key isn't valid for Blip.")
-                    }
-                }
-                else -> ClaimStep.Failed("The payment isn't confirmed yet. Try again in a moment.")
-            }
-        } catch (_: Exception) {
-            ClaimStep.Failed("The payment isn't confirmed yet. Try again in a moment.")
-        }
+    override suspend fun claimPurchase(session: String?): ClaimStep = withContext(Dispatchers.IO) {
+        if (session == null) return@withContext claimWaiting()
+        val step = claim(session.trim())
+        if (step == ClaimStep.Pending) remember(session.trim())
+        step
     }
 
-    override suspend fun sync() {
+    /** Claims the checkouts started here, oldest first, until one is a licence. */
+    private fun claimWaiting(): ClaimStep {
+        val waiting = storage.sessions
+        if (waiting.isEmpty()) return ClaimStep.Failed("Start the purchase first.")
+        return if (waiting.any { claim(it) == ClaimStep.Accepted }) ClaimStep.Accepted else ClaimStep.Pending
+    }
+
+    /** One claim. A checkout is forgotten once it is a licence, or when the service no longer knows it. */
+    private fun claim(session: String): ClaimStep = try {
+        val body = JSONObject().put("session_id", session).put("app", License.APP)
+        val (status, text) = net.post("${endpoint().baseUrl}/v1/claim", null, body.toString())
+        val json = try { JSONObject(text) } catch (_: JSONException) { JSONObject() }
+        when {
+            status == 202 -> ClaimStep.Pending
+            status == 200 && activate(json.optString("licence")) == Activation.Accepted -> {
+                storage.sessions = emptyList()
+                ClaimStep.Accepted
+            }
+            status == 200 -> ClaimStep.Failed("That license key isn't valid for Blip.")
+            json.optString("error") in UNKNOWN_SESSION -> {
+                forget(session)
+                ClaimStep.Failed("That license key isn't valid for Blip.")
+            }
+            else -> ClaimStep.Failed("The payment isn't confirmed yet. Try again in a moment.")
+        }
+    } catch (_: Exception) {
+        ClaimStep.Failed("The payment isn't confirmed yet. Try again in a moment.")
+    }
+
+    override suspend fun sync() = withContext(Dispatchers.IO) {
+        if (canClaim) claimWaiting()
+        // Nothing stored: nothing to ask. Read as of time 0, for what the licence says and not whether it still unlocks.
+        val token = storage.licence ?: return@withContext
         val ep = endpoint()
+        val claims = (License.verify(token, 0, ep.keys) as? License.Result.Valid)?.claims ?: return@withContext
+        val exp = claims.expires
+        if (exp != 0L && nowSeconds() > exp + REFRESH_UNTIL_SECONDS) return@withContext
         try {
             val (status, text) = net.get("${ep.baseUrl}/v1/revocations/${License.PRODUCT}")
             if (status == 200) {
@@ -148,16 +190,14 @@ class DirectLicensing(
             }
         } catch (_: Exception) {
         }
-        val token = storage.licence ?: return
-        val valid = verify(token) as? License.Result.Valid ?: return
-        val exp = valid.claims.expires
-        if (exp == 0L || nowSeconds() + REFRESH_WINDOW_SECONDS < exp) return
+        if (claims.id in revocations().ids) return@withContext
+        if (exp == 0L || nowSeconds() + REFRESH_WINDOW_SECONDS < exp) return@withContext
         try {
             val (status, text) = net.post("${ep.baseUrl}/v1/licence/refresh", token.trim(), JSONObject().put("app", License.APP).toString())
             if (status == 200) {
                 val fresh = JSONObject(text).optString("licence")
-                // The answer can take a while. A key entered or removed meanwhile is the newer choice.
-                if (storage.licence == token && verify(fresh) is License.Result.Valid) storage.licence = fresh.trim()
+                // Only in place of the licence it was traded for: another may have been entered meanwhile.
+                if (verify(fresh) is License.Result.Valid && storage.licence == token) storage.licence = fresh.trim()
             }
         } catch (_: Exception) {
         }
@@ -165,6 +205,20 @@ class DirectLicensing(
 
     companion object {
         const val REFRESH_WINDOW_SECONDS = 7L * 24 * 3600
+
+        /** For how long after expiry the service still trades a licence for a fresh one. */
+        const val REFRESH_UNTIL_SECONDS = 30L * 24 * 3600
+
+        /** How many unclaimed checkouts are kept; the oldest goes first. */
+        private const val KEEP_SESSIONS = 5
+
+        /** Not a session the service hands a Blip licence out for (any more: it does for 7 days). */
+        private val UNKNOWN_SESSION = setOf("unknown_session", "app_not_in_product")
+
+        /** Stripe's payment page: the only address the app opens from the service's answer. */
+        internal fun isCheckoutPage(url: String): Boolean =
+            url.startsWith("https://") && url.all { it in '!'..'~' } &&
+                url.removePrefix("https://").split('/', '?', '#').first() == "checkout.stripe.com"
 
         /** Where checkout sends people back to; the app claims the session itself, so the page needs no code. */
         const val RETURN_URL = "https://wemiller.com/blip/"

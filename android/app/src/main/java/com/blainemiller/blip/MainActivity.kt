@@ -101,6 +101,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         model.setVisible(true)
+        Pro.resumed()
     }
 
     override fun onStop() {

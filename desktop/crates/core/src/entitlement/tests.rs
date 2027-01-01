@@ -744,7 +744,7 @@ impl service::Http for Fake {
             _ if url.ends_with("/v1/claim") => Ok((202, r#"{"status":"pending"}"#.into())),
             _ if url.ends_with("/v1/checkout") => Ok((
                 200,
-                r#"{"url":"https://pay.example/x","session_id":"cs_1"}"#.into(),
+                r#"{"url":"https://checkout.stripe.com/c/pay/x","session_id":"cs_1"}"#.into(),
             )),
             _ => Err("offline".into()),
         }
@@ -811,6 +811,154 @@ fn sync_refreshes_only_near_expiry_and_never_removes_on_failure() {
     assert_eq!(service::sync(&http, &endpoint(), None, NOW), None);
 }
 
+fn ends_at(exp: u64) -> String {
+    mint(&format!(
+        r#"{{"v":1,"id":"lic_x","p":"blip-desktop","f":["pro"],"a":"a","iat":1,"exp":{exp}}}"#
+    ))
+}
+
+#[test]
+fn sync_refreshes_a_licence_past_its_grace_for_as_long_as_the_service_does() {
+    const DAY: u64 = 24 * 3600;
+    let fresh = ends_at(NOW + 14 * DAY);
+    let fake = || Fake {
+        refresh_to: Some(fresh.clone()),
+        calls: Default::default(),
+    };
+    for days in [1, 8, 29] {
+        let old = ends_at(NOW - days * DAY);
+        assert_eq!(
+            service::sync(&fake(), &endpoint(), Some(&old), NOW),
+            Some(fresh.clone()),
+            "{days} days past its date"
+        );
+    }
+    // Too old for the service, bought once, or not a licence: no refresh.
+    for token in [ends_at(NOW - 31 * DAY), ends_at(0), "junk".to_string()] {
+        let http = fake();
+        assert_eq!(service::sync(&http, &endpoint(), Some(&token), NOW), None);
+        assert!(!http.calls.lock().unwrap().iter().any(|c| c.contains("refresh")));
+    }
+}
+
+#[test]
+fn no_licence_and_no_purchase_means_no_call() {
+    let http = Fake {
+        refresh_to: Some(ends_at(0)),
+        calls: Default::default(),
+    };
+    assert_eq!(service::sync(&http, &endpoint(), None, NOW), None);
+    let (list, _) = checkouts("none");
+    assert_eq!(list.claim(&http, &endpoint(), NOW), None);
+    assert!(http.calls.lock().unwrap().is_empty());
+}
+
+/// Answers a checkout with `url` and a claim by its session: `paid…`, `gone…`, `down…`, or pending.
+struct Till {
+    url: String,
+    asked: std::sync::Mutex<Vec<String>>,
+}
+
+fn till(url: &str) -> Till {
+    Till {
+        url: url.into(),
+        asked: Default::default(),
+    }
+}
+
+impl service::Http for Till {
+    fn get(&self, _: &str) -> Result<(u16, String), String> {
+        Err("offline".into())
+    }
+    fn post(&self, url: &str, _: Option<&str>, json: &str) -> Result<(u16, String), String> {
+        if url.ends_with("/v1/checkout") {
+            let body = serde_json::json!({ "url": self.url, "session_id": "cs_1" });
+            return Ok((200, body.to_string()));
+        }
+        let body: serde_json::Value = serde_json::from_str(json).unwrap();
+        let session = body["session_id"].as_str().unwrap().to_string();
+        self.asked.lock().unwrap().push(session.clone());
+        match session.trim_start_matches("cs_") {
+            s if s.starts_with("paid") => Ok((200, format!(r#"{{"licence":"{}"}}"#, ends_at(0)))),
+            s if s.starts_with("gone") => Ok((404, r#"{"error":"unknown_session"}"#.into())),
+            s if s.starts_with("down") => Err("offline".into()),
+            _ => Ok((202, r#"{"status":"pending"}"#.into())),
+        }
+    }
+}
+
+/// An empty list in its own file, and that file's path.
+fn checkouts(name: &str) -> (super::checkouts::Checkouts, std::path::PathBuf) {
+    let file = std::env::temp_dir().join(format!("blip-checkouts-{}-{name}.txt", std::process::id()));
+    let _ = std::fs::remove_file(&file);
+    (super::checkouts::Checkouts::at(file.clone()), file)
+}
+
+#[test]
+fn a_checkout_paid_while_blip_was_closed_is_claimed_later() {
+    let (list, file) = checkouts("restart");
+    list.add("cs_open").unwrap();
+    list.add("cs_paid").unwrap();
+    drop(list);
+    // The next start reads the same file, and an unpaid one does not hide the paid one.
+    let list = super::checkouts::Checkouts::at(file);
+    let http = till("");
+    assert_eq!(list.claim(&http, &endpoint(), NOW), Some(ends_at(0)));
+    assert_eq!(*http.asked.lock().unwrap(), ["cs_open", "cs_paid"]);
+    // Still listed until the licence is stored; then it is cleared.
+    assert_eq!(list.list(), ["cs_open", "cs_paid"]);
+    list.clear();
+    assert!(list.list().is_empty());
+}
+
+#[test]
+fn a_checkout_is_dropped_only_when_the_service_no_longer_knows_it() {
+    let (list, _) = checkouts("drop");
+    for s in ["cs_gone", "cs_open", "cs_down", "cs_open"] {
+        list.add(s).unwrap();
+    }
+    assert_eq!(list.claim(&till(""), &endpoint(), NOW), None);
+    assert_eq!(list.list(), ["cs_down", "cs_open"], "nothing else lost");
+    // A licence signed by another key is not taken, and the purchase is kept.
+    list.add("cs_paid").unwrap();
+    let mut other = endpoint();
+    other.keys = vec!["TGxAhmjlQ5D795-w0d1RqMVeQQ-PywzZf3SWma90D-k".into()];
+    assert_eq!(list.claim(&till(""), &other, NOW), None);
+    assert_eq!(list.list().len(), 3);
+    // The list stays short: the oldest goes first.
+    for n in 0..5 {
+        list.add(&format!("cs_{n}")).unwrap();
+    }
+    assert_eq!(list.list(), ["cs_0", "cs_1", "cs_2", "cs_3", "cs_4"]);
+    list.clear();
+}
+
+#[test]
+fn only_stripes_checkout_page_is_opened() {
+    let page = "https://checkout.stripe.com/c/pay/cs_live_1#x";
+    assert_eq!(
+        service::checkout(&till(page), &endpoint(), "https://example.com")
+            .unwrap()
+            .url,
+        page
+    );
+    for url in [
+        "http://checkout.stripe.com/x",
+        "https://checkout.stripe.com.example.com/x",
+        "https://checkout.stripe.com@example.com/x",
+        "https://checkout.stripe.com:8443/x",
+        "https://example.com/checkout.stripe.com",
+        "https://checkout.stripe.com/x y",
+        "file:///etc/hosts",
+        "",
+    ] {
+        assert!(
+            service::checkout(&till(url), &endpoint(), "https://example.com").is_err(),
+            "{url}"
+        );
+    }
+}
+
 #[test]
 fn a_slow_refresh_does_not_replace_a_newer_key() {
     let l = LicenseProvider::with_keys(Some("old".into()), vec![pubkey()]);
@@ -835,7 +983,7 @@ fn checkout_and_claim_speak_the_workers_protocol() {
     let c = service::checkout(&http, &endpoint(), "https://example.com/back").unwrap();
     assert_eq!(
         (c.url.as_str(), c.session_id.as_str()),
-        ("https://pay.example/x", "cs_1")
+        ("https://checkout.stripe.com/c/pay/x", "cs_1")
     );
     let calls = http.calls.lock().unwrap().clone();
     assert!(calls[0].contains(r#""product":"blip""#) && calls[0].contains(r#""plan":"pro""#));

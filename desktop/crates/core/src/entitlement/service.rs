@@ -50,6 +50,14 @@ pub struct Checkout {
     pub session_id: String,
 }
 
+/// Stripe's payment page: the only address the app opens from the service's answer.
+fn is_checkout_page(url: &str) -> bool {
+    let host = url
+        .strip_prefix("https://")
+        .and_then(|rest| rest.split(['/', '?', '#']).next());
+    host == Some("checkout.stripe.com") && url.bytes().all(|b| b.is_ascii_graphic())
+}
+
 /// Starts the one-time Blip Pro checkout. The price is shown on Stripe's page, never in the app.
 pub fn checkout(http: &dyn Http, ep: &Endpoint, return_url: &str) -> Result<Checkout, String> {
     let body = serde_json::json!({
@@ -61,7 +69,9 @@ pub fn checkout(http: &dyn Http, ep: &Endpoint, return_url: &str) -> Result<Chec
         return Err(format!("checkout failed ({status})"));
     }
     match (json_str(&text, "url"), json_str(&text, "session_id")) {
-        (Some(url), Some(session_id)) => Ok(Checkout { url, session_id }),
+        (Some(url), Some(session_id)) if is_checkout_page(&url) && !session_id.is_empty() => {
+            Ok(Checkout { url, session_id })
+        }
         _ => Err("checkout answered without a link".into()),
     }
 }
@@ -73,6 +83,8 @@ pub enum Claim {
     Licence(String),
     /// The payment has not been confirmed yet; ask again shortly.
     Pending,
+    /// Not a session the service hands a Blip licence out for (any more).
+    Unknown,
 }
 
 pub fn claim(http: &dyn Http, ep: &Endpoint, session_id: &str) -> Result<Claim, String> {
@@ -83,7 +95,10 @@ pub fn claim(http: &dyn Http, ep: &Endpoint, session_id: &str) -> Result<Claim, 
             .map(Claim::Licence)
             .ok_or_else(|| "claim answered without a licence".into()),
         202 => Ok(Claim::Pending),
-        s => Err(format!("claim failed ({s})")),
+        s => match json_str(&text, "error").as_deref() {
+            Some("unknown_session" | "app_not_in_product") => Ok(Claim::Unknown),
+            _ => Err(format!("claim failed ({s})")),
+        },
     }
 }
 
@@ -111,20 +126,27 @@ pub fn fetch_revocations(http: &dyn Http, ep: &Endpoint) -> Result<String, Strin
 
 /// Seconds before expiry at which a licence is refreshed in the background.
 pub const REFRESH_WINDOW_SECS: u64 = 7 * 24 * 3600;
+/// Seconds after expiry for which the service still trades a licence for a fresh one.
+pub const REFRESH_UNTIL_SECS: u64 = 30 * 24 * 3600;
 
 /// One background pass: take the newest revocation list, then refresh the stored licence when it
-/// is within a week of expiry (or already in grace). Returns the new token when it was replaced.
-/// Every failure is silent: a licence is never removed here.
+/// is within a week of expiry, or up to 30 days past it. Returns the new token when it was replaced.
+/// No licence (or one too old to refresh) means no call. Every failure is silent: a licence is never
+/// removed here.
 pub fn sync(http: &dyn Http, ep: &Endpoint, token: Option<&str>, now: u64) -> Option<String> {
+    let token = token?;
+    let keys: Vec<&str> = ep.keys.iter().map(String::as_str).collect();
+    // Checked as of time 0: what the licence says matters here, not whether it still unlocks.
+    let claims = license::verify_with(token, &keys, 0, &[]).ok()?.claims;
+    if claims.exp != 0 && now > claims.exp + REFRESH_UNTIL_SECS {
+        return None;
+    }
     if let Ok(list) = fetch_revocations(http, ep) {
         super::revocation::accept(&list);
     }
-    let token = token?;
-    let keys: Vec<&str> = ep.keys.iter().map(String::as_str).collect();
     let revoked = super::revocation::load().ids;
-    let v = license::verify_with(token, &keys, now, &revoked).ok()?;
-    let due = v.claims.exp != 0 && now + REFRESH_WINDOW_SECS >= v.claims.exp;
-    if !due {
+    let due = claims.exp != 0 && now + REFRESH_WINDOW_SECS >= claims.exp;
+    if !due || revoked.contains(&claims.id) {
         return None;
     }
     let fresh = refresh(http, ep, token).ok()?;

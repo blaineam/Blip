@@ -184,6 +184,7 @@ impl BlipApp {
     }
 
     fn show_popover(&mut self, ctx: &egui::Context) {
+        self.app.license_return();
         if self.anchor.is_none() {
             self.anchor = self.tray.as_ref().and_then(|t| t.anchor()).map(|r| {
                 (
@@ -654,7 +655,7 @@ impl eframe::App for BlipApp {
         self.pinned_panels.retain(|s| !close.contains(s));
 
         // Settings window.
-        self.settings_focused = false;
+        let settings_were_focused = std::mem::take(&mut self.settings_focused);
         if crate::pro_ui::open_requested() {
             self.settings_open = true;
         }
@@ -676,6 +677,9 @@ impl eframe::App for BlipApp {
             });
             self.settings_open = open;
             self.settings_focused = focused;
+            if focused && !settings_were_focused {
+                self.app.license_return();
+            }
         }
 
         // 'Some of what you use is now part of Blip Pro': one window, listing what is in use, shown

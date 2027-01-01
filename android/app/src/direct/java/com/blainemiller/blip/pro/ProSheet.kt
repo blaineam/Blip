@@ -77,6 +77,16 @@ fun ProHost() {
     var canClaim by remember { mutableStateOf(Pro.license?.canClaim == true) }
     val scope = rememberCoroutineScope()
     val uri = LocalUriHandler.current
+    fun claim(session: String? = null) {
+        scope.launch {
+            when (val step = Pro.license?.claimPurchase(session)) {
+                ClaimStep.Accepted -> { message = t("License key accepted. Thank you!"); Pro.refresh() }
+                ClaimStep.Pending -> { canClaim = true; message = t("The payment isn't confirmed yet. Try again in a moment.") }
+                is ClaimStep.Failed -> message = t(step.message)
+                null -> Unit
+            }
+        }
+    }
 
     ModalBottomSheet(onDismissRequest = Pro::hideSheet, modifier = Modifier.testTag(ProCopy.SHEET_TAG)) {
         ProSheetContent(
@@ -84,12 +94,17 @@ fun ProHost() {
             freeOnly = Pro.license == null,
             message = message,
             onActivate = { key ->
-                message = when (Pro.license?.activate(key)) {
-                    Activation.Accepted -> t("License key accepted. Thank you!").also { Pro.refresh() }
-                    Activation.Expired -> t("That license key has expired.")
-                    Activation.Revoked -> t("That license key has been revoked.")
-                    null -> null
-                    Activation.Invalid -> t("That license key isn't valid for Blip.")
+                if (key.trim().startsWith("cs_")) {
+                    // A checkout's own id: claimed online. A license key is checked offline.
+                    claim(key)
+                } else {
+                    message = when (Pro.license?.activate(key)) {
+                        Activation.Accepted -> t("License key accepted. Thank you!").also { Pro.refresh() }
+                        Activation.Expired -> t("That license key has expired.")
+                        Activation.Revoked -> t("That license key has been revoked.")
+                        null -> null
+                        Activation.Invalid -> t("That license key isn't valid for Blip.")
+                    }
                 }
             },
             canClaim = canClaim,
@@ -101,21 +116,13 @@ fun ProHost() {
                             message = t("When you've paid, come back and press I've paid.")
                             uri.openUri(step.url)
                         }
+                        PurchaseStep.AlreadyPaid -> { message = t("License key accepted. Thank you!"); Pro.refresh() }
                         is PurchaseStep.Failed -> message = t(step.message)
                         null -> Unit
                     }
                 }
             },
-            onClaim = {
-                scope.launch {
-                    when (val step = Pro.license?.claimPurchase()) {
-                        ClaimStep.Accepted -> { message = t("License key accepted. Thank you!"); Pro.refresh() }
-                        ClaimStep.Pending -> message = t("The payment isn't confirmed yet. Try again in a moment.")
-                        is ClaimStep.Failed -> message = t(step.message)
-                        null -> Unit
-                    }
-                }
-            },
+            onClaim = { claim() },
             onDone = Pro::hideSheet,
         )
     }

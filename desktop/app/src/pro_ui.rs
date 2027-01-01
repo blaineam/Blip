@@ -139,7 +139,7 @@ pub fn section(ui: &mut egui::Ui, app: &App, draft: &mut Draft) {
                 {
                     app.license_buy();
                 }
-                if info.session.is_some()
+                if info.waiting
                     && ui
                         .add_enabled(!info.busy, egui::Button::new(t("I've paid")))
                         .clicked()
@@ -167,13 +167,19 @@ pub fn section(ui: &mut egui::Ui, app: &App, draft: &mut Draft) {
                 .add_enabled(!draft.key.trim().is_empty(), egui::Button::new(t("Activate")))
                 .clicked()
             {
-                draft.message = Some(match app.pro.enter_license(&draft.key) {
-                    Ok(_) => {
-                        draft.key.clear();
-                        (t("License key accepted. Thank you!"), true)
-                    }
-                    Err(e) => (t(e.message()), false),
-                });
+                if draft.key.trim().starts_with("cs_") {
+                    // A checkout session id: the answer shows beside Buy, like the other claims.
+                    app.license_claim_session(&draft.key);
+                    draft.message = None;
+                } else {
+                    draft.message = Some(match app.pro.enter_license(&draft.key) {
+                        Ok(_) => {
+                            draft.key.clear();
+                            (t("License key accepted. Thank you!"), true)
+                        }
+                        Err(e) => (t(e.message()), false),
+                    });
+                }
             }
         });
         if let Some((m, ok)) = &draft.message {

@@ -11,6 +11,7 @@ import com.blainemiller.blip.pro.PurchaseStep
 import com.blainemiller.blip.pro.Revocations
 import com.blainemiller.blip.pro.Source
 import kotlinx.coroutines.runBlocking
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -131,7 +132,7 @@ class LicenceTest {
         assertEquals(one, Revocations.newest(one, null))
     }
 
-    private class Storage(override var licence: String? = null, override var revocations: String? = null, override var session: String? = null) : LicenceStorage
+    private class Storage(override var licence: String? = null, override var revocations: String? = null, override var sessions: List<String> = emptyList()) : LicenceStorage
 
     private class FakeNet(var responses: (String, String) -> Pair<Int, String>) : LicenceNet {
         val calls = mutableListOf<String>()
@@ -204,14 +205,14 @@ class LicenceTest {
         var pending = false
         val net = FakeNet { _, url ->
             when {
-                url.endsWith("/v1/checkout") -> 200 to """{"url":"https://pay.example/x","session_id":"cs_1"}"""
+                url.endsWith("/v1/checkout") -> 200 to """{"url":"https://checkout.stripe.com/c/pay/x","session_id":"cs_1"}"""
                 url.endsWith("/v1/claim") -> if (pending) 202 to """{"status":"pending"}""" else 200 to """{"licence":"${mint()}"}"""
                 else -> 500 to ""
             }
         }
         val l = licensing(storage, net)
         assertEquals(ClaimStep.Failed("Start the purchase first."), l.claimPurchase())
-        assertEquals(PurchaseStep.Open("https://pay.example/x"), l.startPurchase())
+        assertEquals(PurchaseStep.Open("https://checkout.stripe.com/c/pay/x"), l.startPurchase())
         assertTrue(l.canClaim)
         val body = net.calls.first { it.contains("/v1/checkout") }
         assertTrue(body.contains("\"product\":\"blip\"") && body.contains("\"plan\":\"pro\""))
@@ -224,5 +225,109 @@ class LicenceTest {
         assertFalse(l.canClaim)
         assertTrue(net.calls.last().contains("blip-android"))
         assertTrue(licensing(Storage(), FakeNet { _, _ -> throw java.io.IOException("x") }).startPurchase() is PurchaseStep.Failed)
+    }
+
+    /** Answers a claim by its session: paid, gone, down, or still pending. */
+    private inner class Till(private val url: String = "https://checkout.stripe.com/c/pay/x") : LicenceNet {
+        val asked = mutableListOf<String>()
+        val threads = mutableSetOf<Thread>()
+        override fun get(url: String): Pair<Int, String> = 500 to ""
+        override fun post(url: String, bearer: String?, json: String): Pair<Int, String> {
+            threads += Thread.currentThread()
+            if (url.endsWith("/v1/checkout")) return 200 to JSONObject().put("url", this.url).put("session_id", "cs_new").toString()
+            val session = JSONObject(json).optString("session_id").also { asked += it }
+            return when {
+                "paid" in session -> 200 to """{"licence":"${mint(claims(exp = 0))}"}"""
+                "gone" in session -> 404 to """{"error":"unknown_session"}"""
+                "down" in session -> throw java.io.IOException("offline")
+                else -> 202 to """{"status":"pending"}"""
+            }
+        }
+    }
+
+    @Test
+    fun aPurchasePaidWhileBlipWasClosedIsClaimedByItself() = runBlocking {
+        val storage = Storage(sessions = listOf("cs_open", "cs_gone", "cs_down", "cs_paid"))
+        val l = licensing(storage, Till())
+        assertTrue(l.canClaim)
+        l.sync()
+        assertEquals(Source.License, l.grant())
+        assertFalse(l.canClaim)
+        // Only what the service no longer knows is dropped while nothing is paid.
+        val waiting = Storage(sessions = listOf("cs_open", "cs_gone", "cs_down"))
+        licensing(waiting, Till()).sync()
+        assertEquals(listOf("cs_open", "cs_down"), waiting.sessions)
+    }
+
+    @Test
+    fun aSecondBuyKeepsTheFirstPurchase() = runBlocking {
+        val storage = Storage(sessions = listOf("cs_open"))
+        assertTrue(licensing(storage, Till()).startPurchase() is PurchaseStep.Open)
+        assertEquals(listOf("cs_open", "cs_new"), storage.sessions)
+        val paid = Storage(sessions = listOf("cs_paid"))
+        assertEquals(PurchaseStep.AlreadyPaid, licensing(paid, Till()).startPurchase())
+        assertNotNull(paid.licence)
+    }
+
+    @Test
+    fun aTypedCheckoutIdIsClaimed() = runBlocking {
+        val storage = Storage()
+        val l = licensing(storage, Till())
+        assertEquals(ClaimStep.Pending, l.claimPurchase(" cs_open "))
+        assertEquals("kept, to be claimed once it is paid", listOf("cs_open"), storage.sessions)
+        assertEquals(ClaimStep.Failed("That license key isn't valid for Blip."), l.claimPurchase("cs_gone"))
+        assertEquals(ClaimStep.Accepted, l.claimPurchase("cs_paid"))
+        assertEquals(Source.License, l.grant())
+    }
+
+    /** The sheet calls these from the main thread, where Android refuses network use. */
+    @Test
+    fun buyingAndClaimingLeaveTheCallersThread() = runBlocking {
+        val till = Till()
+        val l = licensing(Storage(), till)
+        l.startPurchase()
+        l.claimPurchase()
+        l.claimPurchase("cs_open")
+        assertEquals(listOf("cs_new", "cs_open"), till.asked)
+        assertFalse(Thread.currentThread() in till.threads)
+    }
+
+    @Test
+    fun syncCallsNothingWithoutALicenceOrAPurchase() = runBlocking {
+        val net = FakeNet { _, _ -> 500 to "" }
+        licensing(Storage(), net).sync()
+        assertEquals(emptyList<String>(), net.calls)
+    }
+
+    @Test
+    fun syncRefreshesPastTheGraceForAsLongAsTheServiceDoes() = runBlocking {
+        val day = 24L * 3600
+        val fresh = mint(claims(id = "lic_new", exp = now + 14 * day))
+        fun net() = FakeNet { m, _ -> if (m == "POST") 200 to """{"licence":"$fresh"}""" else 500 to "" }
+        for (days in listOf(1L, 8L, 29L)) {
+            val s = Storage(licence = mint(claims(exp = now - days * day)))
+            licensing(s, net()).sync()
+            assertEquals("$days days past its date", fresh, s.licence)
+        }
+        val old = net()
+        licensing(Storage(licence = mint(claims(exp = now - 31 * day))), old).sync()
+        assertEquals(emptyList<String>(), old.calls)
+        // A withdrawn licence is not refreshed.
+        val gone = Storage(licence = mint(claims(id = "lic_gone", exp = now - day)), revocations = list(5, "lic_gone"))
+        val goneNet = net()
+        licensing(gone, goneNet).sync()
+        assertTrue(goneNet.calls.none { it.contains("refresh") })
+    }
+
+    @Test
+    fun onlyStripesCheckoutPageIsOpened() = runBlocking {
+        for (url in listOf(
+            "http://checkout.stripe.com/x", "https://checkout.stripe.com.example.com/x", "https://checkout.stripe.com@example.com/x",
+            "https://checkout.stripe.com:8443/x", "https://example.com/checkout.stripe.com", "https://checkout.stripe.com/x y", "intent://x", "",
+        )) {
+            val storage = Storage()
+            assertTrue(url, licensing(storage, Till(url)).startPurchase() is PurchaseStep.Failed)
+            assertEquals(emptyList<String>(), storage.sessions)
+        }
     }
 }

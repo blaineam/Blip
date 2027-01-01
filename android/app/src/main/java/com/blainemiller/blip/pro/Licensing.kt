@@ -7,6 +7,8 @@ enum class Activation { Accepted, Expired, Revoked, Invalid }
 sealed interface PurchaseStep {
     /** Open this checkout page in the browser. */
     data class Open(val url: String) : PurchaseStep
+    /** An earlier purchase turned out to be paid and was picked up: nothing to open. */
+    data object AlreadyPaid : PurchaseStep
     data class Failed(val message: String) : PurchaseStep
 }
 
@@ -30,11 +32,15 @@ interface Licensing : EntitlementProvider {
     /** Starts the one-time purchase (network). The price is shown on the checkout page, not here. */
     suspend fun startPurchase(): PurchaseStep
 
-    /** True after [startPurchase] opened a checkout that has not been claimed yet. */
+    /** True after [startPurchase] opened a checkout that has not been claimed yet, in this run or an earlier one. */
     val canClaim: Boolean
 
-    suspend fun claimPurchase(): ClaimStep
+    /** Claims the purchases started here, or just the one whose id is given. */
+    suspend fun claimPurchase(session: String? = null): ClaimStep
 
-    /** Newest revocation list, then a refresh of the stored licence when it is near expiry. Silent. */
+    /**
+     * Claims a purchase paid meanwhile, takes the newest revocation list, then refreshes the stored licence when it
+     * is near expiry or past it. Silent. Without a licence or a purchase it calls nothing.
+     */
     suspend fun sync()
 }

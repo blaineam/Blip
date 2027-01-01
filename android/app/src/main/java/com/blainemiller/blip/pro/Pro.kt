@@ -1,6 +1,7 @@
 package com.blainemiller.blip.pro
 
 import android.content.Context
+import android.os.SystemClock
 import com.blainemiller.blip.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -68,7 +69,29 @@ object Pro {
             SpeedAllowance(PrefsAllowanceStore(prefs), { allows(Feature.SpeedTests) }),
         )
         refresh()
-        licence?.let { l -> scope.launch { l.sync(); current.refresh() } }
+        sync()
+    }
+
+    private const val SYNC_EVERY_MS = 6L * 3600 * 1000
+    private const val CLAIM_AGAIN_MS = 15_000L
+
+    @Volatile
+    private var lastSync = 0L
+
+    private fun sync() {
+        val l = license ?: return
+        lastSync = SystemClock.elapsedRealtime()
+        scope.launch { l.sync(); current.refresh() }
+    }
+
+    /**
+     * Blip is on screen again: picks up a purchase paid in the browser, and otherwise repeats the background pass
+     * when the last one was six hours ago.
+     */
+    fun resumed() {
+        val l = license ?: return
+        val wait = if (l.canClaim && current.source.value == null) CLAIM_AGAIN_MS else SYNC_EVERY_MS
+        if (SystemClock.elapsedRealtime() - lastSync >= wait) sync()
     }
 
     /** Sets what [entitlement] is. [init] uses it; tests call it with fakes. */

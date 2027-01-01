@@ -101,14 +101,20 @@ struct MigrationState {
 pub struct LicenseInfo {
     pub busy: bool,
     pub message: Option<String>,
-    /// The checkout session to claim. Also on disk, for a payment made after Blip was closed.
-    pub session: Option<String>,
+    /// A checkout started here is waiting to be claimed (`Entitlement::checkouts` keeps it on disk).
+    pub waiting: bool,
+    /// When the service was last asked for it without a button.
+    asked: Option<Instant>,
 }
 
 impl Shared {
     pub fn new() -> App {
         let settings = Settings::load();
         let pro = Entitlement::standard(&settings);
+        let license_info = LicenseInfo {
+            waiting: !pro.checkouts.list().is_empty(),
+            ..LicenseInfo::default()
+        };
         apply_language(&settings.language);
         let thermal = Arc::new(ThermalBox::default());
         let (model, os) = {
@@ -153,10 +159,7 @@ impl Shared {
             awake_session: Mutex::new(None),
             wan_ip: Mutex::new(None),
             pro,
-            license_info: Mutex::new(LicenseInfo {
-                session: blip_core::entitlement::license::load_session(),
-                ..Default::default()
-            }),
+            license_info: Mutex::new(license_info),
             allowance: Mutex::new(SpeedAllowance::load()),
             migration: Mutex::new(MigrationState::default()),
             repaint: Mutex::new(None),
@@ -198,52 +201,102 @@ impl Shared {
     /// itself claims the session, so this page needs no code).
     const LICENSE_RETURN_URL: &'static str = "https://wemiller.com/blip/";
 
-    /// Background pass against the licensing Worker: newest revocation list, and a refresh of the
-    /// stored licence when it is near expiry. Silent, never removes a licence.
+    /// How often a running Blip repeats the background pass.
+    const LICENSE_SYNC_EVERY: Duration = Duration::from_secs(6 * 3600);
+    /// The least time between two unasked claims.
+    const LICENSE_ASK_AGAIN: Duration = Duration::from_secs(15);
+
+    /// Background pass against the licensing Worker, now and then every six hours: a purchase paid
+    /// meanwhile, the newest revocation list, and a refresh of the stored licence when it is near
+    /// expiry. Silent, never removes a licence, and calls nothing without a licence or a purchase.
     pub fn license_sync(self: &App) {
         let me = self.clone();
         let _ = std::thread::Builder::new()
             .name("blip-license".into())
-            .spawn(move || {
+            .spawn(move || loop {
                 me.pro.sync_license(&blip_core::entitlement::service::Net);
+                me.license_waiting();
+                me.repaint();
+                std::thread::sleep(Self::LICENSE_SYNC_EVERY);
+            });
+    }
+
+    /// The person is back in Blip: a checkout paid in the browser is claimed without a button.
+    pub fn license_return(self: &App) {
+        {
+            let mut i = self.license_info.lock().unwrap();
+            let asked_now = i.asked.is_some_and(|t| t.elapsed() < Self::LICENSE_ASK_AGAIN);
+            if !i.waiting || i.busy || asked_now || self.pro.is_pro() {
+                return;
+            }
+            i.asked = Some(Instant::now());
+        }
+        let me = self.clone();
+        let _ = std::thread::Builder::new()
+            .name("blip-license".into())
+            .spawn(move || {
+                me.pro.claim_checkouts(&blip_core::entitlement::service::Net);
+                me.license_waiting();
                 me.repaint();
             });
     }
 
-    /// Starts the one-time purchase: opens Stripe's checkout in the browser.
+    fn license_waiting(&self) {
+        let waiting = !self.pro.checkouts.list().is_empty();
+        self.license_info.lock().unwrap().waiting = waiting;
+    }
+
+    /// Starts the one-time purchase: opens Stripe's checkout in the browser. An earlier one that has
+    /// been paid by now is picked up instead.
     pub fn license_buy(self: &App) {
         self.license_task(|me| {
+            if me.pro.claim_checkouts(&blip_core::entitlement::service::Net) {
+                return Ok("License key accepted. Thank you!".to_string());
+            }
             let ep = blip_core::entitlement::endpoints::active();
             let c = blip_core::entitlement::service::checkout(
                 &blip_core::entitlement::service::Net,
                 &ep,
                 Self::LICENSE_RETURN_URL,
             )?;
-            blip_core::entitlement::license::save_session(Some(&c.session_id));
-            me.license_info.lock().unwrap().session = Some(c.session_id);
+            me.pro
+                .checkouts
+                .add(&c.session_id)
+                .map_err(|_| "Couldn't start the purchase. Try again in a moment.".to_string())?;
             blip_platform::open(&c.url);
             Ok("When you've paid, come back and press I've paid.".to_string())
         });
     }
 
-    /// Claims the started checkout and keeps the licence it returns.
+    /// Claims the started checkouts and keeps the licence one of them returns.
     pub fn license_claim(self: &App) {
-        use blip_core::entitlement::service::{claim, Claim, Net};
         self.license_task(|me| {
-            let Some(session) = me.license_info.lock().unwrap().session.clone() else {
+            if me.pro.checkouts.list().is_empty() {
                 return Err("Start the purchase first.".to_string());
-            };
+            }
+            if me.pro.claim_checkouts(&blip_core::entitlement::service::Net) {
+                return Ok("License key accepted. Thank you!".to_string());
+            }
+            Ok("The payment isn't confirmed yet. Try again in a moment.".to_string())
+        });
+    }
+
+    /// Claims a checkout session id (`cs_…`) typed into the key field.
+    pub fn license_claim_session(self: &App, session: &str) {
+        use blip_core::entitlement::service::{claim, Claim, Net};
+        let session = session.trim().to_string();
+        self.license_task(move |me| {
             let ep = blip_core::entitlement::endpoints::active();
             match claim(&Net, &ep, &session)? {
-                Claim::Pending => Ok("The payment isn't confirmed yet. Try again in a moment.".to_string()),
                 Claim::Licence(token) => match me.pro.enter_license(&token) {
-                    Ok(_) => {
-                        blip_core::entitlement::license::save_session(None);
-                        me.license_info.lock().unwrap().session = None;
-                        Ok("License key accepted. Thank you!".to_string())
-                    }
+                    Ok(_) => Ok("License key accepted. Thank you!".to_string()),
                     Err(e) => Err(e.message().to_string()),
                 },
+                Claim::Pending => {
+                    let _ = me.pro.checkouts.add(&session);
+                    Ok("The payment isn't confirmed yet. Try again in a moment.".to_string())
+                }
+                Claim::Unknown => Err("That license key isn't valid for Blip.".to_string()),
             }
         });
     }
@@ -262,6 +315,7 @@ impl Shared {
             .name("blip-license".into())
             .spawn(move || {
                 let r = work(&me);
+                me.license_waiting();
                 let mut i = me.license_info.lock().unwrap();
                 i.message = Some(r.unwrap_or_else(|e| e));
                 i.busy = false;
