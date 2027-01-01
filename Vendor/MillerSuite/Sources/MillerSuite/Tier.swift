@@ -12,8 +12,8 @@ public enum SuiteTier: String, Codable, CaseIterable, Sendable, Comparable {
         switch (self, family) {
         case (_, .excluded): false
         case (.ultimate, _): true
-        case (.suite, .utility): true
-        case (.playerWon, .game): true
+        case (.suite, .utility), (.suite, .both): true
+        case (.playerWon, .game), (.playerWon, .both): true
         default: false
         }
     }
@@ -30,7 +30,8 @@ public enum SuiteBenefit: Sendable {
     }
 }
 
-public enum AppFamily: String, Codable, Sendable { case utility, game, excluded }
+/// `both` is an app that is as much a game as a utility: Miller Suite, Player Won and Ultimate each cover it, and it sells all of them.
+public enum AppFamily: String, Codable, Sendable { case utility, game, both, excluded }
 
 public enum SuitePeriod: String, Codable, Sendable {
     case monthly, yearly
@@ -48,14 +49,15 @@ public struct SuiteCatalog: Sendable {
         bundleID.lowercased().filter { $0.isLetter || $0.isNumber }.contains("scripturealone")
     }
 
-    /// Registry file shape: `{"games": ["<bundle id>", ...], "utilities": ["<bundle id>", ...]}`.
+    /// Registry file shape: `{"games": ["<bundle id>", ...], "utilities": ["<bundle id>", ...]}`. A bundle id in both lists is `both`.
+    /// An older copy of this package reads such an id as a game, which changes nothing for the other apps that list it.
     /// The real list is private to the owner and ships with each app, never in this public package.
     public struct Registry: Codable, Sendable { public var games: [String]; public var utilities: [String] }
 
     public init(registry: Registry) {
         var f: [String: AppFamily] = [:]
         for id in registry.utilities { f[id] = .utility }
-        for id in registry.games { f[id] = .game }
+        for id in registry.games { f[id] = f[id] == nil || f[id] == .game ? .game : .both }
         self.init(families: f)
     }
 
@@ -133,6 +135,11 @@ public struct SuiteProductID: Equatable, Sendable {
 
     /// Tiers an app of `family` offers for sale.
     public static func sellable(in family: AppFamily) -> [SuiteTier] {
-        switch family { case .utility: [.suite, .ultimate]; case .game: [.playerWon, .ultimate]; case .excluded: [] }
+        switch family {
+        case .utility: [.suite, .ultimate]
+        case .game: [.playerWon, .ultimate]
+        case .both: [.suite, .playerWon, .ultimate]
+        case .excluded: []
+        }
     }
 }
