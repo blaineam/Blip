@@ -93,6 +93,14 @@ jobs:
         working-directory: android
         run: ./gradlew --no-daemon -PdebugSignedRelease -PblipStore=play :app:testDebugUnitTest :app:bundleRelease
 
+      - name: Every shipped library has a notices entry
+        working-directory: android
+        run: |
+          for flag in "" -PblipStore=play; do
+            ./gradlew --no-daemon -q $flag :app:dependencies --configuration releaseRuntimeClasspath > "$RUNNER_TEMP/deps.txt"
+            python3 -I ../Scripts/third_party_notices.py --android-deps "$RUNNER_TEMP/deps.txt"
+          done
+
       - name: The store bundle never mentions a paid version
         working-directory: android
         run: |

@@ -248,7 +248,8 @@ jobs:
           cd dist
           for d in Blip-windows-*; do
             arch=x64; case "$d" in *aarch64*) arch=arm64;; esac
-            (cd "$d" && zip -9 "../Blip-${GITHUB_REF_NAME#windows-v}-windows-$arch.zip" Blip.exe blip-cli.exe)
+            cp ../LICENSE ../desktop/THIRD-PARTY-NOTICES.txt "$d/"
+            (cd "$d" && zip -9 "../Blip-${GITHUB_REF_NAME#windows-v}-windows-$arch.zip" Blip.exe blip-cli.exe LICENSE THIRD-PARTY-NOTICES.txt)
           done
           sha256sum *.zip > SHA256SUMS.txt
           cat SHA256SUMS.txt

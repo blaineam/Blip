@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The Windows, Linux and Android downloads now carry the license notices of the third-party software inside them, and the D-Bus library used on Linux is updated.
+
 ## Windows 2.1.7, Linux 2.1.7 beta 1, Android 2.1.7 rc 1: release texts say what is free and what is Blip Pro
 
 - **Windows and Linux release notes, Microsoft Store text (nine languages):** they called every feature free. They now list what is free and what the optional Blip Pro purchase unlocks.
