@@ -165,8 +165,10 @@ final class MobileSettingsAndDiskTests: XCTestCase {
     }
 
     func testDiskSectionRunningShowsProgressAndCancelButton() {
-        MobileDiskBench.maxBytes = 512 << 20
-        MobileDiskBench.internalMaxBytes = 512 << 20   // hold the run open long enough to inspect and cancel it
+        // Hold the write phase open while the section is inspected and cancelled: no byte limit, so only the
+        // 20 s time budget could end it. A fixed size is written too soon on a fast disk and shows "Reading…".
+        MobileDiskBench.maxBytes = .max
+        MobileDiskBench.internalMaxBytes = .max
         let bench = MobileDiskBench()
         let h = host(List { MobileDiskBenchSection(bench: bench) })
         XCTAssertTrue(h.activate("storage.disk.runInternal"))
