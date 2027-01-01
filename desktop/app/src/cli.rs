@@ -778,6 +778,20 @@ mod tests {
         assert_eq!(run_with(args(&["frobnicate"]), Settings::default(), &none), 1);
     }
 
+    /// The live sources, as a Pro user runs them, on every platform the tests run on.
+    #[test]
+    fn live_sources_answer_with_pro() {
+        let p = pro();
+        for a in [
+            vec!["metric", "cpu.usage"],
+            vec!["metric", "memory.usage", "--raw"],
+            vec!["snapshot", "--json"],
+            vec!["ping", "127.0.0.1", "--count", "2"],
+        ] {
+            assert_eq!(run_with(args(&a), Settings::default(), &p), 0, "{a:?}");
+        }
+    }
+
     #[test]
     fn commands_run_with_pro() {
         let p = pro();

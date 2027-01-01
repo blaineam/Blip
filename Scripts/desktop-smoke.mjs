@@ -1,11 +1,13 @@
 // Smoke test for the Windows/Linux release build, run by Soren's `desktop-smoke` suite on every
-// platform: the CLI's live sources answer, and the tray app starts without crashing.
+// platform: the free CLI commands answer, the Blip Pro ones say so and exit 2 without a license,
+// and the tray app starts without crashing. `cargo test` runs the live sources (cli.rs,
+// live_sources_answer_with_pro).
 //   node Scripts/desktop-smoke.mjs        (after `cargo build --release -p blip-desktop`)
 // Windows: the app must not panic (a runner without OpenGL 2 may fail to open the window).
 // Linux and macOS: the CLI always runs; the app is launched when there is a display (DISPLAY or
 // WAYLAND_DISPLAY) and must still be running after 10 s. BLIP_SMOKE_GUI=1 makes a missing
 // display a failure, so a CI leg that should have one cannot pass without launching.
-import { spawn, execFileSync } from 'node:child_process';
+import { spawn, spawnSync, execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -23,6 +25,16 @@ function run(...args) {
   const out = execFileSync(cli, args, { cwd: work, encoding: 'utf8', timeout: 180_000 });
   console.log(out.length > 1500 ? `${out.slice(0, 1500)}…` : out);
   return out;
+}
+
+/// A command that is part of Blip Pro: this build has no license, so it must refuse, not crash.
+function locked(...args) {
+  console.log(`$ blip-cli ${args.join(' ')}   (no license)`);
+  const r = spawnSync(cli, args, { cwd: work, encoding: 'utf8', timeout: 60_000 });
+  if (r.status !== 2 || !r.stderr.includes('Blip Pro')) {
+    throw new Error(`blip-cli ${args[0]}: expected the Blip Pro message and exit 2, got ${r.status ?? r.signal}\n${r.stdout}${r.stderr}`);
+  }
+  console.log('locked, as expected');
 }
 
 async function launch() {
@@ -56,13 +68,12 @@ async function launch() {
 try {
   if (!existsSync(cli) || !existsSync(app)) throw new Error(`no release build in ${release}`);
   run('--version');
-  run('metric', 'cpu.usage');
-  run('metric', 'memory.usage', '--raw');
-  run('ping', '127.0.0.1', '--count', '2');
-  JSON.parse(execFileSync(cli, ['snapshot', '--json'], { encoding: 'utf8', timeout: 60_000, maxBuffer: 1 << 26 }));
-  console.log('snapshot --json parses');
-  run('bench', '--quick');
-  run('disktest', '--size', '128');
+  run('help');
+  run('install-info');
+  locked('metric', 'cpu.usage');
+  locked('snapshot', '--json');
+  locked('ping', '127.0.0.1', '--count', '2');
+  locked('bench', '--quick');
   await launch();
 } finally {
   try { rmSync(work, { recursive: true, force: true }); } catch { /* Windows can hold a handle briefly */ }
