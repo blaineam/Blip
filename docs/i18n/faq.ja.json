@@ -43,10 +43,10 @@
   "yes-blip-for-windows.343b33": "あります。Windows 10 / 11（x64・ARM64）向けの <a href=\"https://github.com/blaineam/blip/releases/tag/windows-v2.1.6\">Blip for Windows</a> は GitHub から無料でダウンロードでき、管理者権限は不要です。コード署名していないため、Windows SmartScreen が表示されたら「詳細情報」→「実行」を選んでください。<a href=\"https://apps.microsoft.com/detail/9NQL1M5QNMPD\">Microsoft Store</a> からも入手でき、自動で最新の状態に保たれます。",
   "yes-as-a-beta.3f722d": "あります。ただしベータ版です。<a href=\"https://github.com/blaineam/blip/releases/tag/linux-v2.1.7-beta.1\">Linux版Blip</a>（x64・arm64・armv7）は GitHub から無料でダウンロードでき、root 権限は不要です。実際の Linux デスクトップではまだ試していないため、うまく動かないところがあれば <a href=\"https://github.com/blaineam/blip/issues/new?template=linux-beta.yml\">Issue を作成</a>してお知らせください。",
   "yes-blip-is-on.991f87": "はい。Blip はフランスを含む EU 全域の App Store で配信しています。直接ダウンロード版と Homebrew の cask はどこでも使えます。",
-  "yes-blip-is-open.45f52c": "はい。Blip はオープンソースで、Mac 版のリリースはすべて Apple の公証を受けています。解析もクラッシュレポーターもサーバーもなく、すべてがあなたのデバイスの中で動きます。",
   "yes-blip-stats-2.5dd718": "はい。Blip Stats 2.0はMac・iPhone・iPad共通のAppで、無料で使え、オプションで Blip Pro をアンロックできます。iOS版はライブなデバイス統計と詳細表示、Blip Bench（Neural Engine対応）、ネットワークとディスクの速度テスト（1日2回まで無料）、Ping、ホーム画面ウィジェットを備えます。オフラインのホップ地図つきトレースルート、スケジュールテスト、ショートカットは Blip Pro です。",
   "yes-brew-install-cask.489576": "はい。<code>brew install --cask blaineam/tap/blip</code> で Mac アプリの無料版がインストールされます（Pro やライセンスキーはなく、Pro は App Store 版にあります）。App Store 版をお使いの場合は、<code>brew install --cask blaineam/tap/blip-helper</code> で無料の Blip Helper をインストールできます。",
   "yes-open-settings-from.0f7be7": "はい。ポップオーバーの歯車から設定を開き、表示する項目を選べます。CPU、メモリ、ディスク、GPU、ネットワークのドットを、ラベルの有無、横並びか縦積みのレイアウト、好きな色で。",
   "the-basic-monitor-is.69ed4f": "基本のモニタは無料です。CPU、メモリ、GPU、ネットワーク、内蔵ディスク、バッテリー、温度、上位プロセスの各パネル、Blip Bench、ウィジェット、1日2回のインターネット速度テストが、広告もトラッキングもなしで使えます。Blip Pro は残りの機能を解放する任意の買い切りです。Mac の直接ダウンロード版と Homebrew cask は無料版のみで、Pro は App Store 版にあります。Blip はオープンソースなので、チェックなしでビルドすることも誰でもでき、私たちはそれを止めようとはしません。",
-  "your-devices-vitals-at.cb380c": "デバイスの状態を、ひと目で。"
+  "your-devices-vitals-at.cb380c": "デバイスの状態を、ひと目で。",
+  "yes-blip-is-open.244e5e": "はい。Blip はオープンソースで、Mac 版のリリースはすべて Apple の公証を受けています。解析もクラッシュレポーターもなく、測定値はあなたのデバイスにとどまります。App Store と Google Play 以外で配布しているバージョンは、起動時に無効化されたライセンスキーの一覧を確認しますが、そのリクエストにあなたに関する情報は含まれません。"
 }

@@ -50,7 +50,7 @@
   "mit.89690a": "AGPL",
   "network-tools-with-a.p3a005": "🗺 Network tools with a map",
   "network.53ebc5": "Network",
-  "no-telemetry-no-tracking.dc76f0": "No telemetry, no tracking, no analytics and no servers. Traceroute locations come from an optional database on your own device, and the only connections Blip makes are the ones you start.",
+  "no-telemetry-no-tracking.f9a9df": "No telemetry, no tracking and no analytics. Traceroute locations come from an optional database on your own device. On a computer, Blip also pings 1.1.1.1, or the address you choose, to show your connection's delay, and the versions outside the App Store and Google Play check a list of withdrawn license keys when they start.",
   "now-on-iphone-ipad.h2a933": "Now on iPhone & iPad",
   "one-app-across-mac.ce6ca1": "One app across Mac, iPhone, and iPad, free to use. Live device cards with drill-in details, Blip Bench with Neural Engine scoring, graded speed tests, ping, disk speed tests and widgets. Traceroute with an offline hop map and Shortcuts are optional Blip Pro.",
   "open-traceroute-map.58a1f3": "<span class=\"sc-chip-dot\"></span>Open Traceroute Map",

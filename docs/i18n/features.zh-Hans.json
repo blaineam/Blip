@@ -50,7 +50,6 @@
   "mit.89690a": "AGPL",
   "network-tools-with-a.p3a005": "🗺 附地图的网络工具",
   "network.53ebc5": "网络",
-  "no-telemetry-no-tracking.dc76f0": "没有遥测，没有跟踪，没有分析，也没有服务器。路由追踪的位置来自你设备上的可选数据库，Blip 发起的连接都是你自己启动的。",
   "now-on-iphone-ipad.h2a933": "现已登陆 iPhone 和 iPad",
   "one-app-across-mac.ce6ca1": "通用于 Mac、iPhone 和 iPad 的免费 App。可深入查看的实时设备卡片、含神经网络引擎评分的 Blip Bench、分级速度测试、Ping、磁盘速度测试和小组件。附离线跳点地图的路由追踪和快捷指令属于可选的 Blip Pro。",
   "open-traceroute-map.58a1f3": "<span class=\"sc-chip-dot\"></span>打开 Traceroute 地图",
@@ -79,5 +78,6 @@
   "pin-it-open.k2a003": "固定打开",
   "pin-blip-s-menu.k2b004": "固定 Blip 的菜单，让它在你工作时保持显示，或拖出成为独立的浮动窗口。任何详细信息面板也能固定，成为可随处摆放的实时窗口。想在菜单内查看详细信息？把悬停面板切换为点按即展开的分区。",
   "keep-mac-awake.k3a005": "<span class=\"sc-chip-dot\"></span>保持 Mac 唤醒",
-  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>允许 Mac 睡眠"
+  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>允许 Mac 睡眠",
+  "no-telemetry-no-tracking.f9a9df": "没有遥测，没有跟踪，也没有分析。路由追踪的位置来自你设备上的可选数据库。在电脑上，Blip 还会 ping 1.1.1.1 或你选择的地址，以显示网络连接的延迟；App Store 和 Google Play 以外的版本会在启动时检查一份已撤销的许可证密钥列表。"
 }

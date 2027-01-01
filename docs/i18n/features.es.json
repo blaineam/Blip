@@ -50,7 +50,6 @@
   "mit.89690a": "AGPL",
   "network-tools-with-a.p3a005": "🗺 Herramientas de red con mapa",
   "network.53ebc5": "Red",
-  "no-telemetry-no-tracking.dc76f0": "Sin telemetría, sin rastreo, sin analíticas y sin servidores. Las ubicaciones del traceroute salen de una base de datos opcional en tu propio dispositivo, y Blip solo abre las conexiones que tú inicias.",
   "now-on-iphone-ipad.h2a933": "Ahora en iPhone y iPad",
   "one-app-across-mac.ce6ca1": "Una app para Mac, iPhone y iPad, de uso gratuito. Tarjetas del dispositivo en vivo con detalles, Blip Bench con puntuación del Neural Engine, pruebas de velocidad calificadas, ping, tests de disco y widgets. El traceroute con mapa de saltos sin conexión y Atajos son Blip Pro opcional.",
   "open-traceroute-map.58a1f3": "<span class=\"sc-chip-dot\"></span>Abrir Mapa de traceroute",
@@ -79,5 +78,6 @@
   "pin-it-open.k2a003": "Fíjalo abierto",
   "pin-blip-s-menu.k2b004": "Fija el menú de Blip para que siga visible mientras trabajas, o arrástralo a su propia ventana flotante. Fija también cualquier panel de detalles y se convierte en una ventana en directo que puedes dejar donde quieras. ¿Prefieres los detalles dentro del menú? Cambia los paneles al pasar el puntero por secciones que se despliegan con un clic.",
   "keep-mac-awake.k3a005": "<span class=\"sc-chip-dot\"></span>Mantener el Mac activo",
-  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>Dejar dormir al Mac"
+  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>Dejar dormir al Mac",
+  "no-telemetry-no-tracking.f9a9df": "Sin telemetría, sin rastreo y sin analíticas. Las ubicaciones del traceroute salen de una base de datos opcional en tu propio dispositivo. En un ordenador, Blip también hace ping a 1.1.1.1, o a la dirección que elijas, para mostrar el retardo de tu conexión, y las versiones de fuera del App Store y de Google Play consultan una lista de claves de licencia retiradas al iniciarse."
 }

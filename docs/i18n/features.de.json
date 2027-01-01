@@ -50,7 +50,6 @@
   "mit.89690a": "AGPL",
   "network-tools-with-a.p3a005": "🗺 Netzwerk-Tools mit Karte",
   "network.53ebc5": "Netzwerk",
-  "no-telemetry-no-tracking.dc76f0": "Keine Telemetrie, kein Tracking, keine Analysen und keine Server. Traceroute-Orte stammen aus einer optionalen Datenbank auf deinem eigenen Gerät, und Blip baut nur die Verbindungen auf, die du startest.",
   "now-on-iphone-ipad.h2a933": "Jetzt auf iPhone & iPad",
   "one-app-across-mac.ce6ca1": "Eine App für Mac, iPhone und iPad, kostenlos nutzbar. Live-Gerätekarten mit Detailansichten, Blip Bench mit Neural-Engine-Wertung, benotete Speedtests, Ping, Festplattentests und Widgets. Traceroute mit Offline-Hop-Karte und Kurzbefehle sind optional mit Blip Pro.",
   "open-traceroute-map.58a1f3": "<span class=\"sc-chip-dot\"></span>Traceroute-Karte öffnen",
@@ -79,5 +78,6 @@
   "pin-it-open.k2a003": "Offen anheften",
   "pin-blip-s-menu.k2b004": "Hefte Blips Menü an, damit es beim Arbeiten sichtbar bleibt, oder zieh es in ein eigenes schwebendes Fenster. Auch jeder Detailbereich lässt sich anheften und wird zu einem Live-Fenster, das du überall abstellen kannst. Lieber Details im Menü? Stell die Hover-Bereiche auf Abschnitte um, die sich per Klick aufklappen.",
   "keep-mac-awake.k3a005": "<span class=\"sc-chip-dot\"></span>Mac wach halten",
-  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>Ruhezustand erlauben"
+  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>Ruhezustand erlauben",
+  "no-telemetry-no-tracking.f9a9df": "Keine Telemetrie, kein Tracking und keine Analysen. Traceroute-Orte stammen aus einer optionalen Datenbank auf deinem eigenen Gerät. Auf einem Computer pingt Blip außerdem 1.1.1.1 oder die von dir gewählte Adresse an, um die Verzögerung deiner Verbindung anzuzeigen, und die Versionen außerhalb des App Store und von Google Play prüfen beim Start eine Liste widerrufener Lizenzschlüssel."
 }
