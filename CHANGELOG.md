@@ -1,8 +1,16 @@
 # Changelog
 
+## Unreleased: new card pictures, license key upkeep, privacy manifests
+
+- **Plans screen:** new pictures on the cards. iPhone and iPad keep the drawn picture at the top. A build without the private hand-off shows the drawn art.
+- **Plans button:** now a gem that wiggles now and then until something is paid for, and a small gray outline afterwards.
+- **Mac direct download and Homebrew:** a license key is kept up to date in the background every six hours, and for up to 30 days past its date. No key means no call to the license service.
+- **Miller Suite:** the vendored package is refreshed; plan checks follow the App Store more closely.
+- **Apple privacy manifests** for the apps, widgets and helper.
+
 ## Unreleased: the plans are one tap from the main screens
 
-- **iPhone and iPad:** a blue sparkles button (named **Plans** for VoiceOver) in the top bar of the Overview screen opens the plans screen.
+- **iPhone and iPad:** a gem button (named **Plans** for VoiceOver) in the top bar of the Overview screen opens the plans screen.
 - **Mac App Store:** the same button sits beside the Mac, macOS and uptime lines of the menu bar panel.
 - The shared Miller Suite package is refreshed: the plans screen stops waiting when the App Store does not answer, and each app uses the best active plan that covers it.
 - Once Blip Pro is unlocked (own purchase, earlier buyer, Miller Suite or Ultimate) it becomes a small quiet icon in the same place, for managing plans. It never shows the loud style before the purchase state is known. The direct download and Homebrew builds sell nothing and have no button.
@@ -12,7 +20,7 @@
 **Free for everyone:** the live monitors, Blip Bench, ping, widgets, category colors, the internal disk, and two internet and two disk speed tests a day.
 **Blip Pro** (one optional in-app purchase) unlocks the rest. **Miller Suite** and **Ultimate** include Blip Pro. Paid features are completely optional.
 
-- **New plans screen** (iPhone, iPad, and a sheet from Settings > Pro on the Mac App Store build): Blip Pro first, then Miller Suite (monthly, yearly) and Ultimate (monthly, yearly, one-time Lifetime), with Restore, Redeem code, Terms, Privacy, Manage Subscription and the optional-support note. Prices come only from the App Store. It replaces the Pro sheet and the separate Miller Suite plans card. The pictures are drawn in the app: no screenshots and no readings.
+- **New plans screen** (iPhone, iPad, and a sheet from Settings > Pro on the Mac App Store build): Blip Pro first, then Miller Suite (monthly, yearly) and Ultimate (monthly, yearly, one-time Lifetime), with Restore, Redeem code, Terms, Privacy, Manage Subscription and the optional-support note. Prices come only from the App Store. It replaces the Pro sheet and the separate Miller Suite plans card. The card pictures come with the private hand-off, with drawn art where there is none.
 - **Says only what is true on your device:** iPhone and iPad no longer list Keep Awake, scheduled tests, menu bar colors or drive health. The Mac App Store build says which features need the free Blip Helper (traceroute, drive health, the closed lid, ending processes).
 - **Nobody is sold what they have:** an owner, an earlier buyer or a member sees Blip Pro as theirs; a Suite member is offered only Ultimate, an Ultimate subscriber only the Lifetime, and a running subscription is mentioned beside a one-time purchase.
 - **Anyone who paid for Blip on the Mac App Store before it became free** (first purchase before 2026-08-22) has Blip Pro, with nothing to buy. TestFlight, App Review and Xcode builds never qualify. docs/PRO.md, README and the site FAQ (nine languages) say so.

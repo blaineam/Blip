@@ -11,6 +11,11 @@
 #if APPSTORE || os(iOS)
 import SwiftUI
 import MillerSuite
+#if canImport(UIKit)
+import UIKit
+#else
+import AppKit
+#endif
 
 extension SuiteShowcaseStyle {
     static let blip = SuiteShowcaseStyle(always: .dark, SuiteTheme(background: ["#04060F", "#081230"], surface: "#0F1B40", surfaceStroke: "#313B5B", accent: ["#1C6CF2", "#7A48F0"],
@@ -25,7 +30,7 @@ extension SuiteShowcaseContent {
             appName: "Blip",
             headline: BlipPaywallCopy.headline,
             subheadline: BlipPaywallCopy.subheadline,
-            hero: AnyViewBox(PaywallHeroArt()),
+            hero: BlipPaywallCopy.hero,
             sections: BlipPaywallCopy.sections,
             featured: [ProAccess.productID],
             preselected: ProAccess.productID,
@@ -58,29 +63,48 @@ enum BlipPaywallCopy {
     static var subheadline: String { String(localized: "Unlimited tests, a map of every hop, and your history to keep.") }
     #endif
 
-    private static func card(_ title: String, _ detail: String, _ height: CGFloat, _ art: some View) -> SuiteShowcaseContent.Card {
-        .init(title: title, detail: detail, artHeight: height, art: AnyViewBox(art))
+    private static func card(_ title: String, _ detail: String, _ height: CGFloat, _ art: AnyViewBox) -> SuiteShowcaseContent.Card {
+        .init(title: title, detail: detail, artHeight: height, art: art)
+    }
+
+    /// The card's picture from the private hand-off, or the drawn art in a build without it.
+    private static func picture(_ name: String, from: CGFloat = 520, else drawn: some View) -> AnyViewBox {
+        #if canImport(UIKit)
+        let there = UIImage(named: "Paywall-\(name)") != nil
+        #else
+        let there = NSImage(named: "Paywall-\(name)") != nil
+        #endif
+        return there ? AnyViewBox(PaywallPicture(narrow: "Paywall-\(name)", wide: "Paywall-\(name)-wide", from: from)) : AnyViewBox(drawn)
+    }
+
+    /// The top picture names Keep Awake, which only the Mac has, so iPhone and iPad keep the drawn one.
+    static var hero: AnyViewBox {
+        #if os(macOS)
+        return picture("hero", else: PaywallHeroArt())
+        #else
+        return AnyViewBox(PaywallHeroArt())
+        #endif
     }
 
     static var sections: [SuiteShowcaseContent.Section] {
         #if os(macOS)
         return [
-            .card(card(String(localized: "Unlimited speed tests"), String(localized: "As many as you like, on a schedule too, with the full history."), 196, PaywallSpeedArt())),
-            .card(card(String(localized: "Trace every hop"), String(localized: "A live traceroute on a map, with loss and latency. It uses the free Blip Helper."), 206, PaywallRouteArt())),
-            .pair(card(String(localized: "Keep Awake"), String(localized: "Your Mac stays on. With the free Blip Helper, even with the lid closed."), 168, PaywallSymbolArt(symbol: "cup.and.saucer.fill", tint: .indigo)),
-                  card(String(localized: "Drive health"), String(localized: "SSD health with the free Blip Helper, and tests for external drives."), 168, PaywallSymbolArt(symbol: "internaldrive.fill", tint: .teal))),
-            .pair(card(String(localized: "Cable Speed Test"), String(localized: "Check an Ethernet run against your iperf3 server."), 168, PaywallSymbolArt(symbol: "cable.connector", tint: .blue)),
-                  card(String(localized: "Shortcuts"), String(localized: "Every Blip action, and ending processes with the free Blip Helper."), 168, PaywallSymbolArt(symbol: "wand.and.sparkles", tint: .pink))),
-            .card(card(String(localized: "Your menu bar, your color"), String(localized: "Monochrome, or any color that suits your desktop."), 190, PaywallMenuBarArt())),
+            .card(card(String(localized: "Unlimited speed tests"), String(localized: "As many as you like, on a schedule too, with the full history."), 196, picture("unlimited-speed-tests", else: PaywallSpeedArt()))),
+            .card(card(String(localized: "Trace every hop"), String(localized: "A live traceroute on a map, with loss and latency. It uses the free Blip Helper."), 206, picture("trace-every-hop", else: PaywallRouteArt()))),
+            .pair(card(String(localized: "Keep Awake"), String(localized: "Your Mac stays on. With the free Blip Helper, even with the lid closed."), 168, picture("keep-awake", from: 300, else: PaywallSymbolArt(symbol: "cup.and.saucer.fill", tint: .indigo))),
+                  card(String(localized: "Drive health"), String(localized: "SSD health with the free Blip Helper, and tests for external drives."), 168, picture("drive-health", from: 300, else: PaywallSymbolArt(symbol: "internaldrive.fill", tint: .teal)))),
+            .pair(card(String(localized: "Cable Speed Test"), String(localized: "Check an Ethernet run against your iperf3 server."), 168, AnyViewBox(PaywallSymbolArt(symbol: "cable.connector", tint: .blue))),
+                  card(String(localized: "Shortcuts"), String(localized: "Every Blip action, and ending processes with the free Blip Helper."), 168, AnyViewBox(PaywallSymbolArt(symbol: "wand.and.sparkles", tint: .pink)))),
+            .card(card(String(localized: "Your menu bar, your color"), String(localized: "Monochrome, or any color that suits your desktop."), 190, picture("your-menu-bar--your-color", else: PaywallMenuBarArt()))),
         ]
         #else
         return [
-            .card(card(String(localized: "Unlimited speed tests"), String(localized: "Internet and disk, as many as you like."), 196, PaywallSpeedArt())),
-            .card(card(String(localized: "Trace every hop"), String(localized: "A live traceroute on a map, with latency at every hop."), 206, PaywallRouteArt())),
-            .pair(card(String(localized: "Cable Speed Test"), String(localized: "Check an Ethernet run against your iperf3 server."), 168, PaywallSymbolArt(symbol: "cable.connector", tint: .blue)),
-                  card(String(localized: "External drives"), String(localized: "Test drives you can reach in Files."), 168, PaywallSymbolArt(symbol: "externaldrive.fill", tint: .teal))),
-            .pair(card(String(localized: "History and export"), String(localized: "Keep your full test history and export it."), 168, PaywallSymbolArt(symbol: "square.and.arrow.up", tint: .indigo)),
-                  card(String(localized: "Shortcuts"), String(localized: "Run Blip from your automations."), 168, PaywallSymbolArt(symbol: "wand.and.sparkles", tint: .pink))),
+            .card(card(String(localized: "Unlimited speed tests"), String(localized: "Internet and disk, as many as you like."), 196, picture("unlimited-speed-tests", else: PaywallSpeedArt()))),
+            .card(card(String(localized: "Trace every hop"), String(localized: "A live traceroute on a map, with latency at every hop."), 206, picture("trace-every-hop", else: PaywallRouteArt()))),
+            .pair(card(String(localized: "Cable Speed Test"), String(localized: "Check an Ethernet run against your iperf3 server."), 168, AnyViewBox(PaywallSymbolArt(symbol: "cable.connector", tint: .blue))),
+                  card(String(localized: "External drives"), String(localized: "Test drives you can reach in Files."), 168, AnyViewBox(PaywallSymbolArt(symbol: "externaldrive.fill", tint: .teal)))),
+            .pair(card(String(localized: "History and export"), String(localized: "Keep your full test history and export it."), 168, AnyViewBox(PaywallSymbolArt(symbol: "square.and.arrow.up", tint: .indigo))),
+                  card(String(localized: "Shortcuts"), String(localized: "Run Blip from your automations."), 168, AnyViewBox(PaywallSymbolArt(symbol: "wand.and.sparkles", tint: .pink)))),
         ]
         #endif
     }

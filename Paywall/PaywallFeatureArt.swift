@@ -2,8 +2,8 @@
 //  PaywallFeatureArt.swift
 //  Blip
 //
-//  The pictures on the plans screen, drawn here: shapes and symbols only. No screenshots,
-//  no readings and no numbers that could pass for a measurement.
+//  The drawn pictures on the plans screen: shapes and symbols only. They show where a card has
+//  no picture from the private hand-off (PaywallContent.swift), and in a build without it.
 //
 
 #if APPSTORE || os(iOS)

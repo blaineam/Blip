@@ -2,11 +2,12 @@
 # Prepares what the plans screen needs and this public repository does not hold. xcodegen runs it
 # before generating the project (project.yml, preGenCommand).
 #
-#  - Paywall/Private/ (git-ignored): the bundle pictures' code and icons, and the Miller Suite app list.
+#  - Paywall/Private/ (git-ignored): the bundle pictures' code and icons, the plan cards' pictures, and the
+#    Miller Suite app list.
 #  - BlipMobileUITests/Generated/Suite.storekit (git-ignored): the StoreKit test configuration.
 #
 # The hand-off, first found wins:
-#   $PAYWALL_HANDOFF       a directory holding for-each-app/Shared
+#   $PAYWALL_HANDOFF       a directory holding for-each-app/Shared and for-each-app/Blip
 #   $PAYWALL_HANDOFF_GIT   a clone URL of the private hand-off (a secret environment variable in Xcode Cloud)
 #   a "Licensing" checkout beside the main checkout or any folder above it (branch $PAYWALL_HANDOFF_BRANCH)
 # The app list, first found wins:
@@ -63,7 +64,7 @@ else
   while [ "$dir" != "/" ]; do
     for ref in "origin/$BRANCH" "$BRANCH"; do
       if git -C "$dir/Licensing" rev-parse -q --verify "$ref^{commit}" >/dev/null 2>&1; then
-        git -C "$dir/Licensing" archive "$ref" for-each-app/Shared | tar -x -C "$TMP"
+        git -C "$dir/Licensing" archive "$ref" for-each-app/Shared for-each-app/Blip | tar -x -C "$TMP"
         SHARED="$TMP/for-each-app/Shared"
         break 2
       fi
@@ -97,12 +98,14 @@ else
   printf '{"games":[],"utilities":[]}\n' > "$REGISTRY"
 fi
 
-# --- The bundle pictures. ---
-if [ -n "$SHARED" ] && [ -f "$SHARED/PaywallArt.swift" ] && [ -d "$SHARED/Bundle icons.xcassets" ]; then
-  rm -rf "$DEST/Bundle icons.xcassets" "$DEST/PaywallArt.swift"
+# --- The card and bundle pictures. ---
+CARDS="${SHARED%/Shared}/Blip/Blip paywall.xcassets"
+if [ -n "$SHARED" ] && [ -f "$SHARED/PaywallArt.swift" ] && [ -d "$SHARED/Bundle icons.xcassets" ] && [ -d "$CARDS" ]; then
+  rm -rf "$DEST/Bundle icons.xcassets" "$DEST/Blip paywall.xcassets" "$DEST/PaywallArt.swift"
   # The direct Mac download compiles this folder too and has no plans screen.
   { echo "#if APPSTORE || os(iOS)"; cat "$SHARED/PaywallArt.swift"; echo "#endif"; } > "$DEST/PaywallArt.swift"
   cp -R "$SHARED/Bundle icons.xcassets" "$DEST/Bundle icons.xcassets"
+  cp -R "$CARDS" "$DEST/Blip paywall.xcassets"
   find "$DEST" -name .DS_Store -delete
   echo "Paywall art copied"
   exit 0
@@ -112,16 +115,23 @@ if [ "$REQUIRE" = "--require" ]; then
   echo "error: the private paywall hand-off was not found" >&2
   exit 1
 fi
-if [ -f "$DEST/PaywallArt.swift" ]; then
+if [ -f "$DEST/PaywallArt.swift" ] && grep -q "struct PaywallPicture" "$DEST/PaywallArt.swift"; then
   echo "Paywall art: keeping the existing files"
   exit 0
 fi
-echo "warning: no paywall hand-off; the plan pictures will show no icons" >&2
+echo "warning: no paywall hand-off; the plan cards show the drawn art and the bundle pictures no icons" >&2
 cat > "$DEST/PaywallArt.swift" <<'STUB'
 // Stand-in written by Scripts/sync-paywall-art.sh when the private hand-off is not available.
 #if APPSTORE || os(iOS)
 import SwiftUI
 import MillerSuite
+
+/// A card's picture. Only shown when the asset is there, which it is not without the hand-off.
+struct PaywallPicture: View {
+    let narrow: String, wide: String
+    var from: CGFloat = 520
+    var body: some View { Image(narrow).resizable().scaledToFill() }
+}
 
 /// A bundle's picture without icons.
 @MainActor enum PaywallBundles {

@@ -49,6 +49,7 @@ targets:
       - path: Paywall
         excludes:
           - "Private/Bundle icons.xcassets"
+          - "Private/Blip paywall.xcassets"
           - "Private/*.json"
       - path: Blip/Resources/Assets.xcassets
       - path: Blip/Resources/Blip.icon
@@ -112,6 +113,7 @@ targets:
       - path: Paywall
         excludes:
           - "Private/Bundle icons.xcassets"
+          - "Private/Blip paywall.xcassets"
           - "Private/*.json"
       - path: Blip/Resources/Assets.xcassets
       - path: Blip/Resources/Blip.icon
