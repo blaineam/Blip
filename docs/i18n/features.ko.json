@@ -50,7 +50,6 @@
   "mit.89690a": "AGPL",
   "network-tools-with-a.p3a005": "🗺 지도가 있는 네트워크 도구",
   "network.53ebc5": "네트워크",
-  "no-telemetry-no-tracking.dc76f0": "원격 측정도, 추적도, 분석도, 서버도 없습니다. 트레이스라우트 위치는 내 기기의 선택형 데이터베이스에서 가져오고, Blip이 여는 연결은 내가 시작한 것뿐입니다.",
   "now-on-iphone-ipad.h2a933": "이제 iPhone과 iPad에서도",
   "one-app-across-mac.ce6ca1": "Mac, iPhone, iPad에서 쓰는 무료 앱. 상세 화면으로 이어지는 라이브 기기 카드, Neural Engine 채점이 있는 Blip Bench, 등급이 있는 속도 테스트, Ping, 디스크 속도 테스트, 위젯. 오프라인 홉 지도가 있는 트레이스라우트와 단축어는 선택 사항인 Blip Pro입니다.",
   "open-traceroute-map.58a1f3": "<span class=\"sc-chip-dot\"></span>Traceroute 지도 열기",
@@ -79,5 +78,6 @@
   "pin-it-open.k2a003": "열어 두기",
   "pin-blip-s-menu.k2b004": "Blip 메뉴를 고정해 작업 중에도 계속 표시하거나, 드래그해서 별도의 떠 있는 윈도우로 만들 수 있습니다. 세부 정보 패널도 고정하면 원하는 곳에 둘 수 있는 실시간 윈도우가 됩니다. 메뉴 안에서 세부 정보를 보고 싶다면 호버 패널을 클릭하면 펼쳐지는 섹션으로 바꾸세요.",
   "keep-mac-awake.k3a005": "<span class=\"sc-chip-dot\"></span>Mac 깨어 있게 하기",
-  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>Mac 잠자기 허용"
+  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>Mac 잠자기 허용",
+  "no-telemetry-no-tracking.f9a9df": "원격 측정도, 추적도, 분석도 없습니다. 트레이스라우트 위치는 내 기기의 선택형 데이터베이스에서 가져옵니다. 컴퓨터에서는 연결 지연 시간을 보여 주기 위해 Blip이 1.1.1.1 또는 직접 고른 주소로 ping도 보내며, App Store와 Google Play 이외의 버전은 시작할 때 취소된 라이선스 키 목록을 확인합니다."
 }

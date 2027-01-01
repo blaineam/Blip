@@ -50,7 +50,6 @@
   "mit.89690a": "AGPL",
   "network-tools-with-a.p3a005": "🗺 地図つきネットワークツール",
   "network.53ebc5": "ネットワーク",
-  "no-telemetry-no-tracking.dc76f0": "テレメトリも追跡も分析もなく、サーバーもありません。トレースルートの位置情報はあなたの端末上の任意のデータベースから取得し、Blip が行う通信はあなたが始めたものだけです。",
   "now-on-iphone-ipad.h2a933": "iPhoneとiPadにも登場",
   "one-app-across-mac.ce6ca1": "Mac・iPhone・iPad共通の、無料で使えるApp。詳細まで掘り下げられるライブカード、Neural Engine対応のBlip Bench、評価つきスピードテスト、Ping、ディスク速度テスト、ウィジェット。オフラインのホップ地図つきトレースルートとショートカットは、任意の Blip Pro です。",
   "open-traceroute-map.58a1f3": "<span class=\"sc-chip-dot\"></span>Traceroute Map を開く",
@@ -79,5 +78,6 @@
   "pin-it-open.k2a003": "開いたまま固定",
   "pin-blip-s-menu.k2b004": "Blip のメニューを固定して作業中も表示したままにしたり、ドラッグして独立したフローティングウインドウにしたりできます。詳細パネルも固定でき、好きな場所に置けるライブウインドウになります。詳細はメニューの中で見たい？ ホバーで出るパネルを、クリックで展開するセクションに切り替えられます。",
   "keep-mac-awake.k3a005": "<span class=\"sc-chip-dot\"></span>Mac のスリープを防止",
-  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>Mac のスリープを許可"
+  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>Mac のスリープを許可",
+  "no-telemetry-no-tracking.f9a9df": "テレメトリも追跡も分析もありません。トレースルートの位置情報は、あなたの端末上にある任意のデータベースから取得します。パソコンでは、Blip は接続の遅延を表示するために 1.1.1.1 またはあなたが選んだアドレスにも ping を送信し、App Store と Google Play 以外で配布しているバージョンは、起動時に無効化されたライセンスキーの一覧を確認します。"
 }
