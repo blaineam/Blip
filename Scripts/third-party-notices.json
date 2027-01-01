@@ -1,0 +1,71 @@
+{
+  "title": "Blip",
+  "outputs": [
+    {
+      "path": "desktop/THIRD-PARTY-NOTICES.txt",
+      "cargo": [
+        {
+          "manifest": "desktop/Cargo.toml",
+          "packages": [
+            "blip-desktop"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "android/app/src/main/assets/THIRD-PARTY-NOTICES.txt",
+      "cargo": [
+        {
+          "manifest": "desktop/Cargo.toml",
+          "packages": [
+            "blip-android"
+          ]
+        }
+      ],
+      "android": {
+        "androidx": {
+          "name": "Android Jetpack libraries, The Android Open Source Project",
+          "license": "Apache-2.0",
+          "standard": [
+            "Apache-2.0"
+          ]
+        },
+        "org.jetbrains": {
+          "name": "Kotlin standard library, coroutines, serialization and annotations, JetBrains",
+          "license": "Apache-2.0",
+          "standard": [
+            "Apache-2.0"
+          ]
+        },
+        "org.jspecify": {
+          "name": "JSpecify annotations, The JSpecify Authors",
+          "license": "Apache-2.0",
+          "standard": [
+            "Apache-2.0"
+          ]
+        },
+        "com.google.guava": {
+          "name": "Guava, Google",
+          "license": "Apache-2.0",
+          "standard": [
+            "Apache-2.0"
+          ]
+        },
+        "com.google.errorprone": {
+          "name": "Error Prone annotations, Google",
+          "license": "Apache-2.0",
+          "standard": [
+            "Apache-2.0"
+          ]
+        },
+        "com.google.j2objc": {
+          "name": "J2ObjC annotations, Google",
+          "license": "Apache-2.0",
+          "standard": [
+            "Apache-2.0"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -4,12 +4,13 @@
 # it is for testing, not for distribution.
 #
 # The `release` job builds the APK to give out, signed with Blip's release key, once both emulator
-# runs pass. It runs when the workflow is dispatched by hand, and for `android-v*` tags, which also
+# runs pass. It runs for a manual run with "signed" ticked, and for `android-v*` tags, which also
 # get a DRAFT GitHub prerelease (nothing is public until someone publishes the draft). It never
 # runs for pull requests, so their code can't reach the key. Set the key up once with
 # android/tools/setup-signing.sh, which stores these secrets:
 #   ANDROID_KEYSTORE_BASE64 / ANDROID_KEYSTORE_PASSWORD / ANDROID_KEY_ALIAS / ANDROID_KEY_PASSWORD
-# Dispatch it by hand when a push carries [ci skip] (at the tag's ref for a tagged build).
+# Dispatch it by hand when a push carries [ci skip] (at the tag's ref for a tagged build); a manual
+# run only tests unless "signed" is ticked.
 name: Android
 
 on:
@@ -27,7 +28,12 @@ on:
       - 'desktop/crates/**'
       - 'desktop/Cargo.lock'
       - '.github/workflows/android.yml'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      signed:
+        description: "Also build the APK to give out, signed with Blip's release key"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -92,6 +98,14 @@ jobs:
       - name: Store bundle and the Play edition's unit tests
         working-directory: android
         run: ./gradlew --no-daemon -PdebugSignedRelease -PblipStore=play :app:testDebugUnitTest :app:bundleRelease
+
+      - name: Every shipped library has a notices entry
+        working-directory: android
+        run: |
+          for flag in "" -PblipStore=play; do
+            ./gradlew --no-daemon -q $flag :app:dependencies --configuration releaseRuntimeClasspath > "$RUNNER_TEMP/deps.txt"
+            python3 -I ../Scripts/third_party_notices.py --android-deps "$RUNNER_TEMP/deps.txt"
+          done
 
       - name: The store bundle never mentions a paid version
         working-directory: android
@@ -177,7 +191,7 @@ jobs:
 
   release:
     needs: [build, smoke]
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/android-v')
+    if: inputs.signed == true || startsWith(github.ref, 'refs/tags/android-v')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7

@@ -11,10 +11,14 @@ on:
     tags: ['linux-v*']   # path filters are not evaluated for tag pushes
     paths:
       - 'desktop/**'
+      - 'android/app/src/main/assets/THIRD-PARTY-NOTICES.txt'
+      - 'Scripts/third*'
       - '.github/workflows/linux.yml'
   pull_request:
     paths:
       - 'desktop/**'
+      - 'android/app/src/main/assets/THIRD-PARTY-NOTICES.txt'
+      - 'Scripts/third*'
       - '.github/workflows/linux.yml'
   workflow_dispatch: {}   # dispatch at a linux-v* tag ref when the tagged commit carries [ci skip]
 
@@ -22,6 +26,16 @@ permissions:
   contents: read
 
 jobs:
+  # The notices shipped inside the packages must match what is linked into them.
+  notices:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - name: Third-party notices are current
+        run: python3 -I Scripts/third_party_notices.py --check
+
   # Line coverage of the tests on this system, with a floor that only goes up.
   coverage:
     runs-on: ubuntu-24.04
@@ -167,7 +181,9 @@ jobs:
             cp target/$1/release/Blip target/$1/release/blip-cli linux/install.sh linux/com.blainemiller.Blip.desktop "pkg/$dir/"
             cp linux/icons/*.png "pkg/$dir/icons/"
             cp linux/README.txt "pkg/$dir/README.txt"
+            cp ../LICENSE THIRD-PARTY-NOTICES.txt "pkg/$dir/"
             tar -C pkg -czf "dist/$dir.tar.gz" "$dir"
+            tar -tzf "dist/$dir.tar.gz" | grep -qx "$dir/THIRD-PARTY-NOTICES.txt"
           }
           pack ${{ matrix.target }} ${{ matrix.arch }}
           if [ "${{ matrix.arch }}" = x64 ]; then pack armv7-unknown-linux-gnueabihf armv7; fi

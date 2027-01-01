@@ -1,5 +1,10 @@
 # Changelog
 
+## Windows, Linux and Android 2.1.9: updated libraries and license notices
+
+- The downloads carry the license notices of the third-party software inside them.
+- **Linux:** the D-Bus library is updated.
+
 ## Windows, Linux and Android (direct) 2.1.8: purchases are picked up by themselves
 
 - **Windows, Linux, Android (direct):** a purchase is picked up even if Blip was closed while you paid.

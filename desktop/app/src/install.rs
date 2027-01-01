@@ -338,6 +338,12 @@ pub fn install() -> Result<PathBuf, String> {
         if let Some(cli) = me.parent().map(|d| d.join("blip-cli.exe")).filter(|c| c.exists()) {
             copy_retrying(&cli, &dir.join("blip-cli.exe"))?;
         }
+        // The licenses travel with the program.
+        for name in ["LICENSE", "THIRD-PARTY-NOTICES.txt"] {
+            if let Some(from) = me.parent().map(|d| d.join(name)).filter(|f| f.is_file()) {
+                let _ = std::fs::copy(from, dir.join(name));
+            }
+        }
     }
     if let Some(link) = start_menu_link() {
         let _ = create_shortcut(&exe, &link);

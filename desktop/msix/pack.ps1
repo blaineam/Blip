@@ -35,6 +35,7 @@ if (Test-Path $layout) { Remove-Item -Recurse -Force $layout }
 New-Item -ItemType Directory -Force $layout | Out-Null
 Copy-Item (Join-Path $BinDir 'Blip.exe'), (Join-Path $BinDir 'blip-cli.exe') $layout
 Copy-Item -Recurse "$here/Assets" $layout
+Copy-Item "$here/../../LICENSE", "$here/../THIRD-PARTY-NOTICES.txt" $layout
 
 $manifest = Get-Content -Raw -Encoding utf8 "$here/AppxManifest.xml"
 foreach ($key in $values.Keys) {
