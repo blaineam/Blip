@@ -25,27 +25,34 @@ public struct SuiteVerifier: Sendable {
         var bundleId: String, productId: String, originalTransactionId: String
         var expiresDate: Double?, revocationDate: Double?, environment: String?
     }
-    private struct DatesPayload: Decodable {
+    private struct PurchasePayload: Decodable {
         var productId: String, originalTransactionId: String
-        var signedDate: Double?, revocationDate: Double?
+        var transactionId: String?, environment: String?, revocationDate: Double?
+
+        /// What a refund takes back: a one-time purchase as a whole, but only the one paid period of a subscription, because
+        /// all its renewals share the original transaction id. nil when it is not a suite product or does not say.
+        var purchase: String? {
+            guard let product = SuiteProductID.parse(productId),
+                  let id = product.isLifetime ? originalTransactionId : transactionId else { return nil }
+            return "\(environment ?? "") \(id)"
+        }
     }
 
-    /// The refunded one-time purchase an Apple-signed transaction proves, and when; nil for anything else. Subscriptions
-    /// are left to expire: their renewals share one original transaction id.
-    func revocation(_ transactionJWS: String, at now: Date) -> (original: String, date: Date)? {
+    /// The refunded or revoked purchase an Apple-signed transaction proves, and when Apple signed that; nil for anything else.
+    func revocation(_ transactionJWS: String, at now: Date) -> (purchase: String, date: Date)? {
         guard let tx = try? CompactJWS(transactionJWS), (try? verifySignature(tx, trust: trust, at: now)) != nil,
-              let p = try? JSONDecoder().decode(DatesPayload.self, from: tx.payload),
-              SuiteProductID.parse(p.productId)?.isLifetime == true, let revoked = p.revocationDate else { return nil }
-        return (p.originalTransactionId, Date(timeIntervalSince1970: revoked / 1000))
+              let p = try? JSONDecoder().decode(PurchasePayload.self, from: tx.payload),
+              let purchase = p.purchase, let revoked = p.revocationDate else { return nil }
+        return (purchase, tx.signedAt ?? Date(timeIntervalSince1970: revoked / 1000))
     }
 
-    /// Whether a verified transaction was signed before its purchase was revoked, i.e. is a stale copy. One Apple signs
-    /// afterwards (a reversed refund) counts again.
+    /// Whether Apple has said since signing this transaction that its purchase was revoked, i.e. it is a stale copy. One
+    /// Apple signs afterwards (a reversed refund) counts again, and so does every other period of the subscription.
     func isStale(_ entitlement: SuiteEntitlement, revoked: [String: Date]) -> Bool {
-        guard let date = revoked[entitlement.originalTransactionID] else { return false }
         guard let tx = try? CompactJWS(entitlement.transactionJWS),
-              let signed = (try? JSONDecoder().decode(DatesPayload.self, from: tx.payload))?.signedDate else { return true }
-        return Date(timeIntervalSince1970: signed / 1000) <= date
+              let purchase = (try? JSONDecoder().decode(PurchasePayload.self, from: tx.payload))?.purchase,
+              let date = revoked[purchase] else { return false }
+        return tx.signedAt.map { $0 <= date } ?? true
     }
 
     private struct RenewalPayload: Decodable {

@@ -26,6 +26,12 @@ struct CompactJWS {
     let algorithm: String
     let x5c: [Data]
 
+    private struct SignedPayload: Decodable { var signedDate: Double? }
+    /// When the App Store signed it, as the payload says; nil when it does not. Counts only once the signature is checked.
+    var signedAt: Date? {
+        (try? JSONDecoder().decode(SignedPayload.self, from: payload))?.signedDate.map { Date(timeIntervalSince1970: $0 / 1000) }
+    }
+
     init(_ token: String) throws {
         let parts = token.split(separator: ".", omittingEmptySubsequences: false).map(String.init)
         guard parts.count == 3, let h = Base64URL.decode(parts[0]), let p = Base64URL.decode(parts[1]),
@@ -40,15 +46,22 @@ struct CompactJWS {
     }
 }
 
-/// Supplies the key that signed a JWS, after deciding whether to trust its certificate chain.
+/// Supplies the key that signed a JWS, after deciding whether to trust its certificate chain. `date` is when it was signed.
 public protocol SuiteTrust: Sendable {
     func leafKey(chain: [Data], at date: Date) throws -> P256.Signing.PublicKey
 }
 
+/// How far this device's clock may be behind the App Store's. A wrong time zone set by hand is up to 14 hours out.
+let signedDateTolerance: TimeInterval = 86_400
+
 /// Checks a JWS signature with a trusted key. Only ES256, which is what the App Store signs with.
-func verifySignature(_ jws: CompactJWS, trust: SuiteTrust, at date: Date) throws {
+/// The certificates have to be valid when the App Store signed, not now: a purchase outlives the certificate it was signed
+/// with. Without a signed date they have to be valid now.
+func verifySignature(_ jws: CompactJWS, trust: SuiteTrust, at now: Date) throws {
     guard jws.algorithm == "ES256" else { throw SuiteError.unsupportedAlgorithm }
     guard jws.signature.count == 64, let sig = try? P256.Signing.ECDSASignature(rawRepresentation: jws.signature) else { throw SuiteError.badSignature }
-    let key = try trust.leafKey(chain: jws.x5c, at: date)
+    let signed = jws.signedAt ?? now
+    guard signed <= now.addingTimeInterval(signedDateTolerance) else { throw SuiteError.untrustedChain }
+    let key = try trust.leafKey(chain: jws.x5c, at: signed)
     guard key.isValidSignature(sig, for: jws.signingInput) else { throw SuiteError.badSignature }
 }

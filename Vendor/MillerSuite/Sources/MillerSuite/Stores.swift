@@ -10,8 +10,8 @@ public protocol SuiteEntitlementStore: Sendable {
     func load() async throws -> SuiteEntitlement?
     func save(_ entitlement: SuiteEntitlement) async throws
     func clear() async throws
-    /// Apple-signed refunds of one-time purchases, kept beside the entitlement so that other apps and devices stop
-    /// honouring older copies. A store that does not implement these keeps none.
+    /// Apple-signed refunds, of one-time purchases and of subscription periods, kept beside the entitlement so that other
+    /// apps and devices stop honouring older copies. A store that does not implement these keeps none.
     func loadRevocations() async throws -> [String]
     func saveRevocations(_ transactions: [String]) async throws
     /// The best plan that covers `family`, kept beside the one entitlement: a Miller Suite and a Player Won plan can both

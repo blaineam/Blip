@@ -26,10 +26,20 @@ public struct StoreKitSuiteSource: SuiteOwnSource {
     }
 
     /// StoreKit drops a refunded purchase from `currentEntitlements`, but its latest transaction carries the revocation.
+    /// A product StoreKit has no transaction for, or cannot answer for, is left out.
     public func revokedTransactions() async -> [String] {
-        let lifetime = SuiteProductID(bundleID: bundleID, tier: .ultimate, period: .lifetime).string
-        guard let latest = await Transaction.latest(for: lifetime), latest.unsafePayloadValue.revocationDate != nil else { return [] }
-        return [latest.jwsRepresentation]
+        var out: [String] = []
+        for product in Self.allProductIDs(bundleID: bundleID) {
+            guard let latest = await Transaction.latest(for: product), latest.unsafePayloadValue.revocationDate != nil else { continue }
+            out.append(latest.jwsRepresentation)
+        }
+        return out
+    }
+
+    /// Every suite product this app can have sold, whichever family it is in.
+    static func allProductIDs(bundleID: String) -> [String] {
+        ([.utility, .game] as [AppFamily]).flatMap { productIDs(bundleID: bundleID, family: $0) }
+            .reduce(into: []) { ids, id in if !ids.contains(id) { ids.append(id) } }
     }
 
     /// Products this app should offer for sale in a paywall.

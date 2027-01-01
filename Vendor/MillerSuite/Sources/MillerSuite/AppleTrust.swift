@@ -2,7 +2,9 @@ import Foundation
 import CryptoKit
 import Security
 
-/// Validates the `x5c` chain of an App Store JWS against Apple Root CA G3, then returns the leaf key.
+/// Validates the `x5c` chain of an App Store JWS against Apple Root CA G3 and Apple's App Store markers, then returns the
+/// leaf key. Same rules as Apple's own server library: valid when signed, pinned root, marked leaf and intermediate.
+/// StoreKit Testing in Xcode signs with one certificate it makes itself, which this refuses.
 /// The root is supplied by the caller (bundled in `Resources`, fingerprint-checked by `Scripts/fetch-apple-root.sh`).
 public struct AppleChainTrust: SuiteTrust {
     private let rootDER: Data
@@ -20,6 +22,12 @@ public struct AppleChainTrust: SuiteTrust {
         SecTrustSetAnchorCertificatesOnly(trust, true)
         SecTrustSetVerifyDate(trust, date as CFDate)
         guard SecTrustEvaluateWithError(trust, nil) else { throw SuiteError.untrustedChain }
+        // The path that was validated (leaf, intermediate, root), which need not be the order the certificates came in.
+        guard let path = SecTrustCopyCertificateChain(trust) as? [SecCertificate], path.count >= 3,
+              CertificateMarker.appStoreLeaf.isPresent(in: SecCertificateCopyData(path[0]) as Data),
+              CertificateMarker.appStoreIntermediate.isPresent(in: SecCertificateCopyData(path[1]) as Data) else {
+            throw SuiteError.untrustedChain
+        }
         guard let key = SecCertificateCopyKey(certs[0]),
               let raw = SecKeyCopyExternalRepresentation(key, nil) as Data?,
               let pub = try? P256.Signing.PublicKey(x963Representation: raw) else { throw SuiteError.untrustedChain }

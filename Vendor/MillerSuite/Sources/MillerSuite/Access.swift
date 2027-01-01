@@ -11,7 +11,8 @@ public protocol SuiteAppEntitlement: Sendable {
 /// The app's own StoreKit purchases of suite products, as raw JWS.
 public protocol SuiteOwnSource: Sendable {
     func currentTransactions() async -> [SuiteJWSPair]
-    /// Signed transactions of this app's one-time suite purchases that Apple has since refunded or revoked.
+    /// Signed transactions of this app's suite purchases (one-time and subscriptions) that Apple has since refunded or
+    /// revoked. Only what Apple says for certain: when StoreKit does not answer, return nothing, which changes nothing.
     func revokedTransactions() async -> [String]
 }
 
@@ -64,12 +65,14 @@ public actor SuiteAccess {
 
         // Refunds first: they decide which copies still count.
         var revoked: [String: Date] = [:]
-        var proofs: [String] = []
+        /// The newest proof per purchase: Apple signs the same refund again now and then, and one is enough.
+        var proofs: [String: String] = [:]
         var known: [[String]?] = []
         func learn(_ transaction: String) {
-            guard !proofs.contains(transaction), let r = verifier.revocation(transaction, at: now) else { return }
-            proofs.append(transaction)
-            revoked[r.original] = max(r.date, revoked[r.original] ?? r.date)
+            guard !proofs.values.contains(transaction), let r = verifier.revocation(transaction, at: now) else { return }
+            if let date = revoked[r.purchase], date >= r.date { return }
+            revoked[r.purchase] = r.date
+            proofs[r.purchase] = transaction
         }
         for transaction in await own?.revokedTransactions() ?? [] { learn(transaction) }
         for store in stores {
@@ -104,8 +107,9 @@ public actor SuiteAccess {
             do { _ = try consider(pair.transaction, pair.renewal) } catch { errors.append("verify: \(error)") }
         }
         for (index, store) in stores.enumerated() {
-            if let kept = known[index], !proofs.allSatisfy(kept.contains) {
-                do { try await store.saveRevocations(proofs) } catch { errors.append("\(store.name) save: \(error)") }
+            if let kept = known[index], !proofs.values.allSatisfy(kept.contains) {
+                do { try await store.saveRevocations(proofs.sorted { $0.key < $1.key }.map(\.value)) }
+                catch { errors.append("\(store.name) save: \(error)") }
             }
             for slot: AppFamily? in [nil, .utility, .game] {
                 var read = Read(store: store, slot: slot)
