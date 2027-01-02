@@ -42,8 +42,8 @@ Pro is optional, and you buy it once. On a Mac it comes with the App Store versi
 
 - **Mac, iPhone and iPad:** [Blip Stats on the App Store](https://apps.apple.com/app/id6762329495). You need a Mac with Apple silicon and macOS 14, or iOS or iPadOS 17, or later. On the Mac, the small free [Blip Helper](https://github.com/blaineam/Blip/releases/latest/download/BlipHelper.dmg) adds the readings that App Store apps can't reach, like fans and temperatures.
 - **Mac, straight from here:** [download Blip.dmg](https://github.com/blaineam/Blip/releases/latest/download/Blip.dmg), or run `brew install --cask blaineam/tap/blip`.
-- **Windows 10 and 11:** [Microsoft Store](https://apps.microsoft.com/detail/9NQL1M5QNMPD), or the [zip file](https://github.com/blaineam/Blip/releases/tag/windows-v2.1.7).
-- **Linux:** [the beta](https://github.com/blaineam/Blip/releases/tag/linux-v2.1.7-beta.1). [Tell us how it goes](https://github.com/blaineam/Blip/issues/new?template=linux-beta.yml) on your machine.
+- **Windows 10 and 11:** [Microsoft Store](https://apps.microsoft.com/detail/9NQL1M5QNMPD), or the [zip file](https://github.com/blaineam/Blip/releases/tag/windows-v2.1.9).
+- **Linux:** [the beta](https://github.com/blaineam/Blip/releases/tag/linux-v2.1.9-beta.1). [Tell us how it goes](https://github.com/blaineam/Blip/issues/new?template=linux-beta.yml) on your machine.
 
 ## Build it yourself
 

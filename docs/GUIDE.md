@@ -73,7 +73,7 @@ Blip runs on **Windows 10 and 11 (x64 and ARM64) without administrator rights**:
 
 **What Windows keeps behind admin rights or drivers:** fan RPM and CPU die temperature need a kernel driver, so Blip shows ACPI thermal zones, GPU and drive temperatures, and clock throttling instead. SATA drives report temperature and the SMART pass/fail prediction; their full attribute tables need admin. Windows has no OS-shipped ML model, so the benchmark's Neural leg drops out.
 
-**[Get Blip from the Microsoft Store](https://apps.microsoft.com/detail/9NQL1M5QNMPD)**, which keeps it up to date, or **[download Blip for Windows 2.1.7](https://github.com/blaineam/blip/releases/tag/windows-v2.1.7)** (x64 and ARM64). Unzip and run `Blip.exe`. It offers to install itself for your user (no admin): Start menu, Settings › Apps with an uninstaller, launch at login, `blip-cli` on your PATH, and updates from newer downloads. You can also choose No and run it portably. It isn't code-signed, so SmartScreen may ask: **More info › Run anyway**.
+**[Get Blip from the Microsoft Store](https://apps.microsoft.com/detail/9NQL1M5QNMPD)**, which keeps it up to date, or **[download Blip for Windows 2.1.7](https://github.com/blaineam/blip/releases/tag/windows-v2.1.9)** (x64 and ARM64). Unzip and run `Blip.exe`. It offers to install itself for your user (no admin): Start menu, Settings › Apps with an uninstaller, launch at login, `blip-cli` on your PATH, and updates from newer downloads. You can also choose No and run it portably. It isn't code-signed, so SmartScreen may ask: **More info › Run anyway**.
 
 ## Blip for Linux (beta)
 
@@ -88,13 +88,13 @@ The same Rust app runs on **Linux without root**: x64, arm64 and armv7, one buil
 
 **Limits:** Wayland doesn't let apps place their own windows, so Blip prefers XWayland where a display exists. The public OpenSpeedTest test opens in your browser; self-hosted servers are measured and graphed in Blip.
 
-**[Download Blip for Linux 2.1.7 beta](https://github.com/blaineam/blip/releases/tag/linux-v2.1.7-beta.1)** (x64, arm64 and armv7). Extract it and run `./install.sh`, or run `./Blip` in place.
+**[Download Blip for Linux 2.1.9 beta](https://github.com/blaineam/blip/releases/tag/linux-v2.1.9-beta.1)** (x64, arm64 and armv7). Extract it and run `./install.sh`, or run `./Blip` in place.
 
 > **It's a beta, so please [open an issue](https://github.com/blaineam/blip/issues/new?template=linux-beta.yml) for anything you run into.** It passes CI on x64 and arm64 Linux but hasn't been tried on real Linux desktops or devices yet, and the 32-bit ARM build is compiled only. Reports that it works on your distribution help too.
 
 ```bash
-tar -xzf Blip-2.1.7-beta.1-linux-x64.tar.gz
-cd Blip-2.1.7-beta.1-linux-x64 && ./install.sh
+tar -xzf Blip-2.1.9-beta.1-linux-x64.tar.gz
+cd Blip-2.1.9-beta.1-linux-x64 && ./install.sh
 ```
 
 ## Blip for Android
@@ -110,7 +110,7 @@ A native Android app (Android 10 or newer; arm64, 32-bit ARM and x86_64) modelle
 
 **What Android keeps from apps:** other apps' CPU time, so Blip shows how hard the cores are clocked instead of a usage figure, and the Wi-Fi network name, which needs location access that Blip doesn't ask for.
 
-**[Download Blip for Android 2.1.0 beta](https://github.com/blaineam/blip/releases/tag/android-v2.1.0-rc.3)** (APK). The APK doesn't come from Google Play: open the downloaded file and allow your browser or file app to install apps when Android asks. You can check the download against `SHA256SUMS.txt`.
+**[Download Blip for Android 2.1.9 beta](https://github.com/blaineam/blip/releases/tag/android-v2.1.9-rc.1)** (APK). The APK doesn't come from Google Play: open the downloaded file and allow your browser or file app to install apps when Android asks. You can check the download against `SHA256SUMS.txt`.
 
 > **It's a beta, so please [open an issue](https://github.com/blaineam/blip/issues/new) for anything you run into.** It passes its tests on Android emulators but hasn't been tried on a physical device yet. Reports that it works on your phone help too.
 
